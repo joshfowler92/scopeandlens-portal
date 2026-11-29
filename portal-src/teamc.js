@@ -11,7 +11,7 @@ function teamSummary(){const d30=d=>daysAgo(d)<=30;const p=pipe();const acts=S.a
     weekly:[0,1,2,3,4,5,6,7].map(w=>S.activity.filter(x=>{const n=daysAgo(x.date);return n>=w*7&&n<w*7+7}).reduce((n,x)=>n+(x.qty||1),0)).reverse(),
     campaigns:S.campaigns.map(c=>({id:c.id,name:c.name,status:c.status,weeks:c.reach.weeks,launched:c.launched||'',steps:(c.reach.steps||[]).map(s=>({id:s.id,w:s.w,ch:s.ch,t:s.t,task:s.task||0})),
       contacts:campTargets(c).flatMap(a=>a.people.map(pp=>{const done=(c.reach.steps||[]).filter(s=>c.sent&&c.sent[pp.id+':'+s.id]);const last=done.map(s=>c.sent[pp.id+':'+s.id]).sort().pop()||'';const sc=scoreAccount(a);
-        return{brand:a.name,person:pp.name,role:pp.role||'',done:done.length,at:done.length?Math.max(...done.map(s=>s.w)):0,last,heat:sc.heat,stage:a.stage||'find',owner:(c.assign||{})[a.name]||c.owner||ME()}}))})),
+        return{brand:a.name,person:pp.name,role:pp.role||'',done:done.length,at:done.length?Math.max(...done.map(s=>s.w)):0,last,heat:(typeof personHeat18==="function"?personHeat18(a,pp.name):sc.heat),stage:a.stage||'find',owner:(c.assign||{})[a.name]||c.owner||ME()}}))})),
     activity:S.activity.slice(0,40).map(x=>{const a=accountById(x.accountId);return{type:x.type,date:x.date,brand:a?a.name:'',person:x.person||'',note:x.note||''}})}}
 /* pull everything the server knows */
 async function syncPull(){if(!isLive())return;try{
@@ -41,7 +41,7 @@ async function loadTeam(force){if(isLive()){if(force||!TEAM||Date.now()-TEAM_AT>
   return TEAM={org:{name:S.setup.agency||'Your agency'},members:[{email:ME(),name:S.setup.you||'You',role:'lead',status:'active',summary:teamSummary()}],solo:1}}
 function teamMembers(){return ((TEAM&&TEAM.members)||[]).filter(m=>m.status!=='removed')}
 function demoTeam(){const mine=teamSummary();const c=curCamp();const st=(c.reach.steps||[]).map(s=>({id:s.id,w:s.w,ch:s.ch,t:s.t,task:s.task||0}));const tg=campTargets(c);
-  const mk=(email,name,role,lvl2,k,share,shift)=>{const contacts=tg.filter((a,i)=>i%3===share).flatMap(a=>a.people.slice(0,2).map((p,j)=>({brand:a.name,person:p.name,role:p.role,done:Math.max(0,4-((j+shift)%5)),at:[1,3,5,6,7][(j+shift)%5],last:isoDaysAgo((j*3+shift)%9),heat:scoreAccount(a).heat,stage:a.stage||'find',owner:email})));
+  const mk=(email,name,role,lvl2,k,share,shift)=>{const contacts=tg.filter((a,i)=>i%3===share).flatMap(a=>a.people.slice(0,2).map((p,j)=>({brand:a.name,person:p.name,role:p.role,done:Math.max(0,4-((j+shift)%5)),at:[1,3,5,6,7][(j+shift)%5],last:isoDaysAgo((j*3+shift)%9),heat:(typeof personHeat18==="function"?personHeat18(a,p.name):scoreAccount(a).heat),stage:a.stage||'find',owner:email})));
     return{email,name,role,status:'active',lastLogin:isoDaysAgo(shift%3),summary:{name,level:lvl2,kpis:k,weekly:[3,6,9,7,11,14,12,16].map(x=>Math.round(x*(0.6+share*.25))),campaigns:[{id:c.id,name:c.name,status:'live',weeks:c.reach.weeks,launched:c.launched,steps:st,contacts}],
       activity:contacts.slice(0,6).map((x,i)=>({type:['email','li_msg','li_connect','call','value'][i%5],date:isoDaysAgo(i+shift%2),brand:x.brand,person:x.person,note:(st[Math.min(st.length-1,x.at)]||{t:'Touchpoint'}).t}))}}};
   const me={email:ME(),name:S.setup.you||'Sam',role:'lead',status:'active',lastLogin:today(),summary:Object.assign(mine,{campaigns:mine.campaigns.map(x=>Object.assign(x,{contacts:x.contacts.filter((y,i)=>i%3===0)}))})};

@@ -4740,6 +4740,43 @@ a.dk18-nm{display:block;font-weight:700;font-size:17px;color:inherit;text-decora
 .pl19-more>*:not(summary){margin:0 16px 16px}
 @media (max-width:900px){.jb19-g{grid-template-columns:1fr}.jb19-rail{position:static;order:-1}.jb19-wk{flex-direction:row;overflow-x:auto;max-height:none}.jb19-w{flex-direction:column;align-items:flex-start}.jb19-w>small{width:auto}.jb19-w::after{display:none}.jb19-ev,.jb19-opts{grid-template-columns:1fr}}
 .jb19-ti{font-family:inherit!important;font-size:22px!important;font-weight:800!important}
+/* ═══ v19a warming up, insights, reports, team ═══ */
+.pt18-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pt18{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card,#fff);font:inherit;text-align:left;cursor:pointer;animation:on19 .4s calc(min(var(--i),16)*.03s) both;transition:transform .2s,box-shadow .2s}
+.pt18:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px color-mix(in srgb,var(--c) 70%,transparent)}
+.pt18::before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:16px 16px 0 0;background:var(--c)}
+.pt18-av{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin-bottom:6px;background:var(--soft,#eef0f4);font-weight:700;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent)}.pt18-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}.pt18-av i{position:absolute;right:-6px;bottom:-4px;line-height:0;border-radius:6px;box-shadow:0 0 0 2px var(--card,#fff);overflow:hidden}
+.pt18 b{font-size:14px}.pt18>small{font-size:12px;color:var(--muted);line-height:1.3}
+.pt18-dm{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700;color:#e8590c;margin-top:2px}.pt18-dm svg{width:11px;height:11px}
+.pt18-h{width:100%;height:5px;border-radius:99px;margin-top:8px;background:color-mix(in srgb,var(--ink,#111) 8%,transparent);overflow:hidden}.pt18-h i{display:block;height:100%;background:var(--c);border-radius:inherit;animation:grow19 .9s cubic-bezier(.2,.8,.2,1) both}@keyframes grow19{from{width:0}}
+.pt18-l{font-size:11.5px;color:var(--muted)}.pt18-a{display:flex;gap:5px;margin-top:6px}.pt18-a span{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c)}.pt18-a svg{width:12px;height:12px}
+.dl-pp{margin:12px 0}.dl-pp>small{display:block;font-weight:700;font-size:12px;color:var(--muted);margin-bottom:6px}.dl-pp>div{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.dl-pp img,.dl-pp>div>span:first-child{width:30px;height:30px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--soft,#eef0f4);font-size:11px;font-weight:700;flex:none}.dl-pp b{display:block;font-size:13px}.dl-pp em{font-style:normal;font-size:11.5px;color:var(--muted)}.dl-pp i svg{width:13px;height:13px;color:#e8590c}.dl-pp p{font-size:12.5px;color:var(--muted);margin:0}
+.ip18{margin-bottom:22px}.ip18-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ip18-c{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card,#fff);font:inherit;text-align:left;cursor:pointer;padding:0;animation:on19 .45s calc(var(--i)*.05s) both;transition:transform .2s}.ip18-c:hover{transform:translateY(-3px)}
+.ip18-c .pb-cov{height:92px}.ip18-b{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}.ip18-b b{font-size:15px}.ip18-b small{font-size:12px;color:var(--muted);line-height:1.35}
+.ip18-ch{display:flex;flex-wrap:wrap;gap:5px}.ip18-ch em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--soft,#f1f3f5);color:var(--muted)}.ip18-ch em svg{width:11px;height:11px}.ip18-ch em.nn{background:color-mix(in srgb,#e8590c 12%,transparent);color:#d9480f}
+.ip18-ch em.pl18-high{background:color-mix(in srgb,#e03131 12%,transparent);color:#c92a2a}.ip18-ch em.pl18-med{background:color-mix(in srgb,#f08c00 14%,transparent);color:#d9480f}
+.in18-sh{margin-top:6px}
+.ch18s{margin:26px 0}.ch18g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ch18c{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card,#fff);animation:on19 .45s calc(var(--i)*.06s) both}
+.ch18c-h{display:flex;align-items:center;gap:10px}.ch18c-h b{display:block;font-size:14.5px}.ch18c-h small{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}.ch18c-h small svg{width:12px;height:12px;color:var(--brand)}
+.ch18c-n{margin:0;font-size:13px;color:var(--muted);line-height:1.4}.ch18c-l{display:flex;gap:8px;padding:10px 12px;border-radius:12px 12px 12px 3px;background:color-mix(in srgb,var(--brand) 7%,transparent);font-size:13.5px;line-height:1.45}.ch18c-l svg{flex:none;width:14px;height:14px;color:var(--brand);margin-top:3px}
+.ch18c-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.gd18{margin:26px 0}.gd18-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gd18-c{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--c) 7%,var(--card,#fff));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);animation:on19 .5s calc(var(--i)*.08s) both}
+.gd18-pg{position:relative;height:190px;margin-bottom:10px;perspective:900px}.gd18-pg img{position:absolute;left:50%;top:0;width:120px;height:170px;object-fit:cover;border-radius:6px;box-shadow:0 14px 28px -14px rgba(0,0,0,.45);transform:translateX(-50%) rotate(-3deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.gd18-pg img:first-child{transform:translateX(-30%) rotate(6deg);opacity:.9}.gd18-c:hover .gd18-pg img:last-child{transform:translateX(-80%) rotate(-9deg)}.gd18-c:hover .gd18-pg img:first-child{transform:translateX(-10%) rotate(10deg)}
+.gd18-c small{font-size:12px;font-weight:700;color:var(--c)}.gd18-c b{font-size:16px;line-height:1.25}.gd18-d{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:700;font-size:13px;color:var(--c)}.gd18-d svg{width:14px;height:14px}
+.rp19-c{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}.rp19-c button{flex:none;min-width:220px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card,#fff);font:inherit;text-align:left;cursor:pointer}.rp19-c button.on{border-color:var(--brand);box-shadow:0 10px 24px -16px color-mix(in srgb,var(--brand) 70%,transparent)}.rp19-c b{font-size:14px}.rp19-c small{font-size:12px;color:var(--muted)}
+.rp19-k>div{position:relative;animation:on19 .45s calc(var(--i)*.06s) both}.rp19-k>div>span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;margin-bottom:6px;background:color-mix(in srgb,#1971c2 12%,transparent);color:#1971c2}.rp19-k>div>span svg{width:14px;height:14px}
+.rp19-perf{margin-top:16px}
+.tm19{margin-top:18px}.tm19-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:4px 16px 16px}
+.tm19-c{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border-radius:16px;border:1.5px solid var(--line);background:var(--card,#fff);font:inherit;cursor:pointer;text-align:center;animation:on19 .4s calc(min(var(--i),16)*.03s) both;transition:transform .2s,border-color .2s}.tm19-c:hover,.tm19-c.on{transform:translateY(-2px);border-color:var(--c)}
+.tm19-c b{font-size:13.5px;line-height:1.2}.tm19-c small{font-size:11.5px;color:var(--muted)}.tm19-h{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.tm19-p{margin:0 16px 16px;padding:12px 14px;border-radius:14px;background:var(--soft,#f6f7f9)}.tm19-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.tm19-r img,.tm19-r>span:first-child{width:32px;height:32px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--card,#fff);font-size:11px;font-weight:700}.tm19-r b{display:block;font-size:13px}.tm19-r small{font-size:11.5px}
+@media (max-width:700px){.gd18-g{grid-template-columns:1fr}.pt18-g,.ip18-g{grid-template-columns:1fr 1fr}.ch18g{grid-template-columns:1fr}}
+.ip18{margin-top:8px}
 
 </style>
 </head>
@@ -7384,7 +7421,7 @@ function teamSummary(){const d30=d=>daysAgo(d)<=30;const p=pipe();const acts=S.a
     weekly:[0,1,2,3,4,5,6,7].map(w=>S.activity.filter(x=>{const n=daysAgo(x.date);return n>=w*7&&n<w*7+7}).reduce((n,x)=>n+(x.qty||1),0)).reverse(),
     campaigns:S.campaigns.map(c=>({id:c.id,name:c.name,status:c.status,weeks:c.reach.weeks,launched:c.launched||'',steps:(c.reach.steps||[]).map(s=>({id:s.id,w:s.w,ch:s.ch,t:s.t,task:s.task||0})),
       contacts:campTargets(c).flatMap(a=>a.people.map(pp=>{const done=(c.reach.steps||[]).filter(s=>c.sent&&c.sent[pp.id+':'+s.id]);const last=done.map(s=>c.sent[pp.id+':'+s.id]).sort().pop()||'';const sc=scoreAccount(a);
-        return{brand:a.name,person:pp.name,role:pp.role||'',done:done.length,at:done.length?Math.max(...done.map(s=>s.w)):0,last,heat:sc.heat,stage:a.stage||'find',owner:(c.assign||{})[a.name]||c.owner||ME()}}))})),
+        return{brand:a.name,person:pp.name,role:pp.role||'',done:done.length,at:done.length?Math.max(...done.map(s=>s.w)):0,last,heat:(typeof personHeat18==="function"?personHeat18(a,pp.name):sc.heat),stage:a.stage||'find',owner:(c.assign||{})[a.name]||c.owner||ME()}}))})),
     activity:S.activity.slice(0,40).map(x=>{const a=accountById(x.accountId);return{type:x.type,date:x.date,brand:a?a.name:'',person:x.person||'',note:x.note||''}})}}
 /* pull everything the server knows */
 async function syncPull(){if(!isLive())return;try{
@@ -7414,7 +7451,7 @@ async function loadTeam(force){if(isLive()){if(force||!TEAM||Date.now()-TEAM_AT>
   return TEAM={org:{name:S.setup.agency||'Your agency'},members:[{email:ME(),name:S.setup.you||'You',role:'lead',status:'active',summary:teamSummary()}],solo:1}}
 function teamMembers(){return ((TEAM&&TEAM.members)||[]).filter(m=>m.status!=='removed')}
 function demoTeam(){const mine=teamSummary();const c=curCamp();const st=(c.reach.steps||[]).map(s=>({id:s.id,w:s.w,ch:s.ch,t:s.t,task:s.task||0}));const tg=campTargets(c);
-  const mk=(email,name,role,lvl2,k,share,shift)=>{const contacts=tg.filter((a,i)=>i%3===share).flatMap(a=>a.people.slice(0,2).map((p,j)=>({brand:a.name,person:p.name,role:p.role,done:Math.max(0,4-((j+shift)%5)),at:[1,3,5,6,7][(j+shift)%5],last:isoDaysAgo((j*3+shift)%9),heat:scoreAccount(a).heat,stage:a.stage||'find',owner:email})));
+  const mk=(email,name,role,lvl2,k,share,shift)=>{const contacts=tg.filter((a,i)=>i%3===share).flatMap(a=>a.people.slice(0,2).map((p,j)=>({brand:a.name,person:p.name,role:p.role,done:Math.max(0,4-((j+shift)%5)),at:[1,3,5,6,7][(j+shift)%5],last:isoDaysAgo((j*3+shift)%9),heat:(typeof personHeat18==="function"?personHeat18(a,p.name):scoreAccount(a).heat),stage:a.stage||'find',owner:email})));
     return{email,name,role,status:'active',lastLogin:isoDaysAgo(shift%3),summary:{name,level:lvl2,kpis:k,weekly:[3,6,9,7,11,14,12,16].map(x=>Math.round(x*(0.6+share*.25))),campaigns:[{id:c.id,name:c.name,status:'live',weeks:c.reach.weeks,launched:c.launched,steps:st,contacts}],
       activity:contacts.slice(0,6).map((x,i)=>({type:['email','li_msg','li_connect','call','value'][i%5],date:isoDaysAgo(i+shift%2),brand:x.brand,person:x.person,note:(st[Math.min(st.length-1,x.at)]||{t:'Touchpoint'}).t}))}}};
   const me={email:ME(),name:S.setup.you||'Sam',role:'lead',status:'active',lastLogin:today(),summary:Object.assign(mine,{campaigns:mine.campaigns.map(x=>Object.assign(x,{contacts:x.contacts.filter((y,i)=>i%3===0)}))})};
@@ -13645,6 +13682,97 @@ function jbHTML19(c){const L=jbSteps19(c);if(!L.length)return '';const done=L.fi
   const it=s&&s.asset?bankItems(c).find(x=>x.id===s.asset):null;const fill=(s&&s.line19)||(it&&((it.hooks||[])[0]||it.val||it.blurb19))||'';
   const prob=((L_PROBLEMS[(c&&c.problem)||(S.setup.profile.problems||[])[0]]||{}).short||'');const fix=t=>{if(!t)return t;if(prob)t=t.replace(/\[(the )?problem[^\]]*\]/gi,prob);if(!/\[[^\]]{2,60}\]/.test(t))return t;if(fill)return t.replace(/\[[^\]]{2,60}\]/g,String(fill).replace(/\.$/,''));return t.split(/(?<=[.!?])\s+/).filter(x=>!/\[[^\]]{2,60}\]/.test(x)).join(' ').replace(/\s{2,}/g,' ').trim()};
   return Object.assign({},m,{body:m.body.split('\n').map(fix).join('\n'),subject:fix(m.subject)})}catch(e){return m}}})();
+
+/* ═══════════ v19a: Speak with prospects, Who is warming up, Insights & Signals, Reports and Team ═══════════ */
+
+/* ── Amplify saying "already waiting to go" means it is queued, not a failure ── */
+(function(){const f=ampCall;ampCall=async function(action,payload){try{return await f(action,payload)}catch(e){const m=String((e&&e.message)||e||'');if(action==='send'&&/already waiting to go|already queued|already in the queue|already (been )?sent/i.test(m)){const id=(m.match(/id ([0-9a-f-]{8,})/i)||[])[1]||'';return{ok:true,dup:true,ref:id}}throw e}}})();
+
+/* ── heat for one person comes only from what they actually did ── */
+const PH18={li_accept:2,email_open:1,email_click:2,ad_click:2,visit:2,web:2,li_reply:3,reply:3,call:3,meeting:4};
+function personHeat18(a,name){let h=0,n=0;(a&&a.signals||[]).forEach(s=>{if(!s.person||!sameName18(s.person,name))return;const v=PH18[s.type];if(v){h=Math.max(h,v);n++}});return Math.min(5,h+(n>=4?1:0))}
+const ACT18={li_accept:['linkedin','Accepted'],li_reply:['chat','Replied on LinkedIn'],reply:['mail','Replied by email'],email_open:['eye','Opened'],email_click:['link','Clicked'],meeting:['calendar','Meeting'],call:['phone','Call'],ad_click:['megaphone','Clicked an ad'],visit:['eye','Visited your site'],web:['eye','Visited your site']};
+
+/* ── Who is warming up ── */
+function engagers18(rows){const out=[];rows.forEach(r=>{const a=r.a;const m={};(a.signals||[]).forEach(s=>{if(!s.person||!PH18[s.type]||s.type==='reply_no')return;const k=norm(s.person);(m[k]=m[k]||{name:s.person,acts:[],last:''}).acts.push(s);if(String(s.date)>m[k].last)m[k].last=String(s.date)});
+  Object.values(m).forEach(x=>{const dm=(a.people||[]).find(p=>sameName18(p.name,x.name));out.push({a,name:x.name,role:(dm&&dm.role)||'',dm,heat:personHeat18(a,x.name),acts:x.acts,last:x.last,photo:(dm&&dm.photo)||photoByName18(x.name,a)})})});
+  return out.sort((x,y)=>y.heat-x.heat||String(y.last).localeCompare(String(x.last)))}
+function pTile18(x,i){const H=HEAT.find(h=>h.n===x.heat)||HEAT[5];const types=[...new Set(x.acts.map(s=>s.type))].filter(t=>ACT18[t]).slice(0,4);
+  const on=x.dm?"personTimeline18('"+x.a.id+"','"+x.dm.id+"')":"openAccount('"+x.a.id+"')";
+  return '<button class="pt18" style="--c:'+H.c+';--i:'+i+'" onclick="'+on+'"><span class="pt18-av">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\''+esc(initials(x.name))+'\'">':esc(initials(x.name)))+'<i>'+logo(x.a,20)+'</i></span>'+
+    '<b>'+esc(x.name)+'</b><small>'+esc([x.role,x.a.name].filter(Boolean).join(' · '))+'</small>'+(x.dm?'<em class="pt18-dm">'+ico('target')+'Decision maker</em>':'')+
+    '<span class="pt18-h"><i style="width:'+(x.heat*20)+'%"></i></span><span class="pt18-l">'+esc(H.l)+' · '+esc(rel(String(x.last).slice(0,10)))+'</span>'+
+    '<span class="pt18-a">'+types.map(t=>'<span data-tip="'+esc(ACT18[t][1])+'">'+ico(ACT18[t][0])+'</span>').join('')+'</span></button>'}
+let SG19_TAB='people';
+(function(){const f=VIEWS.signals;VIEWS.signals=function(){let h=String(f.apply(this,arguments));h=h.replace('Signals and <span class="serif">intent.</span>','Who is <span class="serif">warming up.</span>');
+  if(h.indexOf('sg18-all')<0)return h;const rows=intentRows();const P=engagers18(rows);
+  h=h.replace(/<div class="sg18-ca">[\s\S]*?<\/div><\/div>/g,m=>'</div>').replace(/<section class="sg18-all">[\s\S]*?<\/section>/,
+    '<section class="sg18-all"><div class="row between wrap" style="gap:10px;margin-bottom:12px"><h2 class="sg18-t">Everyone engaging</h2>'+seg([['people','People · '+P.length],['brands','Organisations · '+rows.length]],SG19_TAB,"SG19_TAB=$;go('signals',null,true)")+'</div>'+
+    (SG19_TAB==='people'?(P.length?'<div class="pt18-g">'+P.slice(0,60).map(pTile18).join('')+'</div>':'<div class="card empty">'+ico('pulse')+'<b>Nobody yet</b><p>As people at your campaign brands accept, reply or click, they show up here.</p></div>'):
+      '<div class="sg18-tw"><table class="sg18-tb"><thead><tr><th>Organisation</th><th>Intent</th><th>People engaging</th><th>Last</th><th></th></tr></thead><tbody>'+rows.map(sgRow18).join('')+'</tbody></table></div>')+'</section>');
+  return h}})();
+(function(){const f=sgRow18;sgRow18=function(r){return f(r).replace(/<td onclick="event\.stopPropagation\(\)">[\s\S]*?<\/td><\/tr>$/,'<td><span class="link small">View company intent</span></td></tr>')}})();
+/* the dial: the people engaging, not channel bars, and one clear button */
+(function(){const f=dialHTML;dialHTML=function(id){let h=f(id);const a=accountById(id);if(!a)return h;try{h=h.replace(chBars(a),'')}catch(e){}
+  const P=engagers18([{a}]).slice(0,5);
+  const ppl='<div class="dl-pp"><small>Who is engaging</small>'+(P.length?P.map(x=>{const t=x.acts.slice().sort((p,q)=>String(q.date).localeCompare(String(p.date)))[0];return '<div>'+(x.photo?'<img src="'+esc(x.photo)+'" alt="" referrerpolicy="no-referrer">':'<span>'+esc(initials(x.name))+'</span>')+'<span class="grow"><b>'+esc(x.name)+'</b><em>'+esc((ACT18[t.type]||['',t.type])[1])+' · '+esc(rel(String(t.date).slice(0,10)))+'</em></span>'+(x.dm?'<i data-tip="Decision maker">'+ico('target')+'</i>':'')+'</div>'}).join(''):'<p>Nobody named yet. Accepts and replies show the person here.</p>')+'</div>';
+  return h.replace(/<div class="dl-f">[\s\S]*<\/div>$/,ppl+'<div class="dl-f"><button class="btn btn-primary btn-sm grow" onclick="openAccount(\''+a.id+'\')">'+ico('eye')+'View company intent</button></div>')}})();
+
+/* ── Insights & Signals ── */
+const GUIDES18=[['winning-new-business-in-the-age-of-slop','Winning new business in the age of slop','Our guide','#3333ff'],['the-permissionless-prospecting-playbook','The Permissionless Prospecting Playbook','Prospecting','#e8590c'],['why-your-credentials-deck-is-losing-you-pitches','Why your credentials deck is losing you pitches','Storytelling','#2f9e44']];
+const CHOOSE18={leadership:['user','A new leader is setting their agenda','Send a short “first 90 days” view on {prob} at {brand}. New leaders want ideas before they want agencies.'],
+  agency:['flag','The agency roster is moving','Share one useful point of view on {prob} before the brief lands. Be the agency they already know.'],
+  pitch:['flag','They are reviewing agencies','Send something genuinely useful now, so your name is on the list before it is written.'],
+  results:['chart','Fresh results, fresh budgets','Point to where {prob} shows up in their own numbers. One chart, one line, no pitch.'],
+  launch:['sparkle','Something new just launched','A quick, honest teardown of how it lands against rivals. Useful, and hard to ignore.'],
+  brand:['sparkle','New brand work under way','Share what you have seen work for brands facing {prob}. Generous, specific, short.'],
+  deal:['layers','New owners, new plans','Offer a fresh-eyes audit. New owners look hard at every supplier in year one.'],
+  expansion:['target','They are growing','Show how {prob} gets harder at scale, with one example from your work.'],
+  restructure:['loop','Things are changing inside','Lead with empathy and something that saves them time. Don’t pitch into a restructure.'],
+  likely:['radar','A review looks likely','They have been with their agency a long time. Be known, useful and liked before it starts.']};
+function chooseCards18(){const c=curCamp();const prob=((L_PROBLEMS[(c&&c.problem)||(S.setup.profile.problems||[])[0]]||{}).short)||'the problem you solve';const out=[];const seen=new Set();
+  insNews18().filter(x=>x.on).concat(insNews18().filter(x=>!x.on)).forEach(x=>{if(out.length>=6||seen.has(x.p.name))return;const T=CHOOSE18[x.n.type];if(!T)return;if(x.n.type==='agency'&&notNow18(x.p))return;seen.add(x.p.name);out.push({p:x.p,T,n:x.n})});
+  campTargets(c||{targets:[]}).forEach(a=>{const p=PROSPECTS.find(q=>norm(q.name)===norm(a.name));if(!p||out.length>=6||seen.has(p.name))return;if(pitch18(p).lvl==='high'){seen.add(p.name);out.push({p,T:CHOOSE18.likely,n:null})}});
+  return out.map((x,i)=>{const q="'"+esc(x.p.name).replace(/'/g,"\\'")+"'";const line=x.T[2].replace('{prob}',prob).replace('{brand}',x.p.name);
+    return '<div class="ch18c" style="--i:'+i+'"><div class="ch18c-h">'+logo(x.p.name,34)+'<span class="grow"><b>'+esc(x.p.name)+'</b><small>'+ico(x.T[0])+esc(x.T[1])+'</small></span></div>'+(x.n?'<p class="ch18c-n">'+esc(x.n.text)+'</p>':'')+'<div class="ch18c-l">'+ico('chat')+'<span>'+esc(line)+'</span></div><div class="ch18c-f">'+plBtn('Write me a short, useful first message to '+x.p.name+'. Context: '+(x.n?x.n.text:'a review looks likely')+'. Angle: '+line,'Draft the message')+'<button class="link small" onclick="openBrand('+q+')">See the brand</button></div></div>'}).join('')}
+function prospectsIns18(){const c=curCamp();const tg=campTargets(c||{targets:[]});if(!tg.length)return '';
+  return '<section class="ip18"><div class="cv2-sh"><h2>Your <span class="serif">prospects.</span></h2><span>The brands on '+esc((c&&c.name)||'your campaign')+', and what is true about them right now</span></div><div class="ip18-g">'+
+    tg.slice(0,12).map((a,i)=>{const p=PROSPECTS.find(q=>norm(q.name)===norm(a.name))||{name:a.name,sub:a.sub};const pl=p.sector?pitch18(p):null;const nn=p.sector?notNow18(p):null;const n=p.sector?bestNews18(p)[0]:null;const r=p.intel&&intelOn()?p.intel:null;const q="'"+esc(a.name).replace(/'/g,"\\'")+"'";
+      return '<button class="ip18-c" style="--i:'+i+'" onclick="'+(p.sector?'openBrand('+q+')':'openAccount(\''+a.id+'\')')+'">'+(p.sector?cover18(p):'<div class="pb-cov" style="--h:'+hue(a.name)+'"><span class="pb-lg">'+logo(a,46)+'</span></div>')+'<div class="ip18-b"><b>'+esc(a.name)+'</b>'+
+        '<span class="ip18-ch">'+(pl?'<em class="pl18-'+pl.lvl+'">'+ico('radar')+'Pitch: '+esc(pl.l)+'</em>':'')+(r&&r.agency?'<em>'+ico('people')+esc(r.agency)+'</em>':'')+(nn?'<em class="nn">'+ico('clock')+'Not now</em>':'')+'</span>'+
+        (n?'<small>'+esc(L_TRIGGER_LABELS[n.type]||'News')+' · '+esc(fmtYM(String(n.date).slice(0,7)))+': '+esc(String(n.text).slice(0,90))+'</small>':a.news&&a.news.text?'<small>'+esc(L_TRIGGER_LABELS[a.news.type]||'News')+': '+esc(String(a.news.text).slice(0,90))+'</small>':'<small>No headline lately</small>')+'</div></button>'}).join('')+'</div></section>'}
+(function(){const f=VIEWS.insights;VIEWS.insights=function(){let h=String(f.apply(this,arguments));
+  h=h.replace('What is <span class="serif">moving.</span>','Insights &amp; <span class="serif">Signals.</span>').replace(/<section class="in18-win">[\s\S]*?<\/section>/,'').replace(/<section class="in18-sl">[\s\S]*?<\/section>/,'');
+  const sig='<div class="cv2-sh in18-sh"><h2>The <span class="serif">signals.</span></h2><span>News, new leaders, agency moves and pitches, newest first</span></div>';
+  const i=h.indexOf('<div class="ib18">');if(i>-1)h=h.slice(0,i)+prospectsIns18()+sig+h.slice(i);
+  const cc=chooseCards18();
+  h+=(cc?'<section class="ch18s"><div class="cv2-sh"><h2>Use it to help them <span class="serif">choose you.</span></h2><span>Each signal is a reason to start a conversation. Here is how.</span></div><div class="ch18g">'+cc+'</div></section>':'')+
+    '<section class="gd18"><div class="cv2-sh"><h2>Guides from Scope &amp; <span class="serif">Lens.</span></h2><span>Free to download, and to share with your team</span></div><div class="gd18-g">'+GUIDES18.map((g,i)=>'<a class="gd18-c" style="--c:'+g[3]+';--i:'+i+'" href="/guides/'+g[0]+'.pdf" target="_blank" rel="noopener" download><span class="gd18-pg"><img src="/guides/previews/'+g[0]+'-2.jpg" alt="" loading="lazy"><img src="/guides/previews/'+g[0]+'-1.jpg" alt="" loading="lazy"></span><small>'+g[2]+' · PDF</small><b>'+g[1]+'</b><span class="gd18-d">'+ico('download')+'Download</span></a>').join('')+'</div></section>';
+  return h}})();
+
+/* ── Reports: the performance, visual, and one snapshot ── */
+VIEWS.reports=function(){const C=realCamps().length?realCamps():S.campaigns;if(!C.length)return secHead('reports','Your <span class="serif">performance.</span>')+'<div class="card empty">No campaigns yet.</div>';
+  if(!REP18.camp||REP18.camp==='all'||!C.some(c=>c.id===REP18.camp))REP18.camp=(C.find(campLive)||C[0]).id;const c=C.find(x=>x.id===REP18.camp);const x=campPerf(c);
+  const T=[['send','People reached',x.people],['pulse','Engaging',x.eng],['chat','Conversations',x.talks+x.meet],['layers','Deals',x.opps.length],['pound','Pipeline',money(x.oppVal,true)],['trophy','Won',money(x.wonVal,true)]];
+  return secHead('reports','Your <span class="serif">performance.</span>','<button class="btn btn-primary btn-sm" onclick="downloadSnapshotPDF()">'+ico('download')+'Performance snapshot PDF</button><button class="btn btn-ghost btn-sm" onclick="copyText(repText(),this)">'+ico('copy')+'Copy a summary</button>')+
+    '<div class="rp19-c">'+C.map(k=>{const y=campPerf(k);return '<button class="'+(k.id===c.id?'on':'')+'" onclick="REP18.camp=\''+k.id+'\';go(\'reports\',null,true)"><span class="cr18-st '+(campLive(k)?'live':'')+'">'+(campLive(k)?'<i></i>Live':'Building')+'</span><b>'+esc(k.name)+'</b><small>'+y.eng+' engaging · '+money(y.oppVal,true)+' pipeline</small></button>'}).join('')+'</div>'+
+    '<div class="rp19-perf">'+perfBody18(c)+'</div>'};
+VIEWS.reports_after=function(){try{initSegs&&initSegs();count18&&count18()}catch(e){}};
+/* Campaigns: manage them there; performance lives in Reports */
+(function(){const f=campRow18;campRow18=function(c){return f(c).replace(/onclick="CAMP18_OPEN=CAMP18_OPEN===[^"]*"\s*aria-expanded="(true|false)">([\s\S]*?)(Hide|Performance)<\/button>/,'onclick="REP18.camp=\''+c.id+'\';go(\'reports\')">$2Performance</button>').replace(/<div class="cr18-perf">[\s\S]*<\/div><\/article>$/,'</article>')}})();
+(function(){const f=VIEWS.camps;VIEWS.camps=function(){return String(f.apply(this,arguments)).replace('Tap Performance on any campaign to see what it is producing.','Performance for every campaign lives in Reports.').replace(/<button class="btn btn-line btn-sm" onclick="go\('reports'\)">[\s\S]*?Make a report<\/button>/,'<button class="btn btn-line btn-sm" onclick="go(\'reports\')">'+ico('chart')+'See performance</button>')}})();
+
+/* ── Team: the companies being spoken to, tap one for the people ── */
+let TM19_OPEN=null;
+function teamCos18(){const by=new Map();realCamps().forEach(c=>campTargets(c).forEach(a=>{const o=by.get(a.id)||{a,ppl:new Map(),owners:new Set()};const own=(c.assign||{})[a.name]||c.owner||ME();o.owners.add(own);(a.people||[]).forEach(p=>o.ppl.set(p.id,{p,heat:personHeat18(a,p.name),own}));by.set(a.id,o)}));
+  const L=[...by.values()].map(o=>Object.assign(o,{heat:Math.max(0,...[...o.ppl.values()].map(x=>x.heat))})).sort((x,y)=>y.heat-x.heat||y.ppl.size-x.ppl.size);
+  if(!L.length)return '';const open=L.find(o=>o.a.id===TM19_OPEN);
+  return '<div class="card tm19"><div class="card-h"><h3>Who we are talking to</h3><span class="muted small">'+L.length+' organisations · tap one to see the people</span></div><div class="tm19-g">'+
+    L.slice(0,40).map((o,i)=>{const H=HEAT.find(h=>h.n===o.heat)||HEAT[5];return '<button class="tm19-c'+(o.a.id===TM19_OPEN?' on':'')+'" style="--c:'+H.c+';--i:'+i+'" onclick="TM19_OPEN=TM19_OPEN===\''+o.a.id+'\'?null:\''+o.a.id+'\';const el=document.getElementById(\'teamBody\');if(el)el.innerHTML=teamHTML()">'+logo(o.a,40)+'<b>'+esc(o.a.name)+'</b><small>'+o.ppl.size+' '+(o.ppl.size===1?'person':'people')+'</small><span class="tm19-h">'+(o.heat?esc(H.l):'Not engaged yet')+'</span></button>'}).join('')+'</div>'+
+    (open?'<div class="tm19-p"><div class="row between"><b>'+esc(open.a.name)+'</b><button class="link small" onclick="openAccount(\''+open.a.id+'\')">View company intent</button></div>'+[...open.ppl.values()].map(x=>'<div class="tm19-r">'+(x.p.photo?'<img src="'+esc(x.p.photo)+'" alt="">':'<span>'+esc(initials(x.p.name))+'</span>')+'<span class="grow"><b>'+esc(x.p.name)+'</b><small>'+esc(x.p.role||'')+'</small></span><small class="muted">'+esc(nameOf(x.own))+'</small>'+(x.heat?heatDots(x.heat):'<span class="muted small">Not engaged yet</span>')+'</div>').join('')+'</div>':'')+'</div>'}
+(function(){const f=teamHTML;teamHTML=function(){let h=String(f.apply(this,arguments));const a=h.indexOf('<div class="card jmap-card">');const b=h.indexOf('<div class="two"',a);
+  if(a>-1&&b>a)h=h.slice(0,a)+teamCos18()+h.slice(b);else if(a<0){const b2=h.indexOf('<div class="two"');if(b2>-1)h=h.slice(0,b2)+teamCos18()+h.slice(b2)}
+  return h.replace(/<span class="heat-e h0" title="Cold"><em>⚪<\/em>Cold<\/span>/g,'<span class="muted small">Not engaged yet</span>')}})();
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;
