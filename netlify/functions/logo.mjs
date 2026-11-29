@@ -50,7 +50,7 @@ async function wikidataLogo(name, d) {
       const f = (((cl.P154 || [])[0] || {}).mainsnak || {}).datavalue; if (!f || !f.value) continue;
       const file = String(f.value).replace(/ /g, '_'); const h = createHash('md5').update(file).digest('hex');
       const enc = encodeURIComponent(file);
-      return /\.svg$/i.test(file) ? 'https://upload.wikimedia.org/wikipedia/commons/thumb/' + h[0] + '/' + h.slice(0, 2) + '/' + enc + '/512px-' + enc + '.png'
+      return /\.svg$/i.test(file) ? 'https://upload.wikimedia.org/wikipedia/commons/thumb/' + h[0] + '/' + h.slice(0, 2) + '/' + enc + '/500px-' + enc + '.png'
         : 'https://upload.wikimedia.org/wikipedia/commons/' + h[0] + '/' + h.slice(0, 2) + '/' + enc;
     }
   } catch {}
