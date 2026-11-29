@@ -1037,7 +1037,7 @@ a.dk18-nm{display:block;font-weight:700;font-size:17px;color:inherit;text-decora
 .pb.notnow{opacity:.86}.pb.notnow .pb-cov{filter:grayscale(.6)}
 .pb-now.nn{background:color-mix(in srgb,#e8590c 7%,transparent);border-color:color-mix(in srgb,#e8590c 30%,transparent)}.pb-now.nn b{display:flex;align-items:center;gap:6px;color:#d9480f}.pb-now.nn b svg{width:13px;height:13px}.pb-now.nn small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
 .pb-inc .yrs{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,#1971c2 12%,transparent);color:#1971c2}
-.pb.pop18{animation:pop18b .45s cubic-bezier(.34,1.56,.64,1)}@keyframes pop18b{50%{transform:scale(1.02)}}
+.pb.bump19{animation:pop18b .45s cubic-bezier(.34,1.56,.64,1)}@keyframes pop18b{50%{transform:scale(1.02)}}
 .pb-cov img{object-fit:cover}
 /* the brand file */
 #drawer:has(.bf){width:min(760px,100vw)}

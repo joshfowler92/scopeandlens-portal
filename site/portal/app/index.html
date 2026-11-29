@@ -4623,7 +4623,7 @@ a.dk18-nm{display:block;font-weight:700;font-size:17px;color:inherit;text-decora
 .pb.notnow{opacity:.86}.pb.notnow .pb-cov{filter:grayscale(.6)}
 .pb-now.nn{background:color-mix(in srgb,#e8590c 7%,transparent);border-color:color-mix(in srgb,#e8590c 30%,transparent)}.pb-now.nn b{display:flex;align-items:center;gap:6px;color:#d9480f}.pb-now.nn b svg{width:13px;height:13px}.pb-now.nn small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
 .pb-inc .yrs{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,#1971c2 12%,transparent);color:#1971c2}
-.pb.pop18{animation:pop18b .45s cubic-bezier(.34,1.56,.64,1)}@keyframes pop18b{50%{transform:scale(1.02)}}
+.pb.bump19{animation:pop18b .45s cubic-bezier(.34,1.56,.64,1)}@keyframes pop18b{50%{transform:scale(1.02)}}
 .pb-cov img{object-fit:cover}
 /* the brand file */
 #drawer:has(.bf){width:min(760px,100vw)}
@@ -5000,10 +5000,10 @@ details.al19 .al18-l{padding:0 16px 14px}
 
 /* covers: photos look considered, artwork moves gently */
 .pb-cov20{isolation:isolate}
-.pb-cov20 img{z-index:1;filter:saturate(1.06) contrast(1.03)}
-.pb-cov20.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,20,0) 45%,rgba(10,12,20,.28)),linear-gradient(90deg,hsl(var(--h) 70% 50% / .16),transparent 55%)}
+.pb-cov20 img{z-index:1;object-position:center}
+.pb-cov20.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,20,0) 60%,rgba(10,12,20,.18))}
 .pb-cov20 .pb-lg{z-index:3}
-.pb:hover .pb-cov20.ph img{transform:scale(1.04)}
+.pb:hover .pb-cov20.ph img{transform:scale(1.02)}
 .pb-cov20 img{transition:opacity .35s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:no-preference){
   .pb-cov20:not(.ph) .pb-art>g{transform-origin:50% 60%;animation:art20 14s ease-in-out infinite alternate}
@@ -13754,7 +13754,7 @@ cover18=function(p){const d=DOMAINS[p.name]||p.domain||'';const h=hue(p.name);
   h=h.replace(/(<button class="pb-pl[\s\S]*?<\/button><\/div>)/,'$1<p class="pb-plw">'+ico(pl.src==='data'?'radar':'pulse')+'<span>'+esc(pl.short||'')+'</span></p>');return h}})();
 (function(){const f=toggleTarget;toggleTarget=function(name,fromSwipe){if(VIEW!=='prospects'||VIEW_ARG==='people')return f(name,fromSwipe);const g=go;let patched=false;
   go=function(v,a,k){if(v==='prospects'&&!patched){patched=true;const c=curCamp();const ex=findAccountByName(name);const on=!!(ex&&c.targets.includes(ex.id));const el=[...document.querySelectorAll('article.pb')].find(n=>n.dataset.n===name);
-      if(el){el.classList.toggle('on',on);const b=el.querySelector('.pb-f .btn');if(b){b.className='btn '+(on?'btn-line on':'btn-primary')+' btn-sm';b.innerHTML=ico(on?'check':'plus')+(on?'On your list':'Add to list')}el.classList.remove('pop18');void el.offsetWidth;el.classList.add('pop18')}
+      if(el){el.classList.toggle('on',on);const b=el.querySelector('.pb-f .btn');if(b){b.className='btn '+(on?'btn-line on':'btn-primary')+' btn-sm';b.innerHTML=ico(on?'check':'plus')+(on?'On your list':'Add to list')}el.classList.remove('bump19');void el.offsetWidth;el.classList.add('bump19')}
       const ft=$('.pk-foot');const nb=bar18(c);if(ft){if(nb)ft.outerHTML=nb;else ft.remove()}else if(nb){const v2=$('#view');if(v2)v2.insertAdjacentHTML('beforeend',nb)}
       const st=$('.pk-steps');if(st)st.outerHTML=steps18('brands',c);return}return g.apply(this,arguments)};
   try{return f(name,fromSwipe)}finally{go=g}}})();
@@ -14329,7 +14329,7 @@ function freshMsg19(c){const n=PK18.fresh;const names=PK19.found||[];const X=nam
 (function(){const f=brands18;brands18=function(c){let h=f.apply(this,arguments);if(PK18.fresh){h=h.replace(/(<div class="pk-fresh">[\s\S]*?<span class="grow">)[\s\S]*?(<\/span><button class="icon-btn" onclick="PK18\.fresh=0)/,(m,a,b)=>a+freshMsg19(c)+b)}return h}})();
 
 /* ── 4. covers from image search, stylish; sector artwork that moves when there is none ── */
-function covSrc19(p){const d=DOMAINS[p.name]||p.domain||'';return '/api/cover?'+new URLSearchParams({n:String(p.name||'').replace(/\s*\(sample\)\s*$/i,''),d,s:p.sector||'',sub:p.sub||''}).toString()}
+function covSrc19(p){const d=DOMAINS[p.name]||p.domain||'';return '/api/cover?'+new URLSearchParams({v:'3',n:String(p.name||'').replace(/\s*\(sample\)\s*$/i,''),d,s:p.sector||'',sub:p.sub||''}).toString()}
 covLoad18=function(i){if(!i.naturalWidth||i.naturalWidth<300){i.remove();return}const w=i.closest('.pb-cov,.bf-cov');if(w)w.classList.add('ph')};
 covFail19=function(i){i.remove()};covErr18=covFail19;
 cover18=function(p){const sample=/\(sample\)\s*$/i.test(p.name||'');
@@ -14445,6 +14445,36 @@ function agencyDir19(){
 /* the sidebar: Agency directory sits under Insights & Signals */
 (function(){const f=navHTML;navHTML=function(){let h=String(f.apply(this,arguments));const on=VIEW==='insights'&&VIEW_ARG==='agencies';
   h=h.replace(/(<button class="sd-i[^"]*" style="[^"]*" data-nav="insights"[\s\S]*?<\/button>|<button class="sd-i[^"]*" data-nav="insights"[\s\S]*?<\/button>)/,m=>(on?m.replace('sd-i on','sd-i'):m)+'<button class="sd-i sd-sub19'+(on?' on':'')+'" onclick="go(\'insights\',\'agencies\')" id="nav-agdir" data-tip="Agency directory">'+ico('people')+'<span class="sd-t"><b>Agency directory</b></span></button>');return h}})();
+
+
+/* ═══════════ v19f: the agency directory opens reliably and fast; news refresh no longer drags you away ═══════════ */
+
+/* the background news check on Insights used to toast, fetch every brand one by one, then jump to another page.
+   Now it is quiet, runs a few at a time, never navigates, and never runs on the agency directory. */
+let NEWSBG19=false;
+async function newsBg19(){if(NEWSBG19)return;NEWSBG19=true;try{const c=curCamp();const tg=c?campTargets(c):[];let n=0;S.live.news=S.live.news||{};
+  for(let i=0;i<tg.length;i+=4){await Promise.all(tg.slice(i,i+4).map(async a=>{try{const j=await api('news?company='+encodeURIComponent(a.name)+'&domain='+encodeURIComponent(domainOf(a)));S.live.news[a.name]={ts:new Date().toISOString(),items:j.items||[]};n+=(j.items||[]).length}catch(e){}}))}
+  save();if(n&&VIEW==='insights'&&VIEW_ARG!=='agencies'&&!document.activeElement.closest('#view input,#view textarea'))go('insights',VIEW_ARG,true)}finally{NEWSBG19=false}}
+VIEWS.insights_after=function(){try{if(VIEW_ARG==='agencies')return;if(API_INFO&&API_INFO.news&&myBrandSet().size){const last=S.live.newsTs?Date.parse(S.live.newsTs):0;if(Date.now()-last>6*36e5){S.live.newsTs=new Date().toISOString();save();setTimeout(newsBg19,1500)}}}catch(e){}};
+
+/* the directory: one pass over the data, an index instead of a search per row, and remembered between redraws */
+let ADC19={key:'',data:null};
+function adKey19(){return (INTEL.rows||[]).length+'|'+JSON.stringify(mkAllowed19())+'|'+Object.keys((S&&S.geo19)||{}).length+'|'+PROSPECTS.length}
+adData19=function(){const key=adKey19();if(ADC19.key===key&&ADC19.data)return ADC19.data;
+  const byRow=new Map(),byName=new Map();PROSPECTS.forEach(p=>{if(p.intel)byRow.set(p.intel,p);byName.set(norm(p.name),p)});
+  const M=new Map();const A=mkAllowed19();
+  (INTEL.rows||[]).forEach(r=>{const ag=String(r.agency||'').trim();if(!ag||/^(in.?house|none|n\/a|unknown|-)$/i.test(ag))return;
+    const p=byRow.get(r)||byName.get(norm(r.adv));let g=p?geo19(p):'';if(!g)g=geoOfCountry19(r.country)||(/\(sample\)/i.test(r.adv)?'uk':'unk');
+    if(A&&!A.includes(g))return;const k=norm(ag);let o=M.get(k);if(!o){o={k,name:ag,holding:'',group:'',network:'',clients:[]};M.set(k,o)}
+    o.holding=o.holding||r.holding||'';o.group=o.group||r.group||'';o.network=o.network||r.network||'';o.clients.push({r,g,p})});
+  ADC19={key,data:[...M.values()]};return ADC19.data};
+/* the client list opens a brand file only when we know the brand */
+(function(){const f=adOpen19;adOpen19=function(k){try{return f.apply(this,arguments)}catch(e){toast('Could not open that agency just now')}}})();
+/* if the data is still loading when you arrive, show that, then fill in */
+(function(){const f=agencyDir19;agencyDir19=function(){if(typeof intelOn==='function'&&!intelOn()&&INTEL&&INTEL.src===''&&typeof isLive==='function'&&isLive()&&!INTEL._tried19){INTEL._tried19=1;
+    Promise.resolve(INTEL.load&&INTEL.load()).then(()=>{try{intelAttach()}catch(e){}if(VIEW==='insights'&&VIEW_ARG==='agencies')go('insights','agencies',true)}).catch(()=>{});
+    return secHead('insights','Agency <span class="serif">directory.</span>')+insTabs19('agencies')+'<div class="card empty"><span class="typing"><i></i><i></i><i></i></span> Loading the agencies…</div>'}
+  return f.apply(this,arguments)}})();
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;

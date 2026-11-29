@@ -68,7 +68,7 @@ cover18=function(p){const d=DOMAINS[p.name]||p.domain||'';const h=hue(p.name);
   h=h.replace(/(<button class="pb-pl[\s\S]*?<\/button><\/div>)/,'$1<p class="pb-plw">'+ico(pl.src==='data'?'radar':'pulse')+'<span>'+esc(pl.short||'')+'</span></p>');return h}})();
 (function(){const f=toggleTarget;toggleTarget=function(name,fromSwipe){if(VIEW!=='prospects'||VIEW_ARG==='people')return f(name,fromSwipe);const g=go;let patched=false;
   go=function(v,a,k){if(v==='prospects'&&!patched){patched=true;const c=curCamp();const ex=findAccountByName(name);const on=!!(ex&&c.targets.includes(ex.id));const el=[...document.querySelectorAll('article.pb')].find(n=>n.dataset.n===name);
-      if(el){el.classList.toggle('on',on);const b=el.querySelector('.pb-f .btn');if(b){b.className='btn '+(on?'btn-line on':'btn-primary')+' btn-sm';b.innerHTML=ico(on?'check':'plus')+(on?'On your list':'Add to list')}el.classList.remove('pop18');void el.offsetWidth;el.classList.add('pop18')}
+      if(el){el.classList.toggle('on',on);const b=el.querySelector('.pb-f .btn');if(b){b.className='btn '+(on?'btn-line on':'btn-primary')+' btn-sm';b.innerHTML=ico(on?'check':'plus')+(on?'On your list':'Add to list')}el.classList.remove('bump19');void el.offsetWidth;el.classList.add('bump19')}
       const ft=$('.pk-foot');const nb=bar18(c);if(ft){if(nb)ft.outerHTML=nb;else ft.remove()}else if(nb){const v2=$('#view');if(v2)v2.insertAdjacentHTML('beforeend',nb)}
       const st=$('.pk-steps');if(st)st.outerHTML=steps18('brands',c);return}return g.apply(this,arguments)};
   try{return f(name,fromSwipe)}finally{go=g}}})();

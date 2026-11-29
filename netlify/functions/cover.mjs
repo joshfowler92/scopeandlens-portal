@@ -1,15 +1,18 @@
-// A cover picture for a brand card, found by image search and resized for phones.
-// GET /api/cover?n=Brand%20Name&d=brand.co.uk&s=retail&sub=Bakery
+// A cover picture for a brand card.
+// GET /api/cover?n=Brand%20Name&d=brand.co.uk&s=retail
 //   -> 302 to a 720px picture through Netlify's image CDN, or 404 when nothing good turns up
 //      (the card then shows its own sector artwork).
-// Search order: Google Images through Serper (SERPER_API_KEY), Google Custom Search
-// (GOOGLE_CSE_KEY + GOOGLE_CSE_ID), then Wikimedia Commons, which needs no key and is freely licensed.
-import { limited } from './_lib.mjs';
+// Where pictures come from, best first:
+//   1. Google Images, when SERPER_API_KEY (or GOOGLE_CSE_KEY + GOOGLE_CSE_ID) is set
+//   2. the brand's own marketing picture: the share image its website publishes (og:image, twitter:image)
+// Every candidate is measured (by reading the start of the file) and kept only if it is a proper
+// landscape picture: not a square logo, not an icon, not a thin banner.
+import { safeUrl, fetchText, limited } from './_lib.mjs';
 
-const UA = 'ScopeAndLensPortal/1.0 (+https://www.scopeandlens.com)';
-const BAD = /\b(logo|logos|logotype|icon|favicon|sprite|wordmark|placeholder|avatar|map|locator|flag|coat[ _-]?of[ _-]?arms|signature|qr|chart|graph|diagram|infographic|screenshot|vector|clipart|clip-art|cartoon|seal|emblem|badge)\b/i;
-const STOCK = /shutterstock|alamy|gettyimages|istockphoto|dreamstime|123rf|depositphotos|adobestock|stock\.adobe|bigstock|pond5|vecteezy|freepik|canstockphoto/i;
-const HINT = { retail: 'store', fmcg: 'products', finance: 'office', travel: 'hotel', health: 'clinic', tech: 'office', auto: 'car', charity: 'charity', b2b: 'headquarters', media: 'studio' };
+const UA = 'Mozilla/5.0 (compatible; ScopeAndLensPortal/1.0; +https://www.scopeandlens.com)';
+const BAD = /\b(logo|logos|logotype|icon|favicon|sprite|wordmark|placeholder|avatar|default|blank|spacer|pixel|badge|seal|emblem)\b/i;
+const STOCK = /shutterstock|alamy|gettyimages|istockphoto|dreamstime|123rf|depositphotos|adobestock|stock\.adobe|bigstock|pond5|vecteezy|freepik|canstockphoto|wikimedia|wikipedia/i;
+const HINT = { retail: 'store', fmcg: 'product', finance: 'brand', travel: 'hotel', health: 'brand', tech: 'brand', auto: 'car', charity: 'campaign', b2b: 'brand', media: 'brand' };
 
 const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 const STOP = new Set(['the', 'and', 'of', 'ltd', 'limited', 'plc', 'group', 'uk', 'co', 'company', 'inc', 'llc', 'holdings', 'international']);
@@ -22,41 +25,77 @@ async function getJSON(url, opts = {}, ms = 4500) {
   catch { return null; } finally { clearTimeout(t); }
 }
 
+/* the size of a picture from its first bytes: PNG, GIF, JPEG and WebP */
+function imgSize(b) {
+  const u = new Uint8Array(b); const v = new DataView(u.buffer, u.byteOffset, u.byteLength); const n = u.length;
+  if (n > 24 && u[0] === 0x89 && u[1] === 0x50) return { w: v.getUint32(16), h: v.getUint32(20), t: 'png' };
+  if (n > 10 && u[0] === 0x47 && u[1] === 0x49) return { w: v.getUint16(6, true), h: v.getUint16(8, true), t: 'gif' };
+  if (n > 30 && u[0] === 0x52 && u[1] === 0x49 && u[8] === 0x57 && u[9] === 0x45) {
+    const k = String.fromCharCode(u[12], u[13], u[14], u[15]);
+    if (k === 'VP8 ') return { w: v.getUint16(26, true) & 0x3fff, h: v.getUint16(28, true) & 0x3fff, t: 'webp' };
+    if (k === 'VP8L') { const x = v.getUint32(21, true); return { w: (x & 0x3fff) + 1, h: ((x >> 14) & 0x3fff) + 1, t: 'webp' }; }
+    if (k === 'VP8X') return { w: 1 + (u[24] | u[25] << 8 | u[26] << 16), h: 1 + (u[27] | u[28] << 8 | u[29] << 16), t: 'webp' };
+  }
+  if (n > 4 && u[0] === 0xff && u[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < n) {
+      if (u[i] !== 0xff) { i++; continue; }
+      const m = u[i + 1]; if (m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
+      const len = v.getUint16(i + 2);
+      if ((m >= 0xc0 && m <= 0xc3) || (m >= 0xc5 && m <= 0xc7) || (m >= 0xc9 && m <= 0xcb) || (m >= 0xcd && m <= 0xcf)) return { w: v.getUint16(i + 7), h: v.getUint16(i + 5), t: 'jpeg' };
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+async function measure(url, ms = 3500) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: c.signal, redirect: 'follow', headers: { 'User-Agent': UA, Range: 'bytes=0-131071', Accept: 'image/avif,image/webp,image/png,image/jpeg,*/*' } });
+    if (!r.ok && r.status !== 206) return null;
+    const ct = r.headers.get('content-type') || ''; if (ct && !/^image\//.test(ct)) return null; if (/svg/.test(ct)) return null;
+    const reader = r.body.getReader(); const parts = []; let got = 0;
+    while (got < 131072) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; }
+    try { reader.cancel(); } catch {}
+    const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p.subarray(0, Math.min(p.length, got - o)), o); o += p.length; if (o >= got) break; }
+    return imgSize(buf);
+  } catch { return null; } finally { clearTimeout(t); }
+}
+/* a good cover: wide enough, landscape, not a banner */
+const goodShape = s => s && s.w >= 600 && s.h >= 280 && s.w / s.h >= 1.2 && s.w / s.h <= 2.6;
+
 async function serper(q) {
   const key = process.env.SERPER_API_KEY; if (!key) return [];
   const j = await getJSON('https://google.serper.dev/images', { method: 'POST', headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ q, gl: 'uk', hl: 'en', num: 20 }) });
-  return ((j && j.images) || []).map(x => ({ url: x.imageUrl, w: +x.imageWidth || 0, h: +x.imageHeight || 0, title: x.title || '', page: x.link || '', src: 'google' }));
+  return ((j && j.images) || []).map(x => ({ url: x.imageUrl, w: +x.imageWidth || 0, h: +x.imageHeight || 0, title: x.title || '', page: x.link || '' }));
 }
 async function cse(q) {
   const key = process.env.GOOGLE_CSE_KEY, cx = process.env.GOOGLE_CSE_ID; if (!key || !cx) return [];
   const j = await getJSON('https://www.googleapis.com/customsearch/v1?' + new URLSearchParams({ key, cx, q, searchType: 'image', imgType: 'photo', imgSize: 'xlarge', num: '10', safe: 'active' }));
-  return ((j && j.items) || []).map(x => ({ url: x.link, w: +(x.image && x.image.width) || 0, h: +(x.image && x.image.height) || 0, title: x.title || '', page: (x.image && x.image.contextLink) || '', src: 'google' }));
+  return ((j && j.items) || []).map(x => ({ url: x.link, w: +(x.image && x.image.width) || 0, h: +(x.image && x.image.height) || 0, title: x.title || '', page: (x.image && x.image.contextLink) || '' }));
 }
-async function commons(q) {
-  const j = await getJSON('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', generator: 'search', gsrnamespace: '6', gsrlimit: '24', gsrsearch: q + ' filetype:bitmap', prop: 'imageinfo', iiprop: 'url|size|mime', iiurlwidth: '1200' }));
-  const P = (j && j.query && j.query.pages) ? Object.values(j.query.pages) : [];
-  return P.map(p => { const i = (p.imageinfo || [])[0] || {}; return { url: i.thumburl || i.url, w: +i.width || 0, h: +i.height || 0, title: String(p.title || '').replace(/^File:/, ''), page: '', mime: i.mime || '', src: 'commons' }; });
+function scoreSearch(c, name, domain) {
+  if (!c.url || !/^https:\/\//.test(c.url)) return -1;
+  if (STOCK.test(c.url + ' ' + c.page)) return -1; if (/\.(svg|gif|ico)(\?|$)/i.test(c.url)) return -1;
+  if (!goodShape(c)) return -1;
+  const text = norm(c.title + ' ' + decodeURIComponent(c.url.split('/').pop() || '')); if (BAD.test(text)) return -1;
+  const T = tokens(name); const hit = T.filter(w => text.includes(w)).length; const own = domain && (host(c.url).endsWith(domain) || host(c.page).endsWith(domain));
+  let s = (own ? 40 : 0) + (T.length ? Math.round(30 * hit / T.length) : 0); if (!hit && !own) s -= 20;
+  const r = c.w / c.h; s += r >= 1.4 && r <= 2 ? 20 : 8; s += Math.min(15, Math.round(c.w / 160)); return s;
 }
 
-function score(c, name, domain) {
-  if (!c.url || !/^https:\/\//.test(c.url)) return -1;
-  const where = (c.url + ' ' + c.page).toLowerCase(); if (STOCK.test(where)) return -1;
-  if (c.mime && !/jpe?g|png|webp/.test(c.mime)) return -1;
-  if (/\.(svg|gif|ico)(\?|$)/i.test(c.url)) return -1;
-  if (c.w && c.w < 600) return -1; if (c.h && c.h < 300) return -1;
-  const text = norm(c.title + ' ' + decodeURIComponent(c.url.split('/').pop() || ''));
-  if (BAD.test(text)) return -1;
-  const T = tokens(name); const hit = T.filter(w => text.includes(w)).length;
-  const own = domain && (host(c.url).endsWith(domain) || host(c.page).endsWith(domain));
-  let s = 0;
-  if (own) s += 40;
-  if (T.length) s += Math.round(30 * hit / T.length);
-  if (c.src === 'commons' && hit < Math.min(T.length, 2) && !own) return -1;   // commons must name the brand
-  if (c.src === 'google' && !hit && !own) s -= 15;
-  const r = c.w && c.h ? c.w / c.h : 1.5;
-  if (r >= 1.3 && r <= 2.1) s += 20; else if (r >= 1.1 && r < 1.3) s += 8; else if (r < 0.95) s -= 25; else if (r > 2.6) s -= 10;
-  s += Math.min(15, Math.round((c.w || 800) / 160));
-  return s;
+/* the brand's own share pictures, read from its home page */
+async function sitePictures(d) {
+  const base = safeUrl('https://' + d); if (!base) return [];
+  const r = await fetchText(base.href, 4500, 500000); if (!r) return [];
+  const page = r.url || base.href; const out = [];
+  const abs = u => { try { const x = new URL(u.replace(/&amp;/g, '&'), page); return /^https:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+  for (const tag of r.html.match(/<meta\b[^>]*>/gi) || []) {
+    const k = (tag.match(/(?:property|name)\s*=\s*["']([^"']+)/i) || [])[1] || ''; const v = (tag.match(/content\s*=\s*["']([^"']+)/i) || [])[1] || '';
+    if (/^(og:image(:secure_url|:url)?|twitter:image(:src)?)$/i.test(k) && v) { const u = abs(v); if (u && !out.includes(u)) out.push(u); }
+  }
+  const ln = r.html.match(/<link[^>]+rel=["']image_src["'][^>]*href=["']([^"']+)/i); if (ln) { const u = abs(ln[1]); if (u && !out.includes(u)) out.push(u); }
+  return out.filter(u => !BAD.test(norm(decodeURIComponent(u.split('/').pop() || ''))) && !/\.(svg|ico)(\?|$)/i.test(u)).slice(0, 4);
 }
 
 export default async (req) => {
@@ -68,16 +107,20 @@ export default async (req) => {
   const ip = req.headers.get('x-nf-client-connection-ip') || 'x';
   if (await limited('cover:' + ip, 1500, 3600)) return new Response('', { status: 429 });
   const brand = name || d.split('.')[0];
+  const send = u => new Response('', { status: 302, headers: { location: '/.netlify/images?url=' + encodeURIComponent(u) + '&w=720&h=405&fit=cover&position=center&q=78', 'cache-control': 'public, max-age=604800' } });
 
-  let C = [];
-  const gq = brand + ' ' + (HINT[sec] || 'brand');
-  C = C.concat(await serper(gq));
-  if (!C.length) C = C.concat(await cse(gq));
-  C = C.concat(await commons('"' + brand + '"'));
+  /* 1. Google Images, if a key is set */
+  let C = await serper(brand + ' ' + (HINT[sec] || 'brand')); if (!C.length) C = await cse(brand + ' ' + (HINT[sec] || 'brand'));
+  const best = C.map(c => ({ c, s: scoreSearch(c, brand, d) })).filter(x => x.s >= 30).sort((a, b) => b.s - a.s).slice(0, 3);
+  for (const b of best) { const sz = await measure(b.c.url); if (goodShape(sz)) return send(b.c.url); }
 
-  const best = C.map(c => ({ c, s: score(c, brand, d) })).filter(x => x.s >= 30).sort((a, b) => b.s - a.s)[0];
-  if (!best) return new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=86400' } });
-  const small = '/.netlify/images?url=' + encodeURIComponent(best.c.url) + '&w=720&h=405&fit=cover&q=74';
-  return new Response('', { status: 302, headers: { location: small, 'cache-control': 'public, max-age=604800' } });
+  /* 2. the brand's own marketing picture */
+  if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) {
+    const P = await sitePictures(d);
+    const sized = await Promise.all(P.map(async u => ({ u, sz: await measure(u) })));
+    const ok = sized.filter(x => goodShape(x.sz)).sort((a, b) => b.sz.w - a.sz.w)[0];
+    if (ok) return send(ok.u);
+  }
+  return new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=86400' } });
 };
 export const config = { path: '/api/cover' };

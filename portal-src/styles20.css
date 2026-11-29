@@ -194,10 +194,10 @@
 
 /* covers: photos look considered, artwork moves gently */
 .pb-cov20{isolation:isolate}
-.pb-cov20 img{z-index:1;filter:saturate(1.06) contrast(1.03)}
-.pb-cov20.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,20,0) 45%,rgba(10,12,20,.28)),linear-gradient(90deg,hsl(var(--h) 70% 50% / .16),transparent 55%)}
+.pb-cov20 img{z-index:1;object-position:center}
+.pb-cov20.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,20,0) 60%,rgba(10,12,20,.18))}
 .pb-cov20 .pb-lg{z-index:3}
-.pb:hover .pb-cov20.ph img{transform:scale(1.04)}
+.pb:hover .pb-cov20.ph img{transform:scale(1.02)}
 .pb-cov20 img{transition:opacity .35s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:no-preference){
   .pb-cov20:not(.ph) .pb-art>g{transform-origin:50% 60%;animation:art20 14s ease-in-out infinite alternate}
