@@ -17,9 +17,11 @@ export default async (req) => {
   const r = await fetchText(base.href, 5000, 600000);
   const img = r ? pick(r.html, r.url || base.href) : '';
   /* no share image: a screenshot of their home page instead, so every card has a picture */
-  if (!img) { const shot = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent('https://' + d) + '?w=800&h=500';
+  if (!img) { const shot = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent('https://' + d) + '?w=720&h=420';
     let ready = false; try { const t = await fetch(shot, { redirect: 'manual' }); ready = t.status === 200; } catch {}
     return new Response('', { status: 302, headers: { location: shot, 'cache-control': ready ? 'public, max-age=604800' : 'public, max-age=60' } }); }
-  return new Response('', { status: 302, headers: { location: img, 'cache-control': 'public, max-age=604800' } });
+  /* resized by Netlify's image CDN: a light 720px picture instead of a multi-megabyte original, which phones choke on */
+  const small = '/.netlify/images?url=' + encodeURIComponent(img) + '&w=720&h=405&fit=cover&q=72';
+  return new Response('', { status: 302, headers: { location: small, 'cache-control': 'public, max-age=604800' } });
 };
 export const config = { path: '/api/cover' };

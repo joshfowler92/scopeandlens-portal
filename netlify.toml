@@ -4,6 +4,10 @@
   functions = "netlify/functions"
   edge_functions = "netlify/edge-functions"
 
+[images]
+  # brand cover pictures are resized through the image CDN (see /api/cover)
+  remote_images = ["https://.*"]
+
 [functions]
   node_bundler = "esbuild"
 
