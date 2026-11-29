@@ -5139,6 +5139,12 @@ details.al19 .al18-l{padding:0 16px 14px}
 @media (max-width:700px){.fx20-pile{height:auto;min-height:150px;max-height:240px}.fx20-t{width:42px;height:42px;border-radius:12px}.fx20-t .lg{width:30px!important;height:30px!important}.fx20-t em{font-size:10px;min-width:20px;height:17px;line-height:17px;right:-5px;top:-5px}.fx20-top b{font-size:17px}}
 @media (max-width:700px){.fx20-pile{max-height:300px}}
 
+/* ═══════════ logos stay whole and visible inside covers ═══════════
+   the cover picture rules (absolute, cover crop, fade-in until loaded) were also catching the logo picture */
+.pb-cov .lg img,.pb-cov20 .lg img,.bf-cov .lg img,.ad19-cov .lg img{position:static!important;inset:auto!important;width:80%!important;height:80%!important;padding:0!important;object-fit:contain!important;opacity:1!important;transform:none!important;filter:none!important;animation:none!important;z-index:auto!important}
+.pb-cov .lg.img,.pb-cov20 .lg.img{background:#fff}
+.lg img{image-rendering:auto}
+
 </style>
 </head>
 <body>
@@ -6396,7 +6402,7 @@ document.addEventListener('click',e=>{const m=$('#umenu');if(m&&m.classList.cont
 function hue(n){let h=0;for(const c of String(n||''))h=(h*31+c.charCodeAt(0))%360;return h}
 function domainOf(a){if(!a)return '';if(typeof a==='string')return DOMAINS[a]||'';return a.domain||DOMAINS[a.name]||''}
 function logo(a,sz){const n=typeof a==='string'?a:a.name;const d=domainOf(a);sz=sz||40;
-  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="/api/logo?v=2&n='+encodeURIComponent(String(n).replace(/\s*\(sample\)\s*$/i,''))+'&d='+encodeURIComponent(d)+'" alt="" loading="lazy" decoding="async" data-d="'+esc(d)+'" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
+  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="/api/logo?v=3&n='+encodeURIComponent(String(n).replace(/\s*\(sample\)\s*$/i,''))+'&d='+encodeURIComponent(d)+'" alt="" loading="lazy" decoding="async" data-d="'+esc(d)+'" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
 function lgCheck(i){if(i.naturalWidth&&i.naturalWidth<=16)lgFail(i);else if(i.parentNode)i.parentNode.classList.add('img')}
 function lgFail(i){const d=i.dataset.d||'';const st=+(i.dataset.st||0);if(d&&st<2){i.dataset.st=st+1;i.src=st===0?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=256':'https://icons.duckduckgo.com/ip3/'+d+'.ico';return}const b=document.createElement('b');b.textContent=initials(i.dataset.n||'');i.replaceWith(b)}
 /* live numbers for each part of the system */
@@ -14635,6 +14641,15 @@ function fxBurst20(host){const cols=['#2c56ed','#e8590c','#12b886','#f59f00','#e
     P.insertAdjacentHTML('beforeend','<span class="fx20-t'+(strong?' hot':'')+'" style="--r:'+rot+'deg;--fx:'+Math.round(Math.random()*60-30)+'px" title="'+esc(x.p.name)+'">'+logo(x.p.name,52)+'<em>'+x.s+'</em></span>')},reduce?0:T*.12+i*gap)));
   F.timers.push(setTimeout(()=>{const ft=$('#fx20F');if(ft)ft.classList.add('on');const n=$('#fx20b');if(n)n.parentElement.classList.add('pop');if(!reduce)fxBurst20(F.o.querySelector('.fx20-in'))},T+200));
   F.timers.push(setTimeout(scan18Done,T+3600));return r}})();
+
+/* ── one way to find an organisation's website, wherever it is stored, so every logo can load ── */
+let DOMX19={k:'',m:null};
+function domIndex19(){const k=PROSPECTS.length+'|'+((S&&S.accounts)||[]).length+'|'+Object.keys((S&&S.domains)||{}).length+'|'+Object.keys(DOMAINS).length;if(DOMX19.k===k&&DOMX19.m)return DOMX19.m;
+  const m=new Map();const put=(n,d)=>{if(n&&d&&!m.has(norm(n)))m.set(norm(n),String(d).replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,''))};
+  Object.entries(DOMAINS).forEach(([n,d])=>put(n,d));PROSPECTS.forEach(p=>put(p.name,p.domain));((S&&S.accounts)||[]).forEach(a=>put(a.name,a.domain||a.website));
+  Object.entries((S&&S.domains)||{}).forEach(([n,d])=>{if(d&&!m.has(n))m.set(n,d)});((S&&S.foundPros)||[]).forEach(c=>put(c.name,c.domain));
+  DOMX19={k,m};return m}
+(function(){const f=domainOf;domainOf=function(a){const d=f.apply(this,arguments);if(d)return d;if(!a)return '';const n=typeof a==='string'?a:a.name;return n?(domIndex19().get(norm(String(n).replace(/\s*\(sample\)\s*$/i,'')))||''):''}})();
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;

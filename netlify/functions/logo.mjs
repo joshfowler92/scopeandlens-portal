@@ -59,6 +59,18 @@ export default async (req) => {
     const mt = r.html.match(/<meta[^>]+name=["']msapplication-TileImage["'][^>]*content=["']([^"']+)/i); if (mt) { const u = abs(mt[1], page); if (u) C.push({ u, n: 144 }); }
     const best = C.filter(c => c.n >= 96).sort((a, b) => b.n - a.n)[0];
     if (best) return /\.svg(\?|$)/i.test(best.u) ? go(best.u, true, 'site-svg') : go(cdn(best.u), true, 'site');
+    /* the web app manifest often lists 192px and 512px icons that the page itself never links */
+    const mf = (r.html.match(/<link\b[^>]*rel=["'][^"']*manifest[^"']*["'][^>]*>/i) || [])[0];
+    const mhref = mf ? abs(attr(mf, 'href'), page) : '';
+    if (mhref) { try { const c = new AbortController(); const t = setTimeout(() => c.abort(), 3500); const mr = await fetch(mhref, { signal: c.signal, headers: { 'User-Agent': 'ScopeAndLensPortal/1.0' } }); clearTimeout(t);
+      if (mr.ok) { const j = await mr.json(); const ic = (j.icons || []).map(x => ({ u: abs(String(x.src || ''), mhref), n: Math.max(...String(x.sizes || '0x0').split(/\s+/).map(z => +z.split('x')[0] || 0)), mask: /maskable/.test(x.purpose || '') })).filter(x => x.u && x.n >= 96 && !/\.svg(\?|$)/i.test(x.u)).sort((a, b) => (a.mask - b.mask) || (b.n - a.n))[0];
+        if (ic) return go(cdn(ic.u), true, 'manifest'); } } catch {} }
+  }
+  /* the usual place for a big icon, even when nothing links to it */
+  for (const path of ['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png']) {
+    try { const c = new AbortController(); const t = setTimeout(() => c.abort(), 3000); const u = 'https://' + d + path;
+      const ar = await fetch(u, { signal: c.signal, redirect: 'follow', headers: { 'User-Agent': 'ScopeAndLensPortal/1.0', Range: 'bytes=0-1023' } }); clearTimeout(t);
+      const ct = ar.headers.get('content-type') || ''; if ((ar.ok || ar.status === 206) && /^image\/(png|jpe?g|webp)/.test(ct)) return go(cdn(ar.url || u), true, 'touch-icon'); } catch {}
   }
   /* 2. Google Images */
   const g = await serperLogo(name || d.split('.')[0], d); if (g) return go(cdn(g), true, 'google');

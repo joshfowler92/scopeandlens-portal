@@ -332,3 +332,9 @@
 .fx20-pile{height:250px}
 @media (max-width:700px){.fx20-pile{height:auto;min-height:150px;max-height:240px}.fx20-t{width:42px;height:42px;border-radius:12px}.fx20-t .lg{width:30px!important;height:30px!important}.fx20-t em{font-size:10px;min-width:20px;height:17px;line-height:17px;right:-5px;top:-5px}.fx20-top b{font-size:17px}}
 @media (max-width:700px){.fx20-pile{max-height:300px}}
+
+/* ═══════════ logos stay whole and visible inside covers ═══════════
+   the cover picture rules (absolute, cover crop, fade-in until loaded) were also catching the logo picture */
+.pb-cov .lg img,.pb-cov20 .lg img,.bf-cov .lg img,.ad19-cov .lg img{position:static!important;inset:auto!important;width:80%!important;height:80%!important;padding:0!important;object-fit:contain!important;opacity:1!important;transform:none!important;filter:none!important;animation:none!important;z-index:auto!important}
+.pb-cov .lg.img,.pb-cov20 .lg.img{background:#fff}
+.lg img{image-rendering:auto}

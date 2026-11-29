@@ -46,3 +46,12 @@ function fxBurst20(host){const cols=['#2c56ed','#e8590c','#12b886','#f59f00','#e
     P.insertAdjacentHTML('beforeend','<span class="fx20-t'+(strong?' hot':'')+'" style="--r:'+rot+'deg;--fx:'+Math.round(Math.random()*60-30)+'px" title="'+esc(x.p.name)+'">'+logo(x.p.name,52)+'<em>'+x.s+'</em></span>')},reduce?0:T*.12+i*gap)));
   F.timers.push(setTimeout(()=>{const ft=$('#fx20F');if(ft)ft.classList.add('on');const n=$('#fx20b');if(n)n.parentElement.classList.add('pop');if(!reduce)fxBurst20(F.o.querySelector('.fx20-in'))},T+200));
   F.timers.push(setTimeout(scan18Done,T+3600));return r}})();
+
+/* ── one way to find an organisation's website, wherever it is stored, so every logo can load ── */
+let DOMX19={k:'',m:null};
+function domIndex19(){const k=PROSPECTS.length+'|'+((S&&S.accounts)||[]).length+'|'+Object.keys((S&&S.domains)||{}).length+'|'+Object.keys(DOMAINS).length;if(DOMX19.k===k&&DOMX19.m)return DOMX19.m;
+  const m=new Map();const put=(n,d)=>{if(n&&d&&!m.has(norm(n)))m.set(norm(n),String(d).replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,''))};
+  Object.entries(DOMAINS).forEach(([n,d])=>put(n,d));PROSPECTS.forEach(p=>put(p.name,p.domain));((S&&S.accounts)||[]).forEach(a=>put(a.name,a.domain||a.website));
+  Object.entries((S&&S.domains)||{}).forEach(([n,d])=>{if(d&&!m.has(n))m.set(n,d)});((S&&S.foundPros)||[]).forEach(c=>put(c.name,c.domain));
+  DOMX19={k,m};return m}
+(function(){const f=domainOf;domainOf=function(a){const d=f.apply(this,arguments);if(d)return d;if(!a)return '';const n=typeof a==='string'?a:a.name;return n?(domIndex19().get(norm(String(n).replace(/\s*\(sample\)\s*$/i,'')))||''):''}})();

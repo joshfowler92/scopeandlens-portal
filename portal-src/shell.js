@@ -102,7 +102,7 @@ document.addEventListener('click',e=>{const m=$('#umenu');if(m&&m.classList.cont
 function hue(n){let h=0;for(const c of String(n||''))h=(h*31+c.charCodeAt(0))%360;return h}
 function domainOf(a){if(!a)return '';if(typeof a==='string')return DOMAINS[a]||'';return a.domain||DOMAINS[a.name]||''}
 function logo(a,sz){const n=typeof a==='string'?a:a.name;const d=domainOf(a);sz=sz||40;
-  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="/api/logo?v=2&n='+encodeURIComponent(String(n).replace(/\s*\(sample\)\s*$/i,''))+'&d='+encodeURIComponent(d)+'" alt="" loading="lazy" decoding="async" data-d="'+esc(d)+'" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
+  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="/api/logo?v=3&n='+encodeURIComponent(String(n).replace(/\s*\(sample\)\s*$/i,''))+'&d='+encodeURIComponent(d)+'" alt="" loading="lazy" decoding="async" data-d="'+esc(d)+'" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
 function lgCheck(i){if(i.naturalWidth&&i.naturalWidth<=16)lgFail(i);else if(i.parentNode)i.parentNode.classList.add('img')}
 function lgFail(i){const d=i.dataset.d||'';const st=+(i.dataset.st||0);if(d&&st<2){i.dataset.st=st+1;i.src=st===0?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=256':'https://icons.duckduckgo.com/ip3/'+d+'.ico';return}const b=document.createElement('b');b.textContent=initials(i.dataset.n||'');i.replaceWith(b)}
 /* live numbers for each part of the system */
