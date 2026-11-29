@@ -17,7 +17,7 @@ export default async (req) => {
 Piece type: ${b.kind || 'hero piece'}. Title: ${b.title || 'untitled'}.
 Their prospects: ${(b.sectors || []).join(', ') || 'brands'}; people they want to reach: ${(b.roles || []).join(', ') || 'marketing leaders'}.${b.problem ? ' The campaign is about: ' + b.problem + '.' : ''}
 Read the piece below and answer with JSON only:
-{"what": "what the piece is, in one sentence", "why": "why it is useful to those prospects, in two sentences, specific to what it actually contains", "who": "which of those people would value it most, in a few words", "blurb": "a 2 to 3 sentence blurb the agency could use when sharing it, written plainly, not salesy, UK English, no em dashes", "hooks": ["three short, specific reasons to open it, each under 12 words"]}
+{"what": "what the piece is, in one sentence", "why": "why it is useful to those prospects, in two sentences, specific to what it actually contains", "who": "which of those people would value it most, in a few words", "blurb": "a 2 to 3 sentence blurb the agency could use when sharing it, written plainly, not salesy, UK English, no em dashes", "hooks": ["three short, specific reasons to open it, each under 12 words"]${/case/i.test(b.kind || '') ? ', "client": "the client named in the case study, or empty", "problem": "the problem the client had, one sentence, or empty", "did": "what the agency did, one sentence, or empty", "result": "what changed, with any number the piece states, or empty"' : ''}}
 Only use what the piece says. Do not invent numbers or claims.
 
 PIECE:
@@ -26,7 +26,7 @@ ${text}`;
     const t = claudeText(await r.json()); const m = t.match(/\{[\s\S]*\}/); const j = m ? JSON.parse(m[0]) : null;
     if (!j) return bad('Gus could not read that just now. Try again.', 502);
     const clean = (s) => String(s || '').replace(/\u2014/g, ', ').slice(0, 600);
-    return json({ read, what: clean(j.what), why: clean(j.why), who: clean(j.who), blurb: clean(j.blurb), hooks: (j.hooks || []).slice(0, 3).map(clean) });
+    return json({ read, what: clean(j.what), why: clean(j.why), who: clean(j.who), blurb: clean(j.blurb), hooks: (j.hooks || []).slice(0, 3).map(clean), client: clean(j.client).slice(0, 80), problem: clean(j.problem), did: clean(j.did), result: clean(j.result) });
   } catch { return bad('Gus could not read that just now. Try again.', 502); }
 };
 export const config = { path: '/api/piece' };
