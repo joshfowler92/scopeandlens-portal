@@ -4,6 +4,59 @@
 //   3. Google's favicon service
 // GET /api/logo?d=brand.co.uk&n=Brand%20Name  ->  302 to the picture, resized through Netlify's image CDN, cached for a week.
 import { safeUrl, fetchText, limited } from './_lib.mjs';
+import { createHash } from 'node:crypto';
+function imgSize(b) {
+  const u = new Uint8Array(b); const v = new DataView(u.buffer, u.byteOffset, u.byteLength); const n = u.length;
+  if (n > 24 && u[0] === 0x89 && u[1] === 0x50) return { w: v.getUint32(16), h: v.getUint32(20), t: 'png' };
+  if (n > 10 && u[0] === 0x47 && u[1] === 0x49) return { w: v.getUint16(6, true), h: v.getUint16(8, true), t: 'gif' };
+  if (n > 30 && u[0] === 0x52 && u[1] === 0x49 && u[8] === 0x57 && u[9] === 0x45) {
+    const k = String.fromCharCode(u[12], u[13], u[14], u[15]);
+    if (k === 'VP8 ') return { w: v.getUint16(26, true) & 0x3fff, h: v.getUint16(28, true) & 0x3fff, t: 'webp' };
+    if (k === 'VP8L') { const x = v.getUint32(21, true); return { w: (x & 0x3fff) + 1, h: ((x >> 14) & 0x3fff) + 1, t: 'webp' }; }
+    if (k === 'VP8X') return { w: 1 + (u[24] | u[25] << 8 | u[26] << 16), h: 1 + (u[27] | u[28] << 8 | u[29] << 16), t: 'webp' };
+  }
+  if (n > 4 && u[0] === 0xff && u[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < n) {
+      if (u[i] !== 0xff) { i++; continue; }
+      const m = u[i + 1]; if (m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
+      const len = v.getUint16(i + 2);
+      if ((m >= 0xc0 && m <= 0xc3) || (m >= 0xc5 && m <= 0xc7) || (m >= 0xc9 && m <= 0xcb) || (m >= 0xcd && m <= 0xcf)) return { w: v.getUint16(i + 7), h: v.getUint16(i + 5), t: 'jpeg' };
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
+/* the size of a picture at a link, reading only its first bytes */
+async function sizeOf(u, ms = 3000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(u, { signal: c.signal, redirect: 'follow', headers: { 'User-Agent': 'ScopeAndLensPortal/1.0', Range: 'bytes=0-65535' } });
+    if (!r.ok && r.status !== 206) return null; const ct = r.headers.get('content-type') || ''; if (ct && !/^image\//.test(ct)) return null;
+    const b = new Uint8Array(await r.arrayBuffer()); const z = imgSize(b.subarray(0, 65536)); return z ? { ...z, url: r.url || u } : null; } catch { return null; } finally { clearTimeout(t); }
+}
+/* Wikidata: the official logo of a well-known organisation, only when its official website matches */
+async function wikidataLogo(name, d) {
+  try {
+    const get = async u => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 3500); try { const r = await fetch(u, { signal: c.signal, headers: { 'User-Agent': 'ScopeAndLensPortal/1.0 (https://www.scopeandlens.com)' } }); return r.ok ? r.json() : null; } finally { clearTimeout(t); } };
+    const S = await get('https://www.wikidata.org/w/api.php?' + new URLSearchParams({ action: 'wbsearchentities', search: name, language: 'en', type: 'item', limit: '6', format: 'json' }));
+    const ids = ((S && S.search) || []).map(x => x.id).slice(0, 6); if (!ids.length) return null;
+    const E = await get('https://www.wikidata.org/w/api.php?' + new URLSearchParams({ action: 'wbgetentities', ids: ids.join('|'), props: 'claims', format: 'json' }));
+    const root = d.split('.').slice(-3).join('.');
+    for (const id of ids) { const cl = ((E && E.entities && E.entities[id]) || {}).claims || {};
+      const sites = (cl.P856 || []).map(x => { try { return new URL(x.mainsnak.datavalue.value).hostname.replace(/^www\./, ''); } catch { return ''; } });
+      const base = d.replace(/\.(co\.uk|com|co|org\.uk|org|net|uk|io)$/, '');
+      if (!sites.some(h => h && (h === d || h.endsWith('.' + d) || d.endsWith('.' + h) || h.replace(/\.(co\.uk|com|co|org\.uk|org|net|uk|io)$/, '') === base))) continue;
+      const f = (((cl.P154 || [])[0] || {}).mainsnak || {}).datavalue; if (!f || !f.value) continue;
+      const file = String(f.value).replace(/ /g, '_'); const h = createHash('md5').update(file).digest('hex');
+      const enc = encodeURIComponent(file);
+      return /\.svg$/i.test(file) ? 'https://upload.wikimedia.org/wikipedia/commons/thumb/' + h[0] + '/' + h.slice(0, 2) + '/' + enc + '/512px-' + enc + '.png'
+        : 'https://upload.wikimedia.org/wikipedia/commons/' + h[0] + '/' + h.slice(0, 2) + '/' + enc;
+    }
+  } catch {}
+  return null;
+}
+
 
 const abs = (u, base) => { try { const x = new URL(u.replace(/&amp;/g, '&'), base); return /^https:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
 const attr = (tag, k) => { const m = tag.match(new RegExp('\\b' + k + '\\s*=\\s*["\']([^"\']+)', 'i')); return m ? m[1] : ''; };
@@ -70,8 +123,10 @@ export default async (req) => {
   for (const path of ['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png']) {
     try { const c = new AbortController(); const t = setTimeout(() => c.abort(), 3000); const u = 'https://' + d + path;
       const ar = await fetch(u, { signal: c.signal, redirect: 'follow', headers: { 'User-Agent': 'ScopeAndLensPortal/1.0', Range: 'bytes=0-1023' } }); clearTimeout(t);
-      const ct = ar.headers.get('content-type') || ''; if ((ar.ok || ar.status === 206) && /^image\/(png|jpe?g|webp)/.test(ct)) return go(cdn(ar.url || u), true, 'touch-icon'); } catch {}
+      const ct = ar.headers.get('content-type') || ''; if ((ar.ok || ar.status === 206) && /^image\/(png|jpe?g|webp)/.test(ct)) { const z = await sizeOf(ar.url || u); if (z && z.w >= 96) return go(cdn(z.url), true, 'touch-icon'); } } catch {}
   }
+  /* Wikidata's official logo, matched on the brand's website */
+  const wd = await wikidataLogo(name || d.split('.')[0], d); if (wd) return go(cdn(wd), true, 'wikidata');
   /* 2. Google Images */
   const g = await serperLogo(name || d.split('.')[0], d); if (g) return go(cdn(g), true, 'google');
   /* 3. favicon */
