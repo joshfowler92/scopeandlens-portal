@@ -19,7 +19,7 @@ function pTile18(x,i){const H=HEAT.find(h=>h.n===x.heat)||HEAT[5];const types=[.
     '<span class="ptl19-h"><i style="width:'+(x.heat*20)+'%"></i></span><span class="ptl19-l">'+esc(H.l)+' · '+esc(rel(String(x.last).slice(0,10)))+'</span>'+
     '<span class="ptl19-a">'+types.map(t=>'<span data-tip="'+esc(ACT18[t][1])+'">'+ico(ACT18[t][0])+'</span>').join('')+'</span></button>'}
 let SG19_TAB='people';
-(function(){const f=VIEWS.signals;VIEWS.signals=function(){let h=String(f.apply(this,arguments));h=h.replace('Signals and <span class="serif">intent.</span>','Who is <span class="serif">warming up.</span>');
+(function(){const f=VIEWS.signals;VIEWS.signals=function(){let h=String(f.apply(this,arguments));h=h.replace('Signals and <span class="serif">intent.</span>','Prospect <span class="serif">intent.</span>');
   if(h.indexOf('sg18-all')<0)return h;const rows=intentRows();const P=engagers18(rows);
   h=h.replace(/<div class="sg18-ca">[\s\S]*?<\/div><\/div>/g,m=>'</div>').replace(/<section class="sg18-all">[\s\S]*?<\/section>/,
     '<section class="sg18-all"><div class="row between wrap" style="gap:10px;margin-bottom:12px"><h2 class="sg18-t">Everyone engaging</h2>'+seg([['people','People · '+P.length],['brands','Organisations · '+rows.length]],SG19_TAB,"SG19_TAB=$;go('signals',null,true)")+'</div>'+
