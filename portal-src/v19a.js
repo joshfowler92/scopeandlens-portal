@@ -14,16 +14,16 @@ function engagers18(rows){const out=[];rows.forEach(r=>{const a=r.a;const m={};(
   return out.sort((x,y)=>y.heat-x.heat||String(y.last).localeCompare(String(x.last)))}
 function pTile18(x,i){const H=HEAT.find(h=>h.n===x.heat)||HEAT[5];const types=[...new Set(x.acts.map(s=>s.type))].filter(t=>ACT18[t]).slice(0,4);
   const on=x.dm?"personTimeline18('"+x.a.id+"','"+x.dm.id+"')":"openAccount('"+x.a.id+"')";
-  return '<button class="pt18" style="--c:'+H.c+';--i:'+i+'" onclick="'+on+'"><span class="pt18-av">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\''+esc(initials(x.name))+'\'">':esc(initials(x.name)))+'<i>'+logo(x.a,20)+'</i></span>'+
-    '<b>'+esc(x.name)+'</b><small>'+esc([x.role,x.a.name].filter(Boolean).join(' · '))+'</small>'+(x.dm?'<em class="pt18-dm">'+ico('target')+'Decision maker</em>':'')+
-    '<span class="pt18-h"><i style="width:'+(x.heat*20)+'%"></i></span><span class="pt18-l">'+esc(H.l)+' · '+esc(rel(String(x.last).slice(0,10)))+'</span>'+
-    '<span class="pt18-a">'+types.map(t=>'<span data-tip="'+esc(ACT18[t][1])+'">'+ico(ACT18[t][0])+'</span>').join('')+'</span></button>'}
+  return '<button class="ptl19" style="--c:'+H.c+';--i:'+i+'" onclick="'+on+'"><span class="ptl19-av">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\''+esc(initials(x.name))+'\'">':esc(initials(x.name)))+'<i>'+logo(x.a,20)+'</i></span>'+
+    '<b>'+esc(x.name)+'</b><small>'+esc([x.role,x.a.name].filter(Boolean).join(' · '))+'</small>'+(x.dm?'<em class="ptl19-dm">'+ico('target')+'Decision maker</em>':'')+
+    '<span class="ptl19-h"><i style="width:'+(x.heat*20)+'%"></i></span><span class="ptl19-l">'+esc(H.l)+' · '+esc(rel(String(x.last).slice(0,10)))+'</span>'+
+    '<span class="ptl19-a">'+types.map(t=>'<span data-tip="'+esc(ACT18[t][1])+'">'+ico(ACT18[t][0])+'</span>').join('')+'</span></button>'}
 let SG19_TAB='people';
 (function(){const f=VIEWS.signals;VIEWS.signals=function(){let h=String(f.apply(this,arguments));h=h.replace('Signals and <span class="serif">intent.</span>','Who is <span class="serif">warming up.</span>');
   if(h.indexOf('sg18-all')<0)return h;const rows=intentRows();const P=engagers18(rows);
   h=h.replace(/<div class="sg18-ca">[\s\S]*?<\/div><\/div>/g,m=>'</div>').replace(/<section class="sg18-all">[\s\S]*?<\/section>/,
     '<section class="sg18-all"><div class="row between wrap" style="gap:10px;margin-bottom:12px"><h2 class="sg18-t">Everyone engaging</h2>'+seg([['people','People · '+P.length],['brands','Organisations · '+rows.length]],SG19_TAB,"SG19_TAB=$;go('signals',null,true)")+'</div>'+
-    (SG19_TAB==='people'?(P.length?'<div class="pt18-g">'+P.slice(0,60).map(pTile18).join('')+'</div>':'<div class="card empty">'+ico('pulse')+'<b>Nobody yet</b><p>As people at your campaign brands accept, reply or click, they show up here.</p></div>'):
+    (SG19_TAB==='people'?(P.length?'<div class="ptl19-g">'+P.slice(0,60).map(pTile18).join('')+'</div>':'<div class="card empty">'+ico('pulse')+'<b>Nobody yet</b><p>As people at your campaign brands accept, reply or click, they show up here.</p></div>'):
       '<div class="sg18-tw"><table class="sg18-tb"><thead><tr><th>Organisation</th><th>Intent</th><th>People engaging</th><th>Last</th><th></th></tr></thead><tbody>'+rows.map(sgRow18).join('')+'</tbody></table></div>')+'</section>');
   return h}})();
 (function(){const f=sgRow18;sgRow18=function(r){return f(r).replace(/<td onclick="event\.stopPropagation\(\)">[\s\S]*?<\/td><\/tr>$/,'<td><span class="link small">View company intent</span></td></tr>')}})();
@@ -51,10 +51,10 @@ function chooseCards18(){const c=curCamp();const prob=((L_PROBLEMS[(c&&c.problem
   return out.map((x,i)=>{const q="'"+esc(x.p.name).replace(/'/g,"\\'")+"'";const line=x.T[2].replace('{prob}',prob).replace('{brand}',x.p.name);
     return '<div class="ch18c" style="--i:'+i+'"><div class="ch18c-h">'+logo(x.p.name,34)+'<span class="grow"><b>'+esc(x.p.name)+'</b><small>'+ico(x.T[0])+esc(x.T[1])+'</small></span></div>'+(x.n?'<p class="ch18c-n">'+esc(x.n.text)+'</p>':'')+'<div class="ch18c-l">'+ico('chat')+'<span>'+esc(line)+'</span></div><div class="ch18c-f">'+plBtn('Write me a short, useful first message to '+x.p.name+'. Context: '+(x.n?x.n.text:'a review looks likely')+'. Angle: '+line,'Draft the message')+'<button class="link small" onclick="openBrand('+q+')">See the brand</button></div></div>'}).join('')}
 function prospectsIns18(){const c=curCamp();const tg=campTargets(c||{targets:[]});if(!tg.length)return '';
-  return '<section class="ip18"><div class="cv2-sh"><h2>Your <span class="serif">prospects.</span></h2><span>The brands on '+esc((c&&c.name)||'your campaign')+', and what is true about them right now</span></div><div class="ip18-g">'+
+  return '<section class="ipr19"><div class="cv2-sh"><h2>Your <span class="serif">prospects.</span></h2><span>The brands on '+esc((c&&c.name)||'your campaign')+', and what is true about them right now</span></div><div class="ipr19-g">'+
     tg.slice(0,12).map((a,i)=>{const p=PROSPECTS.find(q=>norm(q.name)===norm(a.name))||{name:a.name,sub:a.sub};const pl=p.sector?pitch18(p):null;const nn=p.sector?notNow18(p):null;const n=p.sector?bestNews18(p)[0]:null;const r=p.intel&&intelOn()?p.intel:null;const q="'"+esc(a.name).replace(/'/g,"\\'")+"'";
-      return '<button class="ip18-c" style="--i:'+i+'" onclick="'+(p.sector?'openBrand('+q+')':'openAccount(\''+a.id+'\')')+'">'+(p.sector?cover18(p):'<div class="pb-cov" style="--h:'+hue(a.name)+'"><span class="pb-lg">'+logo(a,46)+'</span></div>')+'<div class="ip18-b"><b>'+esc(a.name)+'</b>'+
-        '<span class="ip18-ch">'+(pl?'<em class="pl18-'+pl.lvl+'">'+ico('radar')+'Pitch: '+esc(pl.l)+'</em>':'')+(r&&r.agency?'<em>'+ico('people')+esc(r.agency)+'</em>':'')+(nn?'<em class="nn">'+ico('clock')+'Not now</em>':'')+'</span>'+
+      return '<button class="ipr19-c" style="--i:'+i+'" onclick="'+(p.sector?'openBrand('+q+')':'openAccount(\''+a.id+'\')')+'">'+(p.sector?cover18(p):'<div class="pb-cov" style="--h:'+hue(a.name)+'"><span class="pb-lg">'+logo(a,46)+'</span></div>')+'<div class="ipr19-b"><b>'+esc(a.name)+'</b>'+
+        '<span class="ipr19-ch">'+(pl?'<em class="pl18-'+pl.lvl+'">'+ico('radar')+'Pitch: '+esc(pl.l)+'</em>':'')+(r&&r.agency?'<em>'+ico('people')+esc(r.agency)+'</em>':'')+(nn?'<em class="nn">'+ico('clock')+'Not now</em>':'')+'</span>'+
         (n?'<small>'+esc(L_TRIGGER_LABELS[n.type]||'News')+' · '+esc(fmtYM(String(n.date).slice(0,7)))+': '+esc(String(n.text).slice(0,90))+'</small>':a.news&&a.news.text?'<small>'+esc(L_TRIGGER_LABELS[a.news.type]||'News')+': '+esc(String(a.news.text).slice(0,90))+'</small>':'<small>No headline lately</small>')+'</div></button>'}).join('')+'</div></section>'}
 (function(){const f=VIEWS.insights;VIEWS.insights=function(){let h=String(f.apply(this,arguments));
   h=h.replace('What is <span class="serif">moving.</span>','Insights &amp; <span class="serif">Signals.</span>').replace(/<section class="in18-win">[\s\S]*?<\/section>/,'').replace(/<section class="in18-sl">[\s\S]*?<\/section>/,'');

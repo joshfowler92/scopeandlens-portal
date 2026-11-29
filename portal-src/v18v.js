@@ -86,15 +86,15 @@ function agSnap18(){const I=agInfo(),O=S.setup.offer,P=wantProf();return{service
 const SNAP_L18={services:['The work you do','who'],uvp:['What you do best','value'],different:['Why you','value'],proof:['Proof that it works','value'],solution:['The first piece you offer','value'],clients:['Clients','value'],sectors:['Sectors','want'],voice:['How you sound','voice'],team:['Your team','who'],method:['How you work','value']};
 async function agScan18(){const I=agInfo();const site=(($('#ag18U')||{}).value||I.website||'').trim().replace(/^https?:\/\//,'').replace(/\/$/,'');if(site)setAg('website',site);
   const files=libState().items.filter(x=>x.cat!=='site');if(!site&&!files.length){toast('Add your website or a file first');return}
-  const before=agSnap18();const ov=document.createElement('div');ov.className='scan18';ov.id='scan18';
+  const before=agSnap18();const ov=document.createElement('div');ov.className='scn19';ov.id='scn19';
   const lines=f=>String(f.text||'').replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).filter(s=>s.length>30).slice(0,9);
-  ov.innerHTML='<div class="scan18-in"><div class="scan18-h"><span class="sp18"></span><b id="scanSay">Opening your website</b><button class="icon-btn" aria-label="Close" onclick="document.getElementById(\'scan18\').remove()">'+ico('x')+'</button></div>'+
-    '<div class="scan18-g"><div class="scan18-src">'+
-      (site?'<div class="scan18-web"><div class="bar"><i></i><i></i><i></i><span>'+esc(site)+'</span></div><div class="shot"><img data-site="'+esc(site)+'" src="'+shotUrl18(site)+'" alt="" onload="shotRetry18(this)" onerror="this.src=\'/api/cover?d='+encodeURIComponent(site)+'\'"><div class="beam"></div>'+
+  ov.innerHTML='<div class="scn19-in"><div class="scn19-h"><span class="sp18"></span><b id="scanSay">Opening your website</b><button class="icon-btn" aria-label="Close" onclick="document.getElementById(\'scn19\').remove()">'+ico('x')+'</button></div>'+
+    '<div class="scn19-g"><div class="scn19-src">'+
+      (site?'<div class="scn19-web"><div class="bar"><i></i><i></i><i></i><span>'+esc(site)+'</span></div><div class="shot"><img data-site="'+esc(site)+'" src="'+shotUrl18(site)+'" alt="" onload="shotRetry18(this)" onerror="this.src=\'/api/cover?d='+encodeURIComponent(site)+'\'"><div class="beam"></div>'+
         ['Services','Clients','Results','About','Work'].map((t,i)=>'<em style="--i:'+i+';left:'+[8,52,14,58,30][i]+'%;top:'+[14,30,48,62,80][i]+'%">'+t+'</em>').join('')+'</div></div>':'')+
-      files.slice(0,3).map((f,fi)=>'<div class="scan18-doc" style="--f:'+fi+'"><div class="dh">'+ico('file')+esc(f.name)+'</div><div class="dl">'+(lines(f).length?lines(f):['Reading your file','Pulling out your clients, results and what you do best']).map((s,i)=>'<p style="--i:'+i+'"><mark>'+esc(s.slice(0,150))+'</mark></p>').join('')+'</div></div>').join('')+
-    '</div><div class="scan18-out"><small>What Plato found</small><ul id="scanFound"><li class="wait">Reading…</li></ul></div></div>'+
-    '<div class="scan18-f"><button class="btn btn-primary" id="scanDone" disabled onclick="document.getElementById(\'scan18\').remove();go(\'agency\',\'who\')">Check my answers'+ico('arrow','a')+'</button></div></div>';
+      files.slice(0,3).map((f,fi)=>'<div class="scn19-doc" style="--f:'+fi+'"><div class="dh">'+ico('file')+esc(f.name)+'</div><div class="dl">'+(lines(f).length?lines(f):['Reading your file','Pulling out your clients, results and what you do best']).map((s,i)=>'<p style="--i:'+i+'"><mark>'+esc(s.slice(0,150))+'</mark></p>').join('')+'</div></div>').join('')+
+    '</div><div class="scn19-out"><small>What Plato found</small><ul id="scanFound"><li class="wait">Reading…</li></ul></div></div>'+
+    '<div class="scn19-f"><button class="btn btn-primary" id="scanDone" disabled onclick="document.getElementById(\'scn19\').remove();go(\'agency\',\'who\')">Check my answers'+ico('arrow','a')+'</button></div></div>';
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
   const say=['Opening your website','Reading about you','Looking at your work','Reading your files','Finding your clients and results','Listening to how you write','Filling in your answers'];let si=0;const tk=setInterval(()=>{si=Math.min(say.length-1,si+1);const e=$('#scanSay');if(e)e.textContent=say[si]},1100);
   const t0=Date.now();
@@ -104,7 +104,7 @@ async function agScan18(){const I=agInfo();const site=(($('#ag18U')||{}).value||
   if(!found.length)found=Object.keys(SNAP_L18).filter(k=>after[k]).map(k=>[k,after[k]]);
   const ul=$('#scanFound');if(ul){ul.innerHTML='';found.slice(0,9).forEach(([k,v],i)=>setTimeout(()=>{const li=document.createElement('li');const L=SNAP_L18[k];const val=k==='sectors'?String(v).split(',').map(x=>(L_SECTORS[x]||{}).label||x).join(', '):String(v);
     li.innerHTML='<span class="k">'+ico('check')+esc(L[0])+'</span><span class="v">'+esc(val.slice(0,140))+'</span>';ul.appendChild(li)},i*420))}
-  setTimeout(()=>{const e=$('#scanSay');if(e)e.textContent=fresh?'Plato filled in '+fresh+' answer'+(fresh===1?'':'s')+'. Check them next.':'Done. Your answers are ready to check.';const sp=$('#scan18 .sp18');if(sp)sp.replaceWith(Object.assign(document.createElement('span'),{className:'ok18i',innerHTML:ico('check')}));const b=$('#scanDone');if(b)b.disabled=false},Math.min(9,found.length)*420+300);
+  setTimeout(()=>{const e=$('#scanSay');if(e)e.textContent=fresh?'Plato filled in '+fresh+' answer'+(fresh===1?'':'s')+'. Check them next.':'Done. Your answers are ready to check.';const sp=$('#scn19 .sp18');if(sp)sp.replaceWith(Object.assign(document.createElement('span'),{className:'ok18i',innerHTML:ico('check')}));const b=$('#scanDone');if(b)b.disabled=false},Math.min(9,found.length)*420+300);
   AG_SAVED=Date.now();save()}
 
 /* ── case studies, on their own ── */
@@ -161,7 +161,7 @@ ag18Char=function(){const T=ag18Traits();const got=T.filter(t=>t[3]).length;cons
 /* ── the page: new start, case studies step, and no files in Your voice ── */
 (function(){const f=VIEWS.agency;VIEWS.agency=function(tab){let h=String(f.apply(this,arguments));const t=(h.match(/data-step="([a-z]+)"/)||[])[1];
   if(t==='read'){const a=h.indexOf('<div class="ag18-hd">'),b=h.indexOf('<div class="ag18-foot">');if(a>-1&&b>a)h=h.slice(0,a)+agStart18()+h.slice(b)}
-  if(t==='cases'){const b=h.indexOf('<div class="ag18-foot">');const a=h.indexOf('data-step="cases">')+'data-step="cases">'.length;if(b>a)h=h.slice(0,a)+h.slice(a,b).replace(/^<div class="al18[\s\S]*?<\/div><\/div>/,m=>m)+agCases18()+h.slice(b)}
+  if(t==='cases'){const b=h.indexOf('<div class="ag18-foot">');const a=h.indexOf('data-step="cases">')+'data-step="cases">'.length;if(b>=a)h=h.slice(0,a)+h.slice(a,b).replace(/^<div class="al18[\s\S]*?<\/div><\/div>/,m=>m)+agCases18()+h.slice(b)}
   if(t==='voice'){const a=h.indexOf('<div class="ag18-files">'),b=h.indexOf('<div class="ag18-foot">');if(a>-1&&b>a)h=h.slice(0,a)+'<p class="small muted" style="margin-top:14px">'+ico('file')+' Your files live in <button class="link" onclick="go(\'agency\',\'read\')">Start here</button>.</p>'+h.slice(b);h=h.replace('Your voice and <span class="serif">files.</span>','Your <span class="serif">voice.</span>').replace('How you like to sound, and everything Plato has read about you.','How you like to sound, the words you use, and the ones you never would.')}
   if(t==='read')h=h.replace(/<button class="btn btn-primary" onclick="saveAgency\(\);go\('agency','who'\)">Check my answers/,'<button class="btn btn-ghost" onclick="saveAgency();go(\'agency\',\'who\')">Skip to my answers');
   return h}})();
