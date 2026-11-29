@@ -28,7 +28,10 @@ export default async (req) => {
   if (path === '/api/me') {
     const u = await needUser(req); if (!u) return bad('Not signed in', 401);
     const orgs = await getOrgs(); const o = orgs.find(x => x.id === u.orgId);
-    return json({ user: { ...u, orgName: o ? o.name : u.orgName || '', premium: !!(o && o.premium), paid: !!(o && o.paid), intel: !!(o && o.intel), founder: isFounder(u) } });
+    /* the markets this person may look in: their own setting, else their agency's, else everything (null) */
+    const fu = (await getUsers()).find(x => x.email === u.email) || {};
+    const markets = Array.isArray(fu.markets) ? fu.markets : (o && Array.isArray(o.markets) ? o.markets : null);
+    return json({ user: { ...u, orgName: o ? o.name : u.orgName || '', premium: !!(o && o.premium), paid: !!(o && o.paid), intel: !!(o && o.intel), markets, marketsOwn: Array.isArray(fu.markets), founder: isFounder(u) } });
   }
   if (path === '/api/logout') return json({ ok: true }, 200, { 'Set-Cookie': clearCookie() });
 
@@ -103,6 +106,15 @@ export default async (req) => {
     if (req.method === 'GET') { const st = await store(); const list = await Promise.all(users.map(async x => ({ ...publicUser(x), photo: ((await st.get('photo:' + x.email)) || {}).img || '' }))); return json({ users: list, orgs: await getOrgs() }); }
     const b = await body(req);
     if (req.method === 'POST' && b.action === 'org') { if (!isFounder(admin) && ('premium' in b || 'paid' in b || 'intel' in b)) return bad('Only Scope & Lens can switch on paid features', 403); const orgs = await getOrgs(); const o = orgs.find(x => x.id === b.orgId); if (!o) return bad('No such organisation', 404); if ('premium' in b) o.premium = !!b.premium; if ('paid' in b) o.paid = !!b.paid; if ('intel' in b) o.intel = !!b.intel; if (b.name) o.name = String(b.name).slice(0, 80); await saveOrgs(orgs); return json({ ok: true, org: o }); }
+    /* which markets an agency, or one person in it, can look in. null means every market. */
+    if (req.method === 'POST' && b.action === 'markets') {
+      const OK = ['uk', 'eu', 'na', 'apac', 'mea', 'latam'];
+      const m = b.markets == null ? null : (Array.isArray(b.markets) ? [...new Set(b.markets.map(String).filter(k => OK.includes(k)))] : null);
+      if (m && !m.length) return bad('Leave at least one market switched on');
+      if (b.email) { const x = users.find(y => y.email === String(b.email).toLowerCase()); if (!x) return bad('No such person', 404); if (m) x.markets = m; else delete x.markets; await saveUsers(users); return json({ ok: true, markets: x.markets || null }); }
+      const orgs = await getOrgs(); const o = orgs.find(x => x.id === b.orgId); if (!o) return bad('No such organisation', 404);
+      if (m) o.markets = m; else delete o.markets; await saveOrgs(orgs); return json({ ok: true, markets: o.markets || null });
+    }
     const u = users.find(x => x.email === String(b.email || '').toLowerCase());
     if (req.method === 'POST' && b.action === 'add') {
       const email = String(b.email || '').trim().toLowerCase(); if (!validEmail(email)) return bad('That email does not look right');

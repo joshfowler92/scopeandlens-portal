@@ -1,4 +1,4 @@
-/* ═══════════ v18w: Pick your brands, sharper ═══════════
+/* ═══════════ v18w: Pick your prospects, sharper ═══════════
    Brands only, never agencies, in the right sector. Pitch likelihood says exactly what the pitch intelligence data
    says, and why. The incumbent is their media agency, from that data. A brand that has just appointed an agency for
    what you do is flagged "not now". News is recent and relevant, pitch news first. Every card has a cover.

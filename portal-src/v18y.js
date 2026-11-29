@@ -1,4 +1,4 @@
-/* ═══════════ v18y: Create value, as a campaign kit ═══════════
+/* ═══════════ v18y: Be permissionless, as a campaign kit ═══════════
    The minimum that works, and nothing that blocks you: one hero piece and three case studies (up to five).
    Each tile just needs a link or a PDF, or a few words if neither exists yet. Case studies come straight from the
    agency profile. Gus's ideas are the backup, with a Claude prompt to make each one. */
@@ -50,18 +50,18 @@ VIEWS.give=function(){const c=curCamp();if(!c)return '';const I=bankItems(c);con
   const essentials=kitTile19(c,'hero',heroIt,0)+[0,1,2,3,4].map(i=>kitTile19(c,'case',cases[i],i,i>=3)).join('');
   const opts=KIT_OPT19.map(([k],j)=>{const L=I.filter(x=>x.slot===k&&x.ok18!==false);return L.length?L.map((it,m)=>kitTile19(c,k,it,j+m)).join(''):kitTile19(c,k,null,j,true)}).join('');
   const pend=I.filter(x=>x.ok18===false);
-  return secHead('give','Create <span class="serif">value.</span>')+
+  return secHead('give','Be <span class="serif">permissionless.</span>')+
     '<div class="kit19'+(Date.now()-KIT19_FX<1500?' fx':'')+'">'+
       '<div class="kit19-top">'+agentFace('give',52,{badge:false})+'<div class="grow"><b>Your campaign kit</b><p>The minimum that works: <strong>one hero piece and three case studies</strong>. Add a link or a PDF to each and Plato does the rest. Everything else is a bonus.</p></div>'+
         '<div class="kit19-ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+r+'" class="t"/><circle cx="32" cy="32" r="'+r+'" class="v" stroke-dasharray="'+(cc*pct/100).toFixed(1)+' '+cc.toFixed(1)+'" transform="rotate(-90 32 32)"/></svg><b>'+done+'/4</b><small>essentials</small></div></div>'+
-      '<div class="kit19-h"><h3>Essentials</h3><span>'+(ready?ico('check')+'All in. You are ready to plan the journey.':(4-done)+' to go')+'</span></div><div class="kit19-g">'+essentials+'</div>'+
+      '<div class="kit19-h"><h3>Essentials</h3><span>'+(ready?ico('check')+'All in. You are ready to plan your touchpoints.':(4-done)+' to go')+'</span></div><div class="kit19-g">'+essentials+'</div>'+
       (cx18().cases.filter(k=>k.client).length<3?'<p class="kit19-tip">'+ico('trophy')+' Case studies in your <button class="link" onclick="go(\'agency\',\'cases\')">agency profile</button> show up here automatically.</p>':'')+
       '<div class="kit19-h"><h3>Nice to have</h3><span>Not needed to launch</span></div><div class="kit19-g opt">'+opts+'</div>'+
       (pend.length?'<div class="kit19-h"><h3>Suggested by Gus</h3><span>Tick the ones you want</span><button class="btn btn-ghost btn-sm" onclick="bankOkAll18()">'+ico('check')+'Use them all</button></div><div class="kit19-g opt">'+pend.map((it,j)=>'<label class="kt19 pend" style="--c:'+(CV_SLOT_C[it.slot]||'#868e96')+';--i:'+j+'"><span class="kt19-i">'+ico('sparkle')+'</span><small class="kt19-k">Gus’s idea</small><b>'+esc(it.t)+'</b><span class="kt19-a"><input type="checkbox" onchange="bankOk18(\''+esc(it.id)+'\',this.checked)"> Use this</span></label>').join('')+'</div>':'')+
       '<section class="gus19'+(c.gus19?' open':'')+'"><button class="gus19-h" onclick="curCamp().gus19=!curCamp().gus19;save();go(\'give\',null,true)">'+agentFace('give',40,{badge:false})+'<span class="grow"><b>No hero piece yet? Ask Gus.</b><small>Ideas built around '+esc(campSecs(c).map(k=>((L_SECTORS[k]||{}).label||k)).slice(0,2).join(' and ')||'your sector')+' and the problem you solve, each with a Claude prompt to make it in your branding.</small></span>'+ico('arrow','a')+'</button>'+
         (c.gus19?'<div class="gus19-b">'+cvStudio(c)+'</div>':'')+'</section>'+
-      '<div class="kit19-cta">'+(ready?'<button class="btn btn-primary btn-lg" onclick="go(\'reach\')">Plan the journey'+ico('arrow','a')+'</button>':'<span class="muted small">'+(4-done)+' essential'+(4-done===1?'':'s')+' to go. You can carry on and come back.</span><button class="btn btn-line" onclick="go(\'reach\')">Plan the journey'+ico('arrow','a')+'</button>')+'</div>'+
+      '<div class="kit19-cta">'+(ready?'<button class="btn btn-primary btn-lg" onclick="go(\'reach\')">Plan your touchpoints'+ico('arrow','a')+'</button>':'<span class="muted small">'+(4-done)+' essential'+(4-done===1?'':'s')+' to go. You can carry on and come back.</span><button class="btn btn-line" onclick="go(\'reach\')">Plan your touchpoints'+ico('arrow','a')+'</button>')+'</div>'+
     '</div>'};
 VIEWS.give_after=function(){try{cvAfter&&cvAfter()}catch(e){}};
-(function(){const G=PT_DEMO.filter(s=>s.view==='give');if(!G.length)return;const keep=G[0];Object.assign(keep,{sel:'.kit19',t:'Create value: your campaign kit',b:'The minimum that works: one hero piece and three case studies. A link or a PDF on each tile is all Plato needs. Gus has ideas if you have nothing yet.'});
+(function(){const G=PT_DEMO.filter(s=>s.view==='give');if(!G.length)return;const keep=G[0];Object.assign(keep,{sel:'.kit19',t:'Be permissionless: your campaign kit',b:'The minimum that works: one hero piece and three case studies. A link or a PDF on each tile is all Plato needs. Gus has ideas if you have nothing yet.'});
   for(let i=PT_DEMO.length-1;i>=0;i--)if(PT_DEMO[i].view==='give'&&PT_DEMO[i]!==keep)PT_DEMO.splice(i,1)})();

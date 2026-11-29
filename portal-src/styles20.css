@@ -163,3 +163,50 @@
 .bf-cov img{position:relative;z-index:1}
 .bf-cov i{z-index:2}
 #pk19N{white-space:nowrap}
+
+/* ═══════════ v19d ═══════════ */
+/* a wider sidebar so every step name shows in full */
+@media (min-width:1181px){#app{grid-template-columns:304px minmax(0,1fr)!important}body.sd-mini #app{grid-template-columns:78px minmax(0,1fr)!important}}
+@media (max-width:1180px) and (min-width:901px){body.sd-full #app{grid-template-columns:304px minmax(0,1fr)!important}}
+.side .sd-t,.side .sd-st b,.side .sd-st span,.side .sd-i span,.side .sd-a span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+
+/* one tooltip, kept on screen */
+.tipjs [data-tip]:not(.side [data-tip]):hover::after,.tipjs [data-tip]:not(.side [data-tip]):focus-visible::after{display:none!important}
+#tip19{position:fixed;z-index:3000;max-width:280px;padding:7px 10px;border-radius:9px;background:var(--ink);color:var(--bg);font:600 12.5px/1.4 var(--sans);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;box-shadow:0 8px 24px -10px rgba(0,0,0,.45)}
+#tip19.on{opacity:1;transform:none}
+#tip19::after{content:'';position:absolute;left:var(--ax,50%);bottom:-5px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:2px}
+#tip19.below::after{bottom:auto;top:-5px}
+
+/* admin: markets */
+.mk19-adm{display:flex;flex-direction:column;gap:6px;padding:4px 18px 12px}
+.mk19-adm small,.mk19-u summary{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mute)}
+.mk19-adm small svg,.mk19-u summary svg{width:13px;height:13px}
+.mk19a{display:flex;flex-wrap:wrap;gap:6px}
+.mk19a button{padding:5px 11px;border-radius:999px;border:1px solid var(--rule-2);background:var(--paper);font:600 12.5px var(--sans);color:var(--mute);cursor:pointer}
+.mk19a button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.mk19-u{margin:-4px 18px 10px 64px;font-size:13px}.mk19-u summary{cursor:pointer;list-style:none;padding:2px 0}.mk19-u summary::-webkit-details-marker{display:none}
+.mk19-u .mk19a{margin:6px 0}
+
+/* logos sit whole on a clean tile */
+.pb-lg .lg.img,.bf-lg .lg.img{background:#fff}
+.lg.img img{object-fit:contain}
+.pb-lg .lg.img img{padding:5px;width:100%;height:100%}
+
+/* covers: photos look considered, artwork moves gently */
+.pb-cov20{isolation:isolate}
+.pb-cov20 img{z-index:1;filter:saturate(1.06) contrast(1.03)}
+.pb-cov20.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,20,0) 45%,rgba(10,12,20,.28)),linear-gradient(90deg,hsl(var(--h) 70% 50% / .16),transparent 55%)}
+.pb-cov20 .pb-lg{z-index:3}
+.pb:hover .pb-cov20.ph img{transform:scale(1.04)}
+.pb-cov20 img{transition:opacity .35s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:no-preference){
+  .pb-cov20:not(.ph) .pb-art>g{transform-origin:50% 60%;animation:art20 14s ease-in-out infinite alternate}
+  .pb-cov20:not(.ph) .pb-art>g[transform]{animation-name:art20f}
+  @keyframes art20{from{transform:scale(1)}to{transform:scale(1.07) translate(-6px,-2px)}}
+  @keyframes art20f{from{transform:translate(320px,0) scale(-1,1)}to{transform:translate(326px,-2px) scale(-1.07,1.07)}}
+}
+
+/* the campaign step bar: with the longer names, Meet your team moves down a line instead of overlapping */
+@media (min-width:901px){.cb18{flex-wrap:wrap;row-gap:8px}.cb18-steps{flex:1 1 auto;min-width:max-content}.cb18-m{margin-left:auto}}
+.side .sd-c b,.side .sd-c strong,.side .sd-c span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.sd18-ch .grow b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}

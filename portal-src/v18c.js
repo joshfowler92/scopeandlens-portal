@@ -50,7 +50,7 @@ function cvBank(c){const sl=bankSlots(c);const p=bankPct(c);const ok=bankReady(c
     '<ul>'+sl.filter(s=>s.core||s.items.length).map(s=>'<li class="'+(s.ok?'ok':'')+'"><i>'+(s.ok?ico('check'):'')+'</i><span class="grow">'+esc(s.l)+'</span><em>'+(s.core?Math.min(s.ready,s.need)+'/'+s.need:s.ready?s.ready+' ready':'Bonus')+'</em></li>').join('')+'</ul>'+
     '<p>'+(ok?'Enough to share something new every couple of weeks.':'To launch: a hero piece, a case study and a blog post or report, marked ready.')+'</p>'+
     '<button class="btn btn-ghost btn-sm" onclick="bankAdd(\'case\')">'+ico('upload')+'Add something you have</button>'+
-    (ok?'<button class="btn btn-primary btn-sm" onclick="go(\'reach\')">Next: plan the journey'+ico('arrow','a')+'</button>':'')+'</aside>'}
+    (ok?'<button class="btn btn-primary btn-sm" onclick="go(\'reach\')">Next: plan your touchpoints'+ico('arrow','a')+'</button>':'')+'</aside>'}
 VIEWS.give=function(){const c=campPrep();campTab='value';const A=audOf();const P=S.setup.profile;const mine=(P.problems||[]).filter(k=>L_PROBLEMS[k]);const cur=c.problem||mine[0]||'';
   const I=cvItems(c);const gen=!!(c.gen18||I.filter(x=>x.src==='maker').length>=3);const lib=libState().items.slice(0,4);
   const prob='<div class="cv-prob"><span>For <b>'+esc(cvSecs(c).slice(0,2).map(secLabel).join(' and ')||'your sectors')+'</b> brands facing</span><select class="inp sm" onchange="setCampProb(this.value)">'+Object.entries(L_PROBLEMS).sort((a,b)=>(mine.includes(b[0])?1:0)-(mine.includes(a[0])?1:0)).map(([k,v])=>'<option value="'+k+'"'+(k===cur?' selected':'')+'>'+esc(v.label)+'</option>').join('')+'</select></div>';
@@ -64,5 +64,5 @@ VIEWS.give=function(){const c=campPrep();campTab='value';const A=audOf();const P
     const seen=new Set();CV_GROUP.forEach(([k,l])=>{const its=I.filter(x=>x.slot===k);if(!its.length)return;plan+=(seen.has(l)?'':'<div class="cv-gl">'+l+'</div>')+its.map(it=>cvRow(it,c)).join('');seen.add(l)});plan+='</section>'}
   const ideas=cvSectorIdeas(c).slice(0,c.more18?6:3);const ai=(c.ideas18||[]);
   const ideasH='<section class="cv-ideas"><div class="cv-ph"><h2>More ideas for your <span class="serif">sectors.</span></h2><span class="muted small">Only for '+esc(cvSecs(c).slice(0,3).map(secLabel).join(', '))+'</span></div><div class="cv-ig">'+ai.map(cvAiIdea).join('')+ideas.map(t=>cvIdea(t,c)).join('')+'</div>'+(c.more18?'':'<button class="link" onclick="curCamp().more18=1;go(\'give\',null,true)">Show three more</button>')+'</section>';
-  return secHead('give','Create <span class="serif">value.</span>')+noTargets(c)+prob+'<div class="cv"><div class="cv-main">'+feed+plan+ideasH+'</div>'+cvBank(c)+'</div>'};
+  return secHead('give','Be <span class="serif">permissionless.</span>')+noTargets(c)+prob+'<div class="cv"><div class="cv-main">'+feed+plan+ideasH+'</div>'+cvBank(c)+'</div>'};
 VIEWS.give_after=function(){if(CV_BUSY)cvTick()};

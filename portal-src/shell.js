@@ -102,15 +102,15 @@ document.addEventListener('click',e=>{const m=$('#umenu');if(m&&m.classList.cont
 function hue(n){let h=0;for(const c of String(n||''))h=(h*31+c.charCodeAt(0))%360;return h}
 function domainOf(a){if(!a)return '';if(typeof a==='string')return DOMAINS[a]||'';return a.domain||DOMAINS[a.name]||''}
 function logo(a,sz){const n=typeof a==='string'?a:a.name;const d=domainOf(a);sz=sz||40;
-  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=128" alt="" loading="lazy" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
+  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="/api/logo?d='+encodeURIComponent(d)+'" alt="" loading="lazy" decoding="async" data-d="'+esc(d)+'" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
 function lgCheck(i){if(i.naturalWidth&&i.naturalWidth<=16)lgFail(i);else if(i.parentNode)i.parentNode.classList.add('img')}
-function lgFail(i){if(!i.dataset.alt){i.dataset.alt=1;const d=new URL(i.src).searchParams.get('domain');if(d){i.src='https://icons.duckduckgo.com/ip3/'+d+'.ico';return}}const b=document.createElement('b');b.textContent=initials(i.dataset.n||'');i.replaceWith(b)}
+function lgFail(i){const d=i.dataset.d||'';const st=+(i.dataset.st||0);if(d&&st<2){i.dataset.st=st+1;i.src=st===0?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=256':'https://icons.duckduckgo.com/ip3/'+d+'.ico';return}const b=document.createElement('b');b.textContent=initials(i.dataset.n||'');i.replaceWith(b)}
 /* live numbers for each part of the system */
 function sysStats(){const c=typeof curCamp==='function'?curCamp():null;const tg=c?campTargets(c):[];const ppl=sum(tg,a=>a.people.length);const R=ranked().filter(x=>x.s.score>0&&x.a.signals.some(g=>g.type!=='trigger'));const warm=R.filter(x=>x.s.heat>=2).length;const p=pipe();const q=S.launch.queue.length;const sent=S.launch.done.length+Object.keys((c&&c.sent)||{}).length;
   const gift=c&&c.assets.length?toolById(c.assets[0]):null;const steps=c&&c.reach.steps?c.reach.steps.length:0;const planned=!!(c&&steps&&c.status!=='draft');const live=!!(c&&(c.status==='live'||sent>0));
-  return{prospects:{big:tg.length,lab:tg.length===1?'brand on your list':'brands on your list',mini:tg.length?tg.length+' brands · '+ppl+' people':'Pick your brands',badge:'',live:tg.length>0,done:tg.length>0&&ppl>0},
+  return{prospects:{big:tg.length,lab:tg.length===1?'brand on your list':'brands on your list',mini:tg.length?tg.length+' brands · '+ppl+' people':'Pick your prospects',badge:'',live:tg.length>0,done:tg.length>0&&ppl>0},
     give:{mini:gift?gift.n.replace(/^The /,''):'Choose a gift',badge:'',done:!!gift},
-    reach:{mini:steps?steps+' touchpoints · '+c.reach.weeks+' weeks':'Plan the journey',badge:'',done:planned},
+    reach:{mini:steps?steps+' touchpoints · '+c.reach.weeks+' weeks':'Plan your touchpoints',badge:'',done:planned},
     launch:{mini:live?sent+' sent'+(q?' · '+q+' to approve':''):'Ready when you are',badge:q||'',done:live},
     campaigns:{big:q||sent,lab:q?'messages to approve':'messages out',sub:gift?'Giving: '+gift.n:'Nothing chosen to give yet',badge:q||'',live:q>0||sent>0,done:sent>0},
     signals:{big:warm,lab:warm===1?'brand warming':'brands warming',sub:R.filter(x=>x.s.heat>=4).length+' hot right now',badge:warm||'',live:warm>0,done:R.length>0},
@@ -177,7 +177,7 @@ let cmdSel=0,cmdItems=[];
 function openCmdk(){closeOverlays(true);const c=$('#cmdk');c.classList.add('on');$('#scrim').classList.add('on');const i=$('#cmdkIn');i.value='';cmdRender('');setTimeout(()=>i.focus(),50)}
 function closeCmdk(){$('#cmdk').classList.remove('on')}
 function cmdRender(q){q=q.toLowerCase().trim();const out=[];
-  const acts=[['Find brands that fit','target',()=>go('prospects')],['Find decision makers','user',()=>go('prospects','people')],['Why now: latest news','bolt',()=>go('prospects','news')],['Choose what to give','gift',()=>go('campaigns','value')],['Plan the journey','send',()=>go('campaigns','journey')],['Launch','bolt',()=>go('campaigns','launch')],['Who is warm','pulse',()=>go('signals')],['Pipeline','pound',()=>go('pipeline')],['Insights','bulb',()=>go('insights')],
+  const acts=[['Find brands that fit','target',()=>go('prospects')],['Find decision makers','user',()=>go('prospects','people')],['Why now: latest news','bolt',()=>go('prospects','news')],['Choose what to give','gift',()=>go('campaigns','value')],['Plan your touchpoints','send',()=>go('campaigns','journey')],['Launch','bolt',()=>go('campaigns','launch')],['Who is warm','pulse',()=>go('signals')],['Pipeline','pound',()=>go('pipeline')],['Insights','bulb',()=>go('insights')],
     ['Start a new campaign','layers',()=>newCampaign()],['Log a touchpoint','plus',()=>openLogSheet()],['Add a deal','pound',()=>openOppForm()],['Upload outreach data','upload',()=>openImport(null,'outreach')],['Download the plan as a PDF','download',()=>downloadPlanPDF()],['How it works','play',()=>startWalk(true)],['Download a backup','download',()=>backupNow()],['Undo the last change','undo',()=>undo()],['Switch light or dark','moon',()=>toggleMode()],['Ask Plato','help',()=>openDot()]];
   MODULES.concat([{k:'settings',t:'Settings',ic:'settings'}]).forEach(m=>{if(!q||m.t.toLowerCase().includes(q)||(m.l||'').toLowerCase().includes(q))out.push({sec:'Go to',l:m.t,ic:m.ic||'arrow',f:()=>go(m.k)})});
   acts.forEach(([l,ic,f])=>{if(!q||l.toLowerCase().includes(q))out.push({sec:'Do something',l,ic,f})});

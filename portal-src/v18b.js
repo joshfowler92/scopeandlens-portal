@@ -58,7 +58,7 @@ function news18(p){const L=(S.live.news[p.name]||{items:[]}).items;const n=(L[0]
   if(!n)return '<div class="pb-now quiet"><b>Why now</b><p>No headline lately. A quiet account is easier to get noticed in.</p></div>';
   return '<div class="pb-now"><b>Why now <span>'+esc(L_TRIGGER_LABELS[n.type]||'News')+' · '+esc(fmtYM(n.date))+'</span></b><p>'+esc(n.text)+'</p>'+(n.src?'<a href="'+esc(n.src)+'" target="_blank" rel="noopener">'+esc(n.pub||'Source')+ico('ext')+'</a>':'')+'</div>'}
 function card18(x,on){const p=x.p;const q="'"+esc(p.name).replace(/'/g,"\\'")+"'";const pl=pitch18(p);
-  return '<article class="pb'+(on?' on':'')+'">'+cover18(p)+'<div class="pb-b"><h3>'+esc(p.name)+'</h3><small class="pb-m">'+esc(p.sub)+' · '+esc(String(p.city||'UK').split(',')[0])+' · '+esc((L_SIZES[p.size]||{label:''}).label)+'</small>'+
+  return '<article class="pb'+(on?' on':'')+'">'+cover18(p)+'<div class="pb-b"><h3>'+esc(p.name)+'</h3><small class="pb-m">'+esc(p.sub)+' · '+esc(typeof place19==='function'?place19(p):String(p.city||'UK').split(',')[0])+' · '+esc((L_SIZES[p.size]||{label:''}).label)+'</small>'+
     '<div class="pb-sc"><button class="pb-fit" onclick="fitWhy(event,'+q+')" aria-label="Fit '+x.s+' out of 100. See why">'+ring18(x.s)+'<span><small>Fit</small><b>'+fitWord(x.s)+'</b></span></button>'+
     '<button class="pb-pl pl18-'+pl.lvl+'" onclick="pitchWhy(event,'+q+')" aria-label="Pitch likelihood '+pl.l+'. See why"><span class="bars"><i></i><i></i><i></i></span><span><small>Pitch likelihood</small><b>'+pl.l+'</b></span></button></div>'+
     news18(p)+'</div><div class="pb-f"><button class="btn '+(on?'btn-line on':'btn-primary')+' btn-sm" onclick="toggleTarget('+q+')">'+ico(on?'check':'plus')+(on?'On your list':'Add to list')+'</button><button class="btn btn-ghost btn-sm" onclick="openBrand('+q+')">More info'+ico('arrow','a')+'</button></div></article>'}
@@ -74,7 +74,7 @@ function steps18(tab,c){const P=ppl18(c);const crit=P.tg.length&&P.need;
     '<button class="pk-st'+(tab==='people'?' on':'')+(crit?' crit':'')+(P.tg.length&&!P.need?' dn':'')+'" onclick="go(\'prospects\',\'people\')"><span class="pk-n">'+(P.tg.length&&!P.need?ico('check'):'2')+'</span><span><b>Find decision makers</b><small>'+(!P.tg.length?'The person you will actually talk to':P.need?P.need+' brand'+(P.need===1?'':'s')+' still need a named person':'Everyone has a named person')+'</small></span>'+(crit?'<em>Needed</em>':'')+'</button></div>'}
 function bar18(c){const P=ppl18(c);if(!P.tg.length)return '';
   return '<div class="pk-foot"><span class="lgs">'+P.tg.slice(0,6).map(a=>logo(a,28)).join('')+'</span><span class="grow"><b>'+P.tg.length+' brand'+(P.tg.length===1?'':'s')+'</b> · '+P.ppl+' decision maker'+(P.ppl===1?'':'s')+'</span>'+
-    (P.need?'<button class="btn btn-primary" onclick="go(\'prospects\',\'people\')">'+ico('user')+'Find decision makers'+ico('arrow','a')+'</button>':'<button class="btn btn-primary" onclick="go(\'give\')">Next: create value'+ico('arrow','a')+'</button>')+'</div>'}
+    (P.need?'<button class="btn btn-primary" onclick="go(\'prospects\',\'people\')">'+ico('user')+'Find decision makers'+ico('arrow','a')+'</button>':'<button class="btn btn-primary" onclick="go(\'give\')">Next: be permissionless'+ico('arrow','a')+'</button>')+'</div>'}
 function brands18(c){const {all,seen,chosen}=pool18(c);let R=seen.slice();if(PK18.sec)R=R.filter(x=>x.p.sector===PK18.sec);
   if(PK18.sort==='pitch')R.sort((a,b)=>pitch18(b.p).s-pitch18(a.p).s||b.s-a.s);else if(PK18.sort==='news')R.sort((a,b)=>String(b.p.nd||'').localeCompare(String(a.p.nd||''))||b.s-a.s);
   const secs=[...new Set(seen.map(x=>x.p.sector))];const left=all.length-seen.length;const unadded=seen.filter(x=>!chosen.has(norm(x.p.name))).length;
@@ -97,7 +97,7 @@ function people18(c){const P=ppl18(c);if(!P.tg.length)return '<div class="pk-her
   return '<div class="pk-dm'+(P.need?' crit':'')+'">'+ico(P.need?'alert':'check')+'<span class="grow"><b>'+(P.need?'This is the step that makes everything work.':'Everyone has a named person.')+'</b> '+(P.need?'Messages, gifts and invitations all go to a person, not a logo. Nora suggests the right roles at each brand. Confirm one or two and you are ready.':'Plato will address every message to them by name.')+'</span></div>'+peopleView(c)}
 const _vPros18=VIEWS.prospects;VIEWS.prospects=function(tab){let c=curCamp();if(!c||PF||(!profDone()&&!DEMO_MODE))return _vPros18(tab);
   tab=tab==='people'?'people':'brands';const scanned=campScanned(c);
-  return secHead('prospects','Pick your <span class="serif">brands.</span>',scanned?'<button class="btn btn-ghost btn-sm" onclick="openAccountForm()">'+ico('plus')+'Add a brand you know</button>':'')+steps18(tab,c)+
+  return secHead('prospects','Pick your <span class="serif">prospects.</span>',scanned?'<button class="btn btn-ghost btn-sm" onclick="openAccountForm()">'+ico('plus')+'Add a brand you know</button>':'')+steps18(tab,c)+
     '<div class="pk18">'+(tab==='people'?people18(c):scanned?brands18(c):hero18())+'</div>'+bar18(c)};
 
 /* ── the scan: calm, typographic, quick ── */

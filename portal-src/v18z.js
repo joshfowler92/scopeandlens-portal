@@ -1,4 +1,4 @@
-/* ═══════════ v18z: Plan the journey, one touchpoint at a time ═══════════
+/* ═══════════ v18z: Plan your touchpoints, one touchpoint at a time ═══════════
    Pick the Scope & Lens route or build your own with Priya, then go through every touchpoint in order. Priya fills
    in what she can; you check it, add what only you know, and tick it. Each ticked step flies into the sequence on the
    right. Events pull up the events to pick from. The full timeline and settings sit underneath for fine-tuning.
@@ -24,7 +24,7 @@ function jbPickEv19(id,k){const c=curCamp();const s=c.reach.steps.find(x=>x.id==
 
 function jbBody19(c,s){const {a,p}=jbSample19(c);const I=bankItems(c).filter(x=>x.status==='ready'&&x.ok18!==false);const lib=STEP_LIB.find(x=>x.t===s.t)||{};
   const field=(l,inner,hint)=>'<div class="jb19-f"><label>'+l+'</label>'+inner+(hint?'<small>'+hint+'</small>':'')+'</div>';
-  const assetSel=field('What you’re sharing','<select class="inp" onchange="jbSet19(\''+s.id+'\',\'asset\',this.value);go(\'reach\',null,true)"><option value="">Nothing, just a message</option>'+I.map(it=>'<option value="'+esc(it.id)+'"'+(s.asset===it.id?' selected':'')+'>'+esc(it.t)+'</option>').join('')+'</select>',I.length?'From your campaign kit.':'Add pieces in <button class="link" onclick="go(\'give\')">Create value</button> and they show up here.');
+  const assetSel=field('What you’re sharing','<select class="inp" onchange="jbSet19(\''+s.id+'\',\'asset\',this.value);go(\'reach\',null,true)"><option value="">Nothing, just a message</option>'+I.map(it=>'<option value="'+esc(it.id)+'"'+(s.asset===it.id?' selected':'')+'>'+esc(it.t)+'</option>').join('')+'</select>',I.length?'From your campaign kit.':'Add pieces in <button class="link" onclick="go(\'give\')">Be permissionless</button> and they show up here.');
   const preview=()=>{let m={};try{m=composeMsg(s,a,p,c,{seed:0})}catch(e){}if(!m||!m.body)return '';return '<div class="jb19-msg"><small>'+ico('chat')+'How it reads, for '+esc(p.name.split(' ')[0])+' at '+esc(a.name)+'</small>'+(m.subject?'<b>'+esc(m.subject)+'</b>':'')+'<p>'+esc(m.body).replace(/\n/g,'<br>')+'</p></div>'};
   const line=field('Your one line','<input class="inp" value="'+esc(s.line19||'')+'" placeholder="e.g. Your app reviews mention the same three frustrations" onchange="jbSet19(\''+s.id+'\',\'line19\',this.value.trim());go(\'reach\',null,true)">','The one sharp thought that makes it yours. Otis drops it into every message for this step.');
   if(s.ch==='linkedin'&&s.nonote)return '<div class="jb19-opts">'+[['1','No note','Recommended. Your profile does the talking, and they accept more often.'],['0','Add a short note','Only if you have met, or have something real to share.']].map(o=>'<button class="'+(String(s.nonote?1:0)===o[0]?'on':'')+'" onclick="jbSet19(\''+s.id+'\',\'nonote\','+(o[0]==='1'?1:0)+');go(\'reach\',null,true)"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>').join('')+'</div>';

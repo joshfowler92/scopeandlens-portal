@@ -23,12 +23,13 @@ export default async (req) => {
 Sectors: ${Object.entries(SECTORS).map(([k, v]) => k + ' (' + v + ')').join('; ')}.
 Mark agency true if it is a marketing, advertising, media, PR, research, insight, design or digital agency or consultancy, or any business that sells marketing services to brands. Brands that advertise their own products are agency false.
 Examples: Abel & Cole sells organic food boxes, so fmcg, never travel or restaurants. Join the Dots is a research agency, so agency true.
-Answer with JSON only: an array of {"name", "sector", "sub" (what they sell, under 6 words), "agency" (true or false)}.
+Also give "country": the country where the organisation is headquartered, in English (for example United Kingdom, United States, Spain). Use your knowledge of the real organisation; a Spanish tourism board is Spain, a Kansas City car dealer group is United States.
+Answer with JSON only: an array of {"name", "sector", "sub" (what they sell, under 6 words), "agency" (true or false), "country"}.
 
 ${L.map(c => '- ' + c.name + (c.domain ? ' (' + c.domain + ')' : '') + (c.sub ? ': ' + c.sub : '')).join('\n')}`;
     try { const j = await claude({ model: process.env.DIGEST_MODEL || 'claude-haiku-5-5', max_tokens: 1400, messages: [{ role: 'user', content: q }] }, 8500);
       const t = claudeText(await j.json()); const m = t.match(/\[[\s\S]*\]/); const R = m ? JSON.parse(m[0]) : [];
-      return json({ classified: R.filter(r => r && r.name).map(r => ({ name: String(r.name).slice(0, 80), sector: SECTORS[r.sector] ? r.sector : '', sub: String(r.sub || '').slice(0, 60), agency: r.agency === true })) });
+      return json({ classified: R.filter(r => r && r.name).map(r => ({ name: String(r.name).slice(0, 80), sector: SECTORS[r.sector] ? r.sector : '', sub: String(r.sub || '').slice(0, 60), agency: r.agency === true, country: String(r.country || '').slice(0, 40) })) });
     } catch { return json({ classified: [] }); }
   }
   const secs = (b.sectors || []).filter(k => SECTORS[k]); const sizes = (Array.isArray(b.size) ? b.size : [b.size]).filter(k => SIZE[k]);

@@ -1,4 +1,4 @@
-/* ═══════════ v18s: Plan the journey and the agency character, tidied ═══════════ */
+/* ═══════════ v18s: Plan your touchpoints and the agency character, tidied ═══════════ */
 
 /* the Scope & Lens route includes LinkedIn ads in the background */
 (function(){const f=setJMode18;setJMode18=function(m){const c=curCamp();if(m==='rec')c.reach.ads=true;return f(m)}})();

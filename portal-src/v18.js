@@ -8,7 +8,7 @@
    3. No footer bar, a quieter coach, warmer words. */
 
 /* ── stage names: what you do there ─────────────────────────── */
-(function(){const N={prospects:'Pick your brands',give:'Create value',reach:'Plan the journey',launch:'Launch'};
+(function(){const N={prospects:'Pick your prospects',give:'Be permissionless',reach:'Plan your touchpoints',launch:'Launch'};
   MODULES.forEach(m=>{if(N[m.k])m.l=N[m.k]})})();
 const STAGE_L=k=>(MODULES.find(m=>m.k===k)||{}).l||k;
 if(!MODULES.some(m=>m.k==='reports'))MODULES.push({k:'reports',l:'Reports',ic:'doc',t:'Reports',lock:true,d:'Reports',why:'A clean report on any campaign, your pipeline or your signals, ready to share in a couple of clicks.'});

@@ -4970,6 +4970,53 @@ details.al19 .al18-l{padding:0 16px 14px}
 .bf-cov i{z-index:2}
 #pk19N{white-space:nowrap}
 
+/* ═══════════ v19d ═══════════ */
+/* a wider sidebar so every step name shows in full */
+@media (min-width:1181px){#app{grid-template-columns:304px minmax(0,1fr)!important}body.sd-mini #app{grid-template-columns:78px minmax(0,1fr)!important}}
+@media (max-width:1180px) and (min-width:901px){body.sd-full #app{grid-template-columns:304px minmax(0,1fr)!important}}
+.side .sd-t,.side .sd-st b,.side .sd-st span,.side .sd-i span,.side .sd-a span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+
+/* one tooltip, kept on screen */
+.tipjs [data-tip]:not(.side [data-tip]):hover::after,.tipjs [data-tip]:not(.side [data-tip]):focus-visible::after{display:none!important}
+#tip19{position:fixed;z-index:3000;max-width:280px;padding:7px 10px;border-radius:9px;background:var(--ink);color:var(--bg);font:600 12.5px/1.4 var(--sans);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;box-shadow:0 8px 24px -10px rgba(0,0,0,.45)}
+#tip19.on{opacity:1;transform:none}
+#tip19::after{content:'';position:absolute;left:var(--ax,50%);bottom:-5px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:2px}
+#tip19.below::after{bottom:auto;top:-5px}
+
+/* admin: markets */
+.mk19-adm{display:flex;flex-direction:column;gap:6px;padding:4px 18px 12px}
+.mk19-adm small,.mk19-u summary{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mute)}
+.mk19-adm small svg,.mk19-u summary svg{width:13px;height:13px}
+.mk19a{display:flex;flex-wrap:wrap;gap:6px}
+.mk19a button{padding:5px 11px;border-radius:999px;border:1px solid var(--rule-2);background:var(--paper);font:600 12.5px var(--sans);color:var(--mute);cursor:pointer}
+.mk19a button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.mk19-u{margin:-4px 18px 10px 64px;font-size:13px}.mk19-u summary{cursor:pointer;list-style:none;padding:2px 0}.mk19-u summary::-webkit-details-marker{display:none}
+.mk19-u .mk19a{margin:6px 0}
+
+/* logos sit whole on a clean tile */
+.pb-lg .lg.img,.bf-lg .lg.img{background:#fff}
+.lg.img img{object-fit:contain}
+.pb-lg .lg.img img{padding:5px;width:100%;height:100%}
+
+/* covers: photos look considered, artwork moves gently */
+.pb-cov20{isolation:isolate}
+.pb-cov20 img{z-index:1;filter:saturate(1.06) contrast(1.03)}
+.pb-cov20.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,20,0) 45%,rgba(10,12,20,.28)),linear-gradient(90deg,hsl(var(--h) 70% 50% / .16),transparent 55%)}
+.pb-cov20 .pb-lg{z-index:3}
+.pb:hover .pb-cov20.ph img{transform:scale(1.04)}
+.pb-cov20 img{transition:opacity .35s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:no-preference){
+  .pb-cov20:not(.ph) .pb-art>g{transform-origin:50% 60%;animation:art20 14s ease-in-out infinite alternate}
+  .pb-cov20:not(.ph) .pb-art>g[transform]{animation-name:art20f}
+  @keyframes art20{from{transform:scale(1)}to{transform:scale(1.07) translate(-6px,-2px)}}
+  @keyframes art20f{from{transform:translate(320px,0) scale(-1,1)}to{transform:translate(326px,-2px) scale(-1.07,1.07)}}
+}
+
+/* the campaign step bar: with the longer names, Meet your team moves down a line instead of overlapping */
+@media (min-width:901px){.cb18{flex-wrap:wrap;row-gap:8px}.cb18-steps{flex:1 1 auto;min-width:max-content}.cb18-m{margin-left:auto}}
+.side .sd-c b,.side .sd-c strong,.side .sd-c span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.sd18-ch .grow b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+
 </style>
 </head>
 <body>
@@ -6227,15 +6274,15 @@ document.addEventListener('click',e=>{const m=$('#umenu');if(m&&m.classList.cont
 function hue(n){let h=0;for(const c of String(n||''))h=(h*31+c.charCodeAt(0))%360;return h}
 function domainOf(a){if(!a)return '';if(typeof a==='string')return DOMAINS[a]||'';return a.domain||DOMAINS[a.name]||''}
 function logo(a,sz){const n=typeof a==='string'?a:a.name;const d=domainOf(a);sz=sz||40;
-  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=128" alt="" loading="lazy" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
+  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="/api/logo?d='+encodeURIComponent(d)+'" alt="" loading="lazy" decoding="async" data-d="'+esc(d)+'" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
 function lgCheck(i){if(i.naturalWidth&&i.naturalWidth<=16)lgFail(i);else if(i.parentNode)i.parentNode.classList.add('img')}
-function lgFail(i){if(!i.dataset.alt){i.dataset.alt=1;const d=new URL(i.src).searchParams.get('domain');if(d){i.src='https://icons.duckduckgo.com/ip3/'+d+'.ico';return}}const b=document.createElement('b');b.textContent=initials(i.dataset.n||'');i.replaceWith(b)}
+function lgFail(i){const d=i.dataset.d||'';const st=+(i.dataset.st||0);if(d&&st<2){i.dataset.st=st+1;i.src=st===0?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=256':'https://icons.duckduckgo.com/ip3/'+d+'.ico';return}const b=document.createElement('b');b.textContent=initials(i.dataset.n||'');i.replaceWith(b)}
 /* live numbers for each part of the system */
 function sysStats(){const c=typeof curCamp==='function'?curCamp():null;const tg=c?campTargets(c):[];const ppl=sum(tg,a=>a.people.length);const R=ranked().filter(x=>x.s.score>0&&x.a.signals.some(g=>g.type!=='trigger'));const warm=R.filter(x=>x.s.heat>=2).length;const p=pipe();const q=S.launch.queue.length;const sent=S.launch.done.length+Object.keys((c&&c.sent)||{}).length;
   const gift=c&&c.assets.length?toolById(c.assets[0]):null;const steps=c&&c.reach.steps?c.reach.steps.length:0;const planned=!!(c&&steps&&c.status!=='draft');const live=!!(c&&(c.status==='live'||sent>0));
-  return{prospects:{big:tg.length,lab:tg.length===1?'brand on your list':'brands on your list',mini:tg.length?tg.length+' brands · '+ppl+' people':'Pick your brands',badge:'',live:tg.length>0,done:tg.length>0&&ppl>0},
+  return{prospects:{big:tg.length,lab:tg.length===1?'brand on your list':'brands on your list',mini:tg.length?tg.length+' brands · '+ppl+' people':'Pick your prospects',badge:'',live:tg.length>0,done:tg.length>0&&ppl>0},
     give:{mini:gift?gift.n.replace(/^The /,''):'Choose a gift',badge:'',done:!!gift},
-    reach:{mini:steps?steps+' touchpoints · '+c.reach.weeks+' weeks':'Plan the journey',badge:'',done:planned},
+    reach:{mini:steps?steps+' touchpoints · '+c.reach.weeks+' weeks':'Plan your touchpoints',badge:'',done:planned},
     launch:{mini:live?sent+' sent'+(q?' · '+q+' to approve':''):'Ready when you are',badge:q||'',done:live},
     campaigns:{big:q||sent,lab:q?'messages to approve':'messages out',sub:gift?'Giving: '+gift.n:'Nothing chosen to give yet',badge:q||'',live:q>0||sent>0,done:sent>0},
     signals:{big:warm,lab:warm===1?'brand warming':'brands warming',sub:R.filter(x=>x.s.heat>=4).length+' hot right now',badge:warm||'',live:warm>0,done:R.length>0},
@@ -6302,7 +6349,7 @@ let cmdSel=0,cmdItems=[];
 function openCmdk(){closeOverlays(true);const c=$('#cmdk');c.classList.add('on');$('#scrim').classList.add('on');const i=$('#cmdkIn');i.value='';cmdRender('');setTimeout(()=>i.focus(),50)}
 function closeCmdk(){$('#cmdk').classList.remove('on')}
 function cmdRender(q){q=q.toLowerCase().trim();const out=[];
-  const acts=[['Find brands that fit','target',()=>go('prospects')],['Find decision makers','user',()=>go('prospects','people')],['Why now: latest news','bolt',()=>go('prospects','news')],['Choose what to give','gift',()=>go('campaigns','value')],['Plan the journey','send',()=>go('campaigns','journey')],['Launch','bolt',()=>go('campaigns','launch')],['Who is warm','pulse',()=>go('signals')],['Pipeline','pound',()=>go('pipeline')],['Insights','bulb',()=>go('insights')],
+  const acts=[['Find brands that fit','target',()=>go('prospects')],['Find decision makers','user',()=>go('prospects','people')],['Why now: latest news','bolt',()=>go('prospects','news')],['Choose what to give','gift',()=>go('campaigns','value')],['Plan your touchpoints','send',()=>go('campaigns','journey')],['Launch','bolt',()=>go('campaigns','launch')],['Who is warm','pulse',()=>go('signals')],['Pipeline','pound',()=>go('pipeline')],['Insights','bulb',()=>go('insights')],
     ['Start a new campaign','layers',()=>newCampaign()],['Log a touchpoint','plus',()=>openLogSheet()],['Add a deal','pound',()=>openOppForm()],['Upload outreach data','upload',()=>openImport(null,'outreach')],['Download the plan as a PDF','download',()=>downloadPlanPDF()],['How it works','play',()=>startWalk(true)],['Download a backup','download',()=>backupNow()],['Undo the last change','undo',()=>undo()],['Switch light or dark','moon',()=>toggleMode()],['Ask Plato','help',()=>openDot()]];
   MODULES.concat([{k:'settings',t:'Settings',ic:'settings'}]).forEach(m=>{if(!q||m.t.toLowerCase().includes(q)||(m.l||'').toLowerCase().includes(q))out.push({sec:'Go to',l:m.t,ic:m.ic||'arrow',f:()=>go(m.k)})});
   acts.forEach(([l,ic,f])=>{if(!q||l.toLowerCase().includes(q))out.push({sec:'Do something',l,ic,f})});
@@ -7265,7 +7312,7 @@ function launchNow(){const c=curCamp();const pf=preflight(c);const miss=pf.filte
     setTimeout(()=>{act('Launched '+c.name,()=>{c.status='live';c.launched=today();if(!S.launch.mode)S.launch.mode='manual'},{refresh:false,quiet:true});award('launch');confetti(220);o.classList.remove('on');setTimeout(()=>o.remove(),500);go('launch')},900)}},700)}
 /* mission control: who is up next, and the message for them */
 function nextFor(c,pid,steps){return steps.find(s=>!(c.sent&&c.sent[pid+':'+s.id]))}
-function missionControl(c,ppl){const steps=c.reach.steps.slice().sort((x,y)=>x.w-y.w);if(!steps.length)return '<div class="card empty" style="margin-top:18px">Plan the journey first. <button class="link" onclick="go(\'reach\')">How to reach them</button></div>';
+function missionControl(c,ppl){const steps=c.reach.steps.slice().sort((x,y)=>x.w-y.w);if(!steps.length)return '<div class="card empty" style="margin-top:18px">Plan your touchpoints first. <button class="link" onclick="go(\'reach\')">How to reach them</button></div>';
   if(!ppl.length)return '<div class="card empty" style="margin-top:18px">'+art('radar','sm')+'<b>Add the people first</b><p>Every message personalises itself to the person and their brand.</p><button class="btn btn-primary" onclick="go(\'prospects\',\'people\')">Ask Nora to find the people</button></div>';
   const team=(c.members||[]).length>1;const mineOnly=team&&!MC_ALL;const up=ppl.filter(x=>!mineOnly||ownerOf(c,x.a)===ME()).map(x=>({x,s:nextFor(c,x.p.id,steps)})).filter(q=>q.s).sort((a,b)=>a.s.w-b.s.w);
   if(!ptPerson||!ppl.some(x=>x.p.id===ptPerson)){ptPerson=(up[0]||{x:ppl[0]}).x.p.id;ptStep=null}
@@ -8937,7 +8984,7 @@ nextFor=function(c,pid,steps){let x;return steps.find(s=>{if(isDone(c,pid,s))ret
 function dueNow(c,pid,steps){const s=nextFor(c,pid,steps);return s&&campLive(c)&&s.w<=campWeek(c)?s:null}
 function stepState(c,pid,s,steps){if(c.sent&&c.sent[pid+':'+s.id])return 'done';if(c.skipped&&c.skipped[pid+':'+s.id])return 'skip';const n=nextFor(c,pid,steps);if(n&&n.id===s.id&&campLive(c)&&s.w<=campWeek(c))return 'due';if(s.warm){const x=ptLookup(c,pid);if(x&&!warmReady(x.a,x.p))return 'warm'}return 'later'}
 const ACT_VERB={linkedin:'sent it',email:'sent it',workshop:'sent it',phone:'had the call',event:'done it',mail:'posted it',social:'posted it'};
-missionControl=function(c,ppl){const steps=c.reach.steps.slice().sort((x,y)=>x.w-y.w);if(!steps.length)return '<div class="card empty" style="margin-top:18px">Plan the journey first. <button class="link" onclick="go(\'reach\')">How to reach them</button></div>';
+missionControl=function(c,ppl){const steps=c.reach.steps.slice().sort((x,y)=>x.w-y.w);if(!steps.length)return '<div class="card empty" style="margin-top:18px">Plan your touchpoints first. <button class="link" onclick="go(\'reach\')">How to reach them</button></div>';
   if(!ppl.length)return '<div class="card empty" style="margin-top:18px">'+art('radar','sm')+'<b>Add the people first</b><p>Every message personalises itself to the person and their brand.</p><button class="btn btn-primary" onclick="go(\'prospects\',\'people\')">Ask Nora to find the people</button></div>';
   const live=campLive(c);const team=(c.members||[]).length>1;const mineOnly=team&&!MC_ALL;const mine=ppl.filter(x=>!mineOnly||ownerOf(c,x.a)===ME());
   const due=mine.map(x=>({x,s:dueNow(c,x.p.id,steps)})).filter(q=>q.s);const soon=mine.map(x=>({x,s:nextFor(c,x.p.id,steps)})).filter(q=>q.s&&!due.some(d=>d.x.p.id===q.x.p.id)).sort((a,b)=>a.s.w-b.s.w);
@@ -9007,7 +9054,7 @@ const COACH=[
   {k:'prospects',t:'Find the people',say:'Add a decision maker at each brand. Ask me to find them, or add someone you already know.',go:()=>go('prospects','people'),done:()=>{const t=campTargets(curCamp());return t.length&&t.filter(a=>a.people.length).length>=Math.min(3,t.length)}},
   {k:'give',t:'Choose what to give',say:'Pick one genuinely useful thing to give. My best pick for your problem is at the top. One great gift beats three good ones.',go:()=>go('give'),hint:'[data-tour=assets]',done:()=>curCamp().assets.length>0},
   {k:'give',t:'Fill your content bank',say:'Ask me to draft the LinkedIn posts and blog outlines, fill in the [brackets] with what you know, and mark each one ready. Add a case study from your library.',go:()=>go('give','bank'),hint:'#bank',done:()=>bankReady(curCamp())},
-  {k:'reach',t:'Plan the journey',say:'Choose your channels and how often. My recommended mix is one tap. Then tick off the LinkedIn profile checks so you will not need a note when you connect.',go:()=>go('reach'),hint:'[data-tour=rsettings]',done:()=>{const c=curCamp();return !!c.reachSeen&&(!c.reach.ch.includes('linkedin')||liPct()===100)}},
+  {k:'reach',t:'Plan your touchpoints',say:'Choose your channels and how often. My recommended mix is one tap. Then tick off the LinkedIn profile checks so you will not need a note when you connect.',go:()=>go('reach'),hint:'[data-tour=rsettings]',done:()=>{const c=curCamp();return !!c.reachSeen&&(!c.reach.ch.includes('linkedin')||liPct()===100)}},
   {k:'launch',t:'Launch it',say:'Everything is ready. Press launch, then I line up each day’s messages for you to check and send. Nothing goes out without you.',go:()=>go('launch'),hint:'.lbtn',done:()=>campLive(curCamp())}];
 function coachDone(){return !!(S.coach&&S.coach.fin)}
 function coachStart(){S.coach={on:1,i:0,min:0,fin:S.coach&&S.coach.fin||0};save();coachTick(true);const st=COACH[S.coach.i];if(st&&!st.done())st.go()}
@@ -9423,7 +9470,7 @@ findNow=async function(){if(!profDone()){toast('Set your prospecting preferences
   R.forEach((x,i)=>FR12.timers.push(setTimeout(()=>findPin(x),(reduce?50:700)+i*(reduce?20:260))));
   FR12.timers.push(setTimeout(findFinish,(reduce?400:900)+R.length*(reduce?20:260)+900));if(c){c.scanned=today();save()}award('scan')};
 async function ampCompanies(P,exclude){const j=await api('amplify',{method:'POST',body:{action:'companies',payload:{sectors:P.sectors,size:P.csize||'auto',region:P.region||'any',problems:P.problems||[],services:myDiscs(),exclude,limit:24}}});
-  return (j.companies||[]).map(co=>{const p={name:co.name,sector:(P.sectors||[])[0]||'b2b',sub:co.industry||'',city:co.city||'UK',region:P.region||'any',size:co.size==='Household name'?'L':co.size==='Challenger'?'S':'M',nt:co.signal?'company':'none',nd:co.signal?NEWS7_AS_OF:'',news:co.signal||'',src:co.signalUrl||'',pub:co.signalUrl?'Source':'',all:co.signal?[{type:'company',date:NEWS7_AS_OF,text:co.signal,src:co.signalUrl||'',pub:'Source'}]:[],domain:co.domain||'',amp:1};
+  return (j.companies||[]).map(co=>{const p={name:co.name,sector:(P.sectors||[])[0]||'b2b',sub:co.industry||'',city:co.city||'',country:co.country||co.hqCountry||co.countryName||co.location_country||'',region:P.region||'any',size:co.size==='Household name'?'L':co.size==='Challenger'?'S':'M',nt:co.signal?'company':'none',nd:co.signal?NEWS7_AS_OF:'',news:co.signal||'',src:co.signalUrl||'',pub:co.signalUrl?'Source':'',all:co.signal?[{type:'company',date:NEWS7_AS_OF,text:co.signal,src:co.signalUrl||'',pub:'Source'}]:[],domain:co.domain||'',amp:1};
     if(!PROSPECTS.some(q=>q.name===p.name))PROSPECTS.push(p);if(co.domain)DOMAINS[co.name]=co.domain;return fitP(p)}).filter(Boolean).sort((a,b)=>b.s-a.s)}
 findPin=function(x){const F=FR12;if(!F||F.done)return;const p=x.p;const ll=placeOf(p);const jx=((hsh(p.name)%100)/100-.5)*.6,jy=((hsh(p.name+'y')%100)/100-.5)*.4;const[px,py]=ukXY(ll[0]+jx,ll[1]+jy);
   const hot=(x.intel&&p.intel&&['high','review'].includes(p.intel.prob))||(p.nt&&p.nt!=='none'&&monthsAgo(p.nd)<=3);
@@ -9959,7 +10006,7 @@ async function platoLocal(raw){const t=raw.toLowerCase().trim();const has=(...w)
 function isBlankCamp(x){return x&&!x.targets.length&&!x.assets.length&&!campLive(x)&&!x.problem&&/^My first campaign$/.test(x.name)}
 
 /* ── Plato view: do everything by talking ── */
-VIEWS.dot=()=>'<div class="plv"><div class="plv-l"><img src="'+IMG12.plato_bust+'" alt="Plato"><div><div class="sh-k">Plato view</div><h1 class="sh-t">Just talk to <span class="serif">Plato.</span></h1><p class="sh-p">Ask about anything in Plato, or tell me what to do. I can find brands and people, build campaigns, plan the journey and move deals.</p><button class="btn btn-ghost btn-sm" onclick="setViewMode(\'dash\')">'+ico('grid')+'Back to the dashboard</button></div></div>'+
+VIEWS.dot=()=>'<div class="plv"><div class="plv-l"><img src="'+IMG12.plato_bust+'" alt="Plato"><div><div class="sh-k">Plato view</div><h1 class="sh-t">Just talk to <span class="serif">Plato.</span></h1><p class="sh-p">Ask about anything in Plato, or tell me what to do. I can find brands and people, build campaigns, plan your touchpoints and move deals.</p><button class="btn btn-ghost btn-sm" onclick="setViewMode(\'dash\')">'+ico('grid')+'Back to the dashboard</button></div></div>'+
   '<div class="plv-r"><div class="pl-b big" id="plFull" aria-live="polite"></div><div class="pl-sugg" id="plFullSugg"></div><form class="pl-in big" onsubmit="event.preventDefault();platoSend()"><input id="plFullIn" placeholder="For example: find decision makers at Greggs and add them to my campaign" autocomplete="off"><button class="btn btn-primary" type="submit">'+ico('send')+'Send</button></form></div></div>';
 VIEWS.dot_after=()=>{const l=$('#plFull');(S.platoLog||[]).slice(-16).forEach(x=>{const m=document.createElement('div');m.className='pmsg '+(x.me?'me':'bot');m.innerHTML=(x.me?'':'<span class="pm-av"><img src="'+IMG12.plato_face+'" alt=""></span>')+'<div class="pm-t">'+x.h+'</div>';l.appendChild(m)});if(!l.children.length)platoGreet();platoSugg(platoStarters());l.scrollTop=l.scrollHeight;setTimeout(()=>{const i=$('#plFullIn');i&&i.focus()},200);const d=$('#plato');if(d)d.style.display='none'};
 setViewMode=function(m){S.setup.viewMode=m;save();refreshMode();closeDot();const d=$('#plato');if(d)d.style.display=m==='dot'?'none':'';go(m==='dot'?'dot':'home')};
@@ -10045,7 +10092,7 @@ COACH.splice(0,COACH.length,
   {k:'prospects',t:'Find the people',say:'Add a decision maker at each brand. Ask me to find them, or add someone you already know.',go:()=>go('prospects','people'),done:()=>{const t=campTargets(curCamp());return t.length&&t.filter(a=>a.people.length).length>=Math.min(3,t.length)}},
   {k:'give',t:'Pick the problem and the gift',say:'Choose the problem this campaign solves, then one genuinely useful thing to give. One great gift beats three good ones.',go:()=>go('give'),hint:'[data-tour=assets]',done:()=>!!curCamp().problem&&curCamp().assets.length>0},
   {k:'give',t:'Fill your content bank',say:'Draft the posts and outlines, fill in what you know and mark each one ready. Messages pull from it.',go:()=>go('give'),hint:'#bank',done:()=>bankReady(curCamp())},
-  {k:'reach',t:'Plan the journey',say:'Pick your channels or take the Scope & Lens route, then scan your LinkedIn profile so you will not need a note when you connect.',go:()=>go('reach'),hint:'[data-tour=liscan]',done:()=>{const c=curCamp();return c.reach.ch.length>0&&!!(S.liScan&&S.liScan.score)}},
+  {k:'reach',t:'Plan your touchpoints',say:'Pick your channels or take the Scope & Lens route, then scan your LinkedIn profile so you will not need a note when you connect.',go:()=>go('reach'),hint:'[data-tour=liscan]',done:()=>{const c=curCamp();return c.reach.ch.length>0&&!!(S.liScan&&S.liScan.score)}},
   {k:'launch',t:'Launch it',say:'Press launch. Then Otis sets out each day’s steps for you to check and send. Nothing goes out without you.',go:()=>go('launch'),hint:'.lbtn',done:()=>campLive(curCamp())});
 coachStop=function(){if(S.coach)S.coach.on=0;save();const e=$('#coach');if(e)e.remove();toast('I am in the corner if you need me. Ask any time.')};
 coachHere=function(st){const v={home:st.t==='Finish your agency profile'?'agency':'prospects',prospects:'prospects',give:'give',reach:'reach',launch:'launch'}[st.k];if(st.t==='Start your first campaign')return false;return VIEW===v};
@@ -11332,9 +11379,9 @@ const V14_RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').m
 
 /* ── 1. Say what you do there ───────────────────────────────── */
 (function(){const N={
-  prospects:{l:'Pick your brands',q:'Nora finds the few worth your time'},
+  prospects:{l:'Pick your prospects',q:'Nora finds the few worth your time'},
   give:{l:'Make your gift',q:'Gus builds something they will actually want'},
-  reach:{l:'Plan the journey',q:'Priya paces every touchpoint over weeks'},
+  reach:{l:'Plan your touchpoints',q:'Priya paces every touchpoint over weeks'},
   launch:{l:'Launch',q:'Otis lines up each day. You stay in charge'}};
   MODULES.forEach(m=>{if(N[m.k]){m.l=N[m.k].l;m.q=N[m.k].q}})})();
 function stageMove(k,c){const tg=campTargets(c);
@@ -11345,7 +11392,7 @@ function stageMove(k,c){const tg=campTargets(c);
     return 'Brands and people locked. <button class="link" onclick="go(\'give\')">Next: make your gift →</button>'}
   if(k==='give'){if(!c.assets.length)return 'Tap <b>Use this</b> on one idea. One great gift beats three good ones.';
     if(!bankReady(c))return 'Now fill the content bank, so every touchpoint has something worth opening.';
-    return 'Gift wrapped. <button class="link" onclick="go(\'reach\')">Next: plan the journey →</button>'}
+    return 'Gift wrapped. <button class="link" onclick="go(\'reach\')">Next: plan your touchpoints →</button>'}
   if(k==='reach')return 'Drag any dot to a new week or lane. The rope follows. Tap a dot to reword it, then press <b>Next: launch it</b>.';
   if(k==='launch'){if((S.launch.queue||[]).length)return 'Read each message, tweak if you like, then approve: swipe right, or press the → key.';
     if(!campLive(c))return 'Run the pre-flight checks below, then press launch. Nothing sends without you.';
@@ -11582,7 +11629,7 @@ function phoneTidy(){if(!isApp())return;const v=VIEW;
 (function(){const m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.setAttribute('content','Plato')})();
 
 /* ═══════════ v16 FLOW: the journey as a living, branching flow, and a crew with more character ═══════════
-   1. Plan the journey gets a Flow view next to the timeline. Your real touchpoints, top to bottom, with the
+   1. Plan your touchpoints gets a Flow view next to the timeline. Your real touchpoints, top to bottom, with the
       waits between them, the moments it branches (accepted? opened?) and where it hands over to you.
    2. The bots get a little more life: a soft sheen, rosy cheeks, a glint in the eye, and the odd glance around.
    3. Empty states get a crew member instead of a blank circle. */
@@ -11752,7 +11799,7 @@ function crewMeet(k){k=k||'prospects';const A=AGENTS[k];if(!A)return;buzz();
    3. No footer bar, a quieter coach, warmer words. */
 
 /* ── stage names: what you do there ─────────────────────────── */
-(function(){const N={prospects:'Pick your brands',give:'Create value',reach:'Plan the journey',launch:'Launch'};
+(function(){const N={prospects:'Pick your prospects',give:'Be permissionless',reach:'Plan your touchpoints',launch:'Launch'};
   MODULES.forEach(m=>{if(N[m.k])m.l=N[m.k]})})();
 const STAGE_L=k=>(MODULES.find(m=>m.k===k)||{}).l||k;
 if(!MODULES.some(m=>m.k==='reports'))MODULES.push({k:'reports',l:'Reports',ic:'doc',t:'Reports',lock:true,d:'Reports',why:'A clean report on any campaign, your pipeline or your signals, ready to share in a couple of clicks.'});
@@ -12006,7 +12053,7 @@ function news18(p){const L=(S.live.news[p.name]||{items:[]}).items;const n=(L[0]
   if(!n)return '<div class="pb-now quiet"><b>Why now</b><p>No headline lately. A quiet account is easier to get noticed in.</p></div>';
   return '<div class="pb-now"><b>Why now <span>'+esc(L_TRIGGER_LABELS[n.type]||'News')+' · '+esc(fmtYM(n.date))+'</span></b><p>'+esc(n.text)+'</p>'+(n.src?'<a href="'+esc(n.src)+'" target="_blank" rel="noopener">'+esc(n.pub||'Source')+ico('ext')+'</a>':'')+'</div>'}
 function card18(x,on){const p=x.p;const q="'"+esc(p.name).replace(/'/g,"\\'")+"'";const pl=pitch18(p);
-  return '<article class="pb'+(on?' on':'')+'">'+cover18(p)+'<div class="pb-b"><h3>'+esc(p.name)+'</h3><small class="pb-m">'+esc(p.sub)+' · '+esc(String(p.city||'UK').split(',')[0])+' · '+esc((L_SIZES[p.size]||{label:''}).label)+'</small>'+
+  return '<article class="pb'+(on?' on':'')+'">'+cover18(p)+'<div class="pb-b"><h3>'+esc(p.name)+'</h3><small class="pb-m">'+esc(p.sub)+' · '+esc(typeof place19==='function'?place19(p):String(p.city||'UK').split(',')[0])+' · '+esc((L_SIZES[p.size]||{label:''}).label)+'</small>'+
     '<div class="pb-sc"><button class="pb-fit" onclick="fitWhy(event,'+q+')" aria-label="Fit '+x.s+' out of 100. See why">'+ring18(x.s)+'<span><small>Fit</small><b>'+fitWord(x.s)+'</b></span></button>'+
     '<button class="pb-pl pl18-'+pl.lvl+'" onclick="pitchWhy(event,'+q+')" aria-label="Pitch likelihood '+pl.l+'. See why"><span class="bars"><i></i><i></i><i></i></span><span><small>Pitch likelihood</small><b>'+pl.l+'</b></span></button></div>'+
     news18(p)+'</div><div class="pb-f"><button class="btn '+(on?'btn-line on':'btn-primary')+' btn-sm" onclick="toggleTarget('+q+')">'+ico(on?'check':'plus')+(on?'On your list':'Add to list')+'</button><button class="btn btn-ghost btn-sm" onclick="openBrand('+q+')">More info'+ico('arrow','a')+'</button></div></article>'}
@@ -12022,7 +12069,7 @@ function steps18(tab,c){const P=ppl18(c);const crit=P.tg.length&&P.need;
     '<button class="pk-st'+(tab==='people'?' on':'')+(crit?' crit':'')+(P.tg.length&&!P.need?' dn':'')+'" onclick="go(\'prospects\',\'people\')"><span class="pk-n">'+(P.tg.length&&!P.need?ico('check'):'2')+'</span><span><b>Find decision makers</b><small>'+(!P.tg.length?'The person you will actually talk to':P.need?P.need+' brand'+(P.need===1?'':'s')+' still need a named person':'Everyone has a named person')+'</small></span>'+(crit?'<em>Needed</em>':'')+'</button></div>'}
 function bar18(c){const P=ppl18(c);if(!P.tg.length)return '';
   return '<div class="pk-foot"><span class="lgs">'+P.tg.slice(0,6).map(a=>logo(a,28)).join('')+'</span><span class="grow"><b>'+P.tg.length+' brand'+(P.tg.length===1?'':'s')+'</b> · '+P.ppl+' decision maker'+(P.ppl===1?'':'s')+'</span>'+
-    (P.need?'<button class="btn btn-primary" onclick="go(\'prospects\',\'people\')">'+ico('user')+'Find decision makers'+ico('arrow','a')+'</button>':'<button class="btn btn-primary" onclick="go(\'give\')">Next: create value'+ico('arrow','a')+'</button>')+'</div>'}
+    (P.need?'<button class="btn btn-primary" onclick="go(\'prospects\',\'people\')">'+ico('user')+'Find decision makers'+ico('arrow','a')+'</button>':'<button class="btn btn-primary" onclick="go(\'give\')">Next: be permissionless'+ico('arrow','a')+'</button>')+'</div>'}
 function brands18(c){const {all,seen,chosen}=pool18(c);let R=seen.slice();if(PK18.sec)R=R.filter(x=>x.p.sector===PK18.sec);
   if(PK18.sort==='pitch')R.sort((a,b)=>pitch18(b.p).s-pitch18(a.p).s||b.s-a.s);else if(PK18.sort==='news')R.sort((a,b)=>String(b.p.nd||'').localeCompare(String(a.p.nd||''))||b.s-a.s);
   const secs=[...new Set(seen.map(x=>x.p.sector))];const left=all.length-seen.length;const unadded=seen.filter(x=>!chosen.has(norm(x.p.name))).length;
@@ -12045,7 +12092,7 @@ function people18(c){const P=ppl18(c);if(!P.tg.length)return '<div class="pk-her
   return '<div class="pk-dm'+(P.need?' crit':'')+'">'+ico(P.need?'alert':'check')+'<span class="grow"><b>'+(P.need?'This is the step that makes everything work.':'Everyone has a named person.')+'</b> '+(P.need?'Messages, gifts and invitations all go to a person, not a logo. Nora suggests the right roles at each brand. Confirm one or two and you are ready.':'Plato will address every message to them by name.')+'</span></div>'+peopleView(c)}
 const _vPros18=VIEWS.prospects;VIEWS.prospects=function(tab){let c=curCamp();if(!c||PF||(!profDone()&&!DEMO_MODE))return _vPros18(tab);
   tab=tab==='people'?'people':'brands';const scanned=campScanned(c);
-  return secHead('prospects','Pick your <span class="serif">brands.</span>',scanned?'<button class="btn btn-ghost btn-sm" onclick="openAccountForm()">'+ico('plus')+'Add a brand you know</button>':'')+steps18(tab,c)+
+  return secHead('prospects','Pick your <span class="serif">prospects.</span>',scanned?'<button class="btn btn-ghost btn-sm" onclick="openAccountForm()">'+ico('plus')+'Add a brand you know</button>':'')+steps18(tab,c)+
     '<div class="pk18">'+(tab==='people'?people18(c):scanned?brands18(c):hero18())+'</div>'+bar18(c)};
 
 /* ── the scan: calm, typographic, quick ── */
@@ -12124,7 +12171,7 @@ function cvBank(c){const sl=bankSlots(c);const p=bankPct(c);const ok=bankReady(c
     '<ul>'+sl.filter(s=>s.core||s.items.length).map(s=>'<li class="'+(s.ok?'ok':'')+'"><i>'+(s.ok?ico('check'):'')+'</i><span class="grow">'+esc(s.l)+'</span><em>'+(s.core?Math.min(s.ready,s.need)+'/'+s.need:s.ready?s.ready+' ready':'Bonus')+'</em></li>').join('')+'</ul>'+
     '<p>'+(ok?'Enough to share something new every couple of weeks.':'To launch: a hero piece, a case study and a blog post or report, marked ready.')+'</p>'+
     '<button class="btn btn-ghost btn-sm" onclick="bankAdd(\'case\')">'+ico('upload')+'Add something you have</button>'+
-    (ok?'<button class="btn btn-primary btn-sm" onclick="go(\'reach\')">Next: plan the journey'+ico('arrow','a')+'</button>':'')+'</aside>'}
+    (ok?'<button class="btn btn-primary btn-sm" onclick="go(\'reach\')">Next: plan your touchpoints'+ico('arrow','a')+'</button>':'')+'</aside>'}
 VIEWS.give=function(){const c=campPrep();campTab='value';const A=audOf();const P=S.setup.profile;const mine=(P.problems||[]).filter(k=>L_PROBLEMS[k]);const cur=c.problem||mine[0]||'';
   const I=cvItems(c);const gen=!!(c.gen18||I.filter(x=>x.src==='maker').length>=3);const lib=libState().items.slice(0,4);
   const prob='<div class="cv-prob"><span>For <b>'+esc(cvSecs(c).slice(0,2).map(secLabel).join(' and ')||'your sectors')+'</b> brands facing</span><select class="inp sm" onchange="setCampProb(this.value)">'+Object.entries(L_PROBLEMS).sort((a,b)=>(mine.includes(b[0])?1:0)-(mine.includes(a[0])?1:0)).map(([k,v])=>'<option value="'+k+'"'+(k===cur?' selected':'')+'>'+esc(v.label)+'</option>').join('')+'</select></div>';
@@ -12138,7 +12185,7 @@ VIEWS.give=function(){const c=campPrep();campTab='value';const A=audOf();const P
     const seen=new Set();CV_GROUP.forEach(([k,l])=>{const its=I.filter(x=>x.slot===k);if(!its.length)return;plan+=(seen.has(l)?'':'<div class="cv-gl">'+l+'</div>')+its.map(it=>cvRow(it,c)).join('');seen.add(l)});plan+='</section>'}
   const ideas=cvSectorIdeas(c).slice(0,c.more18?6:3);const ai=(c.ideas18||[]);
   const ideasH='<section class="cv-ideas"><div class="cv-ph"><h2>More ideas for your <span class="serif">sectors.</span></h2><span class="muted small">Only for '+esc(cvSecs(c).slice(0,3).map(secLabel).join(', '))+'</span></div><div class="cv-ig">'+ai.map(cvAiIdea).join('')+ideas.map(t=>cvIdea(t,c)).join('')+'</div>'+(c.more18?'':'<button class="link" onclick="curCamp().more18=1;go(\'give\',null,true)">Show three more</button>')+'</section>';
-  return secHead('give','Create <span class="serif">value.</span>')+noTargets(c)+prob+'<div class="cv"><div class="cv-main">'+feed+plan+ideasH+'</div>'+cvBank(c)+'</div>'};
+  return secHead('give','Be <span class="serif">permissionless.</span>')+noTargets(c)+prob+'<div class="cv"><div class="cv-main">'+feed+plan+ideasH+'</div>'+cvBank(c)+'</div>'};
 VIEWS.give_after=function(){if(CV_BUSY)cvTick()};
 
 /* ═══════════ v18d PLAN THE JOURNEY + LAUNCH ═══════════
@@ -12177,7 +12224,7 @@ const _editTouch18=editTouch;editTouch=function(id){_editTouch18(id);const c=cur
   w.closest('.field').insertAdjacentHTML('afterend','<div class="field"><label for="tpA">What they get <span class="muted">· from your content bank</span></label><select class="inp" id="tpA"><option value="">Nothing attached</option>'+I.map(x=>'<option value="'+x.id+'"'+(st&&st.asset===x.id?' selected':'')+'>'+esc((lab[x.slot]||'')+': '+x.t)+'</option>').join('')+'</select>'+(st?'<small class="hint">Goes out '+fmtD(stepDate(c,st))+'.</small>':'')+'</div>')};
 const _saveTouch18=saveTouch;saveTouch=function(id){const a=($('#tpA')||{}).value;const c=curCamp();const before=c.reach.steps.length;_saveTouch18(id);const s=id?c.reach.steps.find(x=>x.id===id):c.reach.steps.length>before?c.reach.steps[c.reach.steps.length-1]:null;if(s&&a!==undefined){s.asset=a||'';s.assetSet=1;save()}};
 
-/* ── the planner strip on Plan the journey ── */
+/* ── the planner strip on Plan your touchpoints ── */
 function planner18(c){const R=c.reach;const st=(R.steps||[]).filter(s=>!s.task).sort((a,b)=>a.w-b.w);const withA=st.filter(s=>s.asset).length;const end=new Date(start18(c)+'T09:00:00');end.setDate(end.getDate()+R.weeks*7-3);
   const open=c.seqOpen18;
   return '<section class="pl18"><div class="pl18-h">'+agentFace('reach',44,{badge:false})+'<div class="grow"><b>'+(c.planned18||st.length?'Priya’s plan: '+st.length+' touchpoints over '+R.weeks+' weeks':'Let Priya plan the sequence')+'</b><span>'+(st.length?withA+' carry an asset from your content bank. Reminders arrive the day before each one.':'She spaces the touches, leads with value and matches an asset to each one.')+'</span></div>'+
@@ -12205,7 +12252,7 @@ VIEWS.launch=function(){const c=curCamp();if(!c.reach.steps)c.reach.steps=genSte
   const mode='<div class="ln18-mode"><span>Sending</span>'+seg([['manual','Myself'],['amplify','Through Amplify'+(isPremium()?'':' · Premium')]],M||'manual',"setMode($)")+'</div>';
   const rem=reminders18(c,7);
   const side='<aside class="ln18-side"><div class="ln18-sh"><b>Coming up</b><small>Reminders arrive the day before each one</small></div>'+
-    (rem.length?'<ul class="ln18-rem">'+rem.map(r=>'<li class="'+(r.hot?'hot':'')+'" onclick="'+r.f+'"><span class="d">'+(r.hot?'Now':fmtD(r.d).split(' ').slice(0,2).join(' '))+'</span><span class="i">'+ico(r.ic)+'</span><span class="grow"><b>'+esc(r.t)+'</b><small>'+esc(r.sub)+'</small></span></li>').join('')+'</ul>':'<p class="muted small">Nothing planned yet. Ask Priya to plan the journey.</p>')+
+    (rem.length?'<ul class="ln18-rem">'+rem.map(r=>'<li class="'+(r.hot?'hot':'')+'" onclick="'+r.f+'"><span class="d">'+(r.hot?'Now':fmtD(r.d).split(' ').slice(0,2).join(' '))+'</span><span class="i">'+ico(r.ic)+'</span><span class="grow"><b>'+esc(r.t)+'</b><small>'+esc(r.sub)+'</small></span></li>').join('')+'</ul>':'<p class="muted small">Nothing planned yet. Ask Priya to plan your touchpoints.</p>')+
     '<button class="link" onclick="go(\'reach\')">See the whole sequence</button></aside>';
   let main='';
   if(!live){main='<section class="ln18-pre"><div class="ln18-ck"><h2>Before you <span class="serif">launch.</span></h2><ul>'+pf.map(x=>'<li class="'+(x.ok?'ok':'')+'"><i>'+(x.ok?ico('check'):'')+'</i><span class="grow">'+esc(x.t)+'</span>'+(x.ok?'':'<button class="btn btn-line btn-xs" onclick="'+x.f+'">Sort it</button>')+'</li>').join('')+'</ul></div>'+
@@ -12352,7 +12399,7 @@ const PT_DEMO=[
 const PT_MAIN=[
   {ch:0,view:'home',sel:'',t:'How Plato works',b:'Five stages, the same loop every quarter: set your agency up once, build a campaign, watch who leans in, turn them into pipeline, then learn and go again.'},
   {ch:0,view:'agency',sel:'.ag18-body,.ag18-steps',t:'Start with your agency profile',b:'Share your website or credentials and Plato fills it in for you to check. Everything else draws on it.'},
-  {ch:1,view:'home',sel:'.sd18-camp,#tabbar',t:'Build a campaign in four steps',b:'Pick your brands, create value, plan the journey, launch. Ticks show what is done. Tap a step to jump to it.'},
+  {ch:1,view:'home',sel:'.sd18-camp,#tabbar',t:'Build a campaign in four steps',b:'Pick your prospects, be permissionless, plan your touchpoints, launch. Ticks show what is done. Tap a step to jump to it.'},
   {ch:2,view:'home',sel:'#nav-signals,#tabbar',t:'Find intent',b:'Signals shows who is leaning in, hottest first, with the reason why and what to say next.'},
   {ch:3,view:'home',sel:'#nav-pipeline,#tabbar',t:'Fill the pipeline',b:'Live conversations become deals, tracked against your target.'},
   {ch:4,view:'home',sel:'#nav-reports,#tabbar',t:'Learn and repeat',b:'Campaign performance, reports in two clicks, and insights for the next round.'},
@@ -12403,10 +12450,10 @@ COACH.splice(0,COACH.length,
   {k:'home',t:'Set up your agency profile',say:'Share your website or credentials and I fill it in for you to check. Every brand, gift and message comes from here.',go:()=>go('agency','read'),hint:'.ag18-read',done:()=>profReady()},
   {k:'home',t:'Say who you want to win',say:'What you do best, your sectors, the size of client and the problems you solve. Set once, used by every campaign.',go:()=>go('agency','want'),done:()=>profDone()},
   {k:'home',t:'Start your first campaign',say:'Name it and pick the one problem it solves.',go:()=>newCampaignFlow(),done:()=>S.campaigns.some(c=>!isBlankCamp(c))},
-  {k:'prospects',t:'Pick your brands',say:'Press Find prospects. Add at least three brands, or add the top five in one go.',go:()=>go('prospects','brands'),hint:'.pk-bar,.pk-hero',done:()=>campTargets(curCamp()).length>=3},
+  {k:'prospects',t:'Pick your prospects',say:'Press Find prospects. Add at least three brands, or add the top five in one go.',go:()=>go('prospects','brands'),hint:'.pk-bar,.pk-hero',done:()=>campTargets(curCamp()).length>=3},
   {k:'prospects',t:'Find the decision makers',say:'A named person at each brand. Messages can not go out without one.',go:()=>go('prospects','people'),hint:'.pk-dm',done:()=>{const t=campTargets(curCamp());return t.length&&t.filter(a=>a.people.length).length>=Math.min(3,t.length)}},
-  {k:'give',t:'Create value',say:'Tell Gus what you have, then build the assets in one click. Make each one yours and mark it ready.',go:()=>go('give'),hint:'.cv-feed',done:()=>bankReady(curCamp())},
-  {k:'reach',t:'Plan the journey',say:'Ask Priya to plan it and set your launch date. She puts an asset on every touchpoint.',go:()=>go('reach'),hint:'.pl18',done:()=>{const c=curCamp();return (c.reach.steps||[]).length>0&&!!c.start18}},
+  {k:'give',t:'Be permissionless',say:'Tell Gus what you have, then build the assets in one click. Make each one yours and mark it ready.',go:()=>go('give'),hint:'.cv-feed',done:()=>bankReady(curCamp())},
+  {k:'reach',t:'Plan your touchpoints',say:'Ask Priya to plan it and set your launch date. She puts an asset on every touchpoint.',go:()=>go('reach'),hint:'.pl18',done:()=>{const c=curCamp();return (c.reach.steps||[]).length>0&&!!c.start18}},
   {k:'launch',t:'Launch it',say:'Press launch. Then each day’s messages are lined up for you to check and send. Nothing goes out without you.',go:()=>go('launch'),hint:'.ln18-go',done:()=>campLive(curCamp())});
 coachHere=function(st){const v={home:/agency|who you want/i.test(st.t)?'agency':'home',prospects:'prospects',give:'give',reach:'reach',launch:'launch'}[st.k];if(/Start your first/.test(st.t))return false;return VIEW===v};
 /* coaching never jumps silently: it moves one step at a time and says what was done */
@@ -12452,7 +12499,7 @@ onbDraw=function(){const el=$('#onb');if(!el)return;const C=ONB_CH[ONB];const n=
   if(C.k==='loop')body='<p class="onb-say">Everything in Plato is one loop. Set your agency up once. Then each quarter, build a campaign around one problem you solve, watch who leans in, turn the warm ones into pipeline, and learn from it for the next one.</p>'+onbStages('loop')+
     '<div class="ob18-ret">'+ico('loop')+'<span>Every round starts warmer than the last: the brands who engaged, the assets that worked and the stories that landed carry straight into the next campaign.</span></div>';
   if(C.k==='setup')body='<div class="onb-step"><div class="os-bot">'+walkVis('loop')+'</div>'+onbSide('',['Share your website, or drop in your credentials, case studies and decks.','Plato reads them and fills in your profile: what you do best, why you, your proof, your clients and your voice.','Say who you want to win: sectors, client size, the people you sell to and the problems you solve.','Add the sender’s LinkedIn and email, ready for Amplify.'],'A profile that feeds every brand score, every gift and every message, so they all sound like you.')+'</div>'+onbStages('setup');
-  if(C.k==='build')body='<div class="ob18-crew">'+OUT_K.map((k,i)=>{const A=AGENTS[k];const d={prospects:['Pick your brands','Scores every brand on whether they need what you do, then finds the person who decides.'],give:['Create value','Tell Gus what you have. One click builds every asset, each tied to a problem you fix.'],reach:['Plan the journey','Twelve weeks across LinkedIn, email, events and post, with an asset on every touch.'],launch:['Launch','Each day’s messages, written in your voice. You check them and send them.']}[k];
+  if(C.k==='build')body='<div class="ob18-crew">'+OUT_K.map((k,i)=>{const A=AGENTS[k];const d={prospects:['Pick your prospects','Scores every brand on whether they need what you do, then finds the person who decides.'],give:['Be permissionless','Tell Gus what you have. One click builds every asset, each tied to a problem you fix.'],reach:['Plan your touchpoints','Twelve weeks across LinkedIn, email, events and post, with an asset on every touch.'],launch:['Launch','Each day’s messages, written in your voice. You check them and send them.']}[k];
       return '<div class="ogd" style="--d:'+(i*.1)+'s">'+godBust(k,96)+'<small>Step '+(i+1)+' · '+esc(A.n)+'</small><b>'+d[0]+'</b><span>'+d[1]+'</span></div>'}).join('<i class="ogd-a">'+ico('arrow')+'</i>')+'</div>'+
     '<p class="onb-small" style="margin-top:12px">You stay in charge at every step. The crew find, suggest, plan and draft. You choose, edit and send.</p>'+onbStages('build');
   if(C.k==='intent')body='<div class="onb-step"><div class="os-bot"><div class="ob18-orb"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><b>YOU</b>'+['HV','KO','LT','CI','WT','SC'].map((x,i)=>'<em style="--i:'+i+'">'+x+'</em>').join('')+'</div></div>'+
@@ -12623,7 +12670,7 @@ function cvShelf(c){const sl=bankSlots(c);const p=bankPct(c);const ok=bankReady(
   return '<aside class="cv2-bank"><div class="cv2-bh"><div class="cv2-ring" style="--p:'+p+'"><b>'+p+'%</b></div><div><small>Content bank</small><b>'+(ok?'Ready to launch':'Fill it up')+'</b></div></div>'+
     '<div class="cv2-slots">'+sl.filter(s=>s.core||s.items.length).map((s,i)=>{const n=s.core?Math.min(s.ready,s.need)+'/'+s.need:(s.ready?s.ready+' ready':'Bonus');return '<div class="cv2-slot'+(s.ok?' ok':'')+(s.items.length?' has':'')+'" style="--c:'+(CV_SLOT_C[s.k]||'#868e96')+';--i:'+i+'"><span>'+ico(s.ic)+'</span><b>'+esc(s.l)+'</b><em>'+n+'</em><i style="width:'+Math.round(Math.min(1,(s.ready+s.drafts*.4)/Math.max(1,s.need))*100)+'%"></i></div>'}).join('')+'</div>'+
     '<p>'+(ok?'Enough to share something new every couple of weeks.':'Launch needs a hero piece, a case study and a blog post or report, marked ready.')+'</p>'+
-    '<button class="btn btn-ghost btn-sm" onclick="bankAdd(\'case\')">'+ico('upload')+'Add something you have</button>'+(ok?'<button class="btn btn-primary btn-sm" onclick="go(\'reach\')">Next: plan the journey'+ico('arrow','a')+'</button>':'')+'</aside>'}
+    '<button class="btn btn-ghost btn-sm" onclick="bankAdd(\'case\')">'+ico('upload')+'Add something you have</button>'+(ok?'<button class="btn btn-primary btn-sm" onclick="go(\'reach\')">Next: plan your touchpoints'+ico('arrow','a')+'</button>':'')+'</aside>'}
 function cvRow2(it,c){const s=BANK_SLOTS.find(x=>x.k===it.slot)||{l:'',ic:'doc'};const st=it.status==='ready'?'ready':(it.body&&/\[[^\]]+\]/.test(it.body))?'you':'draft';const col=it.cat18?(CV_CATS.find(k=>k.k===it.cat18)||{}).c:CV_SLOT_C[it.slot]||'#868e96';
   return '<button class="cv2-row '+st+'" style="--c:'+col+'" onclick="bankOpen(\''+it.id+'\')"><span class="cv2-ri">'+ico(it.cat18?(CV_CATS.find(k=>k.k===it.cat18)||{}).ic:s.ic)+'</span><span class="grow"><small>'+esc(({hero:'Hero piece',case:'Case study',lipost:'LinkedIn post',blog:'Blog post or report',video:'Personalised video',screen:'Screen recording'})[it.slot]||s.l)+'</small><b>'+esc(it.t)+'</b><span>'+esc(it.val||'')+'</span></span><span class="cv2-st">'+(st==='ready'?ico('check')+'Ready':st==='you'?'Make it yours':it.id==='hero'?'Being made':'Draft')+'</span></button>'}
 VIEWS.give=function(){const c=campPrep();campTab='value';const P=S.setup.profile;const mine=(P.problems||[]).filter(k=>L_PROBLEMS[k]);const cur=c.problem||mine[0]||'';const x=cvCtx(c);
@@ -12632,7 +12679,7 @@ VIEWS.give=function(){const c=campPrep();campTab='value';const P=S.setup.profile
   const feed='<section class="cv2-gus">'+agentFace('give',gen?40:54,{badge:false})+'<div class="grow">'+(CV_BUSY?'<b>Gus is building your campaign</b><ul id="cvFeedList" class="cv-fl"></ul>':
     '<label for="cvFeed"><b>'+(gen?'Tell Gus more and he will rebuild':'Or let Gus build the lot')+'</b><span>'+(gen?'':'Tell him what you have: a report, a result, a point of view. One click and every asset is drafted, each tied to '+esc(x.short)+'.')+'</span></label><div class="cv2-gi"><textarea id="cvFeed" class="inp" rows="2" placeholder="e.g. a 2026 report on why '+esc(x.L.n)+' brands look alike, and a case study where we lifted awareness 9 points">'+esc(c.feed18||'')+'</textarea><div class="cv2-ga"><button class="btn btn-ghost btn-sm" onclick="bankAdd(\'hero\')">'+ico('upload')+'Upload</button><button class="btn btn-primary" onclick="cvGenerate()">'+ico('sparkle')+(gen?'Rebuild':'Build it all')+'</button></div></div>')+'</div></section>';
   let plan='';if(I.length){plan='<section class="cv2-plan"><div class="cv2-sh"><h2>Your campaign <span class="serif">assets.</span></h2><span>Tap any one to read, edit and mark it ready.</span></div><div class="cv2-rows">'+I.map(it=>cvRow2(it,c)).join('')+'</div></section>'}
-  return secHead('give','Create <span class="serif">value.</span>')+noTargets(c)+brief+'<div class="cv2"><div class="cv2-main">'+cvStudio(c)+feed+plan+'</div>'+cvShelf(c)+'</div>'};
+  return secHead('give','Be <span class="serif">permissionless.</span>')+noTargets(c)+brief+'<div class="cv2"><div class="cv2-main">'+cvStudio(c)+feed+plan+'</div>'+cvShelf(c)+'</div>'};
 /* the tour and the guided build point at the new studio */
 (function(){const g=PT_DEMO.findIndex(s=>s.sel==='.cv-feed');if(g>-1){PT_DEMO[g]=Object.assign({},PT_DEMO[g],{sel:'.cv2-studio',t:'Pick the value',b:'Seven kinds of value, each idea written for this sector and its problem: audits, benchmarks, tools, a point of view, personal video, events and something in the post. Add the ones you like to the content bank.',act:null});
   PT_DEMO.splice(g+1,0,{ch:1,view:'give',sel:'.cv2-gus',t:'Or let Gus build the lot',b:'Tell Gus what you already have. One click and every asset is drafted, each tied to the problem and how you fix it.',act:['Build it all',()=>cvGenerate(),4600]})}
@@ -12756,7 +12803,7 @@ ncGo=function(){if(!NC18.secs.length){toast('Pick at least one sector');return}c
   act('Started '+nm,()=>{const c=newCamp(nm);c.touched=1;c.sectors=NC18.secs.slice();if(pr)c.problem=pr;if(cp&&old)c.targets=old.targets.slice();const blank=S.campaigns.find(x=>isBlankCamp(x)&&!x.touched);if(blank)S.campaigns=S.campaigns.filter(x=>x!==blank);S.campaigns.unshift(c);S.cur=c.id},{refresh:false,ic:'🚀'});
   closeOverlays();renderShell();go('prospects');if(typeof coachTick==='function')coachTick()};
 function campSecEdit(){const c=curCamp();NC18={secs:campSecs(c).slice(),prob:c.problem||''};modal('<h2>Sectors for '+esc(c.name)+'</h2><p class="sub">Nora only looks for brands in these. Changing them does not remove brands already on the list.</p><div class="chips" id="ncS">'+ncSecChips()+'</div><div class="modal-foot"><button class="btn btn-ghost" onclick="closeOverlays()">Cancel</button><button class="btn btn-primary" onclick="if(!NC18.secs.length){toast(\'Pick at least one\');return}curCamp().sectors=NC18.secs.slice();save();closeOverlays();go(\'prospects\',\'brands\',true);toast(\'Sectors updated\')">Save</button></div>')}
-/* show the campaign's sectors on Pick your brands */
+/* show the campaign's sectors on Pick your prospects */
 (function(){const f=VIEWS.prospects;VIEWS.prospects=function(tab){const h=String(f.apply(this,arguments));const c=curCamp();if(!c||tab==='people')return h;const chip='<div class="cs18">'+ico('layers')+'<span>Looking in</span>'+campSecs(c).map(k=>'<b>'+esc(secLabel(k))+'</b>').join('')+'<button class="link" onclick="campSecEdit()">Change</button></div>';
   const i=h.indexOf('<div class="pk-steps">');return i>-1?h.slice(0,i)+chip+h.slice(i):h}})();
 
@@ -12799,7 +12846,7 @@ VIEWS.insights=function(){const all=insNews18();let L=all.filter(x=>(!INS18F.typ
     '<section class="in18-win"><div class="cv2-sh"><h2>Ways to <span class="serif">win.</span></h2><span>Short plays that work for agencies like yours</span></div><div class="iw18">'+WIN18.map((w,i)=>'<div class="iw18-c" style="--c:'+w[1]+';--i:'+i+'"><span>'+ico(w[0])+'</span><b>'+w[2]+'</b><p>'+w[3]+'</p>'+plBtn(w[4],'Use this')+'</div>').join('')+'</div></section>'+
     (A.length?'<section class="in18-sl"><div class="cv2-sh"><h2>From Scope &amp; <span class="serif">Lens.</span></h2></div><div class="in18s">'+A.map((x,i)=>'<button class="in18s-c" style="--i:'+i+'" onclick="openInsight(\''+x.id+'\')"><em>'+esc(INS_CATS[x.cat]||'')+'</em><b>'+esc(x.title)+'</b><small>'+fmtDate(x.date)+'</small></button>').join('')+'</div></section>':'')};
 
-/* ── 5. Plan the journey: pick Scope & Lens's route or build your own with Priya, and edit the flow directly ── */
+/* ── 5. Plan your touchpoints: pick Scope & Lens's route or build your own with Priya, and edit the flow directly ── */
 function jMode18(c){return (c.reach&&c.reach.mode18)||'own'}
 function setJMode18(m){const c=curCamp();c.reach.mode18=m;if(m==='rec'){const R=c.reach;R.ch=REC_CH.slice();R.weeks=Math.max(8,R.weeks||12);R.steps=genSteps(c);priyaMatch(c);toast('Using the Scope & Lens route. Switch back any time.')}else toast('Building your own with Priya');save();go('reach',null,true)}
 function jChoice18(c){const m=jMode18(c);const R=c.reach;
@@ -12901,7 +12948,7 @@ VIEWS.give=function(){const c=campPrep();campTab='value';const P=S.setup.profile
   const step2=c.step18>=2?'<section class="cv3-s2"><div class="cv3-h2"><small>Step 2 · Gus fills it out</small></div>'+cvStudio(c)+
     '<div class="cv3-all">'+agentFace('give',30,{badge:false})+'<span class="grow">'+(CV_BUSY?'<b>Gus is drafting…</b><ul id="cvFeedList" class="cv-fl"></ul>':'<b>Want Gus to draft the lot?</b> He writes every asset the campaign needs, using your assets and this brief.')+'</span>'+(CV_BUSY?'':'<button class="btn btn-line btn-sm" onclick="cvGenerate()">'+ico('sparkle')+(gen?'Redraft':'Draft them all')+'</button>')+'</div></section>':'';
   const plan=I.length?'<section class="cv2-plan"><div class="cv2-sh"><h2>Your content <span class="serif">bank.</span></h2><span>Tap any one to see more, edit it and mark it ready.</span></div><div class="cv2-rows">'+I.map(it=>cvRow2(it,c)).join('')+'</div></section>':'';
-  return secHead('give','Create <span class="serif">value.</span>')+noTargets(c)+brief+'<div class="cv2"><div class="cv2-main">'+cvStep1(c)+step2+plan+'</div>'+cvShelf(c)+'</div>'};
+  return secHead('give','Be <span class="serif">permissionless.</span>')+noTargets(c)+brief+'<div class="cv2"><div class="cv2-main">'+cvStep1(c)+step2+plan+'</div>'+cvShelf(c)+'</div>'};
 (function(){const i=PT_DEMO.findIndex(s=>s.sel==='.cv2-studio');if(i>-1){PT_DEMO.splice(i,0,{ch:1,view:'give',sel:'.cv3-s1',t:'Your assets first',b:'Gus starts with what you already have: case studies, reports, decks and links. He reads them so every idea builds on your real work.'});
   Object.assign(PT_DEMO[i+1],{t:'Then Gus’s ideas',b:'Ideas in eight kinds, built around your assets, the sector and the problem. Tap any one for why it helps, the angles to send it with, how to make it, and a prompt to build a demo with Claude.'})}
   const g=PT_DEMO.findIndex(s=>s.sel==='.cv2-gus');if(g>-1)PT_DEMO[g]=Object.assign({},PT_DEMO[g],{sel:'.cv3-all',t:'Or let Gus draft the lot'})})();
@@ -13216,7 +13263,7 @@ function noteSave18(aid,pid){const a=accountById(aid);const p=a&&a.people.find(x
 (function(){const f=lnCard18;lnCard18=function(c,q,i){let h=f(c,q,i);if(q.x.p.note18&&!i)h=h.replace('<div class="dk18-k">','<div class="dk18-note">'+ico('edit')+'<span><b>Your note:</b> '+esc(q.x.p.note18)+'</span></div><div class="dk18-k">');return h}})();
 (function(){const f=platoContext;platoContext=function(){const o=f.apply(this,arguments);try{o.notes=S.accounts.flatMap(a=>(a.people||[]).filter(p=>p.note18).map(p=>({person:p.name,brand:a.name,note:p.note18}))).slice(0,40)}catch(e){}return o}})();
 
-/* ═══════════ v18q: Create value, simpler and confirmed ═══════════
+/* ═══════════ v18q: Be permissionless, simpler and confirmed ═══════════
    Case studies get their own kind. The content bank is a grid of tiles you can read at a glance. Anything Gus suggests
    waits for your tick before it counts. And when a touch is built around an asset with a link, the link goes in the draft. */
 
@@ -13300,7 +13347,7 @@ function personTimeline18(aid,pid){const a=accountById(aid);const p=a&&a.people.
 (function(){const f=pRow;pRow=function(a,p,mine){let h=f(a,p,mine);if(mine)h=h.replace('<button class="btn btn-ghost btn-xs" onclick="noteFor18','<button class="btn btn-ghost btn-xs" onclick="personTimeline18(\''+a.id+'\',\''+p.id+'\')">'+ico('clock')+'History</button><button class="btn btn-ghost btn-xs" onclick="noteFor18');return h}})();
 (function(){const f=lnCard18;lnCard18=function(c,q,i){let h=f(c,q,i);if(!i)h=h.replace('<a class="dk18-li"','<button class="dk18-hi" onclick="personTimeline18(\''+q.x.a.id+'\',\''+q.x.p.id+'\')">'+ico('clock')+'History</button><a class="dk18-li"');return h}})();
 
-/* ═══════════ v18s: Plan the journey and the agency character, tidied ═══════════ */
+/* ═══════════ v18s: Plan your touchpoints and the agency character, tidied ═══════════ */
 
 /* the Scope & Lens route includes LinkedIn ads in the background */
 (function(){const f=setJMode18;setJMode18=function(m){const c=curCamp();if(m==='rec')c.reach.ads=true;return f(m)}})();
@@ -13463,7 +13510,7 @@ wantForm=function(){const P=wantProf();regRoles18();
     q(4,'pin','Where?',ch('region',Object.entries(L_REGIONS).concat([['any','Anywhere in the UK']])))+
     q(5,'user','Who do you want to talk to? Up to ten <span class="muted">· '+P.roles.length+' chosen</span>',roles,true)+
     q(6,'bulb','Which problems do your prospects have that you solve? Up to five, biggest first',probs,true)+
-    q(7,'eye','Pitch intelligence: which markets?','<div class="chips">'+PI_REG18.map(([k,l])=>'<button class="chip'+(pir.includes(k)?' on':'')+'" onclick="piReg18(\''+k+'\')"><span class="ck">'+(pir.includes(k)?'✓':'')+'</span>'+l+'</button>').join('')+'</div><p class="small muted" style="margin:8px 0 0">Incumbent agencies and pitch likelihood for brands in these markets, where Scope & Lens has the data.</p>',true)+'</div>'};
+    q(7,'eye','Pitch intelligence: which markets?','<div class="chips">'+PI_REG18.filter(([k])=>typeof mkOK19!=='function'||mkOK19(k)).map(([k,l])=>'<button class="chip'+(pir.includes(k)?' on':'')+'" onclick="piReg18(\''+k+'\')"><span class="ck">'+(pir.includes(k)?'✓':'')+'</span>'+l+'</button>').join('')+'</div><p class="small muted" style="margin:8px 0 0">Incumbent agencies and pitch likelihood for brands in these markets, where Scope & Lens has the data.</p>',true)+'</div>'};
 
 /* ── connected: LinkedIn and email, checked for real ── */
 let CONN18_BUSY=false;
@@ -13582,7 +13629,7 @@ ag18Char=function(){const T=ag18Traits();const got=T.filter(t=>t[3]).length;cons
 /* the "everything is in" bar only shows when something is actually missing */
 (function(){const f=agLeftBar18;agLeftBar18=function(){return agLeft18().length?f():''}})();
 
-/* ═══════════ v18w: Pick your brands, sharper ═══════════
+/* ═══════════ v18w: Pick your prospects, sharper ═══════════
    Brands only, never agencies, in the right sector. Pitch likelihood says exactly what the pitch intelligence data
    says, and why. The incumbent is their media agency, from that data. A brand that has just appointed an agency for
    what you do is flagged "not now". News is recent and relevant, pitch news first. Every card has a cover.
@@ -13742,7 +13789,7 @@ dmCard=function(a){const have=new Set(a.people.map(p=>norm(p.name)));const sugg=
   const intro='<div class="sm18-intro">'+agentFace('prospects',44,{badge:false})+'<div class="grow"><b>Build a stakeholder map for each brand.</b><p>3 to 5 people at each one: who decides, who leads it, and who runs it day to day. Messages land better when more than one person knows your name.</p></div><div class="sm18-ct"><b>'+done+'/'+tg.length+'</b><small>brands mapped</small></div></div>';
   return h.replace(/<div class="dm-intro[^]*?<\/p><\/div>/,intro).replace(/<p class="tiny muted" style="margin-top:14px">[^]*?<\/p>$/,'')}})();
 
-/* ═══════════ v18y: Create value, as a campaign kit ═══════════
+/* ═══════════ v18y: Be permissionless, as a campaign kit ═══════════
    The minimum that works, and nothing that blocks you: one hero piece and three case studies (up to five).
    Each tile just needs a link or a PDF, or a few words if neither exists yet. Case studies come straight from the
    agency profile. Gus's ideas are the backup, with a Claude prompt to make each one. */
@@ -13794,23 +13841,23 @@ VIEWS.give=function(){const c=curCamp();if(!c)return '';const I=bankItems(c);con
   const essentials=kitTile19(c,'hero',heroIt,0)+[0,1,2,3,4].map(i=>kitTile19(c,'case',cases[i],i,i>=3)).join('');
   const opts=KIT_OPT19.map(([k],j)=>{const L=I.filter(x=>x.slot===k&&x.ok18!==false);return L.length?L.map((it,m)=>kitTile19(c,k,it,j+m)).join(''):kitTile19(c,k,null,j,true)}).join('');
   const pend=I.filter(x=>x.ok18===false);
-  return secHead('give','Create <span class="serif">value.</span>')+
+  return secHead('give','Be <span class="serif">permissionless.</span>')+
     '<div class="kit19'+(Date.now()-KIT19_FX<1500?' fx':'')+'">'+
       '<div class="kit19-top">'+agentFace('give',52,{badge:false})+'<div class="grow"><b>Your campaign kit</b><p>The minimum that works: <strong>one hero piece and three case studies</strong>. Add a link or a PDF to each and Plato does the rest. Everything else is a bonus.</p></div>'+
         '<div class="kit19-ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+r+'" class="t"/><circle cx="32" cy="32" r="'+r+'" class="v" stroke-dasharray="'+(cc*pct/100).toFixed(1)+' '+cc.toFixed(1)+'" transform="rotate(-90 32 32)"/></svg><b>'+done+'/4</b><small>essentials</small></div></div>'+
-      '<div class="kit19-h"><h3>Essentials</h3><span>'+(ready?ico('check')+'All in. You are ready to plan the journey.':(4-done)+' to go')+'</span></div><div class="kit19-g">'+essentials+'</div>'+
+      '<div class="kit19-h"><h3>Essentials</h3><span>'+(ready?ico('check')+'All in. You are ready to plan your touchpoints.':(4-done)+' to go')+'</span></div><div class="kit19-g">'+essentials+'</div>'+
       (cx18().cases.filter(k=>k.client).length<3?'<p class="kit19-tip">'+ico('trophy')+' Case studies in your <button class="link" onclick="go(\'agency\',\'cases\')">agency profile</button> show up here automatically.</p>':'')+
       '<div class="kit19-h"><h3>Nice to have</h3><span>Not needed to launch</span></div><div class="kit19-g opt">'+opts+'</div>'+
       (pend.length?'<div class="kit19-h"><h3>Suggested by Gus</h3><span>Tick the ones you want</span><button class="btn btn-ghost btn-sm" onclick="bankOkAll18()">'+ico('check')+'Use them all</button></div><div class="kit19-g opt">'+pend.map((it,j)=>'<label class="kt19 pend" style="--c:'+(CV_SLOT_C[it.slot]||'#868e96')+';--i:'+j+'"><span class="kt19-i">'+ico('sparkle')+'</span><small class="kt19-k">Gus’s idea</small><b>'+esc(it.t)+'</b><span class="kt19-a"><input type="checkbox" onchange="bankOk18(\''+esc(it.id)+'\',this.checked)"> Use this</span></label>').join('')+'</div>':'')+
       '<section class="gus19'+(c.gus19?' open':'')+'"><button class="gus19-h" onclick="curCamp().gus19=!curCamp().gus19;save();go(\'give\',null,true)">'+agentFace('give',40,{badge:false})+'<span class="grow"><b>No hero piece yet? Ask Gus.</b><small>Ideas built around '+esc(campSecs(c).map(k=>((L_SECTORS[k]||{}).label||k)).slice(0,2).join(' and ')||'your sector')+' and the problem you solve, each with a Claude prompt to make it in your branding.</small></span>'+ico('arrow','a')+'</button>'+
         (c.gus19?'<div class="gus19-b">'+cvStudio(c)+'</div>':'')+'</section>'+
-      '<div class="kit19-cta">'+(ready?'<button class="btn btn-primary btn-lg" onclick="go(\'reach\')">Plan the journey'+ico('arrow','a')+'</button>':'<span class="muted small">'+(4-done)+' essential'+(4-done===1?'':'s')+' to go. You can carry on and come back.</span><button class="btn btn-line" onclick="go(\'reach\')">Plan the journey'+ico('arrow','a')+'</button>')+'</div>'+
+      '<div class="kit19-cta">'+(ready?'<button class="btn btn-primary btn-lg" onclick="go(\'reach\')">Plan your touchpoints'+ico('arrow','a')+'</button>':'<span class="muted small">'+(4-done)+' essential'+(4-done===1?'':'s')+' to go. You can carry on and come back.</span><button class="btn btn-line" onclick="go(\'reach\')">Plan your touchpoints'+ico('arrow','a')+'</button>')+'</div>'+
     '</div>'};
 VIEWS.give_after=function(){try{cvAfter&&cvAfter()}catch(e){}};
-(function(){const G=PT_DEMO.filter(s=>s.view==='give');if(!G.length)return;const keep=G[0];Object.assign(keep,{sel:'.kit19',t:'Create value: your campaign kit',b:'The minimum that works: one hero piece and three case studies. A link or a PDF on each tile is all Plato needs. Gus has ideas if you have nothing yet.'});
+(function(){const G=PT_DEMO.filter(s=>s.view==='give');if(!G.length)return;const keep=G[0];Object.assign(keep,{sel:'.kit19',t:'Be permissionless: your campaign kit',b:'The minimum that works: one hero piece and three case studies. A link or a PDF on each tile is all Plato needs. Gus has ideas if you have nothing yet.'});
   for(let i=PT_DEMO.length-1;i>=0;i--)if(PT_DEMO[i].view==='give'&&PT_DEMO[i]!==keep)PT_DEMO.splice(i,1)})();
 
-/* ═══════════ v18z: Plan the journey, one touchpoint at a time ═══════════
+/* ═══════════ v18z: Plan your touchpoints, one touchpoint at a time ═══════════
    Pick the Scope & Lens route or build your own with Priya, then go through every touchpoint in order. Priya fills
    in what she can; you check it, add what only you know, and tick it. Each ticked step flies into the sequence on the
    right. Events pull up the events to pick from. The full timeline and settings sit underneath for fine-tuning.
@@ -13836,7 +13883,7 @@ function jbPickEv19(id,k){const c=curCamp();const s=c.reach.steps.find(x=>x.id==
 
 function jbBody19(c,s){const {a,p}=jbSample19(c);const I=bankItems(c).filter(x=>x.status==='ready'&&x.ok18!==false);const lib=STEP_LIB.find(x=>x.t===s.t)||{};
   const field=(l,inner,hint)=>'<div class="jb19-f"><label>'+l+'</label>'+inner+(hint?'<small>'+hint+'</small>':'')+'</div>';
-  const assetSel=field('What you’re sharing','<select class="inp" onchange="jbSet19(\''+s.id+'\',\'asset\',this.value);go(\'reach\',null,true)"><option value="">Nothing, just a message</option>'+I.map(it=>'<option value="'+esc(it.id)+'"'+(s.asset===it.id?' selected':'')+'>'+esc(it.t)+'</option>').join('')+'</select>',I.length?'From your campaign kit.':'Add pieces in <button class="link" onclick="go(\'give\')">Create value</button> and they show up here.');
+  const assetSel=field('What you’re sharing','<select class="inp" onchange="jbSet19(\''+s.id+'\',\'asset\',this.value);go(\'reach\',null,true)"><option value="">Nothing, just a message</option>'+I.map(it=>'<option value="'+esc(it.id)+'"'+(s.asset===it.id?' selected':'')+'>'+esc(it.t)+'</option>').join('')+'</select>',I.length?'From your campaign kit.':'Add pieces in <button class="link" onclick="go(\'give\')">Be permissionless</button> and they show up here.');
   const preview=()=>{let m={};try{m=composeMsg(s,a,p,c,{seed:0})}catch(e){}if(!m||!m.body)return '';return '<div class="jb19-msg"><small>'+ico('chat')+'How it reads, for '+esc(p.name.split(' ')[0])+' at '+esc(a.name)+'</small>'+(m.subject?'<b>'+esc(m.subject)+'</b>':'')+'<p>'+esc(m.body).replace(/\n/g,'<br>')+'</p></div>'};
   const line=field('Your one line','<input class="inp" value="'+esc(s.line19||'')+'" placeholder="e.g. Your app reviews mention the same three frustrations" onchange="jbSet19(\''+s.id+'\',\'line19\',this.value.trim());go(\'reach\',null,true)">','The one sharp thought that makes it yours. Otis drops it into every message for this step.');
   if(s.ch==='linkedin'&&s.nonote)return '<div class="jb19-opts">'+[['1','No note','Recommended. Your profile does the talking, and they accept more often.'],['0','Add a short note','Only if you have met, or have something real to share.']].map(o=>'<button class="'+(String(s.nonote?1:0)===o[0]?'on':'')+'" onclick="jbSet19(\''+s.id+'\',\'nonote\','+(o[0]==='1'?1:0)+');go(\'reach\',null,true)"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>').join('')+'</div>';
@@ -13999,7 +14046,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
   {client:'Kestrel Lane Insurance',result:'Quote starts up 22% in the first quarter',problem:'Lost in a sea of price comparison lookalikes',did:'One clear idea, rolled out across search, social and the quote journey'}]}catch(e){}return s}})();
 
 
-/* ═══════════ v19c: pick your brands rebuilt (sectors, where, type, A to Z, search, paging, a cover on every card), and lighter on phones ═══════════ */
+/* ═══════════ v19c: pick your prospects rebuilt (sectors, where, type, A to Z, search, paging, a cover on every card), and lighter on phones ═══════════ */
 
 const IS_PH19=()=>matchMedia('(max-width:900px)').matches;
 
@@ -14151,6 +14198,100 @@ async function findGeo19(g){const L=GEO19_L[g]||'there';const c=curCamp();if(!c)
   catch(e){toast(e.message||'Nora could not search just now');if(b){b.disabled=false;b.innerHTML=ico('radar')+'Find brands in '+esc(L)}}}
 /* brands found abroad keep their geography on every visit */
 setTimeout(()=>{try{(S.foundPros||[]).forEach(co=>{if(!co.geo||co.geo==='uk')return;const p=PROSPECTS.find(x=>norm(x.name)===norm(co.name));if(p){p.geo=co.geo;p.country=co.country||'';if(co.country&&!/,/.test(p.city||''))p.city=(co.city?co.city+', ':'')+co.country}})}catch(e){}},0);
+
+
+/* ═══════════ v19d: where brands really are, markets the admin allows, a fuller word from Nora, image-search covers, tooltips that stay on screen ═══════════ */
+
+/* ── 1. geography: keep the country the data gives us, never assume the UK ── */
+(function(){const f=intelNorm;intelNorm=function(r){const o=f.apply(this,arguments);o.country=String(r.country||'').trim();o.cover=String(r.cover||'').trim();return o}})();
+try{if(INTEL&&INTEL.rows&&INTEL.rows.length){/* rows already read: nothing to redo, the next load uses the new reader */}}catch(e){}
+(function(){const f=intelAttach;intelAttach=function(){const r=f.apply(this,arguments);try{PROSPECTS.forEach(p=>{if(!p.intelOnly)return;const c=p.intel&&p.intel.country;if(c){p.country=c;p.city=c}else if(p.city==='UK')p.city=''})}catch(e){}return r}})();
+function extSrc19(p){return !!(p&&(p.intelOnly||p.amp||p.source==='amplify'||p.found))}
+const GEOQ19=new Set();let GEOT19=0,GEOB19=0,GEOBUSY19=false;
+geo19=function(p){if(!p)return 'uk';if(p.geo)return p.geo;
+  const c=(p.intel&&p.intel.country)||p.country;if(c){const g=geoOfCountry19(c);if(g)return g}
+  if(/\(sample\)\s*$/i.test(p.name||''))return 'uk';
+  if(!extSrc19(p))return 'uk';
+  if(p.found&&S&&S.foundPros){const f=S.foundPros.find(x=>x.geo&&norm(x.name)===norm(p.name));if(f){if(f.country)p.country=f.country;return f.geo}}
+  const k=norm(p.name);const G=(S&&S.geo19)||{};if(G[k])return G[k].g;
+  geoQueue19(p);return 'unk'};
+function geoQueue19(p){if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;if(GEOB19>=12)return;GEOQ19.add(p.name);clearTimeout(GEOT19);GEOT19=setTimeout(geoRun19,900)}
+async function geoRun19(){if(GEOBUSY19||!GEOQ19.size)return;GEOBUSY19=true;GEOB19++;
+  const names=[...GEOQ19].slice(0,25);names.forEach(n=>GEOQ19.delete(n));
+  try{const j=await api('discover',{method:'POST',body:{classify:names.map(n=>{const p=PROSPECTS.find(x=>x.name===n)||{};return{name:n,domain:DOMAINS[n]||p.domain||'',sub:p.sub||''}})}});
+    S.geo19=S.geo19||{};let ch=0;(j.classified||[]).forEach(r=>{if(!r||!r.name)return;const g=geoOfCountry19(r.country)||'';if(!g)return;S.geo19[norm(r.name)]={g,c:r.country};const p=PROSPECTS.find(x=>norm(x.name)===norm(r.name));if(p){p.country=r.country;if(!p.city||p.city==='UK')p.city=r.country}ch++});
+    if(ch){save();if(VIEW==='prospects'&&VIEW_ARG!=='people'){const el=$('#pk19L');const c=curCamp();if(el&&c&&!document.activeElement.closest('#pk19L'))go('prospects','brands',true)}}}
+  catch(e){}GEOBUSY19=false;if(GEOQ19.size)GEOT19=setTimeout(geoRun19,1200)}
+/* the place line on a card: the town for UK brands, the country for everyone else */
+function place19(p){const g=geo19(p);const city=String(p.city||'').split(',')[0].trim();
+  if(g==='uk')return city&&city!=='UK'?city:'UK';
+  const G=(S&&S.geo19||{})[norm(p.name)];const c=p.country||(p.intel&&p.intel.country)||(G&&G.c)||'';
+  if(g==='unk')return (typeof isLive==='function'&&isLive()&&!DEMO_MODE)?'Checking where they are':'Location not known';
+  return c?(city&&norm(city)!==norm(c)?city+', '+c:c):(GEO19_L[g]||'Outside the UK')}
+
+/* ── 2. the markets this login may look in, set by Scope & Lens in the admin page ── */
+function mkAllowed19(){if(DEMO_MODE||!SESSION)return null;const m=SESSION.markets;return Array.isArray(m)&&m.length?m:null}
+function mkOK19(k){const A=mkAllowed19();return !A||A.includes(k)}
+okGeo19=function(p){const g=geo19(p);const A=mkAllowed19();if(A&&!A.includes(g))return false;return !PK19.geo||g===PK19.geo};
+(function(){const f=geoCounts19;geoCounts19=function(c){const n=f(c);const A=mkAllowed19();if(A)Object.keys(n).forEach(k=>{if(!A.includes(k))delete n[k]});return n}})();
+(function(){const f=marketsRow19;marketsRow19=function(c){if(PK19.geo&&!mkOK19(PK19.geo))PK19.geo='';let h=f(c);const A=mkAllowed19();
+  if(A){h=h.replace(/<button class="[^"]*" (?:aria-pressed="[^"]*" )?onclick="geoSet19\('([a-z]+)'\)">[\s\S]*?<\/button>/g,(m,k)=>A.includes(k)?m:'')}
+  const P=S.setup.profile;const pir=(P.piRegions||['uk']).filter(mkOK19);
+  h=h.replace(/Pitch intelligence covers [^<]*/,'Pitch intelligence covers '+esc((pir.length?pir:['uk']).map(k=>GEO19_L[k]||k).join(', ')));
+  return h}})();
+async function meRefresh19(){if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;try{const j=await api('me');if(j&&j.user&&SESSION){const was=JSON.stringify(SESSION.markets||null);SESSION.markets=j.user.markets||null;SESSION.marketsOwn=!!j.user.marketsOwn;
+  try{const ls=JSON.parse(localStorage.getItem('sl-session')||'null');if(ls){ls.markets=SESSION.markets;localStorage.setItem('sl-session',JSON.stringify(ls))}}catch(e){}
+  if(was!==JSON.stringify(SESSION.markets||null)&&(VIEW==='prospects'||VIEW==='agency'))go(VIEW,VIEW_ARG,true)}}catch(e){}}
+setTimeout(meRefresh19,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')meRefresh19()});
+
+/* admin: switch markets on and off for an agency, and for one person in it */
+const MK19=[['uk','UK'],['eu','Europe'],['na','North America'],['apac','Asia Pacific'],['mea','Middle East and Africa'],['latam','Latin America']];
+function mkChips19(cur,on,attr){const set=cur||MK19.map(x=>x[0]);return '<div class="mk19a">'+MK19.map(([k,l])=>'<button class="'+(set.includes(k)?'on':'')+'" '+attr+'="'+k+'" onclick="'+on+'">'+(set.includes(k)?'✓ ':'')+esc(l)+'</button>').join('')+'</div>'}
+async function mkSet19(body,label){try{await api('users',{method:'POST',body:Object.assign({action:'markets'},body)});toast(label);VIEWS.admin_after()}catch(e){toast('Could not save that: '+esc(e.message||''))}}
+function mkOrg19(btn,orgId){const box=btn.closest('.mk19a');const on=[...box.querySelectorAll('button')].filter(b=>b===btn?!b.classList.contains('on'):b.classList.contains('on')).map(b=>b.dataset.mk);
+  if(!on.length){toast('Leave at least one market on');return}mkSet19({orgId,markets:on.length===MK19.length?null:on},'Markets saved for the whole agency')}
+function mkUser19(btn,email){const box=btn.closest('.mk19a');const on=[...box.querySelectorAll('button')].filter(b=>b===btn?!b.classList.contains('on'):b.classList.contains('on')).map(b=>b.dataset.mk);
+  if(!on.length){toast('Leave at least one market on');return}mkSet19({email,markets:on},'Markets saved for '+email)}
+function mkUserReset19(email){mkSet19({email,markets:null},'They follow their agency again')}
+(function(){const f=VIEWS.admin_after;VIEWS.admin_after=async function(){const r=await f.apply(this,arguments);try{if(!isLive())return r;const U=await api('users');const el=$('#adminBody');if(!el)return r;
+  (U.orgs||[]).forEach(o=>{const og=[...el.querySelectorAll('.og')].find(x=>{const b=x.querySelector('.og-h b');return b&&b.textContent===o.name});if(!og)return;
+    const h=og.querySelector('.og-h');h.insertAdjacentHTML('afterend','<div class="mk19-adm"><small>'+ico('target')+'Markets this agency can look in</small>'+mkChips19(o.markets,"mkOrg19(this,'"+esc(o.id)+"')",'data-mk')+'</div>');
+    U.users.filter(u=>u.orgId===o.id&&u.status!=='removed').forEach(u=>{const row=[...og.querySelectorAll('.li')].find(x=>x.querySelector('.li-s')&&x.querySelector('.li-s').textContent.startsWith(u.email));if(!row)return;
+      const own=Array.isArray(u.markets);row.insertAdjacentHTML('afterend','<details class="mk19-u"'+(own?' open':'')+'><summary>'+ico('target')+(own?'Own markets: '+esc(u.markets.map(k=>(MK19.find(x=>x[0]===k)||[,k])[1]).join(', ')):'Markets: same as the agency')+'</summary>'+mkChips19(own?u.markets:(o.markets||null),"mkUser19(this,'"+esc(u.email)+"')",'data-mk')+(own?'<button class="link small" onclick="mkUserReset19(\''+esc(u.email)+'\')">Follow the agency again</button>':'')+'</details>')})})}catch(e){}return r}})();
+
+/* ── 3. what Nora actually found, in words ── */
+(function(){const f=scan18Done;scan18Done=function(){try{const F=SC18;if(F&&!F.done&&F.fresh)PK19.found=F.fresh.map(x=>x.p.name)}catch(e){}return f.apply(this,arguments)}})();
+function freshMsg19(c){const n=PK18.fresh;const names=PK19.found||[];const X=names.map(nm=>{const p=PROSPECTS.find(q=>q.name===nm);return p?fitP(p):null}).filter(Boolean);
+  const secs=campSecs(c);const checked=PROSPECTS.filter(p=>secs.includes(p.sector)&&!isAgency18(p)).length;
+  if(!X.length)return '<b>Nora found '+n+' brand'+(n===1?'':'s')+' that fit.</b> Sorted by fit. Add the best in one go, or go through them.';
+  const strong=X.filter(x=>x.s>=80).length;const news=X.filter(x=>x.p.nt&&x.p.nt!=='none'&&monthsAgo(x.p.nd)<=3).length;const hot=X.filter(x=>{try{return pitch18(x.p).lvl==='high'}catch(e){return false}}).length;
+  const bySec={};X.forEach(x=>bySec[x.p.sector]=(bySec[x.p.sector]||0)+1);const secTxt=Object.entries(bySec).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>v+' in '+secLabel(k).split(/ [&,]/)[0].toLowerCase()).join(', ');
+  const bySz={};X.forEach(x=>bySz[x.p.size]=(bySz[x.p.size]||0)+1);const szTxt=Object.entries(bySz).sort((a,b)=>b[1]-a[1]).map(([k,v])=>v+' '+((L_SIZES[k]||{}).short||'')+(v===1?'':'s')).join(', ').replace(/household names?s/,'household names').replace(/challengers?s/,'challengers').replace(/mid-sizes?/,'mid-size');
+  const top=X.slice().sort((a,b)=>b.s-a.s).slice(0,3).map(x=>'<b>'+esc(x.p.name)+'</b>');const t=typesOn19();
+  const bits=[];if(strong)bits.push(strong+' '+(strong===1?'is a':'are a')+' strong fit');if(news)bits.push(news+' '+(news===1?'has':'have')+' news from the last three months that gives you a reason to get in touch');if(hot)bits.push(hot+' '+(hot===1?'looks':'look')+' likely to review their agencies soon');
+  return '<b>Nora checked '+checked+' brands against your profile and found '+X.length+' that fit.</b> '+(bits.length?bits.join(', ').replace(/, ([^,]*)$/,' and $1')+'. ':'')+
+    'By sector: '+esc(secTxt)+'. By size: '+esc(szTxt)+(t?', as your profile asks':'')+'. Start with '+top.join(', ').replace(/, ([^,]*)$/,' and $1')+'. They are sorted by fit: add the best in one go, or go through them.'}
+(function(){const f=brands18;brands18=function(c){let h=f.apply(this,arguments);if(PK18.fresh){h=h.replace(/(<div class="pk-fresh">[\s\S]*?<span class="grow">)[\s\S]*?(<\/span><button class="icon-btn" onclick="PK18\.fresh=0)/,(m,a,b)=>a+freshMsg19(c)+b)}return h}})();
+
+/* ── 4. covers from image search, stylish; sector artwork that moves when there is none ── */
+function covSrc19(p){const d=DOMAINS[p.name]||p.domain||'';return '/api/cover?'+new URLSearchParams({n:String(p.name||'').replace(/\s*\(sample\)\s*$/i,''),d,s:p.sector||'',sub:p.sub||''}).toString()}
+covLoad18=function(i){if(!i.naturalWidth||i.naturalWidth<300){i.remove();return}const w=i.closest('.pb-cov,.bf-cov');if(w)w.classList.add('ph')};
+covFail19=function(i){i.remove()};covErr18=covFail19;
+cover18=function(p){const sample=/\(sample\)\s*$/i.test(p.name||'');
+  const img=sample?'':'<img src="'+esc(covSrc19(p))+'" alt="" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" onload="covLoad18(this)" onerror="covFail19(this)">';
+  return '<div class="pb-cov pb-cov20" style="--h:'+hue(p.name)+'">'+art19(p)+img+'<span class="pb-lg">'+logo(p.name,46)+'</span></div>'};
+(function(){const f=coverSrc18;coverSrc18=function(d){const p=PROSPECTS.find(x=>(DOMAINS[x.name]||x.domain)===d);return p?covSrc19(p):'/api/cover?d='+encodeURIComponent(d)}})();
+
+/* ── 5. one tooltip that always stays on screen (the sequence dots were cut off at the left) ── */
+(function(){if(matchMedia('(hover: none)').matches)return;document.documentElement.classList.add('tipjs');let tip=null,cur=null;
+  const hide=()=>{cur=null;if(tip)tip.classList.remove('on')};
+  const show=el=>{const t=el.getAttribute('data-tip');if(!t){hide();return}if(!tip){tip=document.createElement('div');tip.id='tip19';tip.setAttribute('role','tooltip');document.body.appendChild(tip)}
+    cur=el;tip.textContent=t;tip.classList.add('on');const r=el.getBoundingClientRect();const W=innerWidth,H=innerHeight;tip.style.left='0px';tip.style.top='0px';const tw=tip.offsetWidth,th=tip.offsetHeight;
+    let x=r.left+r.width/2-tw/2;x=Math.max(8,Math.min(W-tw-8,x));let y=r.top-th-8;let below=false;if(y<8){y=r.bottom+8;below=true}if(y+th>H-8)y=H-th-8;
+    tip.style.left=Math.round(x)+'px';tip.style.top=Math.round(y)+'px';tip.style.setProperty('--ax',Math.round(r.left+r.width/2-x)+'px');tip.classList.toggle('below',below)};
+  document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(!el||el.closest('.side')){if(cur)hide();return}if(el!==cur)show(el)});
+  document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!el.closest('.side'))show(el)});
+  document.addEventListener('focusout',hide);document.addEventListener('scroll',hide,true);document.addEventListener('mousedown',hide)})();
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;
