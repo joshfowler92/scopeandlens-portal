@@ -1,5 +1,5 @@
 /* ═══════════ v16 FLOW: the journey as a living, branching flow, and a crew with more character ═══════════
-   1. Plan your touchpoints gets a Flow view next to the timeline. Your real touchpoints, top to bottom, with the
+   1. Plan Your Touchpoints gets a Flow view next to the timeline. Your real touchpoints, top to bottom, with the
       waits between them, the moments it branches (accepted? opened?) and where it hands over to you.
    2. The bots get a little more life: a soft sheen, rosy cheeks, a glint in the eye, and the odd glance around.
    3. Empty states get a crew member instead of a blank circle. */

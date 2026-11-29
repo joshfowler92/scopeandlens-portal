@@ -34,7 +34,7 @@ const _editTouch18=editTouch;editTouch=function(id){_editTouch18(id);const c=cur
   w.closest('.field').insertAdjacentHTML('afterend','<div class="field"><label for="tpA">What they get <span class="muted">· from your content bank</span></label><select class="inp" id="tpA"><option value="">Nothing attached</option>'+I.map(x=>'<option value="'+x.id+'"'+(st&&st.asset===x.id?' selected':'')+'>'+esc((lab[x.slot]||'')+': '+x.t)+'</option>').join('')+'</select>'+(st?'<small class="hint">Goes out '+fmtD(stepDate(c,st))+'.</small>':'')+'</div>')};
 const _saveTouch18=saveTouch;saveTouch=function(id){const a=($('#tpA')||{}).value;const c=curCamp();const before=c.reach.steps.length;_saveTouch18(id);const s=id?c.reach.steps.find(x=>x.id===id):c.reach.steps.length>before?c.reach.steps[c.reach.steps.length-1]:null;if(s&&a!==undefined){s.asset=a||'';s.assetSet=1;save()}};
 
-/* ── the planner strip on Plan your touchpoints ── */
+/* ── the planner strip on Plan Your Touchpoints ── */
 function planner18(c){const R=c.reach;const st=(R.steps||[]).filter(s=>!s.task).sort((a,b)=>a.w-b.w);const withA=st.filter(s=>s.asset).length;const end=new Date(start18(c)+'T09:00:00');end.setDate(end.getDate()+R.weeks*7-3);
   const open=c.seqOpen18;
   return '<section class="pl18"><div class="pl18-h">'+agentFace('reach',44,{badge:false})+'<div class="grow"><b>'+(c.planned18||st.length?'Priya’s plan: '+st.length+' touchpoints over '+R.weeks+' weeks':'Let Priya plan the sequence')+'</b><span>'+(st.length?withA+' carry an asset from your content bank. Reminders arrive the day before each one.':'She spaces the touches, leads with value and matches an asset to each one.')+'</span></div>'+
@@ -62,7 +62,7 @@ VIEWS.launch=function(){const c=curCamp();if(!c.reach.steps)c.reach.steps=genSte
   const mode='<div class="ln18-mode"><span>Sending</span>'+seg([['manual','Myself'],['amplify','Through Amplify'+(isPremium()?'':' · Premium')]],M||'manual',"setMode($)")+'</div>';
   const rem=reminders18(c,7);
   const side='<aside class="ln18-side"><div class="ln18-sh"><b>Coming up</b><small>Reminders arrive the day before each one</small></div>'+
-    (rem.length?'<ul class="ln18-rem">'+rem.map(r=>'<li class="'+(r.hot?'hot':'')+'" onclick="'+r.f+'"><span class="d">'+(r.hot?'Now':fmtD(r.d).split(' ').slice(0,2).join(' '))+'</span><span class="i">'+ico(r.ic)+'</span><span class="grow"><b>'+esc(r.t)+'</b><small>'+esc(r.sub)+'</small></span></li>').join('')+'</ul>':'<p class="muted small">Nothing planned yet. Ask Priya to plan your touchpoints.</p>')+
+    (rem.length?'<ul class="ln18-rem">'+rem.map(r=>'<li class="'+(r.hot?'hot':'')+'" onclick="'+r.f+'"><span class="d">'+(r.hot?'Now':fmtD(r.d).split(' ').slice(0,2).join(' '))+'</span><span class="i">'+ico(r.ic)+'</span><span class="grow"><b>'+esc(r.t)+'</b><small>'+esc(r.sub)+'</small></span></li>').join('')+'</ul>':'<p class="muted small">Nothing planned yet. Ask Priya to Plan Your Touchpoints.</p>')+
     '<button class="link" onclick="go(\'reach\')">See the whole sequence</button></aside>';
   let main='';
   if(!live){main='<section class="ln18-pre"><div class="ln18-ck"><h2>Before you <span class="serif">launch.</span></h2><ul>'+pf.map(x=>'<li class="'+(x.ok?'ok':'')+'"><i>'+(x.ok?ico('check'):'')+'</i><span class="grow">'+esc(x.t)+'</span>'+(x.ok?'':'<button class="btn btn-line btn-xs" onclick="'+x.f+'">Sort it</button>')+'</li>').join('')+'</ul></div>'+

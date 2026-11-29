@@ -1,4 +1,4 @@
-/* Permissionless library, from the Scope & Lens site tools (Who should I target, How can I be permissionless) */
+/* Permissionless library, from the Scope & Lens site tools (Who should I target, How can I Create Permissionless Assets) */
 const L_DISCIPLINES = {
   creative: { label: 'Creative & advertising', assets: [
     { name: 'The Unasked-For Route',

@@ -10,9 +10,9 @@ const V14_RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').m
 
 /* ── 1. Say what you do there ───────────────────────────────── */
 (function(){const N={
-  prospects:{l:'Pick your prospects',q:'Nora finds the few worth your time'},
+  prospects:{l:'Find Your Prospects',q:'Nora finds the few worth your time'},
   give:{l:'Make your gift',q:'Gus builds something they will actually want'},
-  reach:{l:'Plan your touchpoints',q:'Priya paces every touchpoint over weeks'},
+  reach:{l:'Plan Your Touchpoints',q:'Priya paces every touchpoint over weeks'},
   launch:{l:'Launch',q:'Otis lines up each day. You stay in charge'}};
   MODULES.forEach(m=>{if(N[m.k]){m.l=N[m.k].l;m.q=N[m.k].q}})})();
 function stageMove(k,c){const tg=campTargets(c);
@@ -23,7 +23,7 @@ function stageMove(k,c){const tg=campTargets(c);
     return 'Brands and people locked. <button class="link" onclick="go(\'give\')">Next: make your gift →</button>'}
   if(k==='give'){if(!c.assets.length)return 'Tap <b>Use this</b> on one idea. One great gift beats three good ones.';
     if(!bankReady(c))return 'Now fill the content bank, so every touchpoint has something worth opening.';
-    return 'Gift wrapped. <button class="link" onclick="go(\'reach\')">Next: plan your touchpoints →</button>'}
+    return 'Gift wrapped. <button class="link" onclick="go(\'reach\')">Next: Plan Your Touchpoints →</button>'}
   if(k==='reach')return 'Drag any dot to a new week or lane. The rope follows. Tap a dot to reword it, then press <b>Next: launch it</b>.';
   if(k==='launch'){if((S.launch.queue||[]).length)return 'Read each message, tweak if you like, then approve: swipe right, or press the → key.';
     if(!campLive(c))return 'Run the pre-flight checks below, then press launch. Nothing sends without you.';

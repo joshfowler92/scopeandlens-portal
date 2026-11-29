@@ -23,7 +23,7 @@ ncGo=function(){if(!NC18.secs.length){toast('Pick at least one sector');return}c
   act('Started '+nm,()=>{const c=newCamp(nm);c.touched=1;c.sectors=NC18.secs.slice();if(pr)c.problem=pr;if(cp&&old)c.targets=old.targets.slice();const blank=S.campaigns.find(x=>isBlankCamp(x)&&!x.touched);if(blank)S.campaigns=S.campaigns.filter(x=>x!==blank);S.campaigns.unshift(c);S.cur=c.id},{refresh:false,ic:'🚀'});
   closeOverlays();renderShell();go('prospects');if(typeof coachTick==='function')coachTick()};
 function campSecEdit(){const c=curCamp();NC18={secs:campSecs(c).slice(),prob:c.problem||''};modal('<h2>Sectors for '+esc(c.name)+'</h2><p class="sub">Nora only looks for brands in these. Changing them does not remove brands already on the list.</p><div class="chips" id="ncS">'+ncSecChips()+'</div><div class="modal-foot"><button class="btn btn-ghost" onclick="closeOverlays()">Cancel</button><button class="btn btn-primary" onclick="if(!NC18.secs.length){toast(\'Pick at least one\');return}curCamp().sectors=NC18.secs.slice();save();closeOverlays();go(\'prospects\',\'brands\',true);toast(\'Sectors updated\')">Save</button></div>')}
-/* show the campaign's sectors on Pick your prospects */
+/* show the campaign's sectors on Find Your Prospects */
 (function(){const f=VIEWS.prospects;VIEWS.prospects=function(tab){const h=String(f.apply(this,arguments));const c=curCamp();if(!c||tab==='people')return h;const chip='<div class="cs18">'+ico('layers')+'<span>Looking in</span>'+campSecs(c).map(k=>'<b>'+esc(secLabel(k))+'</b>').join('')+'<button class="link" onclick="campSecEdit()">Change</button></div>';
   const i=h.indexOf('<div class="pk-steps">');return i>-1?h.slice(0,i)+chip+h.slice(i):h}})();
 
@@ -35,10 +35,10 @@ const SEC_C={home:'#4c6ef5',camps:'#7950f2',perf:'#7950f2',prospects:'#e8590c',g
 
 /* ── 3. Home: no team section; intent shows the closing-in orbit, small, with a live list of who is warming up ── */
 crewRelay=function(){return ''};
-function homeIntent18(){const R=intentRows();if(!R.length)return '<div class="card hi18"><div class="card-h"><h3>Prospect intent</h3></div><div class="empty">Nobody yet. As your messages land, the warmest organisations appear here.</div></div>';
+function homeIntent18(){const R=intentRows();if(!R.length)return '<div class="card hi18"><div class="card-h"><h3>Prospect Intent</h3></div><div class="empty">Nobody yet. As your messages land, the warmest organisations appear here.</div></div>';
   let orb=orbitHTML();orb=orb.replace(/<aside class="orb-dial"[\s\S]*<\/aside>/,'').replace(/<div class="orb-head">[\s\S]*?<\/span><\/div>/,'').replace(/onclick="orbSel\('([^']+)'\)"/g,'onclick="openAccount(\'$1\')"');
   const mem=orbMemory?orbMemory():{};const L=R.slice(0,6);
-  return '<div class="card hi18" data-tour="intent"><div class="card-h"><h3>Prospect <span class="serif">intent</span></h3><span class="hi18-live"><i></i>Live</span></div>'+
+  return '<div class="card hi18" data-tour="intent"><div class="card-h"><h3>Prospect <span class="serif">Intent</span></h3><span class="hi18-live"><i></i>Live</span></div>'+
     '<div class="hi18-orb">'+orb+'</div>'+
     '<ul class="hi18-l">'+L.map((r,i)=>{const H=HEAT.find(x=>x.n===r.s.heat)||HEAT[0];const up=r.s.heat>=3;return '<li style="--c:'+r.s.colour+';--i:'+i+'" onclick="openAccount(\''+r.a.id+'\')">'+logo(r.a,28)+'<span class="grow"><b>'+esc(r.a.name)+'</b><small>'+esc(intentWhy(r))+'</small></span><em class="hi18-h">'+(up?ico('arrow'):'')+esc(H.l)+'</em><small class="hi18-t">'+(r.last?rel(String(r.last).slice(0,10)):'')+'</small></li>'}).join('')+'</ul>'+
     '<div class="hp-f"><button class="link small" onclick="go(\'signals\')">All signals and intent</button>'+plBtn('Which organisations should I lean into this week, and why?','Where should I lean in?')+'</div></div>'}
@@ -66,7 +66,7 @@ VIEWS.insights=function(){const all=insNews18();let L=all.filter(x=>(!INS18F.typ
     '<section class="in18-win"><div class="cv2-sh"><h2>Ways to <span class="serif">win.</span></h2><span>Short plays that work for agencies like yours</span></div><div class="iw18">'+WIN18.map((w,i)=>'<div class="iw18-c" style="--c:'+w[1]+';--i:'+i+'"><span>'+ico(w[0])+'</span><b>'+w[2]+'</b><p>'+w[3]+'</p>'+plBtn(w[4],'Use this')+'</div>').join('')+'</div></section>'+
     (A.length?'<section class="in18-sl"><div class="cv2-sh"><h2>From Scope &amp; <span class="serif">Lens.</span></h2></div><div class="in18s">'+A.map((x,i)=>'<button class="in18s-c" style="--i:'+i+'" onclick="openInsight(\''+x.id+'\')"><em>'+esc(INS_CATS[x.cat]||'')+'</em><b>'+esc(x.title)+'</b><small>'+fmtDate(x.date)+'</small></button>').join('')+'</div></section>':'')};
 
-/* ── 5. Plan your touchpoints: pick Scope & Lens's route or build your own with Priya, and edit the flow directly ── */
+/* ── 5. Plan Your Touchpoints: pick Scope & Lens's route or build your own with Priya, and edit the flow directly ── */
 function jMode18(c){return (c.reach&&c.reach.mode18)||'own'}
 function setJMode18(m){const c=curCamp();c.reach.mode18=m;if(m==='rec'){const R=c.reach;R.ch=REC_CH.slice();R.weeks=Math.max(8,R.weeks||12);R.steps=genSteps(c);priyaMatch(c);toast('Using the Scope & Lens route. Switch back any time.')}else toast('Building your own with Priya');save();go('reach',null,true)}
 function jChoice18(c){const m=jMode18(c);const R=c.reach;

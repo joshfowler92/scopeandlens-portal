@@ -35,7 +35,7 @@ function launchNow(){const c=curCamp();const pf=preflight(c);const miss=pf.filte
     setTimeout(()=>{act('Launched '+c.name,()=>{c.status='live';c.launched=today();if(!S.launch.mode)S.launch.mode='manual'},{refresh:false,quiet:true});award('launch');confetti(220);o.classList.remove('on');setTimeout(()=>o.remove(),500);go('launch')},900)}},700)}
 /* mission control: who is up next, and the message for them */
 function nextFor(c,pid,steps){return steps.find(s=>!(c.sent&&c.sent[pid+':'+s.id]))}
-function missionControl(c,ppl){const steps=c.reach.steps.slice().sort((x,y)=>x.w-y.w);if(!steps.length)return '<div class="card empty" style="margin-top:18px">Plan your touchpoints first. <button class="link" onclick="go(\'reach\')">How to reach them</button></div>';
+function missionControl(c,ppl){const steps=c.reach.steps.slice().sort((x,y)=>x.w-y.w);if(!steps.length)return '<div class="card empty" style="margin-top:18px">Plan Your Touchpoints first. <button class="link" onclick="go(\'reach\')">How to reach them</button></div>';
   if(!ppl.length)return '<div class="card empty" style="margin-top:18px">'+art('radar','sm')+'<b>Add the people first</b><p>Every message personalises itself to the person and their brand.</p><button class="btn btn-primary" onclick="go(\'prospects\',\'people\')">Ask Nora to find the people</button></div>';
   const team=(c.members||[]).length>1;const mineOnly=team&&!MC_ALL;const up=ppl.filter(x=>!mineOnly||ownerOf(c,x.a)===ME()).map(x=>({x,s:nextFor(c,x.p.id,steps)})).filter(q=>q.s).sort((a,b)=>a.s.w-b.s.w);
   if(!ptPerson||!ppl.some(x=>x.p.id===ptPerson)){ptPerson=(up[0]||{x:ppl[0]}).x.p.id;ptStep=null}

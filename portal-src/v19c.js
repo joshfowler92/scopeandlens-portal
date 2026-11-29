@@ -1,5 +1,5 @@
 
-/* ═══════════ v19c: pick your prospects rebuilt (sectors, where, type, A to Z, search, paging, a cover on every card), and lighter on phones ═══════════ */
+/* ═══════════ v19c: Find Your Prospects rebuilt (sectors, where, type, A to Z, search, paging, a cover on every card), and lighter on phones ═══════════ */
 
 const IS_PH19=()=>matchMedia('(max-width:900px)').matches;
 

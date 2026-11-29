@@ -8,7 +8,7 @@ function tokVals19(a,p,c){const it=(s=>s)(null);return {first:String(p&&p.name||
 function fill19(t,V){return String(t||'').replace(/\{(first|brand|me|agency)\}/g,(m,k)=>V[k]||'')}
 function untok19(t,V){let x=String(t||'');const re=s=>new RegExp('(^|[^A-Za-z0-9])('+s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?=$|[^A-Za-z0-9])','g');
   [['brand',V.brand],['agency',V.agency],['me',V.me],['first',V.first]].forEach(([k,v])=>{if(v&&v.length>1&&v!=='there')x=x.replace(re(v),(m,pre)=>pre+'{'+k+'}')});return x}
-/* the step's own words win everywhere: the builder, Speak with prospects, every send */
+/* the step's own words win everywhere: the builder, Speak With Prospects, every send */
 (function(){const f=composeMsg;composeMsg=function(s,a,p,c,o){const m=f.apply(this,arguments);try{if(!s||!s.my19||!m||s.nonote)return m;const V=tokVals19(a,p,c);
   const out=Object.assign({},m,{body:fill19(s.my19.body,V),custom19:true});if(s.my19.subject!=null&&s.my19.subject!=='')out.subject=fill19(s.my19.subject,V);return out}catch(e){return m}}})();
 
