@@ -15,6 +15,22 @@ export default async (req) => {
   if (!process.env.ANTHROPIC_API_KEY) return bad('Not set up', 501);
   if (await limited('disc:' + u.email, 30, 3600)) return bad('That is a lot of searching. Try again in an hour.', 429);
   const b = await req.json().catch(() => ({}));
+  /* classify: check the sector of brands found elsewhere, and spot agencies that slipped in */
+  if (Array.isArray(b.classify)) {
+    const L = b.classify.slice(0, 25).map(c => ({ name: String(c.name || '').slice(0, 80), domain: String(c.domain || '').slice(0, 80), sub: String(c.sub || '').slice(0, 80) })).filter(c => c.name);
+    if (!L.length) return json({ classified: [] });
+    const q = `For each organisation below, say what it actually sells and which sector it belongs to. Use your knowledge of the real company, not just its name.
+Sectors: ${Object.entries(SECTORS).map(([k, v]) => k + ' (' + v + ')').join('; ')}.
+Mark agency true if it is a marketing, advertising, media, PR, research, insight, design or digital agency or consultancy, or any business that sells marketing services to brands. Brands that advertise their own products are agency false.
+Examples: Abel & Cole sells organic food boxes, so fmcg, never travel or restaurants. Join the Dots is a research agency, so agency true.
+Answer with JSON only: an array of {"name", "sector", "sub" (what they sell, under 6 words), "agency" (true or false)}.
+
+${L.map(c => '- ' + c.name + (c.domain ? ' (' + c.domain + ')' : '') + (c.sub ? ': ' + c.sub : '')).join('\n')}`;
+    try { const j = await claude({ model: process.env.DIGEST_MODEL || 'claude-haiku-5-5', max_tokens: 1400, messages: [{ role: 'user', content: q }] }, 8500);
+      const t = claudeText(await j.json()); const m = t.match(/\[[\s\S]*\]/); const R = m ? JSON.parse(m[0]) : [];
+      return json({ classified: R.filter(r => r && r.name).map(r => ({ name: String(r.name).slice(0, 80), sector: SECTORS[r.sector] ? r.sector : '', sub: String(r.sub || '').slice(0, 60), agency: r.agency === true })) });
+    } catch { return json({ classified: [] }); }
+  }
   const secs = (b.sectors || []).filter(k => SECTORS[k]); const sizes = (Array.isArray(b.size) ? b.size : [b.size]).filter(k => SIZE[k]);
   const ex = (b.exclude || []).slice(0, 400).map(String);
   const ask = `Suggest 14 real organisations headquartered in the UK that a creative or marketing agency could win as clients.
@@ -23,13 +39,14 @@ Size: ${sizes.length ? sizes.map(k => SIZE[k]).join('; ') : 'any size'}.
 Based in: ${REGION[b.region] || REGION.any}.
 ${(b.problems || []).length ? 'The agency solves: ' + b.problems.slice(0, 6).join(', ') + '.' : ''}
 Do not include any of these: ${ex.slice(0, 250).join(', ') || 'none'}.
-Only include organisations you are confident exist and are UK based. Prefer a mix of well-known and lesser-known names.
+Only include organisations you are confident exist and are UK based. Prefer a mix of well-known and lesser-known names.\nOnly brands that advertise their own products or services. Never include agencies, consultancies, research or insight firms, media owners selling ad space, or anyone that sells marketing services.\nPut each one in the sector that matches what it actually sells (an organic food box company is fmcg, not travel), and make sub describe what it sells.
 Answer with JSON only: an array of objects with name, domain (official website, like example.co.uk), sector (one of ${Object.keys(SECTORS).join(', ')}), sub (what they do, under 6 words), city (UK HQ city), region (one of ${Object.keys(REGION).filter(k => k !== 'any').join(', ')}), size (L, M or S).`;
   let list = [];
   try { const j = await claude({ model: process.env.DIGEST_MODEL || 'claude-haiku-5-5', max_tokens: 1400, messages: [{ role: 'user', content: ask }] }, 8500);
     const t = claudeText(await j.json()); const m = t.match(/\[[\s\S]*\]/); if (m) list = JSON.parse(m[0]); } catch { return bad('Nora could not search just now. Try again in a moment.', 502); }
   const seen = new Set(ex.map(n => n.toLowerCase()));
-  list = list.filter(c => c && c.name && c.domain && !seen.has(String(c.name).toLowerCase())).slice(0, 14);
+  const AG = /\b(agency|agencies|consultancy|consultants|marketing services|market research|insight|public relations|pr firm|media buying|creative studio|design studio)\b/i;
+  list = list.filter(c => c && c.name && c.domain && !seen.has(String(c.name).toLowerCase()) && !AG.test(String(c.sub || '') + ' ' + c.name)).slice(0, 14);
   const ok = await Promise.all(list.map(c => alive(String(c.domain).replace(/^https?:\/\//, '').replace(/\/.*$/, ''))));
   const companies = list.filter((c, i) => ok[i]).map(c => ({ name: String(c.name).slice(0, 80), domain: String(c.domain).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').toLowerCase(),
     sector: SECTORS[c.sector] ? c.sector : (secs[0] || 'b2b'), sub: String(c.sub || '').slice(0, 60), city: String(c.city || 'UK').slice(0, 40), region: REGION[c.region] ? c.region : 'any', size: ['L', 'M', 'S'].includes(c.size) ? c.size : 'M' }));

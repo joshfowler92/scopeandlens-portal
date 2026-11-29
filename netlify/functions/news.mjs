@@ -35,11 +35,20 @@ export default async (req) => {
   const q = feed === 'moves'
     ? '("appoints" agency OR "agency of record" OR "account win" OR "wins account" OR "pitch" agency OR "creative account" OR "media account" OR "calls review") (UK OR London OR British) when:30d'
     : '"' + company.replace(/\s*\(.*\)/, '') + '" (agency OR pitch OR review OR account OR appoints OR appointed OR "chief marketing officer" OR CMO OR "marketing director" OR "head of marketing" OR "brand director" OR campaign OR advert OR rebrand OR launch OR "chief executive" OR acquisition OR results) when:180d';
-  const url = (process.env.NEWS_RSS_BASE || 'https://news.google.com/rss/search') + '?q=' + encodeURIComponent(q) + '&hl=en-GB&gl=GB&ceid=GB:en';
+  const base = (process.env.NEWS_RSS_BASE || 'https://news.google.com/rss/search');
+  const rss = (qq) => base + '?q=' + encodeURIComponent(qq) + '&hl=en-GB&gl=GB&ceid=GB:en';
+  /* for one brand, also ask the pitch and trade press directly: agency moves and reviews from the last year */
+  const tradeQ = company ? '"' + company.replace(/\s*\(.*\)/, '') + '" (agency OR pitch OR review OR appoints OR appointed OR account OR "brand refresh" OR CMO) (site:campaignlive.co.uk OR site:thedrum.com OR site:marketingweek.com OR site:lbbonline.com OR site:prweek.com OR site:mediaweek.co.uk OR site:creativebrief.com OR site:marketing-beat.co.uk OR site:adage.com OR site:adweek.com OR site:campaignme.com) when:365d' : '';
   try {
-    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ScopeLensPortal/1.0)' } });
-    if (!r.ok) return bad('News source unavailable', 502);
-    return json({ items: parse(await r.text(), company, feed === 'moves' ? 30 : 10) }, 200, { 'Cache-Control': 'private, max-age=21600' });
+    const get = async (u2) => { try { const r = await fetch(u2, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ScopeLensPortal/1.0)' } }); return r.ok ? await r.text() : ''; } catch { return ''; } };
+    const [main, trade] = await Promise.all([get(rss(q.replace('when:180d', 'when:120d'))), tradeQ && feed !== 'moves' ? get(rss(tradeQ)) : Promise.resolve('')]);
+    if (!main && !trade) return bad('News source unavailable', 502);
+    const rel = (u.searchParams.get('rel') || '').split(',').map(s => s.trim().toLowerCase()).filter(w => w.length > 2).slice(0, 20);
+    const seen = new Set(); const all = parse(trade, company, 15).map(i => ({ ...i, trade: true })).concat(parse(main, company, 20)).filter(i => { const k = i.title.toLowerCase().slice(0, 70); if (seen.has(k)) return false; seen.add(k); return true; });
+    const now = Date.now(); const W = { pitch: 6, agency: 5, leadership: 4, brand: 3, deal: 2, launch: 2, results: 2, expansion: 1, restructure: 1, company: 0 };
+    const score = (i) => { const days = i.date ? (now - Date.parse(i.date)) / 864e5 : 365; const rv = rel.some(w => i.title.toLowerCase().includes(w)) ? 2 : 0; return (W[i.type] || 0) + rv + (i.trade ? 1.5 : 0) - Math.min(12, days / 15); };
+    const items = all.map(i => ({ ...i, rel: rel.some(w => i.title.toLowerCase().includes(w)) })).sort((a, b) => score(b) - score(a)).slice(0, feed === 'moves' ? 30 : 12);
+    return json({ items }, 200, { 'Cache-Control': 'private, max-age=21600' });
   } catch (e) { return bad('News source unavailable', 502); }
 };
 export const config = { path: '/api/news' };

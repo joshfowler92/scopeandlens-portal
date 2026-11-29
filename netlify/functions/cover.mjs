@@ -16,7 +16,10 @@ export default async (req) => {
   const base = safeUrl('https://' + d); if (!base) return new Response('', { status: 400 });
   const r = await fetchText(base.href, 5000, 600000);
   const img = r ? pick(r.html, r.url || base.href) : '';
-  if (!img) return new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=86400' } });
+  /* no share image: a screenshot of their home page instead, so every card has a picture */
+  if (!img) { const shot = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent('https://' + d) + '?w=800&h=500';
+    let ready = false; try { const t = await fetch(shot, { redirect: 'manual' }); ready = t.status === 200; } catch {}
+    return new Response('', { status: 302, headers: { location: shot, 'cache-control': ready ? 'public, max-age=604800' : 'public, max-age=60' } }); }
   return new Response('', { status: 302, headers: { location: img, 'cache-control': 'public, max-age=604800' } });
 };
 export const config = { path: '/api/cover' };
