@@ -110,17 +110,23 @@ export default async (req) => {
   const send = u => new Response('', { status: 302, headers: { location: '/.netlify/images?url=' + encodeURIComponent(u) + '&w=720&h=405&fit=cover&position=center&q=78', 'cache-control': 'public, max-age=604800' } });
 
   /* 1. Google Images, if a key is set */
-  let C = await serper(brand + ' ' + (HINT[sec] || 'brand')); if (!C.length) C = await cse(brand + ' ' + (HINT[sec] || 'brand'));
-  const best = C.map(c => ({ c, s: scoreSearch(c, brand, d) })).filter(x => x.s >= 30).sort((a, b) => b.s - a.s).slice(0, 3);
-  for (const b of best) { const sz = await measure(b.c.url); if (goodShape(sz)) return send(b.c.url); }
+  const dbg = url.searchParams.get('dbg') === '1'; const log = { serperKey: !!process.env.SERPER_API_KEY, cseKey: !!(process.env.GOOGLE_CSE_KEY && process.env.GOOGLE_CSE_ID) };
+  let C = await serper(brand + ' ' + (HINT[sec] || 'brand')); log.serper = C.length; if (!C.length) { C = await cse(brand + ' ' + (HINT[sec] || 'brand')); log.cse = C.length; }
+  const best = C.map(c => ({ c, s: scoreSearch(c, brand, d) })).filter(x => x.s >= 25).sort((a, b) => b.s - a.s).slice(0, 5);
+  log.ranked = best.map(b => ({ s: b.s, url: b.c.url.slice(0, 120), w: b.c.w, h: b.c.h }));
+  /* many picture hosts refuse to be measured; then trust the size Google reports */
+  const sizes = await Promise.all(best.map(b => measure(b.c.url)));
+  for (let i = 0; i < best.length; i++) { const sz = sizes[i]; if (goodShape(sz) || (!sz && goodShape(best[i].c))) { if (dbg) return Response.json({ ...log, pick: best[i].c.url, measured: sz }); return send(best[i].c.url); } }
 
   /* 2. the brand's own marketing picture */
   if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) {
     const P = await sitePictures(d);
     const sized = await Promise.all(P.map(async u => ({ u, sz: await measure(u) })));
     const ok = sized.filter(x => goodShape(x.sz)).sort((a, b) => b.sz.w - a.sz.w)[0];
-    if (ok) return send(ok.u);
+    log.site = sized.map(x => ({ u: x.u.slice(0, 120), sz: x.sz }));
+    if (ok) { if (dbg) return Response.json({ ...log, pick: ok.u }); return send(ok.u); }
   }
-  return new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=86400' } });
+  if (dbg) return Response.json({ ...log, pick: null });
+  return new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=21600' } });
 };
 export const config = { path: '/api/cover' };
