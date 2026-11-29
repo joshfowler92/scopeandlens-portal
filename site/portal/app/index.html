@@ -4648,6 +4648,28 @@ a.dk18-nm{display:block;font-weight:700;font-size:17px;color:inherit;text-decora
 .bf-follow span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;margin-bottom:6px}.bf-follow span svg{width:16px;height:16px}.bf-follow b{font-size:13.5px}.bf-follow small{font-size:11.5px;color:var(--muted)}
 .bf-fit summary{cursor:pointer;font-size:13px;color:var(--muted);margin-top:8px}
 @media (max-width:700px){.bf-tiles,.bf-follow{grid-template-columns:1fr 1fr}.bf-id{flex-wrap:wrap}.bf-id .btn{width:100%}.bf-b{padding:16px}}
+/* ═══ v18x stakeholder map ═══ */
+.sm18-intro{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:16px;border-radius:18px;background:color-mix(in srgb,#e8590c 6%,var(--card,#fff));border:1px solid color-mix(in srgb,#e8590c 22%,var(--line))}
+.sm18-intro b{font-size:15.5px}.sm18-intro p{margin:2px 0 0;color:var(--muted);font-size:13.5px}.sm18-ct{text-align:center;padding:6px 12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line)}.sm18-ct b{display:block;font-size:22px;color:#e8590c}.sm18-ct small{font-size:11.5px;color:var(--muted)}
+.sm18{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+.sm18-t{border-radius:14px;padding:10px;background:color-mix(in srgb,var(--c) 5%,transparent);border:1px solid color-mix(in srgb,var(--c) 18%,transparent);min-height:118px}
+.sm18-h b{display:block;font-size:12.5px;color:var(--c)}.sm18-h small{display:block;font-size:11px;color:var(--muted);line-height:1.25;margin-bottom:8px}
+.sm18-p{display:flex;flex-direction:column;gap:8px}
+.sm18-n{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:6px;border-radius:10px;background:var(--card,#fff);box-shadow:0 4px 12px -8px rgba(0,0,0,.3);animation:on19 .4s both}
+.sm18-n b{font-size:12.5px;line-height:1.1}.sm18-n small{grid-column:2;font-size:10.5px;color:var(--muted);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sm18-av{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--c);background:var(--soft,#eef0f4);font:700 11px var(--sans,inherit);padding:0;cursor:pointer;overflow:hidden}.sm18-av img{width:100%;height:100%;object-fit:cover}
+.sm18-tier{position:absolute;top:4px;right:4px;border:0;background:none;padding:2px;color:var(--muted);cursor:pointer;opacity:0;transition:opacity .2s}.sm18-n:hover .sm18-tier{opacity:1}.sm18-tier svg{width:11px;height:11px}
+.sm18-e{padding:10px 8px;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--c) 35%,transparent);font-size:11.5px;color:var(--muted);text-align:center;line-height:1.3}
+.sm18-pg{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:10px}.sm18-pg svg{width:13px;height:13px;color:#2f9e44;vertical-align:-2px;margin-right:3px}
+.sm18-dots{display:flex;gap:4px}.sm18-dots i{width:18px;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink,#111) 12%,transparent)}.sm18-dots i.on{background:#e8590c}.sm18-dots i.opt:not(.on){opacity:.5}
+.dm18-go{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;height:auto;padding:7px 12px}.dm18-go .af,.dm18-go>span:first-child{flex:none}.dm18-go em{font-style:normal;font-size:11px;font-weight:600;opacity:.85;display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.18)}.dm18-go em svg{width:11px;height:11px}
+.dm18-busy{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:10px;border-radius:14px;background:color-mix(in srgb,#0a66c2 6%,var(--card,#fff));border:1px solid color-mix(in srgb,#0a66c2 25%,transparent)}
+.dm18-busy b{font-size:14px}.dm18-busy small{display:block;font-size:12px;color:var(--muted)}
+.dm18-rad{position:relative;flex:none;width:56px;height:56px;display:grid;place-items:center}.dm18-rad i{position:absolute;inset:0;border-radius:50%;border:2px solid #0a66c2;opacity:0;animation:rad18 1.8s ease-out infinite}.dm18-rad i:nth-child(3){animation-delay:.9s}@keyframes rad18{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.dm18-sk{display:flex;flex-direction:column;gap:6px;margin-top:8px}.dm18-sk span{height:9px;border-radius:99px;background:linear-gradient(90deg,#e9ecef 30%,#f8f9fa 50%,#e9ecef 70%) 0 0/200% 100%;animation:shim18 1.2s linear infinite}.dm18-sk span:nth-child(2){width:80%}.dm18-sk span:nth-child(3){width:60%}
+.dm18-l summary{cursor:pointer;font-size:12.5px;color:var(--muted);margin:6px 0}
+@media (max-width:700px){.sm18{grid-template-columns:1fr}.sm18-t{min-height:0}.sm18-intro{flex-wrap:wrap}}
+.dmgrid:has(.dm18){grid-template-columns:repeat(auto-fill,minmax(440px,1fr))!important}@media (max-width:700px){.dmgrid:has(.dm18){grid-template-columns:1fr!important}}
 
 </style>
 </head>
@@ -13370,6 +13392,56 @@ openBrand=function(name){BF18_CAT='all';brandFile18(name)};
 (function(){const f=VIEWS.prospects;VIEWS.prospects=function(){const h=f.apply(this,arguments);setTimeout(classify18,400);return h}})();
 /* the news reader is told what the agency sells, so relevant stories rank higher */
 (function(){const f=api;api=function(path,o){try{if(typeof path==='string'&&/^news\?company=/.test(path)&&!/[&?]rel=/.test(path)){const w=myDiscs().map(k=>(SVC_WORDS18[k]||'')).join('|').split('|').map(x=>x.replace(/\\b|\\\\b/g,'')).filter(x=>/^[a-z ]{3,}$/.test(x)).slice(0,16);path+='&rel='+encodeURIComponent(w.join(','))}}catch(e){}return f.apply(this,arguments)}})();
+
+/* ═══════════ v18x: decision makers as a stakeholder map ═══════════
+   Nora's search is obvious about what it costs (1 of about 15 LinkedIn searches today) and shows itself working.
+   Searching again adds people, it never takes anyone away. Each brand gets a stakeholder map with three tiers,
+   and a nudge to name 3 to 5 people. */
+
+const DM_BUSY18={};
+const senOf18=r=>{r=String(r||'').toLowerCase();if(/\b(chief|cmo|ceo|cco|cdo|cfo|coo|founder|co-founder|managing director|president|owner|partner|general manager)\b/.test(r))return 'c';if(/\b(director|head|vp|vice president|lead)\b/.test(r))return 'd';return 'm'};
+const TIER18=[['c','Decides','The person who signs it off','#e03131'],['d','Leads it','The one who owns the brief','#7950f2'],['m','Runs it','Day to day, often your champion','#1971c2']];
+function tierOf18(p){return p.tier18||senOf18(p.role||p.title)}
+function tierSet18(aid,pid){const a=accountById(aid);const p=a&&a.people.find(x=>x.id===pid);if(!p)return;const o=['c','d','m'];p.tier18=o[(o.indexOf(tierOf18(p))+1)%3];save();go('prospects','people',true)}
+
+/* searching: more people each time, nobody removed */
+ampFindPeople=(function(f){return async function(a){const have=(livePeople(a.name)||[]).map(p=>p.name).concat((a.people||[]).map(p=>p.name));const _c=ampCall;let r;
+  ampCall=function(action,payload){if(action==='find-people')payload=Object.assign({},payload,{exclude:have.slice(0,60),offset:have.length});return _c(action,payload)};
+  try{r=await f(a)}finally{ampCall=_c}return r}})(ampFindPeople);
+(function(){const f=findDM;findDM=async function(aid){const a=accountById(aid);if(!a)return;const before=(livePeople(a.name)||[]).slice();
+  DM_BUSY18[aid]=Date.now();go('prospects','people',true);
+  try{await f(aid)}finally{delete DM_BUSY18[aid]}
+  const now=(S.live.people[a.name]||{}).items||[];const seen=new Set(now.map(p=>norm(p.name)));const kept=before.filter(p=>!seen.has(norm(p.name)));
+  if(kept.length){S.live.people[a.name]=Object.assign({},S.live.people[a.name]||{ts:new Date().toISOString()},{items:now.concat(kept)});save()}
+  const added=now.filter(p=>!before.some(b=>norm(b.name)===norm(p.name))).length;go('prospects','people',true);
+  setTimeout(()=>{const el=document.getElementById('dm18-'+aid);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('pulse18')}},120);
+  if(added)toast('Nora added '+added+' new '+(added===1?'person':'people')+' at '+esc(a.name)+'. Pick 3 to 5 for your stakeholder map.')}})();
+
+/* the card for one brand: the map, who you've picked, who Nora found */
+dmCard=function(a){const have=new Set(a.people.map(p=>norm(p.name)));const sugg=seedPeople(a.name).concat(livePeople(a.name)).filter((p,i,arr)=>!have.has(norm(p.name))&&arr.findIndex(x=>norm(x.name)===norm(p.name))===i);const q="'"+a.id+"'";const L=S.live.people[a.name];
+  const n=a.people.length;const amp=ampOn();const left=Math.max(0,DM_DAY18-dmUse18());const busy=DM_BUSY18[a.id];
+  const roles=(S.setup.profile.roles||[]).map(r=>(L_ROLES[r]||{}).label).filter(Boolean);
+  const map='<div class="sm18">'+TIER18.map(([k,l,s,c])=>{const P=a.people.filter(p=>tierOf18(p)===k);const want=roles.filter(r=>senOf18(r)===k).slice(0,2);
+    return '<div class="sm18-t" style="--c:'+c+'"><div class="sm18-h"><b>'+l+'</b><small>'+s+'</small></div><div class="sm18-p">'+
+      P.map(p=>{const ph=p.photo||photoByName18(p.name,a);return '<div class="sm18-n"><button class="sm18-av" onclick="personTimeline18(\''+a.id+'\',\''+p.id+'\')" aria-label="'+esc(p.name)+'">'+(ph?'<img src="'+esc(ph)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\''+esc(initials(p.name))+'\'">':esc(initials(p.name)))+'</button><b>'+esc(p.name.split(' ')[0])+'</b><small>'+esc(p.role||'')+'</small><button class="sm18-tier" onclick="tierSet18(\''+a.id+'\',\''+p.id+'\')" data-tip="Move to another tier">'+ico('loop')+'</button></div>'}).join('')+
+      (P.length?'':'<div class="sm18-e">'+(want.length?esc(want.join(' or ')):'Nobody yet')+'</div>')+'</div></div>'}).join('')+'</div>';
+  const prog='<div class="sm18-pg"><span class="sm18-dots">'+[0,1,2,3,4].map(i=>'<i class="'+(i<n?'on':'')+(i>=3?' opt':'')+'"></i>').join('')+'</span><span>'+(n>=3?ico('check')+n+' people mapped. Nice.':'Aim for 3 to 5 people: '+(3-n)+' more to go')+'</span></div>';
+  const btn=amp?'<button class="btn btn-primary btn-sm dm18-go" onclick="findDM('+q+')" id="dmb-'+a.id+'"'+(busy||!left?' disabled':'')+'>'+agentFace('prospects',22,{badge:false})+'<span>'+(L?'Ask Nora to find more':'Ask Nora to find them')+'</span><em>'+ico('linkedin')+'Uses 1 of '+left+' searches left today</em></button>':
+    '<button class="btn btn-line btn-sm" onclick="findDM('+q+')" id="dmb-'+a.id+'">'+ico('search')+(L?'Ask Nora to find more':'Ask Nora to find them')+'</button>';
+  const search=busy?'<div class="dm18-busy">'+'<div class="dm18-rad">'+agentFace('prospects',40,{badge:false})+'<i></i><i></i></div><div class="grow"><b>Nora is searching LinkedIn</b><small>Looking for '+esc(roles.slice(0,3).join(', ')||'marketing leaders')+' at '+esc(a.name)+'</small><div class="dm18-sk"><span></span><span></span><span></span></div></div></div>':'';
+  return '<div class="dm dm18" id="dm18-'+a.id+'"><div class="dm-h">'+logo(a,44)+'<div class="grow"><b>'+esc(a.name)+'</b><small>'+esc(a.sub||a.sector||'')+'</small></div><span class="pill'+(n>=3?' good':'')+'">'+n+' mapped</span></div>'+
+    map+prog+search+
+    (sugg.length&&!busy?'<div class="dm-s"><div class="lab">'+(L?'Found for you':'Named in public sources')+' <span class="muted">· '+sugg.length+'</span></div>'+sugg.map(p=>pRow(a,p,false)).join('')+'</div>':'')+
+    (a.people.length?'<details class="dm18-l"><summary>Your '+n+' '+(n===1?'person':'people')+' at '+esc(a.name)+'</summary><div class="dm-l">'+a.people.map(p=>pRow(a,p,true)).join('')+'</div></details>':'')+
+    '<div class="dm-f">'+btn+'<button class="btn btn-ghost btn-sm" onclick="openPersonForm('+q+')">'+ico('plus')+'Add someone you know</button></div></div>'};
+
+/* no "Amplify" next to names */
+(function(){const f=pRow;pRow=function(a,p,mine){return f(a,p,mine).replace(' · Amplify','')}})();
+
+/* the page: a clear brief for the step */
+(function(){const f=peopleView;peopleView=function(c){let h=f(c);const tg=campTargets(c);if(!tg.length)return h;const done=tg.filter(a=>a.people.length>=3).length;
+  const intro='<div class="sm18-intro">'+agentFace('prospects',44,{badge:false})+'<div class="grow"><b>Build a stakeholder map for each brand.</b><p>3 to 5 people at each one: who decides, who leads it, and who runs it day to day. Messages land better when more than one person knows your name.</p></div><div class="sm18-ct"><b>'+done+'/'+tg.length+'</b><small>brands mapped</small></div></div>';
+  return h.replace(/<div class="dm-intro[^]*?<\/p><\/div>/,intro).replace(/<p class="tiny muted" style="margin-top:14px">[^]*?<\/p>$/,'')}})();
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;
