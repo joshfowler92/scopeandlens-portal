@@ -1247,7 +1247,7 @@ section.cr{isolation:isolate;overflow:clip}
   <div class="wrap">
     <a class="logo" href="#top"><svg class="sl-mk" viewBox="0 0 60 130" aria-hidden="true"><circle cx="30" cy="16" r="14" fill="currentColor"/><circle cx="30" cy="62" r="14" fill="none" stroke="currentColor" stroke-width="7"/><path d="M16 122a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="7"/></svg><span>Scope &amp; Lens</span></a>
     <nav class="navlinks" aria-label="Chapters">
-      <a href="#approach">01 What We Do</a><a href="#dashboard">02 Plato</a><a href="#free">03 Free Stuff</a><a href="#working">04 Work With Us</a>
+      <a href="#approach">01 What We Do</a><a href="/plato#top">02 Plato</a><a href="#free">03 Free Stuff</a><a href="#working">04 Work With Us</a>
     </nav>
     <div class="nav-r">
       <a class="nav-login" href="/portal/">Client login</a>
@@ -1261,7 +1261,7 @@ section.cr{isolation:isolate;overflow:clip}
   <button class="x" id="menuClose" aria-label="Close menu">×</button>
   <ol>
     <li><a href="#approach"><span>01</span>What We Do<i>How we help agencies win</i></a></li>
-    <li><a href="#dashboard"><span>02</span>Plato<i>The platform that runs it</i></a></li>
+    <li><a href="/plato#top"><span>02</span>Plato<i>The platform that runs it</i></a></li>
     <li><a href="#free"><span>03</span>Free Stuff<i>Audits, tools and guides</i></a></li>
     <li><a href="#working"><span>04</span>Work With Us<i>How we work together</i></a></li>
     <li><a href="/portal/"><span>↗</span>Client Login<i>Sign in to Plato</i></a></li>
@@ -1489,10 +1489,10 @@ section.cr{isolation:isolate;overflow:clip}
     <div class="dash">
       <div class="dash-v rv">
         <div class="screen">
-          <video id="dashVid" muted loop playsinline preload="none" poster="media/plato-poster-v4.jpg"><source src="media/plato-v5.mp4" type="video/mp4">Your browser can't play this video. Ask me for a demo and I will walk you through it live.</video>
-          <button type="button" id="fsBtn" class="fs">Full screen</button>
+          <video id="dashVid" muted loop playsinline preload="none" poster="/media/plato-lp/film-poster.jpg"><source src="/media/plato-lp/plato-film.mp4" type="video/mp4">Your browser can't play this video. Ask me for a demo and I will walk you through it live.</video>
+          <button type="button" id="fsBtn" class="fs">Watch with sound</button>
         </div>
-        <p class="snote">A real walkthrough with demo data. Yours is built around your real numbers.</p>
+        <p class="snote">The two-minute film. Yours is built around your brands and your numbers.</p>
       </div>
       <div class="feats2">
         <article class="ft rv"><div class="fv pv-who" aria-hidden="true"><span class="pv-bot"><img src="media/plato/nora.svg" alt="" width="20" height="20">Nora</span><div><b>Harbour &amp; Vale</b><em>New CMO</em><i style="--w:94%"></i></div><div><b>Lumen Travel</b><em>Rebrand due</em><i style="--w:81%"></i></div><div><b>Kestrel Outdoor</b><em>Spend shift</em><i style="--w:68%"></i></div></div><h4>Know exactly who to go after</h4><p>No more guessing. Nora ranks the brands worth your time, why now, and who decides.</p></article>
@@ -1961,7 +1961,7 @@ section.cr{isolation:isolate;overflow:clip}
 
   /* chapter highlight in nav */
   var links = [].slice.call(document.querySelectorAll('.navlinks a'));
-  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var secs = links.map(function(a){ var h = a.getAttribute('href') || ''; return h.charAt(0) === '#' ? document.querySelector(h) : null; });
   addEventListener('scroll', function(){
     var cur = -1; secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
     links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
@@ -2011,7 +2011,7 @@ section.cr{isolation:isolate;overflow:clip}
     if (v.paused) b.hidden = false;
   }
   vids.forEach(function(v){ v.addEventListener('playing', function(){ hideTap(v); }); });
-  document.getElementById('fsBtn').addEventListener('click', function(){ var v = document.getElementById('dashVid'), f = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (f){ try { var r = f.call(v); if (r && r.catch) r.catch(function(){}); } catch(e){} } });
+  document.getElementById('fsBtn').addEventListener('click', function(){ var v = document.getElementById('dashVid'); v.muted = false; v.controls = true; try { v.currentTime = 0; var pp = v.play(); if (pp && pp.catch) pp.catch(function(){}); } catch(e){} var f = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (f){ try { var r = f.call(v); if (r && r.catch) r.catch(function(){}); } catch(e){} } });
 
   /* audit / peers switch */
   window.openWay = function(kind){
