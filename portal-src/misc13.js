@@ -14,7 +14,7 @@ let DOM_Q=new Set(),DOM_T=null;const DOM_TRIED=new Set();
 const _logo13=logo;logo=function(a,sz){const n=typeof a==='string'?a:(a&&a.name)||'';if(!domainOf(a)){const d=(S&&S.domains||{})[norm(n)];if(d){DOMAINS[n]=d;if(a&&typeof a==='object'&&!a.domain)a.domain=d}else if(n&&!DEMO_MODE&&!DOM_TRIED.has(norm(n))){DOM_Q.add(n);clearTimeout(DOM_T);DOM_T=setTimeout(domFetch,400)}}
   return String(_logo13(a,sz)).replace('<span class="lg"','<span class="lg" data-org="'+esc(n)+'"')};
 async function domFetch(){const names=[...DOM_Q].slice(0,30);DOM_Q=new Set([...DOM_Q].slice(30));names.forEach(n=>DOM_TRIED.add(norm(n)));if(!names.length||typeof isLive!=='function'||!isLive())return;
-  try{const j=await api('domain',{method:'POST',body:{names}});S.domains=S.domains||{};let got=0;
+  try{const j=await api('domain',{method:'POST',body:{names,hints:Object.fromEntries(names.map(n=>{const p=PROSPECTS.find(x=>x.name===n);return [n,p?[secLabel(p.sector),p.sub||'',p.country||''].filter(Boolean).join(', '):'']}))}});S.domains=S.domains||{};let got=0;
     Object.entries(j.domains||{}).forEach(([n,d])=>{S.domains[norm(n)]=d||'';if(d){got++;DOMAINS[n]=d;const a=findAccountByName&&findAccountByName(n);if(a&&!a.domain)a.domain=d;
       $$('.lg[data-org="'+CSS.escape(n)+'"]').forEach(el=>{if(el.querySelector('img'))return;const sz=el.style.width;el.outerHTML=_logo13(n,parseInt(sz)||40).replace('<span class="lg"','<span class="lg" data-org="'+esc(n)+'"')})}});
     if(got)save()}catch(e){}if(DOM_Q.size)DOM_T=setTimeout(domFetch,600)}

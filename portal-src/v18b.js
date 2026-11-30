@@ -105,9 +105,11 @@ let SC18=null;
 findNow=async function(){if(!profDone()&&!DEMO_MODE){toast('Set who you want first');go('agency','want');return}closeOverlays();const c=curCamp();if(!c)return;
   const P=S.setup.profile;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const before=pool18(c);const start=before.seen.length;const chosenN=before.chosen;
   if(ampLiveSearch()){try{await ampCompanies(P,[...chosenN])}catch(e){}}
-  const all=PROSPECTS.map(fitP).filter(Boolean).sort((a,b)=>b.s-a.s);const firstRun=!c.scanned;const from=firstRun?0:Math.max(c.reveal||24,start);const good=all.slice(from).filter(x=>x.s>=60).length;const next=Math.min(all.length,from+Math.max(Math.min(12,all.length-from),Math.min(120,good)));
-  const fresh=all.slice(firstRun?0:Math.max(c.reveal||24,start),next);
-  if(!fresh.length){toast('That is every brand that fits right now. Widen your sectors or sizes to find more.');go('agency','want');return}
+  /* the same filtered list the page shows (sectors, where, type), so what Nora reports is what you see */
+  const pl=pool18(c);const all=pl.all;const firstRun=!c.scanned;const shown=new Set(pl.seen.map(x=>x.p.name));const cand=firstRun?all:all.filter(x=>!shown.has(x.p.name));
+  const good=cand.filter(x=>x.s>=60).length;const take=Math.min(cand.length,Math.max(Math.min(12,cand.length),Math.min(120,good)));
+  const fresh=cand.slice(0,take).filter(x=>!chosenN.has(norm(x.p.name)));const next=firstRun?Math.max(take,c.reveal||0):pl.seen.length+take;
+  if(!fresh.length){const g=typeof PK19!=='undefined'&&PK19.geo?GEO19_L[PK19.geo]:'';toast(g?'No new brands in '+g+' fit right now. Widen your sectors or the kind of brand to find more.':'That is every brand that fits right now. Widen your sectors or sizes to find more.');if(!g)go('agency','want');return}
   const steps=[['layers','Sectors you work in'],['target','Whether they need what you do'],['grid','The size you win'],['bolt','News that gives you a reason to talk'],['radar','Who is likely to look at agencies']];
   const o=document.createElement('div');o.className='scan18';o.setAttribute('role','dialog');o.setAttribute('aria-label','Finding prospects');
   o.innerHTML='<div class="sc18"><div class="sc18-top">'+agentFace('prospects',40,{badge:false})+'<div class="grow"><b>Nora is finding brands that fit</b><small id="sc18S">Checking UK brands against your agency profile</small></div><button class="btn btn-ghost btn-sm" onclick="scan18Done()">Skip</button></div>'+

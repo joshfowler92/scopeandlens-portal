@@ -11,7 +11,7 @@ const CLSQ19=new Set();let CLST19=0,CLSB19=0,CLSBUSY19=false,CLSR19=0;
 function clsNeed19(p){if(!p||!extSrc19(p)||DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;const k=norm(p.name);if((S.cls19||{})[k]||CLSB19>=60)return;CLSQ19.add(p.name);clearTimeout(CLST19);CLST19=setTimeout(clsRun19,700)}
 geoQueue19=clsNeed19;
 async function clsRun19(){if(CLSBUSY19||!CLSQ19.size)return;CLSBUSY19=true;CLSB19++;const names=[...CLSQ19].slice(0,25);names.forEach(n=>CLSQ19.delete(n));
-  try{const j=await api('discover',{method:'POST',body:{classify:names.map(n=>{const p=PROSPECTS.find(x=>x.name===n)||{};return{name:n,domain:DOMAINS[n]||p.domain||'',sub:(p.intel&&p.intel.cat)||p.sub||''}})}});
+  try{const j=await api('discover',{method:'POST',body:{context:(()=>{try{const c=curCamp();return 'brands in '+campSecs(c).map(secLabel).join(', ')+(PK19.geo?', in '+(GEO19_L[PK19.geo]||''):'')}catch(e){return ''}})(),classify:names.map(n=>{const p=PROSPECTS.find(x=>x.name===n)||{};return{name:n,domain:DOMAINS[n]||p.domain||'',sub:(p.intel&&p.intel.cat)||p.sub||''}})}});
     S.cls19=S.cls19||{};S.geo19=S.geo19||{};let ch=0;
     (j.classified||[]).forEach(r=>{if(!r||!r.name)return;const k=norm(r.name);const g=geoOfCountry19(r.country)||'';S.cls19[k]={s:L_SECTORS[r.sector]?r.sector:'',sub:String(r.sub||'').slice(0,60),c:r.country||'',g,a:r.agency===true?1:0};if(g)S.geo19[k]={g,c:r.country};
       const p=PROSPECTS.find(x=>norm(x.name)===k);if(p){clsApply19(p);ch++}});
@@ -89,7 +89,7 @@ function inNav20(){return '<nav class="in20-nav" aria-label="On this page">'+[['
 
 /* ── 4. Engagement & Intent with nothing to show: a plain message, not a big panel ── */
 (function(){const f=VIEWS.signals;VIEWS.signals=function(){const all=S.accounts.flatMap(a=>a.signals||[]);
-  const hasData=!!(S.uploads.outreach||S.uploads.linkedin||S.uploads.ads||S.launch.connected||all.some(s=>INBOUND(s.type)));
+  const hasData=all.some(s=>INBOUND(s.type));
   const anyLive=S.campaigns.some(c=>typeof campLive==='function'&&campLive(c));
   if(!hasData)return secHead('signals','Engagement &amp; <span class="serif">Intent.</span>')+
     '<div class="ei20">'+ico('radar')+'<div><h3>No engagement or intent yet.</h3><p>'+(anyLive?'Your campaign is live, but nobody has opened, accepted, clicked or replied yet. As soon as they do, they appear here, warmest first.':'You haven’t launched a campaign or started speaking with prospects yet, so there is nothing to show. Once your messages go out, every accept, open, click and reply appears here, ranked by how warm each organisation is.')+'</p>'+

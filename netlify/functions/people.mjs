@@ -5,7 +5,7 @@ export function shape(data) {
   return list.map((p) => {
     if (!p.last_name && p.last_name_obfuscated) return { name: '' };
     const name = (p.name || [p.first_name, p.last_name].filter(Boolean).join(' ')).trim();
-    return { name, title: p.title || '', linkedin: p.linkedin_url || '', seniority: p.seniority || '', photo: /^https:\/\//.test(p.photo_url || '') ? p.photo_url : '' };
+    return { name, title: p.title || '', linkedin: p.linkedin_url || '', seniority: p.seniority || '', photo: /^https:\/\//.test(p.photo_url || '') ? p.photo_url : '', headline: p.headline || '', location: [p.city, p.country].filter(Boolean).join(', ') };
   }).filter((p) => p.name && p.name.includes(' ') && !p.name.includes('*') && p.title);
 }
 export default async (req) => {
@@ -17,7 +17,8 @@ export default async (req) => {
   const company = (u.searchParams.get('company') || '').trim();
   const titles = (u.searchParams.get('titles') || '').split('|').map((s) => s.trim()).filter(Boolean).slice(0, 10);
   if (!domain && !company) return bad('Which company?');
-  const body = { page: 1, per_page: 12, person_titles: titles, person_seniorities: ['c_suite', 'vp', 'head', 'director', 'owner', 'founder'] };
+  const page = Math.max(1, Math.min(10, parseInt(u.searchParams.get('page') || '1', 10) || 1));
+  const body = { page, per_page: 15, person_titles: titles, person_seniorities: ['c_suite', 'vp', 'head', 'director', 'owner', 'founder'] };
   if (domain) body.q_organization_domains_list = [domain]; else body.q_organization_name = company;
   try {
     const r = await fetch(process.env.APOLLO_SEARCH_URL || 'https://api.apollo.io/api/v1/mixed_people/search', {

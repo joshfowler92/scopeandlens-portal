@@ -23,7 +23,8 @@ export default async (req) => {
 Sectors: ${Object.entries(SECTORS).map(([k, v]) => k + ' (' + v + ')').join('; ')}.
 Mark agency true if it is a marketing, advertising, media, PR, research, insight, design or digital agency or consultancy, or any business that sells marketing services to brands. Brands that advertise their own products are agency false.
 Any category shown after a colon comes from a third-party data feed and is often wrong or too broad; trust what you know about the real company over it.
-Examples: Abel & Cole sells organic food boxes, so fmcg, never travel or restaurants. Join the Dots is a research agency, so agency true.
+Examples: Abel & Cole sells organic food boxes delivered to the door, so fmcg with sub "Organic food box delivery", never travel, hospitality or restaurants. LV= is Liverpool Victoria, the UK insurer (lv.com), so finance, never Louis Vuitton. Join the Dots is a research agency, so agency true.
+When a name could mean more than one organisation, use the domain first, then what the user is looking for, to pick the right one.${b.context ? ' The user is looking for: ' + String(b.context).slice(0, 300) + '.' : ''}
 Also give "country": the country where the organisation is headquartered, in English (for example United Kingdom, United States, Spain). Use your knowledge of the real organisation; a Spanish tourism board is Spain, a Kansas City car dealer group is United States.
 Answer with JSON only: an array of {"name", "sector", "sub" (what they sell, under 6 words), "agency" (true or false), "country"}.
 

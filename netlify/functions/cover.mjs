@@ -85,7 +85,11 @@ function lookalike(u, page, T, domain) {
   }
   return false;
 }
-function scoreSearch(c, name, domain) {
+/* short names (LV=, EE, O2) also match famous brands with the same letters: they need their sector in the picture's title, or their own site */
+const SECQ = { retail: 'retailer', fmcg: 'food drink', finance: 'insurance finance', travel: 'hotel travel', health: 'health', tech: 'technology', auto: 'cars', charity: 'charity', b2b: 'company', media: 'media' };
+const SECT = { retail: /shop|store|retail|fashion|cloth|shoe|home|online/, fmcg: /food|drink|snack|grocer|brand|product|recipe|box|meal/, finance: /insur|bank|financ|pension|invest|mortgage|loan|credit|saving|money|mutual|life|car insurance|home insurance/, travel: /hotel|travel|holiday|airline|flight|resort|room|cruise/, health: /health|pharma|medic|care|clinic|well/, tech: /tech|software|app|platform|cloud|data|digital/, auto: /car|motor|vehicle|auto|electric|ev/, charity: /charity|appeal|council|public|foundation|trust|fundrais/, b2b: /business|industrial|company|services|solutions/, media: /media|tv|film|music|stream|publish|radio/ };
+const isShort = n => tokens(n).join('').length <= 3;
+function scoreSearch(c, name, domain, sec) {
   if (!c.url || !/^https:\/\//.test(c.url)) return -1;
   if (STOCK.test(c.url + ' ' + c.page)) return -1; if (/\.(svg|gif|ico)(\?|$)/i.test(c.url)) return -1;
   if (!goodShape(c)) return -1;
@@ -93,6 +97,7 @@ function scoreSearch(c, name, domain) {
   const T = tokens(name); const hit = T.filter(w => text.includes(w)).length; const own = domain && (host(c.url).endsWith(domain) || host(c.page).endsWith(domain));
   let s = (own ? 40 : 0) + (T.length ? Math.round(30 * hit / T.length) : 0); if (!hit && !own) s -= 20;
   if (!own && lookalike(c.url, c.page, T, domain)) return -1;
+  if (!own && isShort(name) && !(SECT[sec] || SECT.b2b).test(text)) return -1;
   if (MARKET.test(host(c.url) + ' ' + host(c.page))) s -= 30;
   const r = c.w / c.h; s += r >= 1.4 && r <= 2 ? 20 : 8; s += Math.min(15, Math.round(c.w / 160)); return s;
 }
@@ -124,13 +129,14 @@ export default async (req) => {
 
   /* 1. Google Images, if a key is set */
   const dbg = url.searchParams.get('dbg') === '1'; const log = { serperKey: !!process.env.SERPER_API_KEY, cseKey: !!(process.env.GOOGLE_CSE_KEY && process.env.GOOGLE_CSE_ID), similarNames: dbg ? Object.keys(process.env).filter(k => /serp|google|cse/i.test(k)).map(k => JSON.stringify(k)) : undefined, viaNetlifyEnv: dbg && typeof Netlify !== 'undefined' && Netlify.env ? !!Netlify.env.get('SERPER_API_KEY') : undefined };
-  let C = await serper(brand + ' ' + (HINT[sec] || 'brand')); log.serper = C.length; if (!C.length) { C = await cse(brand + ' ' + (HINT[sec] || 'brand')); log.cse = C.length; }
-  let best = C.map(c => ({ c, s: scoreSearch(c, brand, d) })).filter(x => x.s >= 25).sort((a, b) => b.s - a.s).slice(0, 5);
+  const q = isShort(brand) ? brand + ' ' + (SECQ[sec] || 'company') + ' uk' : brand + ' ' + (HINT[sec] || 'brand');
+  let C = await serper(q); log.serper = C.length; if (!C.length) { C = await cse(q); log.cse = C.length; }
+  let best = C.map(c => ({ c, s: scoreSearch(c, brand, d, sec) })).filter(x => x.s >= 25).sort((a, b) => b.s - a.s).slice(0, 5);
   /* nothing from the brand itself: look at pictures from its own site too, big landscape ones only */
   const isOwn = c => d && (host(c.url).endsWith(d) || host(c.page).endsWith(d));
   if (C.length && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) && !best.some(b => isOwn(b.c))) {
     const O = (await serper('site:' + d + ' ' + brand)).filter(c => c.w >= 1000 && isOwn(c)); log.own = O.length;
-    best = best.concat(O.map(c => ({ c, s: scoreSearch(c, brand, d) })).filter(x => x.s >= 60)).sort((a, b) => b.s - a.s).slice(0, 5);
+    best = best.concat(O.map(c => ({ c, s: scoreSearch(c, brand, d, sec) })).filter(x => x.s >= 60)).sort((a, b) => b.s - a.s).slice(0, 5);
   }
   log.ranked = best.map(b => ({ s: b.s, url: b.c.url.slice(0, 120), w: b.c.w, h: b.c.h, t: dbg ? b.c.title.slice(0, 60) : undefined }));
   /* many picture hosts refuse to be measured; then trust the size Google reports */
