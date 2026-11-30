@@ -65,7 +65,7 @@ async function measure(url, ms = 3500) {
 const goodShape = s => s && s.w >= 600 && s.h >= 280 && s.w / s.h >= 1.2 && s.w / s.h <= 2.6;
 
 async function serper(q) {
-  const key = process.env.SERPER_API_KEY; if (!key) return [];
+  const key = process.env.SERPER_API_KEY || (typeof Netlify !== 'undefined' && Netlify.env ? Netlify.env.get('SERPER_API_KEY') : ''); if (!key) return [];
   const j = await getJSON('https://google.serper.dev/images', { method: 'POST', headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ q, gl: 'uk', hl: 'en', num: 20 }) });
   return ((j && j.images) || []).map(x => ({ url: x.imageUrl, w: +x.imageWidth || 0, h: +x.imageHeight || 0, title: x.title || '', page: x.link || '' }));
 }
@@ -110,7 +110,7 @@ export default async (req) => {
   const send = u => new Response('', { status: 302, headers: { location: '/.netlify/images?url=' + encodeURIComponent(u) + '&w=720&h=405&fit=cover&position=center&q=78', 'cache-control': 'public, max-age=604800' } });
 
   /* 1. Google Images, if a key is set */
-  const dbg = url.searchParams.get('dbg') === '1'; const log = { serperKey: !!process.env.SERPER_API_KEY, cseKey: !!(process.env.GOOGLE_CSE_KEY && process.env.GOOGLE_CSE_ID) };
+  const dbg = url.searchParams.get('dbg') === '1'; const log = { serperKey: !!process.env.SERPER_API_KEY, cseKey: !!(process.env.GOOGLE_CSE_KEY && process.env.GOOGLE_CSE_ID), similarNames: dbg ? Object.keys(process.env).filter(k => /serp|google|cse/i.test(k)).map(k => JSON.stringify(k)) : undefined, viaNetlifyEnv: dbg && typeof Netlify !== 'undefined' && Netlify.env ? !!Netlify.env.get('SERPER_API_KEY') : undefined };
   let C = await serper(brand + ' ' + (HINT[sec] || 'brand')); log.serper = C.length; if (!C.length) { C = await cse(brand + ' ' + (HINT[sec] || 'brand')); log.cse = C.length; }
   const best = C.map(c => ({ c, s: scoreSearch(c, brand, d) })).filter(x => x.s >= 25).sort((a, b) => b.s - a.s).slice(0, 5);
   log.ranked = best.map(b => ({ s: b.s, url: b.c.url.slice(0, 120), w: b.c.w, h: b.c.h }));

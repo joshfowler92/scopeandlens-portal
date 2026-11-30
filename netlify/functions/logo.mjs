@@ -65,7 +65,7 @@ const STOP = new Set(['the', 'and', 'of', 'ltd', 'limited', 'plc', 'group', 'uk'
 const STOCK = /shutterstock|alamy|gettyimages|istockphoto|dreamstime|123rf|depositphotos|adobestock|stock\.adobe|vecteezy|freepik|seeklogo|brandslogos|logowik|worldvectorlogo|1000logos|logos-world|pngwing|pngtree|kindpng|pngitem|cleanpng|stickpng|pngegg/i;
 
 async function serperLogo(name, d) {
-  const key = process.env.SERPER_API_KEY; if (!key || !name) return null;
+  const key = process.env.SERPER_API_KEY || (typeof Netlify !== 'undefined' && Netlify.env ? Netlify.env.get('SERPER_API_KEY') : ''); if (!key || !name) return null;
   const c = new AbortController(); const t = setTimeout(() => c.abort(), 4500);
   try {
     const r = await fetch('https://google.serper.dev/images', { method: 'POST', signal: c.signal, headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ q: name + ' logo', gl: 'uk', hl: 'en', num: 20 }) });
