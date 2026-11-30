@@ -939,6 +939,33 @@ html.sl-loading{overflow:hidden}
 .wh.in .wh-pts li{opacity:1;transform:none}
 .wh.in .wh-pts li:nth-child(2){transition-delay:.15s}.wh.in .wh-pts li:nth-child(3){transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){.wh-pts li{opacity:1;transform:none}}
+
+/* tightened: two audits side by side, sub-heads in Free Stuff, the Plato rail, anchors */
+.anc{position:absolute;margin-top:-96px}
+#free{position:relative}#guides{scroll-margin-top:96px}
+.ways.ways2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){.ways.ways2{grid-template-columns:1fr}}
+.fs-sub{display:flex;gap:16px;align-items:flex-start;margin:44px 0 18px;padding-top:22px;border-top:2px solid var(--ink)}
+.shead+.fs-sub{margin-top:8px}
+.fs-sub>b{flex:none;font-size:14px;font-weight:800;padding:4px 8px;background:var(--ink);color:var(--cream);line-height:1}
+.fs-sub h3{margin:0}.fs-sub p{margin:6px 0 0;color:var(--ink-mute,#555);font-size:16px}
+.g .fs-sub{grid-column:1/-1}
+.enab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:28px;align-items:center;margin:28px 0 0;padding:28px;background:var(--ink);color:var(--cream);border:2px solid var(--ink)}
+.en-t h3{margin:8px 0 10px;color:var(--cream)}.en-t p{margin:0 0 18px;color:rgba(240,237,232,.75);font-size:16px}
+.en-v{display:grid;gap:14px}
+.en-hub{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--blue);border:2px solid var(--cream)}
+.en-hub b{font-size:20px;font-weight:800;letter-spacing:-.03em}.en-hub small{margin-left:auto;font-size:13px;opacity:.85}
+.en-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(94,234,212,.7);animation:enp 2s infinite}
+@keyframes enp{70%{box-shadow:0 0 0 10px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+.en-rail{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.en-rail::before{content:"";position:absolute;left:12%;right:12%;top:-14px;height:14px;border:2px solid rgba(240,237,232,.35);border-bottom:0}
+.en-n{position:relative;display:grid;gap:4px;justify-items:start;padding:14px 12px;background:rgba(240,237,232,.06);border:1px solid rgba(240,237,232,.18);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.12s)}
+.enab.pre .en-n{opacity:0;transform:translateY(10px)}
+.en-n img{width:40px;height:40px;border-radius:50%;background:var(--cream)}
+.en-n b{font-size:16px;font-weight:800}.en-n small{font-size:13px;line-height:1.35;color:rgba(240,237,232,.75)}
+.en-n em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin-top:4px}
+@media (max-width:980px){.enab{grid-template-columns:1fr}.en-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.en-rail::before{display:none}}
+@media (prefers-reduced-motion:reduce){.en-n{opacity:1;transform:none}.en-dot{animation:none}}
 @media (max-width:980px){.who-s .who3{grid-template-columns:1fr}.wh{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:none}.wh-vis{height:auto;min-height:200px}}
 @media (max-width:640px){.wh{grid-template-columns:1fr}.wh-vis{min-height:180px}}
 
@@ -1202,7 +1229,7 @@ section.cr{isolation:isolate;overflow:clip}
 @keyframes pvok{0%,35%{opacity:0;transform:scale(.6)}45%,60%{opacity:1;transform:none}75%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.pv-who i::after,.pv-arr,.pv-box,.pv-wk i,.pv-msg,.pv-ok,.pv-lbl{animation:none!important}.pv-wk i{background:var(--blue);border-color:var(--blue)}.pv-ok,.pv-lbl{opacity:1}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://scopeandlens.com/#org","name":"Scope & Lens","alternateName":["Scope and Lens","Scope & Lens Consulting"],"url":"https://scopeandlens.com/","logo":{"@type":"ImageObject","@id":"https://scopeandlens.com/#logo","url":"https://scopeandlens.com/plato-share.png","width":512,"height":512,"caption":"Scope & Lens"},"image":{"@type":"ImageObject","url":"https://scopeandlens.com/og-scopeandlens.png","width":1200,"height":630},"description":"UK agency new business and growth consultancy led by Josh Fowler. Helps creative, brand and marketing agencies find the right clients, win more pitches and build a steady pipeline, through permissionless prospecting, pitch coaching, fractional new business leadership and Plato, its new business platform.","slogan":"Help them choose you.","email":"josh@scopeandlens.com","foundingDate":"2025","founder":{"@id":"https://scopeandlens.com/#josh"},"address":{"@type":"PostalAddress","addressLocality":"Bath","addressRegion":"England","addressCountry":"GB"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"knowsAbout":["Agency new business","Agency growth consulting","Agency new business consultancy","Fractional new business director","Fractional growth lead","Pitch consulting","Pitch deck design","Credentials deck","Permissionless prospecting","Strategic storytelling","Visualised value","B2B prospecting for agencies","Agency pipeline management","Winning pitches"],"sameAs":["https://www.linkedin.com/company/111906013","https://www.instagram.com/permissionlessvalue","https://bristolcreativeindustries.com/members/josh-fowler"],"memberOf":{"@type":"Organization","name":"Bristol Creative Industries","url":"https://bristolcreativeindustries.com/"},"contactPoint":{"@type":"ContactPoint","contactType":"New business enquiries","email":"josh@scopeandlens.com","url":"https://scopeandlens.com/#enquire","availableLanguage":"English","areaServed":"Worldwide"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Agency growth services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Agency new business consulting","serviceType":"Agency new business consulting","description":"Who to target, what to send before a brief exists, and pitches that stick, built into a new business system the agency runs.","url":"https://scopeandlens.com/agency-new-business-consultant.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"30-Day Growth Sprint","serviceType":"Agency growth consulting","description":"The whole new business system built across prospecting, storytelling and pitch design in 30 days, with unlimited pitch support.","url":"https://scopeandlens.com/#working","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fractional new business director","alternateName":"Fractional Growth Lead","serviceType":"Fractional new business director for agencies","description":"Senior commercial and new business leadership on a part-time retainer, without the senior hire, and a pitch doctor on call.","url":"https://scopeandlens.com/fractional-new-business-director.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pitch and Win Together","serviceType":"Pitch consulting","description":"For the pitches you cannot afford to lose. Narrative, flow, design and rehearsal, with no upfront fee and a share of the upside when you win.","url":"https://scopeandlens.com/agency-pitch-consultant.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Plato","serviceType":"Agency new business and growth platform","description":"Plato is a platform for agency new business teams to plan and run permissionless prospecting. Plan for free, then switch on Premium outreach. Available without a consulting engagement.","url":"https://scopeandlens.com/#dashboard","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Free Predictable Revenue Audit","serviceType":"Agency new business audit","description":"A free 45 minute audit across prospecting, storytelling and pitch design, with a written 90-day plan.","url":"https://scopeandlens.com/free-audit.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://scopeandlens.com/free-audit.html"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Permissionless Healthcheck","serviceType":"Agency new business assessment","description":"Fifteen questions that score an agency across prospecting, storytelling and pitch design.","url":"https://scopeandlens.com/permissionless-healthcheck.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://scopeandlens.com/permissionless-healthcheck.html"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Permissionless Peers","serviceType":"Agency new business community","description":"A free monthly drop-in call for agency founders and new business leads.","url":"https://scopeandlens.com/#peers","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://scopeandlens.com/#peers"}}}]}},{"@type":"Person","@id":"https://scopeandlens.com/#josh","name":"Josh Fowler","givenName":"Josh","familyName":"Fowler","jobTitle":"Founder, agency growth consultant and fractional growth lead","worksFor":{"@id":"https://scopeandlens.com/#org"},"image":{"@type":"ImageObject","url":"https://scopeandlens.com/assets/josh-photo.jpg?v=20261111","width":640,"height":640,"caption":"Josh Fowler"},"description":"Founder of Scope & Lens. Eleven years in agency new business, from Accenture and Dentsu to ten-person agencies, and over a hundred pitches.","url":"https://scopeandlens.com/#working","email":"josh@scopeandlens.com","sameAs":["https://www.linkedin.com/in/jsf1806/","https://bristolcreativeindustries.com/members/josh-fowler"],"homeLocation":{"@type":"Place","name":"Bath, United Kingdom"},"knowsAbout":["Agency new business","Agency growth consulting","Agency new business consultancy","Fractional new business director","Fractional growth lead","Pitch consulting","Pitch deck design","Credentials deck","Permissionless prospecting","Strategic storytelling","Visualised value","B2B prospecting for agencies","Agency pipeline management","Winning pitches"]},{"@type":"WebSite","@id":"https://scopeandlens.com/#site","url":"https://scopeandlens.com/","name":"Scope & Lens","alternateName":"Scope and Lens","description":"Agency new business and growth consultancy","publisher":{"@id":"https://scopeandlens.com/#org"},"inLanguage":"en-GB"},{"@type":"WebPage","@id":"https://scopeandlens.com/#webpage","url":"https://scopeandlens.com/","name":"Agency New Business Consultant UK | Scope & Lens","description":"Help the right clients choose your agency. Josh Fowler, UK agency new business consultant: prospecting, pitch coaching and Plato. £55M+ won. Free audit.","isPartOf":{"@id":"https://scopeandlens.com/#site"},"about":{"@id":"https://scopeandlens.com/#org"},"mainEntity":{"@id":"https://scopeandlens.com/#org"},"publisher":{"@id":"https://scopeandlens.com/#org"},"primaryImageOfPage":{"@id":"https://scopeandlens.com/#logo"},"inLanguage":"en-GB","dateModified":"2026-11-25","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1","#faq"]}},{"@type":"ItemList","@id":"https://scopeandlens.com/#guides","name":"Free guides for agency new business","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"DigitalDocument","name":"Winning new business in the age of slop","url":"https://scopeandlens.com/guides/winning-new-business-in-the-age-of-slop.pdf","encodingFormat":"application/pdf","author":{"@id":"https://scopeandlens.com/#josh"},"publisher":{"@id":"https://scopeandlens.com/#org"},"isAccessibleForFree":true,"inLanguage":"en-GB"}},{"@type":"ListItem","position":2,"item":{"@type":"DigitalDocument","name":"The Permissionless Prospecting Playbook","url":"https://scopeandlens.com/guides/the-permissionless-prospecting-playbook.pdf","encodingFormat":"application/pdf","author":{"@id":"https://scopeandlens.com/#josh"},"publisher":{"@id":"https://scopeandlens.com/#org"},"isAccessibleForFree":true,"inLanguage":"en-GB"}},{"@type":"ListItem","position":3,"item":{"@type":"DigitalDocument","name":"Why your credentials deck is losing you pitches","url":"https://scopeandlens.com/guides/why-your-credentials-deck-is-losing-you-pitches.pdf","encodingFormat":"application/pdf","author":{"@id":"https://scopeandlens.com/#josh"},"publisher":{"@id":"https://scopeandlens.com/#org"},"isAccessibleForFree":true,"inLanguage":"en-GB"}}]},{"@type":"FAQPage","@id":"https://scopeandlens.com/#faq","isPartOf":{"@id":"https://scopeandlens.com/#webpage"},"mainEntity":[{"@type":"Question","name":"What does an agency growth consultant do?","acceptedAnswer":{"@type":"Answer","text":"Helps an agency win more of the right work. With me that means who to target, what to send them before a brief exists, how to pitch so the story sticks, and Plato, a platform that shows what is actually turning into pipeline."}},{"@type":"Question","name":"What is a fractional growth lead for agencies?","acceptedAnswer":{"@type":"Answer","text":"Senior new business leadership without the full-time hire. I work inside your agency for a set number of days a month, running the prospecting engine, coaching the team and doctoring pitches."}},{"@type":"Question","name":"What is permissionless prospecting?","acceptedAnswer":{"@type":"Answer","text":"Creating something genuinely useful for a prospect before they have asked for it, and keeping that value coming with relevant, persistent touchpoints over months rather than a three-email sequence. The first conversation starts from value, not a pitch, and you stay front of mind with the 95% who are not buying yet."}},{"@type":"Question","name":"Who do you work with?","acceptedAnswer":{"@type":"Answer","text":"Agencies of all shapes and sizes, independent and network, across creative, brand, media, digital, PR and integrated. Usually where new business needs to be more predictable."}},{"@type":"Question","name":"Do you work with agencies outside the UK?","acceptedAnswer":{"@type":"Answer","text":"Yes. I am based in the UK, near Bath, and happy to work with agencies anywhere. Most of the work happens remotely, with in-person sessions where they help."}},{"@type":"Question","name":"How do I get started?","acceptedAnswer":{"@type":"Answer","text":"Book a free 30 to 60 minute discovery call, or take the free Permissionless Healthcheck first to see where you are losing pitches."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://scopeandlens.com/#org","name":"Scope & Lens","alternateName":["Scope and Lens","Scope & Lens Consulting"],"url":"https://scopeandlens.com/","logo":{"@type":"ImageObject","@id":"https://scopeandlens.com/#logo","url":"https://scopeandlens.com/plato-share.png","width":512,"height":512,"caption":"Scope & Lens"},"image":{"@type":"ImageObject","url":"https://scopeandlens.com/og-scopeandlens.png","width":1200,"height":630},"description":"UK agency new business and growth consultancy led by Josh Fowler. Helps creative, brand and marketing agencies find the right clients, win more pitches and build a steady pipeline, through permissionless prospecting, pitch coaching, fractional new business leadership and Plato, its new business platform.","slogan":"Help them choose you.","email":"josh@scopeandlens.com","foundingDate":"2025","founder":{"@id":"https://scopeandlens.com/#josh"},"address":{"@type":"PostalAddress","addressLocality":"Bath","addressRegion":"England","addressCountry":"GB"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"knowsAbout":["Agency new business","Agency growth consulting","Agency new business consultancy","Fractional new business director","Fractional growth lead","Pitch consulting","Pitch deck design","Credentials deck","Permissionless prospecting","Strategic storytelling","Visualised value","B2B prospecting for agencies","Agency pipeline management","Winning pitches"],"sameAs":["https://www.linkedin.com/company/111906013","https://www.instagram.com/permissionlessvalue","https://bristolcreativeindustries.com/members/josh-fowler"],"memberOf":{"@type":"Organization","name":"Bristol Creative Industries","url":"https://bristolcreativeindustries.com/"},"contactPoint":{"@type":"ContactPoint","contactType":"New business enquiries","email":"josh@scopeandlens.com","url":"https://scopeandlens.com/#enquire","availableLanguage":"English","areaServed":"Worldwide"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Agency growth services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Agency new business consulting","serviceType":"Agency new business consulting","description":"Who to target, what to send before a brief exists, and pitches that stick, built into a new business system the agency runs.","url":"https://scopeandlens.com/agency-new-business-consultant.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"30-Day Growth Sprint","serviceType":"Agency growth consulting","description":"The whole new business system built across prospecting, storytelling and pitch design in 30 days, with unlimited pitch support.","url":"https://scopeandlens.com/#working","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fractional new business director","alternateName":"Fractional Growth Lead","serviceType":"Fractional new business director for agencies","description":"Senior commercial and new business leadership on a part-time retainer, without the senior hire, and a pitch doctor on call.","url":"https://scopeandlens.com/fractional-new-business-director.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pitch and Win Together","serviceType":"Pitch consulting","description":"For the pitches you cannot afford to lose. Narrative, flow, design and rehearsal, with no upfront fee and a share of the upside when you win.","url":"https://scopeandlens.com/agency-pitch-consultant.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Plato","serviceType":"Agency new business and growth platform","description":"Plato is a platform for agency new business teams to plan and run permissionless prospecting. Plan for free, then switch on Premium outreach. Available without a consulting engagement.","url":"https://scopeandlens.com/#dashboard","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Free Predictable Revenue Audit","serviceType":"Agency new business audit","description":"A free 45 minute audit across prospecting, storytelling and pitch design, with a written 90-day plan.","url":"https://scopeandlens.com/free-audit.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://scopeandlens.com/free-audit.html"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Permissionless Healthcheck","serviceType":"Agency new business assessment","description":"Fifteen questions that score an agency across prospecting, storytelling and pitch design.","url":"https://scopeandlens.com/permissionless-healthcheck.html","provider":{"@id":"https://scopeandlens.com/#org"},"areaServed":[{"@type":"Country","name":"United Kingdom"},{"@type":"Place","name":"Worldwide"}],"audience":{"@type":"BusinessAudience","audienceType":"Agency founders, managing directors and new business leads"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://scopeandlens.com/permissionless-healthcheck.html"}}}]}},{"@type":"Person","@id":"https://scopeandlens.com/#josh","name":"Josh Fowler","givenName":"Josh","familyName":"Fowler","jobTitle":"Founder, agency growth consultant and fractional growth lead","worksFor":{"@id":"https://scopeandlens.com/#org"},"image":{"@type":"ImageObject","url":"https://scopeandlens.com/assets/josh-photo.jpg?v=20261111","width":640,"height":640,"caption":"Josh Fowler"},"description":"Founder of Scope & Lens. Eleven years in agency new business, from Accenture and Dentsu to ten-person agencies, and over a hundred pitches.","url":"https://scopeandlens.com/#working","email":"josh@scopeandlens.com","sameAs":["https://www.linkedin.com/in/jsf1806/","https://bristolcreativeindustries.com/members/josh-fowler"],"homeLocation":{"@type":"Place","name":"Bath, United Kingdom"},"knowsAbout":["Agency new business","Agency growth consulting","Agency new business consultancy","Fractional new business director","Fractional growth lead","Pitch consulting","Pitch deck design","Credentials deck","Permissionless prospecting","Strategic storytelling","Visualised value","B2B prospecting for agencies","Agency pipeline management","Winning pitches"]},{"@type":"WebSite","@id":"https://scopeandlens.com/#site","url":"https://scopeandlens.com/","name":"Scope & Lens","alternateName":"Scope and Lens","description":"Agency new business and growth consultancy","publisher":{"@id":"https://scopeandlens.com/#org"},"inLanguage":"en-GB"},{"@type":"WebPage","@id":"https://scopeandlens.com/#webpage","url":"https://scopeandlens.com/","name":"Agency New Business Consultant UK | Scope & Lens","description":"Help the right clients choose your agency. Josh Fowler, UK agency new business consultant: prospecting, pitch coaching and Plato. £55M+ won. Free audit.","isPartOf":{"@id":"https://scopeandlens.com/#site"},"about":{"@id":"https://scopeandlens.com/#org"},"mainEntity":{"@id":"https://scopeandlens.com/#org"},"publisher":{"@id":"https://scopeandlens.com/#org"},"primaryImageOfPage":{"@id":"https://scopeandlens.com/#logo"},"inLanguage":"en-GB","dateModified":"2026-11-25","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1","#faq"]}},{"@type":"ItemList","@id":"https://scopeandlens.com/#guides","name":"Free guides for agency new business","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"DigitalDocument","name":"Winning new business in the age of slop","url":"https://scopeandlens.com/guides/winning-new-business-in-the-age-of-slop.pdf","encodingFormat":"application/pdf","author":{"@id":"https://scopeandlens.com/#josh"},"publisher":{"@id":"https://scopeandlens.com/#org"},"isAccessibleForFree":true,"inLanguage":"en-GB"}},{"@type":"ListItem","position":2,"item":{"@type":"DigitalDocument","name":"The Permissionless Prospecting Playbook","url":"https://scopeandlens.com/guides/the-permissionless-prospecting-playbook.pdf","encodingFormat":"application/pdf","author":{"@id":"https://scopeandlens.com/#josh"},"publisher":{"@id":"https://scopeandlens.com/#org"},"isAccessibleForFree":true,"inLanguage":"en-GB"}},{"@type":"ListItem","position":3,"item":{"@type":"DigitalDocument","name":"Why your credentials deck is losing you pitches","url":"https://scopeandlens.com/guides/why-your-credentials-deck-is-losing-you-pitches.pdf","encodingFormat":"application/pdf","author":{"@id":"https://scopeandlens.com/#josh"},"publisher":{"@id":"https://scopeandlens.com/#org"},"isAccessibleForFree":true,"inLanguage":"en-GB"}}]},{"@type":"FAQPage","@id":"https://scopeandlens.com/#faq","isPartOf":{"@id":"https://scopeandlens.com/#webpage"},"mainEntity":[{"@type":"Question","name":"What does an agency growth consultant do?","acceptedAnswer":{"@type":"Answer","text":"Helps an agency win more of the right work. With me that means who to target, what to send them before a brief exists, how to pitch so the story sticks, and Plato, a platform that shows what is actually turning into pipeline."}},{"@type":"Question","name":"What is a fractional growth lead for agencies?","acceptedAnswer":{"@type":"Answer","text":"Senior new business leadership without the full-time hire. I work inside your agency for a set number of days a month, running the prospecting engine, coaching the team and doctoring pitches."}},{"@type":"Question","name":"What is permissionless prospecting?","acceptedAnswer":{"@type":"Answer","text":"Creating something genuinely useful for a prospect before they have asked for it, and keeping that value coming with relevant, persistent touchpoints over months rather than a three-email sequence. The first conversation starts from value, not a pitch, and you stay front of mind with the 95% who are not buying yet."}},{"@type":"Question","name":"Who do you work with?","acceptedAnswer":{"@type":"Answer","text":"Agencies of all shapes and sizes, independent and network, across creative, brand, media, digital, PR and integrated. Usually where new business needs to be more predictable."}},{"@type":"Question","name":"Do you work with agencies outside the UK?","acceptedAnswer":{"@type":"Answer","text":"Yes. I am based in the UK, near Bath, and happy to work with agencies anywhere. Most of the work happens remotely, with in-person sessions where they help."}},{"@type":"Question","name":"How do I get started?","acceptedAnswer":{"@type":"Answer","text":"Book a free 30 to 60 minute discovery call, or take the free Permissionless Healthcheck first to see where you are losing pitches."}}]}]}</script>
 <style id="hl-plato">
 /* Titles match Plato: same font throughout, the key words highlighted, no italic serif */
 .h em,.it,.fbig em,.swap,.m-say em,.ba-say,.vring em,.rule .m-say em,.quote em,h1 em,h2 em,h3 em{font-family:var(--sans,'DM Sans',sans-serif)!important;font-style:normal!important;font-weight:inherit!important;letter-spacing:inherit!important;text-transform:none}
@@ -1212,13 +1239,14 @@ section.cr{isolation:isolate;overflow:clip}
 .ba-say{font-weight:700!important;letter-spacing:-.02em!important}
 .swap{font-weight:800!important;letter-spacing:-.04em!important}
 </style>
+<style id="logo-plato">.logo,a.logo,.ftop .logo,.sl-logo{font-family:var(--sans,'DM Sans',sans-serif)!important;font-weight:800!important;letter-spacing:-.04em!important;font-style:normal!important}</style>
 </head>
 <body>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top">Scope &amp; Lens</a>
     <nav class="navlinks" aria-label="Chapters">
-      <a href="#approach">01 What We Do</a><a href="#healthcheck">02 Audits</a><a href="#dashboard">03 Plato</a><a href="#guides">04 Guides</a><a href="#working">05 Work With Me</a>
+      <a href="#approach">01 What We Do</a><a href="#dashboard">02 Plato</a><a href="#free">03 Free Stuff</a><a href="#working">04 Work With Us</a>
     </nav>
     <div class="nav-r">
       <a class="nav-login" href="/portal/">Client login</a>
@@ -1231,11 +1259,10 @@ section.cr{isolation:isolate;overflow:clip}
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
   <button class="x" id="menuClose" aria-label="Close menu">×</button>
   <ol>
-    <li><a href="#approach"><span>01</span>What We Do<i>How do we help agencies?</i></a></li>
-    <li><a href="#healthcheck"><span>02</span>Our Audits &amp; Community<i>How can you get started?</i></a></li>
-    <li><a href="#dashboard"><span>03</span>Plato<i>How do you run it day to day?</i></a></li>
-    <li><a href="#guides"><span>04</span>Guides &amp; Tools<i>Free tools and guides</i></a></li>
-    <li><a href="#working"><span>05</span>Working With Me<i>How do we work together?</i></a></li>
+    <li><a href="#approach"><span>01</span>What We Do<i>How we help agencies win</i></a></li>
+    <li><a href="#dashboard"><span>02</span>Plato<i>The platform that runs it</i></a></li>
+    <li><a href="#free"><span>03</span>Free Stuff<i>Audits, tools and guides</i></a></li>
+    <li><a href="#working"><span>04</span>Work With Us<i>How we work together</i></a></li>
     <li><a href="/portal/"><span>↗</span>Client Login<i>Sign in to Plato</i></a></li>
     <li class="talk"><a href="#enquire"><span>→</span>Let's Talk</a></li>
   </ol>
@@ -1431,6 +1458,18 @@ section.cr{isolation:isolate;overflow:clip}
       <div class="st"><div class="s"><b>3</b></div><svg class="fl-v fl-3" viewBox="0 0 120 64" aria-hidden="true"><rect class="o pg2" x="30" y="6" width="40" height="52"/><rect class="o pg1 f2" x="22" y="10" width="40" height="52"/><path class="ln" d="M30 22h24M30 30h18M30 38h22M30 46h14"/><g class="pen"><path class="o f" d="M84 50l22-28 6 5-22 28-8 3z"/></g></svg><h4>Design</h4><p>Playbook, Plato and pitch narratives, built where the gap is widest.</p></div>
       <div class="st"><div class="s"><b>4</b></div><svg class="fl-v fl-4" viewBox="0 0 120 64" aria-hidden="true"><path class="o" d="M4 58h112"/><path class="grow" pathLength="1" d="M6 52 C 30 50, 44 44, 60 36 S 92 16, 112 8"/><circle class="f dot" cx="112" cy="8" r="5"/><g class="o ppl"><circle cx="20" cy="34" r="5"/><path d="M12 50c1-6 4-9 8-9s7 3 8 9"/><circle cx="40" cy="38" r="4"/><path d="M33 52c1-5 3-7 7-7s6 2 7 7"/></g></svg><h4>Deliver</h4><p>Embedded in the team until they own it outright.</p></div>
     </div>
+    <div class="enab rv" aria-label="Enabled by Plato">
+      <div class="en-t"><span class="mono" style="color:var(--teal)">Enabled by our platform</span><h3 class="h h3">Every step runs on <em>Plato</em></h3><p>Between calls, four specialists keep the work moving, so it doesn't stall when we're not in the room.</p><a class="btn btn-line" href="#dashboard">Meet Plato <span class="a">→</span></a></div>
+      <div class="en-v" aria-hidden="true">
+        <div class="en-hub"><span class="en-dot"></span><b>Plato</b><small>Tells you what to do next</small></div>
+        <div class="en-rail">
+          <div class="en-n" style="--i:0"><img src="media/plato/nora.svg" alt="" width="40" height="40"><b>Nora</b><small>Finds the brands worth your time</small><em>Discover</em></div>
+          <div class="en-n" style="--i:1"><img src="media/plato/gus.svg" alt="" width="40" height="40"><b>Gus</b><small>Turns your work into gifts worth sending</small><em>Diagnose</em></div>
+          <div class="en-n" style="--i:2"><img src="media/plato/priya.svg" alt="" width="40" height="40"><b>Priya</b><small>Plans every touchpoint for 12 weeks</small><em>Design</em></div>
+          <div class="en-n" style="--i:3"><img src="media/plato/otis.svg" alt="" width="40" height="40"><b>Otis</b><small>Sends it, then spots who leans in</small><em>Deliver</em></div>
+        </div>
+      </div>
+    </div>
     <div class="ctabar rv">
       <div><span class="mono" style="color:var(--teal)">Start where it hurts most</span><h3 class="h" style="margin-top:8px">Strong on one pillar, quietly losing on another?</h3><p>The healthcheck shows you which.</p></div>
       <div class="btns"><a class="btn btn-cr" href="permissionless-healthcheck.html">Find my widest gap <span class="a">→</span></a><a class="btn btn-line" href="#enquire">Or book a call with Josh</a></div>
@@ -1438,77 +1477,13 @@ section.cr{isolation:isolate;overflow:clip}
   </div>
 </section>
 
-<!-- 03 AUDITS & COMMUNITY -->
-<section class="cr pad" id="healthcheck">
-  <div class="wrap">
-    <div class="shead rv">
-      <div class="tag mono"><b><span>2</span></b>Our Audits &amp; Community</div>
-      <h2 class="h h2">Find out what is costing you pitches, <em>for free</em></h2>
-    </div>
-    <div class="ways">
-      <article class="way rv">
-        <div class="media"><span class="flag mono">01 · Free · 5 minutes</span><video class="lazy-vid" muted loop playsinline preload="none" poster="media/healthcheck-poster.jpg?v=20261111" aria-label="Someone answering the fifteen healthcheck questions and getting their score"><source src="media/healthcheck-walkthrough.mp4?v=20261111" type="video/mp4"><source src="media/healthcheck-walkthrough.webm?v=20261111" type="video/webm"></video><span class="url">scopeandlens.com/healthcheck</span></div>
-        <div class="way-b">
-          <div class="top mono"><span>Free · 5 minutes</span><span>01</span></div>
-          <h3 class="h h3">The Permissionless Healthcheck</h3>
-                    <div class="get"><b class="mono">What you get</b><ul><li>A score out of 100</li><li>A verdict on each pillar</li><li>Your top three fixes, as a PDF</li></ul></div>
-          <a class="btn btn-bl" href="permissionless-healthcheck.html">Take the healthcheck <span class="a">→</span></a>
-                  </div>
-      </article>
-      <article class="way rv" id="audit">
-        <div class="media"><span class="flag mono">02 · Free · Live with Josh</span><video class="lazy-vid" muted loop playsinline preload="none" poster="media/audit-poster.jpg?v=20261111" aria-label="Josh running a one to one audit on a video call"><source src="media/audit-call.mp4?v=20261111" type="video/mp4"><source src="media/audit-call.webm?v=20261111" type="video/webm"></video></div>
-        <div class="way-b">
-          <div class="top mono"><span>Free · Live with Josh</span><span>02</span></div>
-          <h3 class="h h3">The Permissionless Audit</h3>
-                    <div class="get"><b class="mono">What you get</b><ul><li>45 minutes, live with me</li><li>An honest read on your story and deck</li><li>A written follow-up</li></ul></div>
-          <button type="button" class="btn btn-bl" onclick="openWay('audit')">Request an audit slot <span class="a">→</span></button>
-          <p class="note hot">Limited slots each month.</p>
-        </div>
-      </article>
-      <article class="way rv" id="peers">
-        <div class="media"><span class="flag mono">03 · Free · Monthly</span><video class="lazy-vid" muted loop playsinline preload="none" poster="media/peers-poster.jpg?v=20261111" aria-label="A Permissionless Peers community call with agency founders and new business leads"><source src="media/peers-call.mp4?v=20261111" type="video/mp4"><source src="media/peers-call.webm?v=20261111" type="video/webm"></video></div>
-        <div class="way-b">
-          <div class="top mono"><span>Free · Monthly</span><span>03</span></div>
-          <h3 class="h h3">Permissionless Peers</h3>
-                    <div class="get"><b class="mono">What you get</b><ul><li>A monthly working session</li><li>Open Q&amp;A on your pipeline</li><li>The recording and templates</li></ul></div>
-          <button type="button" class="btn btn-line" onclick="openWay('peers')">Save me a seat <span class="a">→</span></button>
-                  </div>
-      </article>
-    </div>
-    <div class="formrow rv" id="way-form-wrap">
-      <div class="side">
-        <span class="mono" style="color:var(--teal)">Goes straight to my inbox</span>
-        <h3 class="h h3" id="wayFormLabel">Request an audit slot</h3>
-        <p>I reply personally, usually within 48 hours.</p>
-      </div>
-      <div>
-        <form id="way-form" class="f" action="https://formspree.io/f/mbdzjdaw" method="POST">
-          <input type="hidden" name="_subject" value="New Permissionless Audit Request, Scope and Lens">
-          <input type="hidden" name="_replyto" id="wayReplyTo" value="">
-          <input type="hidden" name="_source" value="Audits &amp; Community section, scopeandlens.com">
-          <input type="hidden" name="request_type" id="wayType" value="Permissionless Audit">
-          <div class="r2">
-            <label for="wayName">Your Name<input type="text" name="name" placeholder="Jane Smith" required id="wayName" autocomplete="name"></label>
-            <label for="wayAgency">Agency Name<input type="text" name="agency" placeholder="Your Agency" required id="wayAgency" autocomplete="organization"></label>
-          </div>
-          <label for="wayEmail">Email<input type="email" name="email" placeholder="you@youragency.com" required id="wayEmail" autocomplete="email"></label>
-          <label for="wayReason"><span id="wayReasonLabel">Why are you reaching out?</span><textarea name="reason" rows="3" placeholder="Optional. A pitch you lost, a quiet pipeline, a deck that is not landing, anything." id="wayReason"></textarea></label>
-          <button type="submit" class="btn btn-cr" id="waySubmitBtn">Send it →</button>
-        </form>
-        <div class="ok" id="waySuccess"><strong>Got it.</strong> I have your details and I will be in touch within 48 hours.</div>
-        <div class="bad" id="wayFail"><strong>That did not send.</strong> Something blocked the form on your end. Email me at <a href="mailto:josh@scopeandlens.com">josh@scopeandlens.com</a> and I will pick it up there.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 DASHBOARD -->
+<!-- 02 PLATO -->
 <section class="blue pad" id="dashboard">
   <div class="wrap">
     <div class="shead rv">
-      <div class="tag mono"><b><span>3</span></b>Plato</div>
+      <div class="tag mono"><b><span>2</span></b>Plato</div>
       <h2 class="h h2">Meet Plato. New business, <em>without the faff.</em></h2>
-      <p class="lede">Plato is where your team plans and runs permissionless prospecting. Four specialists, Nora, Gus, Priya and Otis, do the heavy lifting, and Plato himself tells you what to do next.</p>
+      <p class="lede">Where your team plans and runs permissionless prospecting. Nora, Gus, Priya and Otis do the heavy lifting. Plato tells you what to do next.</p>
     </div>
     <div class="dash">
       <div class="dash-v rv">
@@ -1557,13 +1532,62 @@ section.cr{isolation:isolate;overflow:clip}
   </div>
 </section>
 
-<!-- 05 GUIDES & TOOLS -->
-<section class="cr pad" id="guides">
+<!-- 03 FREE STUFF -->
+<section class="cr pad" id="free"><span id="healthcheck" class="anc" aria-hidden="true"></span>
   <div class="wrap">
     <div class="shead rv">
-      <div class="tag mono"><b><span>4</span></b>Guides &amp; Tools</div>
-      <h2 class="h h2">Find the right prospects. <em>Give them a reason to listen.</em></h2>
+      <div class="tag mono"><b><span>3</span></b>Free Stuff</div>
+      <h2 class="h h2">Start here. <em>It’s all free.</em></h2>
+      <p class="lede">Two audits that show what is costing you pitches, two tools that tell you who to go after and what to send, and the guides we use ourselves.</p>
     </div>
+    <div class="fs-sub rv"><b>01</b><div><h3 class="h h3">Two free <em>audits</em></h3><p>Find out where you are losing pitches before you fix anything.</p></div></div>
+    <div class="ways ways2">
+      <article class="way rv">
+        <div class="media"><span class="flag mono">01 · Free · 5 minutes</span><video class="lazy-vid" muted loop playsinline preload="none" poster="media/healthcheck-poster.jpg?v=20261111" aria-label="Someone answering the fifteen healthcheck questions and getting their score"><source src="media/healthcheck-walkthrough.mp4?v=20261111" type="video/mp4"><source src="media/healthcheck-walkthrough.webm?v=20261111" type="video/webm"></video><span class="url">scopeandlens.com/healthcheck</span></div>
+        <div class="way-b">
+          <div class="top mono"><span>Free · 5 minutes</span><span>01</span></div>
+          <h3 class="h h3">The Permissionless Healthcheck</h3>
+                    <div class="get"><b class="mono">What you get</b><ul><li>A score out of 100</li><li>A verdict on each pillar</li><li>Your top three fixes, as a PDF</li></ul></div>
+          <a class="btn btn-bl" href="permissionless-healthcheck.html">Take the healthcheck <span class="a">→</span></a>
+                  </div>
+      </article>
+      <article class="way rv" id="audit">
+        <div class="media"><span class="flag mono">02 · Free · Live with Josh</span><video class="lazy-vid" muted loop playsinline preload="none" poster="media/audit-poster.jpg?v=20261111" aria-label="Josh running a one to one audit on a video call"><source src="media/audit-call.mp4?v=20261111" type="video/mp4"><source src="media/audit-call.webm?v=20261111" type="video/webm"></video></div>
+        <div class="way-b">
+          <div class="top mono"><span>Free · Live with Josh</span><span>02</span></div>
+          <h3 class="h h3">The Permissionless Audit</h3>
+                    <div class="get"><b class="mono">What you get</b><ul><li>45 minutes, live with me</li><li>An honest read on your story and deck</li><li>A written follow-up</li></ul></div>
+          <button type="button" class="btn btn-bl" onclick="openWay('audit')">Request an audit slot <span class="a">→</span></button>
+          <p class="note hot">Limited slots each month.</p>
+        </div>
+      </article>
+
+    </div>
+    <div class="formrow rv" id="way-form-wrap">
+      <div class="side">
+        <span class="mono" style="color:var(--teal)">Goes straight to my inbox</span>
+        <h3 class="h h3" id="wayFormLabel">Request an audit slot</h3>
+        <p>I reply personally, usually within 48 hours.</p>
+      </div>
+      <div>
+        <form id="way-form" class="f" action="https://formspree.io/f/mbdzjdaw" method="POST">
+          <input type="hidden" name="_subject" value="New Permissionless Audit Request, Scope and Lens">
+          <input type="hidden" name="_replyto" id="wayReplyTo" value="">
+          <input type="hidden" name="_source" value="Free Stuff section, scopeandlens.com">
+          <input type="hidden" name="request_type" id="wayType" value="Permissionless Audit">
+          <div class="r2">
+            <label for="wayName">Your Name<input type="text" name="name" placeholder="Jane Smith" required id="wayName" autocomplete="name"></label>
+            <label for="wayAgency">Agency Name<input type="text" name="agency" placeholder="Your Agency" required id="wayAgency" autocomplete="organization"></label>
+          </div>
+          <label for="wayEmail">Email<input type="email" name="email" placeholder="you@youragency.com" required id="wayEmail" autocomplete="email"></label>
+          <label for="wayReason"><span id="wayReasonLabel">Why are you reaching out?</span><textarea name="reason" rows="3" placeholder="Optional. A pitch you lost, a quiet pipeline, a deck that is not landing, anything." id="wayReason"></textarea></label>
+          <button type="submit" class="btn btn-cr" id="waySubmitBtn">Send it →</button>
+        </form>
+        <div class="ok" id="waySuccess"><strong>Got it.</strong> I have your details and I will be in touch within 48 hours.</div>
+        <div class="bad" id="wayFail"><strong>That did not send.</strong> Something blocked the form on your end. Email me at <a href="mailto:josh@scopeandlens.com">josh@scopeandlens.com</a> and I will pick it up there.</div>
+      </div>
+    </div>
+    <div class="fs-sub rv" id="guides"><b>02</b><div><h3 class="h h3">Two free <em>tools</em></h3><p>Who to go after, and what to send them before they ask.</p></div></div>
     <div class="g">
       <a class="tool rv" href="who-to-target.html">
         <div class="copy"><span class="mono">Step 1 · Free tool · 3 minutes</span><h3 class="h h3">Who should I be targeting?</h3><p>A ranked shortlist of organisations that fit, and who to approach in each.</p><span class="go">Build my target list →</span></div>
@@ -1573,26 +1597,26 @@ section.cr{isolation:isolate;overflow:clip}
         <div class="copy"><span class="mono">Step 2 · Free tool · 5 minutes</span><h3 class="h h3">How can I be permissionless?</h3><p>What to send them before they ask, and how to make it.</p><span class="go">Start the questions →</span></div>
         <div class="vis2" aria-hidden="true"><div class="bb">What do you do?</div><div class="bb">Who for?</div><div class="bb ans">Here is what to send them.</div></div>
       </a>
-      <div class="libhead rv"><h3 class="h h3">The free <em>library</em></h3></div>
-      <a class="book rv" href="guides/winning-new-business-in-the-age-of-slop.pdf" target="_blank" rel="noopener"><div class="pages"><img src="guides/previews/winning-new-business-in-the-age-of-slop-1.jpg" alt="" loading="lazy" width="520" height="735"><img src="guides/previews/winning-new-business-in-the-age-of-slop-2.jpg" alt="" loading="lazy" width="520" height="735"></div><div class="bt"><span class="mono">Our guide · PDF · 2 pages</span><h4>Winning New Business In The Age of Slop</h4><span class="go">Download ↓</span></div></a>
+      <div class="fs-sub fs-lib rv"><b>03</b><div><h3 class="h h3">The free <em>library</em></h3><p>Short, practical guides. Download, no email needed.</p></div></div>
+      <a class="book rv" href="guides/winning-new-business-in-the-age-of-slop.pdf" target="_blank" rel="noopener"><div class="pages"><img src="guides/previews/winning-new-business-in-the-age-of-slop-1.jpg" alt="" loading="lazy" width="520" height="735"><img src="guides/previews/winning-new-business-in-the-age-of-slop-2.jpg" alt="" loading="lazy" width="520" height="735"></div><div class="bt"><span class="mono">New business · PDF · 2 pages</span><h4>Winning New Business In The Age of Slop</h4><span class="go">Download ↓</span></div></a>
       <a class="book rv" href="guides/the-permissionless-prospecting-playbook.pdf" target="_blank" rel="noopener"><div class="pages"><img src="guides/previews/the-permissionless-prospecting-playbook-1.jpg" alt="" loading="lazy" width="520" height="735"><img src="guides/previews/the-permissionless-prospecting-playbook-2.jpg" alt="" loading="lazy" width="520" height="735"></div><div class="bt"><span class="mono">Prospecting · PDF · 2 pages</span><h4>The Permissionless Prospecting Playbook</h4><span class="go">Download ↓</span></div></a>
       <a class="book rv" href="guides/why-your-credentials-deck-is-losing-you-pitches.pdf" target="_blank" rel="noopener"><div class="pages"><img src="guides/previews/why-your-credentials-deck-is-losing-you-pitches-1.jpg" alt="" loading="lazy" width="520" height="735"><img src="guides/previews/why-your-credentials-deck-is-losing-you-pitches-2.jpg" alt="" loading="lazy" width="520" height="735"></div><div class="bt"><span class="mono">Storytelling · PDF · 2 pages</span><h4>Why Your Credentials Deck Is Losing You Pitches</h4><span class="go">Download ↓</span></div></a>
-    </div>
+    
   </div>
 </section>
 
-<!-- 06 WORKING WITH ME -->
+<!-- 04 WORK WITH US -->
 <section class="blue pad" id="working">
   <div class="wrap">
     <div class="shead rv">
-      <div class="tag mono"><b><span>5</span></b>Working With Me</div>
+      <div class="tag mono"><b><span>4</span></b>Work With Us</div>
       <h2 class="h h2">Every engagement starts with <em>one conversation</em></h2>
     </div>
     <div class="me">
       <div class="portrait rv"><div class="ph"><img src="assets/josh-photo.jpg?v=20261111" alt="Josh Fowler" width="640" height="640" loading="lazy"></div><div class="namecard"><span class="nc-dot" aria-hidden="true"></span><span><b>Josh Fowler</b><small>Founder, Scope &amp; Lens</small></span></div></div>
       <div class="me-r">
         <p class="h quote rv">Hey, I'm <em>Josh.</em></p>
-        <p class="lede rv">Eleven years in agency new business, from Accenture and Dentsu to ten-person agencies, and over a hundred pitches. I'm direct, and I'll tell you exactly what's costing you work. It has worked at every agency I've brought it into, because it's built on value.</p>
+        <p class="lede rv">Eleven years in agency new business, from Accenture and Dentsu to ten-person agencies, and over a hundred pitches. I'm direct: I'll tell you exactly what's costing you work, and what to do about it.</p>
         <div class="btns rv"><a class="btn btn-cr" href="https://www.linkedin.com/in/jsf1806/" target="_blank" rel="noopener"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>Connect with me on LinkedIn <span class="a">↗</span></a><a class="btn btn-line" href="#enquire">Book a call <span class="a">→</span></a></div>
       </div>
     </div>
@@ -1632,7 +1656,7 @@ section.cr{isolation:isolate;overflow:clip}
         </div>
         <label for="eEmail">Email<input type="email" name="email" placeholder="jane@youragency.com" required id="eEmail" autocomplete="email"></label>
         <label for="eMsg">Tell me more<textarea name="message" id="eMsg" placeholder="What's the problem you're facing? Any upcoming pitches? What does success look like?"></textarea></label>
-        <button type="submit" class="btn btn-cr" id="eBtn">Send Enquiry →</button>
+        <button type="submit" class="btn btn-cr" id="eBtn">Send it to Josh →</button>
         <p class="fine">I only use your details to reply to you. No mailing lists.</p>
       </form>
       <div id="form-success"><h3 class="h h3">Thanks, I'll be in touch.</h3><p>Expect a reply within 48 hours. <a href="https://www.linkedin.com/company/111906013" target="_blank" rel="noopener">Follow Scope &amp; Lens on LinkedIn</a> in the meantime.</p></div>
@@ -1666,7 +1690,7 @@ section.cr{isolation:isolate;overflow:clip}
   <div class="wrap">
     <div class="ftop"><a class="logo" href="#top" style="font-family:var(--serif);font-size:22px;text-transform:none;letter-spacing:0">Scope &amp; Lens</a><nav><a href="#enquire">Let's Talk</a><a href="https://www.linkedin.com/company/111906013" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/permissionlessvalue" target="_blank" rel="noopener">Instagram</a></nav></div>
     <div class="fbig" aria-hidden="true">Help them <em>choose</em> you.</div>
-    <div class="fcols"><nav aria-label="Footer"><a href="#approach">What we do</a><a href="#healthcheck">Audits &amp; community</a><a href="plato.html">Plato</a><a href="#guides">Guides &amp; tools</a><a href="#working">Work with me</a><a href="#faq">FAQ</a><a href="/portal/">Client login</a></nav><p>Email <strong>josh@scopeandlens.com</strong><br><a href="https://www.linkedin.com/in/jsf1806/" target="_blank" rel="noopener">Josh on LinkedIn</a></p></div>
+    <div class="fcols"><nav aria-label="Footer"><a href="#approach">What we do</a><a href="plato.html">Plato</a><a href="#free">Free stuff</a><a href="#working">Work with us</a><a href="#faq">FAQ</a><a href="/portal/">Client login</a></nav><p>Email <strong>josh@scopeandlens.com</strong><br><a href="https://www.linkedin.com/in/jsf1806/" target="_blank" rel="noopener">Josh on LinkedIn</a></p></div>
     <div class="fcols"><nav aria-label="Services"><a href="agency-new-business-consultant.html">Agency new business consultant</a><a href="fractional-new-business-director.html">Fractional new business director</a><a href="agency-pitch-consultant.html">Agency pitch consultant</a><a href="free-audit.html">Free audit</a><a href="permissionless-healthcheck.html">Permissionless Healthcheck</a></nav></div>
     <div class="fsub"><span>© 2026 Scope &amp; Lens · Agency growth consultancy, Bath, UK · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="#" data-ck-open style="color:inherit">Cookies</a></span><span>Help them choose you.</span></div>
   </div>
@@ -2001,7 +2025,7 @@ section.cr{isolation:isolate;overflow:clip}
     r.placeholder = c.ph; r.removeAttribute('required');
     f.querySelector('input[name="_subject"]').value = c.subject; f.style.display = '';
     document.getElementById('waySuccess').classList.remove('visible'); document.getElementById('wayFail').classList.remove('visible');
-    document.getElementById('audit').classList.toggle('sel', kind !== 'peers'); document.getElementById('peers').classList.toggle('sel', kind === 'peers');
+    var _a=document.getElementById('audit');if(_a)_a.classList.toggle('sel', kind !== 'peers');
     document.getElementById('way-form-wrap').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block:'center'});
     setTimeout(function(){ document.getElementById('wayName').focus({preventScroll:true}); }, 500);
   };
@@ -2030,7 +2054,7 @@ section.cr{isolation:isolate;overflow:clip}
       var el = document.getElementById(id), nav = document.getElementById('nav'), off = (nav ? nav.getBoundingClientRect().height : 70) + 16;
       window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - off, behavior: calm ? 'auto' : 'smooth'});
     }
-    if (w === 'peers' || w === 'audit') setTimeout(function(){ openWay(w); land('way-form-wrap'); }, 350);
+    if (w === 'peers' || w === 'audit') setTimeout(function(){ openWay('audit'); land('way-form-wrap'); }, 350);
     else if (w === 'demo') setTimeout(function(){
       land('dashboard-demo-form');
       setTimeout(function(){ document.getElementById('demoName').focus({preventScroll:true}); }, 600);
@@ -2046,7 +2070,7 @@ section.cr{isolation:isolate;overflow:clip}
     eb.textContent = 'Sending…'; eb.disabled = true;
     fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(ef)).toString()})
       .then(function(r){ if (!r.ok) throw 0; ef.style.display = 'none'; document.getElementById('form-success').classList.add('visible'); if (window.slBuzz) slBuzz([18,60,18]); })
-      .catch(function(){ document.getElementById('eFail').classList.add('visible'); eb.textContent = 'Send Enquiry →'; eb.disabled = false; });
+      .catch(function(){ document.getElementById('eFail').classList.add('visible'); eb.textContent = 'Send it to Josh →'; eb.disabled = false; });
   });
 })();
 </script>
