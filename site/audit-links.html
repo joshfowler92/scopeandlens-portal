@@ -19,7 +19,16 @@ input:focus{outline:3px solid #5eead4}
 button,a.b{font:700 15px 'DM Sans',sans-serif;padding:14px 20px;border:2px solid #080808;background:#2c56ed;color:#f0ede8;cursor:pointer;text-decoration:none}
 a.b{background:#f0ede8;color:#2c56ed}
 small{font-size:13px;color:#6b6760}
-</style></head><body>
+</style><style id="hl-plato">
+/* Titles match Plato: same font throughout, the key words highlighted, no italic serif */
+.h em,.it,.fbig em,.swap,.m-say em,.ba-say,.vring em,.rule .m-say em,.quote em,h1 em,h2 em,h3 em{font-family:var(--sans,'DM Sans',sans-serif)!important;font-style:normal!important;font-weight:inherit!important;letter-spacing:inherit!important;text-transform:none}
+.h em,.it,.fbig em,h1 em,h2 em,h3 em{--hl:color-mix(in srgb,var(--teal,#5eead4) 55%,transparent);color:inherit!important;background-image:linear-gradient(100deg,transparent .1em,var(--hl) .1em,var(--hl) calc(100% - .06em),transparent calc(100% - .06em));background-repeat:no-repeat;background-size:100% .36em;background-position:0 88%;padding:0 .05em;margin:0 -.03em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.blue .h em,.blue h2 em,.blue h1 em,.ink .h em,.dark .h em,[class*="dark"] .h em,.fbig em{--hl:color-mix(in srgb,var(--teal,#5eead4) 45%,transparent)}
+.m-say em,.vring em{font-size:inherit!important}
+.ba-say{font-weight:700!important;letter-spacing:-.02em!important}
+.swap{font-weight:800!important;letter-spacing:-.04em!important}
+</style>
+</head><body>
 <div class="box">
   <span class="wm">Scope &amp; Lens</span>
   <h1>Make a <em>personal</em> audit link</h1>
