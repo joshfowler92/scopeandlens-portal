@@ -125,8 +125,14 @@ export default async (req) => {
   /* 1. Google Images, if a key is set */
   const dbg = url.searchParams.get('dbg') === '1'; const log = { serperKey: !!process.env.SERPER_API_KEY, cseKey: !!(process.env.GOOGLE_CSE_KEY && process.env.GOOGLE_CSE_ID), similarNames: dbg ? Object.keys(process.env).filter(k => /serp|google|cse/i.test(k)).map(k => JSON.stringify(k)) : undefined, viaNetlifyEnv: dbg && typeof Netlify !== 'undefined' && Netlify.env ? !!Netlify.env.get('SERPER_API_KEY') : undefined };
   let C = await serper(brand + ' ' + (HINT[sec] || 'brand')); log.serper = C.length; if (!C.length) { C = await cse(brand + ' ' + (HINT[sec] || 'brand')); log.cse = C.length; }
-  const best = C.map(c => ({ c, s: scoreSearch(c, brand, d) })).filter(x => x.s >= 25).sort((a, b) => b.s - a.s).slice(0, 5);
-  log.ranked = best.map(b => ({ s: b.s, url: b.c.url.slice(0, 120), w: b.c.w, h: b.c.h }));
+  let best = C.map(c => ({ c, s: scoreSearch(c, brand, d) })).filter(x => x.s >= 25).sort((a, b) => b.s - a.s).slice(0, 5);
+  /* nothing from the brand itself: look at pictures from its own site too, big landscape ones only */
+  const isOwn = c => d && (host(c.url).endsWith(d) || host(c.page).endsWith(d));
+  if (C.length && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) && !best.some(b => isOwn(b.c))) {
+    const O = (await serper('site:' + d + ' ' + brand)).filter(c => c.w >= 1000 && isOwn(c)); log.own = O.length;
+    best = best.concat(O.map(c => ({ c, s: scoreSearch(c, brand, d) })).filter(x => x.s >= 60)).sort((a, b) => b.s - a.s).slice(0, 5);
+  }
+  log.ranked = best.map(b => ({ s: b.s, url: b.c.url.slice(0, 120), w: b.c.w, h: b.c.h, t: dbg ? b.c.title.slice(0, 60) : undefined }));
   /* many picture hosts refuse to be measured; then trust the size Google reports */
   const sizes = await Promise.all(best.map(b => measure(b.c.url)));
   for (let i = 0; i < best.length; i++) { const sz = sizes[i]; if (goodShape(sz) || (!sz && goodShape(best[i].c))) { if (dbg) return Response.json({ ...log, pick: best[i].c.url, measured: sz }); return send(best[i].c.url); } }
