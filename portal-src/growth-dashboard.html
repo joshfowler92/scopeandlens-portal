@@ -6708,7 +6708,7 @@ document.addEventListener('click',e=>{const m=$('#umenu');if(m&&m.classList.cont
 function hue(n){let h=0;for(const c of String(n||''))h=(h*31+c.charCodeAt(0))%360;return h}
 function domainOf(a){if(!a)return '';if(typeof a==='string')return DOMAINS[a]||'';return a.domain||DOMAINS[a.name]||''}
 function logo(a,sz){const n=typeof a==='string'?a:a.name;const d=domainOf(a);sz=sz||40;
-  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="/api/logo?v=6&n='+encodeURIComponent(String(n).replace(/\s*\(sample\)\s*$/i,''))+'&d='+encodeURIComponent(d)+'" alt="" loading="lazy" decoding="async" data-d="'+esc(d)+'" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
+  return '<span class="lg" style="width:'+sz+'px;height:'+sz+'px;--h:'+hue(n)+'">'+(d?'<img src="/api/logo?v=7&n='+encodeURIComponent(String(n).replace(/\s*\(sample\)\s*$/i,''))+'&d='+encodeURIComponent(d)+'" alt="" loading="lazy" decoding="async" data-d="'+esc(d)+'" data-n="'+esc(n)+'" onload="lgCheck(this)" onerror="lgFail(this)">':'<b>'+esc(initials(n))+'</b>')+'</span>'}
 function lgCheck(i){if(i.naturalWidth&&i.naturalWidth<=16)lgFail(i);else if(i.parentNode)i.parentNode.classList.add('img')}
 function lgFail(i){const d=i.dataset.d||'';const st=+(i.dataset.st||0);if(d&&st<2){i.dataset.st=st+1;i.src=st===0?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=256':'https://icons.duckduckgo.com/ip3/'+d+'.ico';return}const b=document.createElement('b');b.textContent=initials(i.dataset.n||'');i.replaceWith(b)}
 /* live numbers for each part of the system */
@@ -14710,7 +14710,7 @@ function freshMsg19(c){const n=PK18.fresh;const names=PK19.found||[];const X=nam
 (function(){const f=brands18;brands18=function(c){let h=f.apply(this,arguments);if(PK18.fresh){h=h.replace(/(<div class="pk-fresh">[\s\S]*?<span class="grow">)[\s\S]*?(<\/span><button class="icon-btn" onclick="PK18\.fresh=0)/,(m,a,b)=>a+freshMsg19(c)+b)}return h}})();
 
 /* ── 4. covers from image search, stylish; sector artwork that moves when there is none ── */
-function covSrc19(p){const d=DOMAINS[p.name]||p.domain||'';return '/api/cover?'+new URLSearchParams({v:'5',n:String(p.name||'').replace(/\s*\(sample\)\s*$/i,''),d,s:p.sector||'',sub:p.sub||''}).toString()}
+function covSrc19(p){const d=DOMAINS[p.name]||p.domain||'';return '/api/cover?'+new URLSearchParams({v:'6',n:String(p.name||'').replace(/\s*\(sample\)\s*$/i,''),d,s:p.sector||'',sub:p.sub||''}).toString()}
 covLoad18=function(i){if(!i.naturalWidth||i.naturalWidth<300){i.remove();return}const w=i.closest('.pb-cov,.bf-cov');if(w)w.classList.add('ph')};
 covFail19=function(i){i.remove()};covErr18=covFail19;
 cover18=function(p){const sample=/\(sample\)\s*$/i.test(p.name||'');
