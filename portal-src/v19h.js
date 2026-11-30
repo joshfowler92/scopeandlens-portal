@@ -31,7 +31,7 @@ function fxBurst20(host){const cols=['#2c56ed','#e8590c','#12b886','#f59f00','#e
   const b=document.createElement('div');b.className='fx20-burst';b.innerHTML=h;host.appendChild(b);setTimeout(()=>b.remove(),2200)}
 (function(){const f=findNow;findNow=async function(){const r=await f.apply(this,arguments);const F=SC18;if(!F||F.done||F.v20)return r;F.v20=1;F.timers.forEach(clearTimeout);F.timers=[];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const X=F.fresh;const c=F.c;const secs=campSecs(c);
-  const checked=Math.max(PROSPECTS.filter(p=>secs.includes(p.sector)).length*9,480)+Math.round(Math.random()*60);
+  const checked=PROSPECTS.filter(p=>secs.includes(p.sector)&&!isAgency18(p)).length;
   const news=X.filter(x=>x.p.nt&&x.p.nt!=='none'&&monthsAgo(x.p.nd)<=6).length;const hot=X.filter(x=>{try{return ['high','med'].includes(pitch18(x.p).lvl)}catch(e){return false}}).length;
   F.o.className='scan18 fx20';
   F.o.innerHTML='<div class="fx20-in"><div class="fx20-top">'+agentFace('prospects',44,{badge:false})+'<div class="grow"><b>Nora is finding your prospects</b><small id="fx20S">'+fxStatus20(0)+'</small></div><button class="btn btn-ghost btn-sm" onclick="scan18Done()">Skip</button></div>'+

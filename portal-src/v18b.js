@@ -105,7 +105,7 @@ let SC18=null;
 findNow=async function(){if(!profDone()&&!DEMO_MODE){toast('Set who you want first');go('agency','want');return}closeOverlays();const c=curCamp();if(!c)return;
   const P=S.setup.profile;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const before=pool18(c);const start=before.seen.length;const chosenN=before.chosen;
   if(ampLiveSearch()){try{await ampCompanies(P,[...chosenN])}catch(e){}}
-  const all=PROSPECTS.map(fitP).filter(Boolean).sort((a,b)=>b.s-a.s);const firstRun=!c.scanned;const next=firstRun?Math.min(all.length,24):Math.min(all.length,Math.max(c.reveal||24,start)+24);
+  const all=PROSPECTS.map(fitP).filter(Boolean).sort((a,b)=>b.s-a.s);const firstRun=!c.scanned;const from=firstRun?0:Math.max(c.reveal||24,start);const good=all.slice(from).filter(x=>x.s>=60).length;const next=Math.min(all.length,from+Math.max(Math.min(12,all.length-from),Math.min(120,good)));
   const fresh=all.slice(firstRun?0:Math.max(c.reveal||24,start),next);
   if(!fresh.length){toast('That is every brand that fits right now. Widen your sectors or sizes to find more.');go('agency','want');return}
   const steps=[['layers','Sectors you work in'],['target','Whether they need what you do'],['grid','The size you win'],['bolt','News that gives you a reason to talk'],['radar','Who is likely to look at agencies']];
