@@ -35,10 +35,10 @@ const SEC_C={home:'#4c6ef5',camps:'#7950f2',perf:'#7950f2',prospects:'#e8590c',g
 
 /* ── 3. Home: no team section; intent shows the closing-in orbit, small, with a live list of who is warming up ── */
 crewRelay=function(){return ''};
-function homeIntent18(){const R=intentRows();if(!R.length)return '<div class="card hi18"><div class="card-h"><h3>Prospect Intent</h3></div><div class="empty">Nobody yet. As your messages land, the warmest organisations appear here.</div></div>';
+function homeIntent18(){const R=intentRows();if(!R.length)return '<div class="card hi18"><div class="card-h"><h3>Engagement &amp; Intent</h3></div><div class="empty">Nobody yet. As your messages land, the warmest organisations appear here.</div></div>';
   let orb=orbitHTML();orb=orb.replace(/<aside class="orb-dial"[\s\S]*<\/aside>/,'').replace(/<div class="orb-head">[\s\S]*?<\/span><\/div>/,'').replace(/onclick="orbSel\('([^']+)'\)"/g,'onclick="openAccount(\'$1\')"');
   const mem=orbMemory?orbMemory():{};const L=R.slice(0,6);
-  return '<div class="card hi18" data-tour="intent"><div class="card-h"><h3>Prospect <span class="serif">Intent</span></h3><span class="hi18-live"><i></i>Live</span></div>'+
+  return '<div class="card hi18" data-tour="intent"><div class="card-h"><h3>Engagement &amp; <span class="serif">Intent</span></h3><span class="hi18-live"><i></i>Live</span></div>'+
     '<div class="hi18-orb">'+orb+'</div>'+
     '<ul class="hi18-l">'+L.map((r,i)=>{const H=HEAT.find(x=>x.n===r.s.heat)||HEAT[0];const up=r.s.heat>=3;return '<li style="--c:'+r.s.colour+';--i:'+i+'" onclick="openAccount(\''+r.a.id+'\')">'+logo(r.a,28)+'<span class="grow"><b>'+esc(r.a.name)+'</b><small>'+esc(intentWhy(r))+'</small></span><em class="hi18-h">'+(up?ico('arrow'):'')+esc(H.l)+'</em><small class="hi18-t">'+(r.last?rel(String(r.last).slice(0,10)):'')+'</small></li>'}).join('')+'</ul>'+
     '<div class="hp-f"><button class="link small" onclick="go(\'signals\')">All signals and intent</button>'+plBtn('Which organisations should I lean into this week, and why?','Where should I lean in?')+'</div></div>'}

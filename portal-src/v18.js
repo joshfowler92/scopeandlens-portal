@@ -8,7 +8,7 @@
    3. No footer bar, a quieter coach, warmer words. */
 
 /* ── stage names: what you do there ─────────────────────────── */
-(function(){const N={prospects:'Find Your Prospects',give:'Create Permissionless Assets',reach:'Plan Your Touchpoints',launch:'Launch'};
+(function(){const N={prospects:'Find Your Prospects',give:'Build Campaign Assets',reach:'Plan Your Touchpoints',launch:'Launch'};
   MODULES.forEach(m=>{if(N[m.k])m.l=N[m.k]})})();
 const STAGE_L=k=>(MODULES.find(m=>m.k===k)||{}).l||k;
 if(!MODULES.some(m=>m.k==='reports'))MODULES.push({k:'reports',l:'Reports',ic:'doc',t:'Reports',lock:true,d:'Reports',why:'A clean report on any campaign, your pipeline or your signals, ready to share in a couple of clicks.'});
@@ -24,7 +24,7 @@ navHTML=function(){const st=sysStats();const c=curCamp();const gate=!profReady()
   const campBlock=real?'<div class="sd18-camp'+(inCamp?' act':'')+'"><button class="sd18-ch" onclick="pickCamp(event)" data-tip="Switch campaign"><span class="sd18-dot '+L[2]+'"></span><span class="grow"><b>'+esc(c.name)+'</b><small>'+esc(L[0]+' · '+L[1])+'</small></span>'+ico('chev')+'</button>'+
     '<div class="sd18-steps">'+OUT_K.map(step).join('')+'</div></div>':'';
   return '<div class="sd18">'+sideItem('home','Home')+sideItem('camps','Campaigns',null,realCampList().length||'')+campBlock+
-    sideItem('signals','Signals & intent',null,st.signals&&st.signals.badge)+sideItem('pipeline','Pipeline')+sideItem('insights','Insights',null,st.insights&&st.insights.badge)+sideItem('reports','Reports')+'</div>'};
+    sideItem('signals','Signals & intent',null,st.signals&&st.signals.badge)+sideItem('insights','Insights',null,st.insights&&st.insights.badge)+sideItem('pipeline','Pipeline')+sideItem('reports','Reports')+'</div>'};
 sideFoot=function(){const adm=SESSION&&SESSION.role==='admin';
   return '<div class="sd-foot sd18-foot">'+sideItem('agency','Agency profile',null,profReady()?'':'!')+sideItem('team','Team')+(adm?sideItem('admin','Manage access'):'')+
     '<button class="sd-i'+(VIEW==='settings'?' on':'')+'" onclick="go(\'settings\')" id="nav-settings" data-tip="Settings">'+ico('settings')+'<span class="sd-t"><b>Settings</b></span></button>'+

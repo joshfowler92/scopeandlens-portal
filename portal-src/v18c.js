@@ -64,5 +64,5 @@ VIEWS.give=function(){const c=campPrep();campTab='value';const A=audOf();const P
     const seen=new Set();CV_GROUP.forEach(([k,l])=>{const its=I.filter(x=>x.slot===k);if(!its.length)return;plan+=(seen.has(l)?'':'<div class="cv-gl">'+l+'</div>')+its.map(it=>cvRow(it,c)).join('');seen.add(l)});plan+='</section>'}
   const ideas=cvSectorIdeas(c).slice(0,c.more18?6:3);const ai=(c.ideas18||[]);
   const ideasH='<section class="cv-ideas"><div class="cv-ph"><h2>More ideas for your <span class="serif">sectors.</span></h2><span class="muted small">Only for '+esc(cvSecs(c).slice(0,3).map(secLabel).join(', '))+'</span></div><div class="cv-ig">'+ai.map(cvAiIdea).join('')+ideas.map(t=>cvIdea(t,c)).join('')+'</div>'+(c.more18?'':'<button class="link" onclick="curCamp().more18=1;go(\'give\',null,true)">Show three more</button>')+'</section>';
-  return secHead('give','Create Permissionless <span class="serif">Assets.</span>')+noTargets(c)+prob+'<div class="cv"><div class="cv-main">'+feed+plan+ideasH+'</div>'+cvBank(c)+'</div>'};
+  return secHead('give','Build Campaign <span class="serif">Assets.</span>')+noTargets(c)+prob+'<div class="cv"><div class="cv-main">'+feed+plan+ideasH+'</div>'+cvBank(c)+'</div>'};
 VIEWS.give_after=function(){if(CV_BUSY)cvTick()};

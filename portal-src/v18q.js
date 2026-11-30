@@ -1,4 +1,4 @@
-/* ═══════════ v18q: Create Permissionless Assets, simpler and confirmed ═══════════
+/* ═══════════ v18q: Build Campaign Assets, simpler and confirmed ═══════════
    Case studies get their own kind. The content bank is a grid of tiles you can read at a glance. Anything Gus suggests
    waits for your tick before it counts. And when a touch is built around an asset with a link, the link goes in the draft. */
 
