@@ -32,21 +32,21 @@ function srcRow20(k,st,txt){const el=$('#src20-'+k);if(!el)return;el.className='
   document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   const piN=(INTEL.rows||[]).filter(r=>secs.includes(r.sk)).length;const before=new Set(PROSPECTS.map(p=>norm(p.name)));
   const T=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('timeout'),ms))]);
-  const jobs=[];
+  const jobs=[];const t0=Date.now();const tick=setInterval(()=>{const sec=Math.round((Date.now()-t0)/1000);if(!document.body.contains(o)){clearInterval(tick);return}o.querySelectorAll('.src20-r.run .src20-s').forEach(el=>{el.innerHTML='<span class="spin"></span>Searching · '+sec+'s'+(sec>=10?'<small>LinkedIn can take 20 to 30 seconds</small>':'')})},1000);
   /* LinkedIn through Amplify */
-  if(live&&typeof ampLiveSearch==='function'&&ampLiveSearch()){const n0=PROSPECTS.length;jobs.push(T(ampCompanies(P,campTargets(c).map(a=>a.name)).then(()=>srcRow20('li','ok','+'+Math.max(0,PROSPECTS.length-n0)+' companies')).catch(()=>srcRow20('li','no','Could not reach Amplify')),12000).then(v=>{if(v==='timeout')srcRow20('li','no','Slow to answer, skipped')}))}
+  if(live&&typeof ampLiveSearch==='function'&&ampLiveSearch()){const n0=PROSPECTS.length;jobs.push(T(ampCompanies(P,campTargets(c).map(a=>a.name)).then(()=>srcRow20('li','ok','+'+Math.max(0,PROSPECTS.length-n0)+' companies')).catch(()=>srcRow20('li','no','Could not reach Amplify')),32000).then(v=>{if(v==='timeout')srcRow20('li','no','Still searching. New companies will be added when LinkedIn answers')}))}
   else setTimeout(()=>srcRow20('li',DEMO_MODE?'ok':'off',DEMO_MODE?'Sample companies':'Connect Amplify to search LinkedIn'),DEMO_MODE?900:300);
   /* the web, through Nora */
   if(live){jobs.push(T(api('discover',{method:'POST',body:{sectors:secs,size:types19(),geo:PK19.geo&&PK19.geo!=='uk'?PK19.geo:'',region:P.region||'any',problems:(P.problems||[]).map(k=>(L_PROBLEMS[k]||{label:k}).label),exclude:PROSPECTS.map(p=>p.name).concat(S.accounts.map(a=>a.name)).slice(-600)}}).then(j=>{
       const add=(j.companies||[]).filter(co=>co&&co.name&&!PROSPECTS.some(p=>norm(p.name)===norm(co.name)));
       add.forEach(co=>{const country=co.country||'';PROSPECTS.push({name:co.name,sector:co.sector,sub:co.sub,city:co.city?co.city+(country&&!/kingdom/i.test(country)?', '+country:''):country,region:co.region||'any',size:co.size,nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:co.domain,found:today(),geo:co.geo||'uk',country});if(co.domain)DOMAINS[co.name]=co.domain});
-      S.foundPros=(S.foundPros||[]).concat(add.map(co=>Object.assign({},co,{found:today()}))).slice(-400);srcRow20('web','ok','+'+add.length+' brand'+(add.length===1?'':'s'))}).catch(()=>srcRow20('web','no','Could not search just now')),14000).then(v=>{if(v==='timeout')srcRow20('web','no','Slow to answer, skipped')}))}
+      S.foundPros=(S.foundPros||[]).concat(add.map(co=>Object.assign({},co,{found:today()}))).slice(-400);srcRow20('web','ok','+'+add.length+' brand'+(add.length===1?'':'s'))}).catch(()=>srcRow20('web','no','Could not search just now')),32000).then(v=>{if(v==='timeout')srcRow20('web','no','Still searching. New brands will be added when it finishes')}))}
   else setTimeout(()=>srcRow20('web','ok',DEMO_MODE?'Sample brands':'Works once Plato is live'),DEMO_MODE?1300:300);
   /* pitch intelligence is already here */
   setTimeout(()=>srcRow20('pi',piN?'ok':'off',piN?piN.toLocaleString('en-GB')+' advertisers in your sectors':(typeof intelOn==='function'&&intelOn()?'None in your sectors yet':'Ask Scope & Lens to switch it on')),700);
   /* the news is read for the best of them straight after */
   setTimeout(()=>srcRow20('news','ok','Read for your top prospects next'),1600);
-  await Promise.all(jobs);await new Promise(r=>setTimeout(r,DEMO_MODE?1200:700));
+  await Promise.all(jobs);clearInterval(tick);await new Promise(r=>setTimeout(r,DEMO_MODE?1200:700));
   const newN=PROSPECTS.filter(p=>!before.has(norm(p.name))).length;if(newN)save();
   o.classList.remove('on');setTimeout(()=>o.remove(),250);
   const keep=typeof ampLiveSearch==='function'?ampLiveSearch:null;try{ampLiveSearch=()=>false;await f.apply(this,arguments)}finally{if(keep)ampLiveSearch=keep}

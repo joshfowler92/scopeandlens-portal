@@ -5441,6 +5441,15 @@ em.up{color:#087f5b}em.dn{color:#c92a2a}em.fl{color:var(--mute)}
 .hm21-c.slim{flex-direction:row;align-items:center;gap:16px;padding:14px 18px}
 .hm21-c.slim header{flex:none}
 @media (max-width:700px){.hm21-c.slim{flex-direction:column;align-items:flex-start}}
+.src20-s small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.rt21{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:12px 0 16px;border-radius:16px;border:1px solid var(--rule);background:var(--paper)}
+.rt21>svg{width:20px;height:20px;color:#7950f2;flex:none;margin-top:2px}
+.rt21 b{display:block;font-size:14px;margin-bottom:8px}.rt21 b em{font-style:normal;font-size:11.5px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:99px;background:#fff3bf;color:#a35f00}
+.rt21-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rt21-t{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 11px;border-radius:99px;background:color-mix(in srgb,#7950f2 10%,var(--paper));color:#5f3dc4;font-size:13px;font-weight:600}
+.rt21-t button{all:unset;cursor:pointer;display:grid;place-items:center;width:18px;height:18px;border-radius:99px}.rt21-t button:hover{background:color-mix(in srgb,#7950f2 20%,transparent)}.rt21-t svg{width:12px;height:12px}
+.rt21-add{display:inline-flex;gap:6px;align-items:center}.rt21-add .inp{width:220px;height:32px;padding:4px 10px}
+@media (max-width:700px){.rt21{flex-direction:column}.rt21-add .inp{width:100%}.rt21-add{width:100%}}
 
 </style>
 </head>
@@ -14984,21 +14993,21 @@ function srcRow20(k,st,txt){const el=$('#src20-'+k);if(!el)return;el.className='
   document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   const piN=(INTEL.rows||[]).filter(r=>secs.includes(r.sk)).length;const before=new Set(PROSPECTS.map(p=>norm(p.name)));
   const T=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('timeout'),ms))]);
-  const jobs=[];
+  const jobs=[];const t0=Date.now();const tick=setInterval(()=>{const sec=Math.round((Date.now()-t0)/1000);if(!document.body.contains(o)){clearInterval(tick);return}o.querySelectorAll('.src20-r.run .src20-s').forEach(el=>{el.innerHTML='<span class="spin"></span>Searching · '+sec+'s'+(sec>=10?'<small>LinkedIn can take 20 to 30 seconds</small>':'')})},1000);
   /* LinkedIn through Amplify */
-  if(live&&typeof ampLiveSearch==='function'&&ampLiveSearch()){const n0=PROSPECTS.length;jobs.push(T(ampCompanies(P,campTargets(c).map(a=>a.name)).then(()=>srcRow20('li','ok','+'+Math.max(0,PROSPECTS.length-n0)+' companies')).catch(()=>srcRow20('li','no','Could not reach Amplify')),12000).then(v=>{if(v==='timeout')srcRow20('li','no','Slow to answer, skipped')}))}
+  if(live&&typeof ampLiveSearch==='function'&&ampLiveSearch()){const n0=PROSPECTS.length;jobs.push(T(ampCompanies(P,campTargets(c).map(a=>a.name)).then(()=>srcRow20('li','ok','+'+Math.max(0,PROSPECTS.length-n0)+' companies')).catch(()=>srcRow20('li','no','Could not reach Amplify')),32000).then(v=>{if(v==='timeout')srcRow20('li','no','Still searching. New companies will be added when LinkedIn answers')}))}
   else setTimeout(()=>srcRow20('li',DEMO_MODE?'ok':'off',DEMO_MODE?'Sample companies':'Connect Amplify to search LinkedIn'),DEMO_MODE?900:300);
   /* the web, through Nora */
   if(live){jobs.push(T(api('discover',{method:'POST',body:{sectors:secs,size:types19(),geo:PK19.geo&&PK19.geo!=='uk'?PK19.geo:'',region:P.region||'any',problems:(P.problems||[]).map(k=>(L_PROBLEMS[k]||{label:k}).label),exclude:PROSPECTS.map(p=>p.name).concat(S.accounts.map(a=>a.name)).slice(-600)}}).then(j=>{
       const add=(j.companies||[]).filter(co=>co&&co.name&&!PROSPECTS.some(p=>norm(p.name)===norm(co.name)));
       add.forEach(co=>{const country=co.country||'';PROSPECTS.push({name:co.name,sector:co.sector,sub:co.sub,city:co.city?co.city+(country&&!/kingdom/i.test(country)?', '+country:''):country,region:co.region||'any',size:co.size,nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:co.domain,found:today(),geo:co.geo||'uk',country});if(co.domain)DOMAINS[co.name]=co.domain});
-      S.foundPros=(S.foundPros||[]).concat(add.map(co=>Object.assign({},co,{found:today()}))).slice(-400);srcRow20('web','ok','+'+add.length+' brand'+(add.length===1?'':'s'))}).catch(()=>srcRow20('web','no','Could not search just now')),14000).then(v=>{if(v==='timeout')srcRow20('web','no','Slow to answer, skipped')}))}
+      S.foundPros=(S.foundPros||[]).concat(add.map(co=>Object.assign({},co,{found:today()}))).slice(-400);srcRow20('web','ok','+'+add.length+' brand'+(add.length===1?'':'s'))}).catch(()=>srcRow20('web','no','Could not search just now')),32000).then(v=>{if(v==='timeout')srcRow20('web','no','Still searching. New brands will be added when it finishes')}))}
   else setTimeout(()=>srcRow20('web','ok',DEMO_MODE?'Sample brands':'Works once Plato is live'),DEMO_MODE?1300:300);
   /* pitch intelligence is already here */
   setTimeout(()=>srcRow20('pi',piN?'ok':'off',piN?piN.toLocaleString('en-GB')+' advertisers in your sectors':(typeof intelOn==='function'&&intelOn()?'None in your sectors yet':'Ask Scope & Lens to switch it on')),700);
   /* the news is read for the best of them straight after */
   setTimeout(()=>srcRow20('news','ok','Read for your top prospects next'),1600);
-  await Promise.all(jobs);await new Promise(r=>setTimeout(r,DEMO_MODE?1200:700));
+  await Promise.all(jobs);clearInterval(tick);await new Promise(r=>setTimeout(r,DEMO_MODE?1200:700));
   const newN=PROSPECTS.filter(p=>!before.has(norm(p.name))).length;if(newN)save();
   o.classList.remove('on');setTimeout(()=>o.remove(),250);
   const keep=typeof ampLiveSearch==='function'?ampLiveSearch:null;try{ampLiveSearch=()=>false;await f.apply(this,arguments)}finally{if(keep)ampLiveSearch=keep}
@@ -15448,6 +15457,39 @@ function hmWorks21(){const A=S.activity.filter(x=>x.accountId&&CH21[x.type]);if(
 function homeRead21(){if(!S.campaigns.length)return '';let parts=[];try{parts=[hmWeek21(),hmTarget21(),hmMarket21(),hmHidden21(),hmWorks21(),hmCold21()]}catch(e){console.error(e);return ''}
   return '<section class="hm21" data-tour="read"><div class="sec-h"><h2 class="h-m">Plato’s read on <span class="serif">your week.</span></h2><p class="muted small">Only here: what changed, where your next win comes from, and what you would miss if you did not look.</p></div><div class="hm21-grid">'+parts.filter(Boolean).join('')+'</div></section>'}
 (function(){const f=VIEWS.home;VIEWS.home=function(){let h=String(f.apply(this,arguments));const m='<section class="k13" data-tour="numbers">';const i=h.indexOf(m);const r=homeRead21();if(!r)return h;return i>-1?h.slice(0,i)+r+h.slice(i):h+r}})();
+
+/* ── 12. decision makers, dependable: confirm the roles first, a search that always finishes, and nobody dropped for a near-miss title ── */
+function profTitles21(){const P=S.setup.profile||{};const out=[];(P.roles||[]).forEach(k=>{const parts=String((L_ROLES[k]||{}).label||k).split(/\s+or\s+|,\s*|\s*\/\s*/).map(x=>x.trim()).filter(Boolean);if(!parts.length)return;
+    const pre=(parts[0].match(/^(head of|director of|vp of)\s+/i)||[''])[0];const suf=(parts[parts.length-1].match(/\s(manager|director|lead|officer|executive)$/i)||[''])[0];
+    parts.forEach((x,i)=>{const lv=LVL21.test(x.toLowerCase())||/^(cmo|ceo|cfo|cto|cdo|coo)$/i.test(x);out.push(lv?x:pre&&i>0?pre+x:suf&&i<parts.length-1?x+suf:x)})});
+  return [...new Set(out)].filter(s=>s.length>1).slice(0,12)}
+roleTitles21=function(){const c=typeof curCamp==='function'?curCamp():null;if(c&&Array.isArray(c.dmTitles21)&&c.dmTitles21.length)return c.dmTitles21.slice(0,12);return profTitles21()};
+/* one search, start to finish: the titles you confirmed, a time limit, and everyone at the company kept */
+ampFindPeople=async function(a){const have=(livePeople(a.name)||[]).map(p=>p.name).concat((a.people||[]).map(p=>p.name));let T=roleTitles21();if(T.length<4)T=[...new Set(T.concat(myDiscs().flatMap(k=>DISC[k].titles)))].slice(0,8);
+  const call=ampCall('find-people',{company:a.name,domain:domainOf(a),currentCompanyOnly:true,titles:T,roles:S.setup.profile.roles,limit:15,withPhotos:true,exclude:have.slice(0,60)});
+  const j=await Promise.race([call,new Promise((_,rej)=>setTimeout(()=>rej(new Error('The search is taking longer than usual. Try again in a minute.')),45000))]);dmCount18();
+  const raw=(j.people||[]).map(p=>({headline:p.headline||'',about:String(p.summary||p.about||'').slice(0,600),location:p.location||'',since:p.startDate||p.since||'',name:p.name,role:p.title||p.headline||'',company:p.company||p.currentCompany||p.organization||'',li:p.linkedin||p.linkedinUrl||'',email:p.email,verified:!!p.verified,photo:photoOf18(p)})).filter(p=>p.name);
+  const atCo=raw.filter(p=>coMatch18(p.company,a)&&!DM_BAD18.test(p.role));const keep=atCo.map(p=>Object.assign(p,{fit:roleScore18(p.role)})).sort((x,y)=>y.fit-x.fit).slice(0,15);
+  keep.note=(j.note||'')+(raw.length>atCo.length?(j.note?' ':'')+(raw.length-atCo.length)+' left out: they no longer work at '+a.name+'.':'');keep.raw21=raw.length;return keep};
+/* a clock on the search, so it never looks stuck */
+let DMT21=0;function dmTick21(){clearInterval(DMT21);DMT21=setInterval(()=>{const ids=Object.keys(DM_BUSY18);if(!ids.length){clearInterval(DMT21);return}ids.forEach(id=>{const el=document.querySelector('#dm18-'+id+' .dm18-busy small');if(!el)return;const s=Math.round((Date.now()-DM_BUSY18[id])/1000);
+  el.textContent='Looking for '+roleTitles21().slice(0,3).join(', ')+' · '+s+'s'+(s>=8?'. LinkedIn searches take 15 to 30 seconds':'')})},1000)}
+/* confirm the roles before the first search in each campaign */
+function dmTitlesHtml21(c){const T=roleTitles21();return '<div class="rt21-c" id="rt21C">'+T.map((t,i)=>'<span class="rt21-t">'+esc(t)+'<button aria-label="Remove '+esc(t)+'" onclick="rtDel21('+i+')">'+ico('x')+'</button></span>').join('')+'<span class="rt21-add"><input class="inp sm" id="rt21I" placeholder="Add a role, e.g. Head of Brand" onkeydown="if(event.key===\'Enter\'){event.preventDefault();rtAdd21()}"><button class="btn btn-line btn-xs" onclick="rtAdd21()">'+ico('plus')+'Add</button></span></div>'}
+function rtSave21(L){const c=curCamp();if(!c)return;c.dmTitles21=[...new Set(L.map(x=>String(x).trim()).filter(Boolean))].slice(0,12);save();const el=$('#rt21C');if(el)el.outerHTML=dmTitlesHtml21(c);const n=$('#rt21N');if(n)n.textContent=c.dmTitles21.length}
+function rtDel21(i){const L=roleTitles21().slice();L.splice(i,1);rtSave21(L)}
+function rtAdd21(){const i=$('#rt21I');const v=i&&i.value.trim();if(!v)return;rtSave21(roleTitles21().concat(v.split(/,\s*/)));setTimeout(()=>{const j=$('#rt21I');j&&j.focus()},30)}
+function rtReset21(){const c=curCamp();if(c){delete c.dmTitles21;save()}const el=$('#rt21C');if(el)el.outerHTML=dmTitlesHtml21(c)}
+function dmConfirm21(aid){const c=curCamp();const a=aid?accountById(aid):null;
+  modal('<h2>Who should Nora look for?</h2><p class="sub">These are the job titles Nora searches LinkedIn for'+(a?' at <b>'+esc(a.name)+'</b>':'')+'. They come from your agency profile. Remove any that are wrong, add the ones you sell to, then search.</p>'+dmTitlesHtml21(c)+
+    '<p class="small muted" style="margin-top:10px">Saved for '+esc(c.name)+'. You can change them any time at the top of Find decision makers.</p>'+
+    '<div class="modal-foot"><button class="btn btn-ghost" onclick="rtReset21()">Reset to my profile</button><button class="btn btn-primary" onclick="dmGo21(\''+(aid||'')+'\')">'+ico('search')+'Search for these roles</button></div>')}
+function dmGo21(aid){const c=curCamp();if(!roleTitles21().length){toast('Add at least one role');return}c.dmTitles21=roleTitles21();c.dmOk21=1;save();closeOverlays();if(aid)findDM(aid);else go('prospects','people',true)}
+(function(){const f=findDM;findDM=async function(aid){const c=curCamp();if(c&&!c.dmOk21){dmConfirm21(aid);return}setTimeout(dmTick21,50);return f.apply(this,arguments)}})();
+/* the roles, always visible at the top of the step */
+(function(){const f=peopleView;peopleView=function(c){const h=f.apply(this,arguments);if(!campTargets(c).length)return h;const T=roleTitles21();
+  const bar='<div class="rt21">'+ico('target')+'<div class="grow"><b>Nora looks for <span id="rt21N">'+T.length+'</span> role'+(T.length===1?'':'s')+(c.dmOk21?'':' <em>Confirm before you search</em>')+'</b>'+dmTitlesHtml21(c)+'</div>'+(c.dmOk21?'':'<button class="btn btn-primary btn-sm" onclick="dmGo21()">'+ico('check')+'These are right</button>')+'</div>';
+  const i=h.indexOf('<div class="sm18-intro">');if(i<0)return bar+h;const j=h.indexOf('</div></div>',i);return j>-1?h.slice(0,j+12)+bar+h.slice(j+12):bar+h}})();
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;

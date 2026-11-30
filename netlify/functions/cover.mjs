@@ -11,6 +11,8 @@ import { safeUrl, fetchText, limited } from './_lib.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; ScopeAndLensPortal/1.0; +https://www.scopeandlens.com)';
 const BAD = /\b(logo|logos|logotype|icon|favicon|sprite|wordmark|placeholder|avatar|default|blank|spacer|pixel|badge|seal|emblem)\b/i;
+/* social and crawler links refuse to be loaded by anyone but their own apps */
+const NOLOAD = /lookaside\.|fbsbx|fbcdn|instagram|cdninstagram|facebook\.com|tiktok|pinimg|pinterest|twimg|x\.com\/|wikia|nocookie|licdn|media\.licdn|googleusercontent\.com\/proxy|encrypted-tbn/i;
 const STOCK = /shutterstock|alamy|gettyimages|istockphoto|dreamstime|123rf|depositphotos|adobestock|stock\.adobe|bigstock|pond5|vecteezy|freepik|canstockphoto|wikimedia|wikipedia/i;
 const HINT = { retail: 'store', fmcg: 'product', finance: 'brand', travel: 'hotel', health: 'brand', tech: 'brand', auto: 'car', charity: 'campaign', b2b: 'brand', media: 'brand' };
 
@@ -91,7 +93,7 @@ const SECT = { retail: /shop|store|retail|fashion|cloth|shoe|home|online/, fmcg:
 const isShort = n => tokens(n).join('').length <= 3;
 function scoreSearch(c, name, domain, sec) {
   if (!c.url || !/^https:\/\//.test(c.url)) return -1;
-  if (STOCK.test(c.url + ' ' + c.page)) return -1; if (/\.(svg|gif|ico)(\?|$)/i.test(c.url)) return -1;
+  if (STOCK.test(c.url + ' ' + c.page) || NOLOAD.test(c.url)) return -1; if (/\.(svg|gif|ico)(\?|$)/i.test(c.url)) return -1;
   if (!goodShape(c)) return -1;
   const text = norm(c.title + ' ' + decodeURIComponent(c.url.split('/').pop() || '')); if (BAD.test(text)) return -1;
   const T = tokens(name); const hit = T.filter(w => text.includes(w)).length; const own = domain && (host(c.url).endsWith(domain) || host(c.page).endsWith(domain));
@@ -130,12 +132,13 @@ export default async (req) => {
   /* 1. Google Images, if a key is set */
   const dbg = url.searchParams.get('dbg') === '1'; const log = { serperKey: !!process.env.SERPER_API_KEY, cseKey: !!(process.env.GOOGLE_CSE_KEY && process.env.GOOGLE_CSE_ID), similarNames: dbg ? Object.keys(process.env).filter(k => /serp|google|cse/i.test(k)).map(k => JSON.stringify(k)) : undefined, viaNetlifyEnv: dbg && typeof Netlify !== 'undefined' && Netlify.env ? !!Netlify.env.get('SERPER_API_KEY') : undefined };
   const q = isShort(brand) ? brand + ' ' + (SECQ[sec] || 'company') + ' uk' : brand + ' ' + (HINT[sec] || 'brand');
+  const ownP = /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) ? serper('site:' + d + ' ' + brand).catch(() => []) : Promise.resolve([]);
   let C = await serper(q); log.serper = C.length; if (!C.length) { C = await cse(q); log.cse = C.length; }
   let best = C.map(c => ({ c, s: scoreSearch(c, brand, d, sec) })).filter(x => x.s >= 25).sort((a, b) => b.s - a.s).slice(0, 5);
   /* nothing from the brand itself: look at pictures from its own site too, big landscape ones only */
   const isOwn = c => d && (host(c.url).endsWith(d) || host(c.page).endsWith(d));
   if (C.length && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) && !best.some(b => isOwn(b.c))) {
-    const O = (await serper('site:' + d + ' ' + brand)).filter(c => c.w >= 1000 && isOwn(c)); log.own = O.length;
+    const O = (await ownP).filter(c => c.w >= 1000 && isOwn(c)); log.own = O.length;
     best = best.concat(O.map(c => ({ c, s: scoreSearch(c, brand, d, sec) })).filter(x => x.s >= 60)).sort((a, b) => b.s - a.s).slice(0, 5);
   }
   log.ranked = best.map(b => ({ s: b.s, url: b.c.url.slice(0, 120), w: b.c.w, h: b.c.h, t: dbg ? b.c.title.slice(0, 60) : undefined }));

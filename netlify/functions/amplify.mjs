@@ -46,8 +46,9 @@ export default async (req) => {
         return json({ error: 'Amplify replied: "' + msg.slice(0, 200) + '" Plato asked it to act as ' + actAs + ' (workspace ' + (u.orgId || 'none') + ').', code: 'no_linkedin', actAs, orgId: u.orgId || '', partner: msg.slice(0, 300) }, 409); }
       console.log('amplify error', JSON.stringify({ action: b.action, actAs, status: r.status, partner: msg.slice(0, 300) }));
       return bad(msg || 'Amplify could not do that just now', 502); }
+    if (b.action === 'find-people' || b.action === 'companies') console.log('amplify ' + b.action, JSON.stringify({ company: b.payload && b.payload.company, titles: b.payload && b.payload.titles, got: (j.people || j.companies || []).length, note: String(j.note || '').slice(0, 160) }));
     return json(j);
-  } catch { return bad('Amplify could not be reached', 502); }
+  } catch (e) { console.log('amplify unreachable', b.action, String(e && e.message || e).slice(0, 160)); return bad('Amplify could not be reached', 502); }
 };
 async function hook(req) {
   const secret = process.env.AMPLIFY_WEBHOOK_SECRET; if (!secret) return bad('Not set up', 501);

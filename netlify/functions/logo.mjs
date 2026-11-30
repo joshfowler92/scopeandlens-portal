@@ -62,6 +62,7 @@ const abs = (u, base) => { try { const x = new URL(u.replace(/&amp;/g, '&'), bas
 const attr = (tag, k) => { const m = tag.match(new RegExp('\\b' + k + '\\s*=\\s*["\']([^"\']+)', 'i')); return m ? m[1] : ''; };
 const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 const STOP = new Set(['the', 'and', 'of', 'ltd', 'limited', 'plc', 'group', 'uk', 'co', 'company', 'inc', 'llc', 'holdings']);
+const NOLOAD = /lookaside\.|fbsbx|fbcdn|instagram|cdninstagram|facebook\.com|tiktok|pinimg|pinterest|twimg|wikia|nocookie|licdn|splash|startup|launch-?screen|apple-touch-startup/i;
 const STOCK = /shutterstock|alamy|gettyimages|istockphoto|dreamstime|123rf|depositphotos|adobestock|stock\.adobe|vecteezy|freepik|seeklogo|brandslogos|logowik|worldvectorlogo|1000logos|logos-world|pngwing|pngtree|kindpng|pngitem|cleanpng|stickpng|pngegg/i;
 
 async function serperLogo(name, d) {
@@ -74,7 +75,7 @@ async function serperLogo(name, d) {
     const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
     const C = (j.images || []).map(x => {
       const u = x.imageUrl || ''; const w = +x.imageWidth || 0, h = +x.imageHeight || 0; const text = norm((x.title || '') + ' ' + decodeURIComponent(u.split('/').pop() || ''));
-      if (!/^https:\/\//.test(u) || STOCK.test(u + ' ' + (x.link || '')) || /\.(svg|ico)(\?|$)/i.test(u)) return null;
+      if (!/^https:\/\//.test(u) || NOLOAD.test(u) || STOCK.test(u + ' ' + (x.link || '')) || /\.(svg|ico)(\?|$)/i.test(u)) return null;
       if (w < 120 || h < 60) return null; const r2 = w / h; if (r2 < 0.5 || r2 > 4.5) return null;
       const hit = T.filter(t => text.includes(t)).length; if (T.length && !hit) return null;
       if (/\b(before|after|evolution|history|redesign|vs|versus|comparison|old|timeline)\b/.test(text) || /underconsideration\.com|logo-?history|famouslogos/i.test(u + ' ' + (x.link || ''))) return null;
@@ -107,7 +108,7 @@ export default async (req) => {
     const page = r.url || base.href; const C = [];
     for (const tag of r.html.match(/<link\b[^>]*>/gi) || []) {
       const rel = attr(tag, 'rel').toLowerCase(); const href = attr(tag, 'href'); if (!href) continue;
-      if (!/icon|apple-touch/.test(rel) || /mask-icon/.test(rel)) continue;
+      if (!/icon|apple-touch/.test(rel) || /mask-icon|startup/.test(rel) || NOLOAD.test(href) || attr(tag, 'media')) continue;
       const sz = attr(tag, 'sizes'); const n = sz && /(\d+)x(\d+)/.test(sz) ? +sz.match(/(\d+)x/)[1] : (/apple-touch/.test(rel) ? 180 : /\.svg(\?|$)/i.test(href) ? 512 : 32);
       const u = abs(href, page); if (u) C.push({ u, n: /\.ico(\?|$)/i.test(u) ? Math.min(n, 48) : n });
     }
