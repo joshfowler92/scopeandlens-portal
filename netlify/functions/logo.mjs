@@ -3,7 +3,7 @@
 //   2. Google Images for "<brand> logo" when SERPER_API_KEY is set (Wikipedia's logo renders are often the cleanest)
 //   3. Google's favicon service
 // GET /api/logo?d=brand.co.uk&n=Brand%20Name  ->  302 to the picture, resized through Netlify's image CDN, cached for a week.
-import { safeUrl, fetchText, limited } from './_lib.mjs';
+import { safeUrl, fetchText, limited, store } from './_lib.mjs';
 import { createHash } from 'node:crypto';
 function imgSize(b) {
   const u = new Uint8Array(b); const v = new DataView(u.buffer, u.byteOffset, u.byteLength); const n = u.length;
@@ -86,7 +86,7 @@ async function serperLogo(name, d) {
       if (r2 >= 0.8 && r2 <= 1.6) s += 10; s += Math.min(8, Math.round(w / 100));
       return { u, s };
     }).filter(Boolean).sort((a, b) => b.s - a.s);
-    return C[0] && C[0].s >= 40 ? C[0].u : null;
+    return C.filter(x => x.s >= 40).slice(0, 4).map(x => x.u);
   } catch { return null; } finally { clearTimeout(t); }
 }
 
@@ -98,7 +98,12 @@ export default async (req) => {
   const dbg = url.searchParams.get('dbg') === '1';
   const ip = req.headers.get('x-nf-client-connection-ip') || 'x';
   const fallback = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(d) + '&sz=256';
-  const go = (u, long, via) => dbg ? Response.json({ via, u }) : new Response('', { status: 302, headers: { location: u, 'cache-control': 'public, max-age=' + (long ? 604800 : 86400) } });
+  const go0 = (u, long, via) => dbg ? Response.json({ via, u }) : new Response('', { status: 302, headers: { location: u, 'cache-control': 'public, max-age=' + (long ? 604800 : 86400) } });
+  /* every answer is kept for two weeks, so each brand is only worked out once for everyone */
+  let st = null; try { st = await store(); } catch {}
+  const ck = 'logo3:' + d + ':' + createHash('sha1').update(name.toLowerCase()).digest('hex').slice(0, 10);
+  const go = async (u, long, via) => { if (st && via !== 'limited') { try { await st.set(ck, { u, long: !!long, via, ts: Date.now() }); } catch {} } return go0(u, long, via); };
+  if (st && !dbg) { try { const h = await st.get(ck); if (h && h.u && Date.now() - h.ts < (h.via === 'favicon' ? 2 : 14) * 864e5) return go0(h.u, h.long, h.via); } catch {} }
   const cdn = u => '/.netlify/images?url=' + encodeURIComponent(u) + '&w=192&h=192&fit=contain&q=85';
   if (await limited('logo:' + ip, 1500, 3600)) return go(fallback, false, 'limited');
 
@@ -114,7 +119,8 @@ export default async (req) => {
     }
     const mt = r.html.match(/<meta[^>]+name=["']msapplication-TileImage["'][^>]*content=["']([^"']+)/i); if (mt) { const u = abs(mt[1], page); if (u) C.push({ u, n: 144 }); }
     const best = C.filter(c => c.n >= 96).sort((a, b) => b.n - a.n)[0];
-    if (best) return /\.svg(\?|$)/i.test(best.u) ? go(best.u, true, 'site-svg') : go(cdn(best.u), true, 'site');
+    /* only an icon that actually loads */
+    for (const b of C.filter(c => c.n >= 96).sort((a, b) => b.n - a.n).slice(0, 3)) { if (/\.svg(\?|$)/i.test(b.u)) return go(b.u, true, 'site-svg'); const z = await sizeOf(b.u); if (z && z.w >= 96) return go(cdn(z.url || b.u), true, 'site'); }
     /* the web app manifest often lists 192px and 512px icons that the page itself never links */
     const mf = (r.html.match(/<link\b[^>]*rel=["'][^"']*manifest[^"']*["'][^>]*>/i) || [])[0];
     const mhref = mf ? abs(attr(mf, 'href'), page) : '';
@@ -131,7 +137,7 @@ export default async (req) => {
   /* Wikidata's official logo, matched on the brand's website */
   const wd = await wikidataLogo(name || d.split('.')[0], d); if (wd) return go(cdn(wd), true, 'wikidata');
   /* 2. Google Images */
-  const g = await serperLogo(name || d.split('.')[0], d); if (g) return go(cdn(g), true, 'google');
+  const G = (await serperLogo(name || d.split('.')[0], d)) || []; if (G.length) { const Z = await Promise.all(G.map(u => sizeOf(u))); const i = Z.findIndex(z => z && z.w >= 96); if (i > -1) return go(cdn(Z[i].url || G[i]), true, 'google'); }
   /* 3. favicon */
   return go(fallback, true, 'favicon');
 };
