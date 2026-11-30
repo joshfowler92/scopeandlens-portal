@@ -73,7 +73,7 @@ function freshMsg19(c){const n=PK18.fresh;const names=PK19.found||[];const X=nam
 (function(){const f=brands18;brands18=function(c){let h=f.apply(this,arguments);if(PK18.fresh){h=h.replace(/(<div class="pk-fresh">[\s\S]*?<span class="grow">)[\s\S]*?(<\/span><button class="icon-btn" onclick="PK18\.fresh=0)/,(m,a,b)=>a+freshMsg19(c)+b)}return h}})();
 
 /* ── 4. covers from image search, stylish; sector artwork that moves when there is none ── */
-function covSrc19(p){const d=DOMAINS[p.name]||p.domain||'';return '/api/cover?'+new URLSearchParams({v:'4',n:String(p.name||'').replace(/\s*\(sample\)\s*$/i,''),d,s:p.sector||'',sub:p.sub||''}).toString()}
+function covSrc19(p){const d=DOMAINS[p.name]||p.domain||'';return '/api/cover?'+new URLSearchParams({v:'5',n:String(p.name||'').replace(/\s*\(sample\)\s*$/i,''),d,s:p.sector||'',sub:p.sub||''}).toString()}
 covLoad18=function(i){if(!i.naturalWidth||i.naturalWidth<300){i.remove();return}const w=i.closest('.pb-cov,.bf-cov');if(w)w.classList.add('ph')};
 covFail19=function(i){i.remove()};covErr18=covFail19;
 cover18=function(p){const sample=/\(sample\)\s*$/i.test(p.name||'');

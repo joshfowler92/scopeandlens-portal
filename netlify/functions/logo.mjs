@@ -77,6 +77,8 @@ async function serperLogo(name, d) {
       if (!/^https:\/\//.test(u) || STOCK.test(u + ' ' + (x.link || '')) || /\.(svg|ico)(\?|$)/i.test(u)) return null;
       if (w < 120 || h < 60) return null; const r2 = w / h; if (r2 < 0.5 || r2 > 4.5) return null;
       const hit = T.filter(t => text.includes(t)).length; if (T.length && !hit) return null;
+      if (/\b(before|after|evolution|history|redesign|vs|versus|comparison|old|timeline)\b/.test(text) || /underconsideration\.com|logo-?history|famouslogos/i.test(u + ' ' + (x.link || ''))) return null;
+      const stem = (d || '').split('.')[0]; if (!(d && (host(u).endsWith(d) || host(x.link || '').endsWith(d)))) { for (const hh of [host(u), host(x.link || '')]) { const L = hh.split('.'); if (hh && !(stem && L.includes(stem)) && L.some(l => T.some(w => w.length >= 4 && l.includes(w)))) return null; } }
       let s = Math.round(30 * hit / Math.max(1, T.length));
       if (/logo/.test(text)) s += 20; if (d && (host(u).endsWith(d) || host(x.link || '').endsWith(d))) s += 25;
       if (/upload\.wikimedia\.org/.test(u)) s += 18; if (/\.png(\?|$)/i.test(u)) s += 6;

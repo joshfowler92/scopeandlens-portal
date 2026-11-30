@@ -74,6 +74,17 @@ async function cse(q) {
   const j = await getJSON('https://www.googleapis.com/customsearch/v1?' + new URLSearchParams({ key, cx, q, searchType: 'image', imgType: 'photo', imgSize: 'xlarge', num: '10', safe: 'active' }));
   return ((j && j.items) || []).map(x => ({ url: x.link, w: +(x.image && x.image.width) || 0, h: +(x.image && x.image.height) || 0, title: x.title || '', page: (x.image && x.image.contextLink) || '' }));
 }
+/* another company sharing the name: argosfragrances.com for Argos, travelodgehotels.asia for Travelodge */
+const MARKET = /ebay\.|amazon\.|etsy\.|vinted\.|depop\.|aliexpress\.|temu\./i;
+function lookalike(u, page, T, domain) {
+  const stem = (domain || '').split('.')[0];
+  for (const h of [host(u), host(page)]) {
+    if (!h) continue; const labels = h.split('.');
+    if (stem && labels.includes(stem)) continue;
+    if (labels.some(l => T.some(w => w.length >= 4 && l.includes(w)))) return true;
+  }
+  return false;
+}
 function scoreSearch(c, name, domain) {
   if (!c.url || !/^https:\/\//.test(c.url)) return -1;
   if (STOCK.test(c.url + ' ' + c.page)) return -1; if (/\.(svg|gif|ico)(\?|$)/i.test(c.url)) return -1;
@@ -81,6 +92,8 @@ function scoreSearch(c, name, domain) {
   const text = norm(c.title + ' ' + decodeURIComponent(c.url.split('/').pop() || '')); if (BAD.test(text)) return -1;
   const T = tokens(name); const hit = T.filter(w => text.includes(w)).length; const own = domain && (host(c.url).endsWith(domain) || host(c.page).endsWith(domain));
   let s = (own ? 40 : 0) + (T.length ? Math.round(30 * hit / T.length) : 0); if (!hit && !own) s -= 20;
+  if (!own && lookalike(c.url, c.page, T, domain)) return -1;
+  if (MARKET.test(host(c.url) + ' ' + host(c.page))) s -= 30;
   const r = c.w / c.h; s += r >= 1.4 && r <= 2 ? 20 : 8; s += Math.min(15, Math.round(c.w / 160)); return s;
 }
 
