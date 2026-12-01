@@ -108,7 +108,8 @@ h1,h2{position:relative;z-index:0}
 .hero{padding:clamp(56px,8vw,100px) 0 0;position:relative;overflow:hidden}
 .hero h1{font-size:clamp(54px,9.4vw,132px)}.hero h1 .kick{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin:0 0 18px;opacity:.85}
 .sw{display:inline-block;background:var(--cream);color:var(--blue);padding:0 .12em .02em;margin:.04em 0;box-shadow:.06em .06em 0 var(--ink);overflow:hidden;vertical-align:bottom}
-.sw span{display:inline-block;transition:transform .45s var(--ease),opacity .3s}
+html,body{overflow-x:clip}.swl{white-space:nowrap}.fwk{margin-top:26px}.sw{white-space:nowrap;text-align:left;box-sizing:content-box;transition:width .45s var(--ease);clip-path:inset(0 -.2em -.2em -.2em)}
+.sw span{display:inline-block;transition:transform .45s var(--ease),opacity .18s}
 .sw span.out{transform:translateY(-100%);opacity:0}
 .hero .lede b{background:var(--cream);color:var(--blue);padding:0 .2em}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
@@ -430,10 +431,10 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
 <section class="hero blue">
   <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span>
   <div class="wrap" style="position:relative">
-    <h1>We help them<br><span class="sw"><span>choose</span></span> you.</h1>
+    <h1>We help them<br><span class="swl"><span class="sw"><span>choose</span></span> you.</span></h1>
     <p class="lede">Most people will tell you new business is hard. We make it easier and repeatable, using <b>permissionless value</b> to build predictable revenue.</p>
     <div class="btns">
-      <a class="btn pri" href="free-audit.html"><img src="assets/btn-josh-img.jpg?v=20261111" alt="" width="64" height="64">Get a free new business workshop with Josh <span class="a">→</span></a>
+      <a class="btn pri" href="#familiar"><img src="assets/btn-josh-img.jpg?v=20261111" alt="" width="64" height="64">Get a free workshop with Josh <span class="a">→</span></a>
       <a class="btn ghost" href="permissionless-healthcheck.html">Score your agency’s new business, free <span class="a">→</span></a>
       <a class="btn pap" href="/plato#demo"><img src="assets/nav-orb-img.png" alt="" width="64" height="64">Book a free demo <span class="a">→</span></a>
     </div>
@@ -484,7 +485,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
 </section>
 
 <!-- 4. sound familiar -->
-<section class="cr band" aria-label="Who we help">
+<section class="cr band" aria-label="Who we help"><span id="familiar" class="anc" aria-hidden="true"></span>
   <div class="wrap">
     <h2 class="rv">Sound <span class="hl">familiar?</span></h2>
     <div class="roles" role="tablist" aria-label="Who are you?" id="roles">
@@ -493,6 +494,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
       <button class="role" role="tab" aria-selected="false" aria-controls="p3" id="t3"><span class="ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="4"/><circle cx="7" cy="14" r="3"/><circle cx="25" cy="14" r="3"/><path d="M9 27c0-5 3-8 7-8s7 3 7 8M2 25c0-4 2-6 5-6M30 25c0-4-2-6-5-6"/></svg></span><span>Growth teams<small>“We all do it differently.”</small></span><i class="pg"></i></button>
     </div>
     <div id="panes"><div class="pane" id="p1" role="tabpanel" aria-labelledby="t1"><div class="card pp lift"><q>New business only happens when you find the time.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>A plan your team runs every week, without you.</p></div><div class="card pp lift"><q>The pipeline dries up the moment delivery gets busy.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Outreach that keeps going while you’re in the work.</p></div><div class="card pp lift"><q>Pitches get rewritten at midnight. By you.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>A story and structure, ready before the brief lands.</p></div></div><div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><div class="card pp lift"><q>Your number depends on referrals you can’t control.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Opportunities you create on purpose, with your best-fit brands.</p></div><div class="card pp lift"><q>Three cold emails, then silence.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Months of useful touchpoints that earn the reply.</p></div><div class="card pp lift"><q>You can’t show what’s turning into pipeline.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Plato shows who’s warming up and what’s working.</p></div></div><div class="pane" id="p3" role="tabpanel" aria-labelledby="t3" hidden><div class="card pp lift"><q>Everyone prospects and pitches their own way.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>One shared method, from first touch to final pitch.</p></div><div class="card pp lift"><q>Great pitch work gets reinvented every time.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Templates, training and pitch support on call.</p></div><div class="card pp lift"><q>Nobody can see the whole pipeline.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>One live dashboard the whole team works from.</p></div></div></div>
+    <div class="btns rv fwk"><a class="btn pri" href="free-audit.html"><img src="assets/btn-josh-img.jpg?v=20261111" alt="" width="64" height="64" loading="lazy" decoding="async">Fix yours in a free workshop with Josh <span class="a">→</span></a></div>
   </div>
 </section>
 
@@ -646,7 +648,12 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
 
   /* the word that changes, in the hero and the footer */
   const W=['choose','trust','remember','call'];let wi=0;const sws=$$('.sw span');
-  if(!reduce)setInterval(()=>{sws.forEach(s=>s.classList.add('out'));setTimeout(()=>{wi=(wi+1)%W.length;sws.forEach(s=>{s.textContent=W[wi];s.classList.remove('out')})},320)},2600);
+  const swW={};
+  (function(){const h1=$('.hero h1'),sw=$('.sw'),l2=$('.swl'),inner=sw.querySelector('span');
+    function meas(){const cur=inner.textContent;let mw=0;W.forEach(w=>{inner.textContent=w;swW[w]=Math.ceil(inner.getBoundingClientRect().width);mw=Math.max(mw,swW[w])});inner.textContent=cur;sw.style.height=Math.ceil(inner.getBoundingClientRect().height)+'px';return mw}
+    function fit(){h1.style.fontSize='';sw.style.width='';const mw=meas();const cw=swW[inner.textContent]||mw;const avail=h1.clientWidth,need=l2.getBoundingClientRect().width-cw+mw;if(need>avail){const fs=parseFloat(getComputedStyle(h1).fontSize);h1.style.fontSize=Math.floor(fs*avail/need*0.98)+'px';meas()}sw.style.width=swW[inner.textContent]+'px'}
+    fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
+  if(!reduce)setInterval(()=>{sws.forEach(s=>s.classList.add('out'));setTimeout(()=>{wi=(wi+1)%W.length;const sw=$('.sw');if(swW[W[wi]])sw.style.width=swW[W[wi]]+'px';sws.forEach(s=>{s.textContent=W[wi];s.classList.remove('out')})},320)},2600);
 
   /* numbers that count up when you reach them */
   function count(el){const to=+el.dataset.to,dec=+(el.dataset.dec||0),t0=performance.now(),d=1700;
