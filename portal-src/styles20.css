@@ -779,3 +779,19 @@ em.up{color:#087f5b}em.dn{color:#c92a2a}em.fl{color:var(--mute)}
 .wb22-tl button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:14px;border:1px solid var(--rule)}.wb22-tl button:hover{border-color:#7950f2}.wb22-tl b{font-size:12.5px}
 .wb22-tl span{font-size:12px;padding-left:8px;border-left:3px solid var(--d)}.wb22-tl span.q{border:0;padding:0;color:var(--mute)}
 @media (max-width:700px){.wb22-pick{grid-template-columns:1fr}.wb22-card{padding:16px}}
+
+/* v20a: agency campaigns (Josh only) */
+.aud20{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.aud20>span{font-weight:600;font-size:14px;margin-right:4px}
+.aud20 button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1.5px solid var(--line,#d8d4cc);background:var(--card,#fff);border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:inherit}
+.aud20 button svg{width:16px;height:16px;flex:none}
+.aud20 button.on{background:var(--ink,#111);color:#fff;border-color:var(--ink,#111)}
+.aud20 button em{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:rgba(44,86,237,.12);color:#2c56ed}
+.aud20 button.on em{background:rgba(255,255,255,.2);color:#fff}
+.ag20-card{margin-bottom:18px;border:1.5px solid rgba(44,86,237,.35)}
+.ag20-card .card-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ag20-card .card-h h3{margin:0}
+.ag20-stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:var(--muted,#666)}
+.ag20-stats b{color:var(--ink,#111);font-size:15px;margin-right:3px}
+.ag20-card .row svg{width:15px;height:15px}
+body.ag20 .pb-pl,body.ag20 .pb-inc{display:none!important}
