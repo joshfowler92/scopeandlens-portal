@@ -283,7 +283,7 @@ roleTitles21=function(){const c=typeof curCamp==='function'?curCamp():null;if(c&
 /* one search, start to finish: the titles you confirmed, a time limit, and everyone at the company kept */
 ampFindPeople=async function(a){const have=(livePeople(a.name)||[]).map(p=>p.name).concat((a.people||[]).map(p=>p.name));let T=roleTitles21();if(T.length<4)T=[...new Set(T.concat(myDiscs().flatMap(k=>DISC[k].titles)))].slice(0,8);
   const call=ampCall('find-people',{company:a.name,domain:domainOf(a),currentCompanyOnly:true,titles:T,roles:S.setup.profile.roles,limit:15,withPhotos:true,exclude:have.slice(0,60)});
-  const j=await Promise.race([call,new Promise((_,rej)=>setTimeout(()=>rej(new Error('The search is taking longer than usual. Try again in a minute.')),45000))]);dmCount18();
+  const j=await Promise.race([call,new Promise((_,rej)=>setTimeout(()=>rej(new Error('The search is taking longer than usual. Try again in a minute.')),75000))]);dmCount18();
   const raw=(j.people||[]).map(p=>({headline:p.headline||'',about:String(p.summary||p.about||'').slice(0,600),location:p.location||'',since:p.startDate||p.since||'',name:p.name,role:p.title||p.headline||'',company:p.company||p.currentCompany||p.organization||'',li:p.linkedin||p.linkedinUrl||'',email:p.email,verified:!!p.verified,photo:photoOf18(p)})).filter(p=>p.name);
   const atCo=raw.filter(p=>coMatch18(p.company,a)&&!DM_BAD18.test(p.role));const keep=atCo.map(p=>Object.assign(p,{fit:roleScore18(p.role)})).sort((x,y)=>y.fit-x.fit).slice(0,15);
   keep.note=(j.note||'')+(raw.length>atCo.length?(j.note?' ':'')+(raw.length-atCo.length)+' left out: they no longer work at '+a.name+'.':'');keep.raw21=raw.length;return keep};

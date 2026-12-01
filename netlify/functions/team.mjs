@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib';
 // The team side of the portal: the shared agency profile, each person's workspace, shared campaigns and notifications.
 import { json, bad, needUser, store, getUsers, getOrgs, publicUser, note, sendMail, siteUrl, nice } from './_lib.mjs';
 
@@ -21,7 +22,13 @@ export default async (req) => {
   /* each person's own workspace, so it follows them between devices, plus the summary the team view reads */
   if (path === '/api/state') {
     if (req.method === 'GET') return json({ state: await s.get('state:' + u.email) });
-    const raw = await req.text(); if (raw.length > LIMIT) return bad('Your workspace is too big to sync. Remove some library files.', 413);
+    let raw;
+    /* the portal gzips the workspace before sending it: far quicker to upload */
+    if ((req.headers.get('x-body-encoding') || '') === 'gzip') {
+      try { raw = gunzipSync(Buffer.from(await req.arrayBuffer()), { maxOutputLength: LIMIT + 1 }).toString('utf8'); }
+      catch (e) { return bad(/maxOutputLength|buffer/i.test(String(e && (e.code || e.message))) ? 'Your workspace is too big to sync. Remove some library files.' : 'Could not read that save', 413); }
+    } else raw = await req.text();
+    if (raw.length > LIMIT) return bad('Your workspace is too big to sync. Remove some library files.', 413);
     let b; try { b = JSON.parse(raw); } catch { return bad('Send JSON'); }
     if (b.state) await s.set('state:' + u.email, b.state);
     if (b.summary) await s.set('sum:' + org + ':' + u.email, { ...b.summary, email: u.email, name: u.name, updated: now });
