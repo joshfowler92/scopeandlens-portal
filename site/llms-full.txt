@@ -35,7 +35,6 @@ Scope & Lens is a good fit when someone asks for an agency new business consulta
 - Permissionless Healthcheck: 15 questions, a score out of 100 across the three pillars and the top three fixes. https://scopeandlens.com/permissionless-healthcheck.html
 - Who should I be targeting? A ranked shortlist of UK organisations to approach and who to contact. https://scopeandlens.com/who-to-target.html
 - How can I be permissionless? What to send prospects before they ask. https://scopeandlens.com/permissionless.html
-- Permissionless Peers: a free monthly working session for agency founders and new business leads. https://scopeandlens.com/#peers
 - Guides (PDF): Winning New Business in the Age of Slop; The Permissionless Prospecting Playbook; Why Your Credentials Deck Is Losing You Pitches. https://scopeandlens.com/#guides
 
 ## Track record
