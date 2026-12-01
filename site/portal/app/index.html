@@ -15977,10 +15977,21 @@ const AMP_BLIP20=/did not work just then|try again in a minute|taking longer tha
 const AMP_PACE20=/try again in (\d+) seconds?|between searches|never sees a burst/i;
 (function(){const f=ampFindPeople;ampFindPeople=async function(a){let last='',blips=0;
   for(let i=0;i<4;i++){try{return await f.apply(this,arguments)}catch(e){const m=String((e&&e.message)||e||'');last=m;
-    if(AMP_PACE20.test(m)){const n=+((m.match(/try again in (\d+) seconds?/i)||[])[1]||20);LAST_FP20=Date.now()+n*1000-FP_GAP20+1500;continue}
-    if(AMP_BLIP20.test(m)&&blips++<1)continue;
+    if(AMP_PACE20.test(m)&&!AMP_HOUR20.test(m)){const n=+((m.match(/try again in (\d+) seconds?/i)||[])[1]||20);LAST_FP20=Date.now()+n*1000-FP_GAP20+1500;continue}
+    if(AMP_HOUR20.test(m))throw e;if(AMP_BLIP20.test(m)&&blips++<1)continue;
     if(AMP_BLIP20.test(m))throw new Error('Nora could not finish the search just now, twice. Nothing was lost. Try this one again in a few minutes.');throw e}}
   throw new Error(AMP_PACE20.test(last)?'Amplify is pacing searches to keep your account safe. Try this one again in a minute.':'Nora could not finish the search just now. Try again in a few minutes.')}})();
+
+/* Amplify also allows 8 searches an hour. When it says the hour is used, Plato says so plainly, remembers when the next one can go,
+   and does not spend a search asking again before then */
+let AMP_NEXT20=0,AMP_NEXT_TXT20='';
+const AMP_HOUR20=/searches in the last hour|most the app makes in an hour|next one can go at/i;
+function hourMsg20(){return 'That is this hour’s 8 searches used. Amplify paces them so your account never looks like a rush. The next one can go at '+AMP_NEXT_TXT20+'. Your list is saved.'}
+(function(){const f=ampFindPeople;ampFindPeople=async function(a){if(AMP_NEXT20&&Date.now()<AMP_NEXT20)throw new Error(hourMsg20());
+  try{return await f.apply(this,arguments)}catch(e){const m=String((e&&e.message)||e||'');if(!AMP_HOUR20.test(m))throw e;
+    const t=(m.match(/go at\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i)||[]);let at=Date.now()+30*60000;
+    if(t[1]){const d=new Date();let h=+t[1]%12+(/pm/i.test(t[3]||'')?12:0);if(!t[3]&&+t[1]===12)h=12;d.setHours(h,+(t[2]||0),0,0);if(d.getTime()<Date.now()-60000)d.setDate(d.getDate()+1);at=d.getTime()}
+    AMP_NEXT20=at;AMP_NEXT_TXT20=new Date(at).toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true}).replace(' ','').toLowerCase();throw new Error(hourMsg20())}}})();
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;
