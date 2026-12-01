@@ -108,7 +108,7 @@ h1,h2{position:relative;z-index:0}
 .hero{padding:clamp(56px,8vw,100px) 0 0;position:relative;overflow:hidden}
 .hero h1{font-size:clamp(54px,9.4vw,132px)}.hero h1 .kick{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin:0 0 18px;opacity:.85}
 .sw{display:inline-block;background:var(--cream);color:var(--blue);padding:0 .12em .02em;margin:.04em 0;box-shadow:.06em .06em 0 var(--ink);overflow:hidden;vertical-align:bottom}
-html,body{overflow-x:clip}.swl{white-space:nowrap}.fwk{margin-top:26px}.sw{white-space:nowrap;text-align:left;box-sizing:content-box;transition:width .45s var(--ease);clip-path:inset(0 -.2em -.2em -.2em)}
+html,body{overflow-x:clip}.swl{white-space:nowrap}@media (max-width:700px){.lt{gap:44px}.lt img{height:calc(var(--h,26px) * 1.25)}}.pv95{font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:34em;margin:18px 0 14px;opacity:.92}.fwk{margin-top:26px}.sw{white-space:nowrap;text-align:left;box-sizing:content-box;transition:width .45s var(--ease);clip-path:inset(0 -.2em -.2em -.2em)}
 .sw span{display:inline-block;transition:transform .45s var(--ease),opacity .18s}
 .sw span.out{transform:translateY(-100%);opacity:0}
 .hero .lede b{background:var(--cream);color:var(--blue);padding:0 .2em}
@@ -117,10 +117,10 @@ html,body{overflow-x:clip}.swl{white-space:nowrap}.fwk{margin-top:26px}.sw{white
 .blob.b{width:320px;height:320px;background:#7b9bff;left:40%;bottom:-160px;animation-duration:24s}
 @keyframes drift{to{transform:translate(-60px,40px) scale(1.1)}}
 .logos{margin-top:clamp(48px,6vw,80px);border-top:1px solid rgba(240,237,232,.2);padding:22px 0 30px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.logos p{font-size:14px;font-weight:600;opacity:.75;margin:0 0 16px}
-.lt{display:flex;gap:56px;width:max-content;animation:mq 60s linear infinite;align-items:center}
+.logos p{font-size:15px;font-weight:700;opacity:.9;margin:0 0 16px}
+.lt{display:flex;gap:64px;width:max-content;animation:mq 60s linear infinite;align-items:center}
 .logos:hover .lt{animation-play-state:paused}
-.lt img{height:var(--h,26px);width:auto;filter:brightness(0) invert(1);opacity:.8;transition:opacity .2s,transform .3s var(--pop)}
+.lt img{height:calc(var(--h,26px) * 1.6);width:auto;filter:brightness(0) invert(1);opacity:1;transition:opacity .2s,transform .3s var(--pop)}
 .lt img:hover{opacity:1;transform:scale(1.12)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
@@ -212,7 +212,7 @@ html,body{overflow-x:clip}.swl{white-space:nowrap}.fwk{margin-top:26px}.sw{white
 /* 5 what we do */
 .pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
 .pc{display:flex;flex-direction:column}
-.pc .v{height:210px;border-bottom:2px solid var(--ink);display:grid;place-items:center;background:var(--blue);overflow:hidden}
+.pc .v svg{width:86%;height:84%;max-width:none}.pc .v{height:210px;border-bottom:2px solid var(--ink);display:grid;place-items:center;background:var(--blue);overflow:hidden}
 .pc:nth-child(2) .v{background:var(--lilac)}.pc:nth-child(3) .v{background:var(--ink)}
 .pc .t{padding:20px 20px 22px}
 .pc h3{font-size:22px}.pc p{margin:8px 0 0;color:var(--mute);font-size:16px;line-height:1.4}
@@ -436,7 +436,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
     <div class="btns">
       <a class="btn pri" href="#familiar"><img src="assets/btn-josh-img.jpg?v=20261111" alt="" width="64" height="64">Get a free workshop with Josh <span class="a">→</span></a>
       <a class="btn ghost" href="permissionless-healthcheck.html">Score your agency’s new business, free <span class="a">→</span></a>
-      <a class="btn pap" href="/plato#demo"><img src="assets/nav-orb-img.png" alt="" width="64" height="64">Book a free demo <span class="a">→</span></a>
+      <a class="btn pap" href="/plato#top"><img src="assets/nav-orb-img.png" alt="" width="64" height="64">Book a free demo <span class="a">→</span></a>
     </div>
   </div>
   <div class="logos" aria-label="Brands we’ve pitched to">
@@ -475,6 +475,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
     <div class="rv">
       <p class="n"><span data-to="95">95</span>%</p>
       <h2>of brands aren’t looking for an agency today. Be the one they <span class="hl">already know</span> when they are.</h2>
+      <p class="pv95">That’s what permissionless value is for. Give them something useful before they’ve asked, keep showing up, and you’re the obvious call the moment they’re ready.</p>
       <small>Only around 5% of B2B buyers are in market at any one time. Ehrenberg-Bass Institute for the LinkedIn B2B Institute.</small>
     </div>
     <div class="rv d1">
@@ -501,7 +502,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
 <!-- 5. what we do -->
 <section class="blue band" id="what" aria-label="What we do"><span id="approach" class="anc" aria-hidden="true"></span>
   <div class="wrap">
-    <h2 class="rv">Three things win <span class="hl">the brief.</span></h2>
+    <h2 class="rv">Three things win <span class="hl">hearts and minds.</span></h2>
     <p class="sub rv">Each one is a skill your team can learn. Together, they turn new business from luck into a plan.</p>
     <div class="pil">
       <div class="card pc lift rv"><div class="v"><svg class="venn" viewBox="0 0 440 300" role="img" aria-label="Your value and their belief overlap. That overlap, shared value, is where the connection happens."><defs><clipPath id="vc"><circle class="a" cx="168" cy="150" r="112"/></clipPath></defs><circle class="a" cx="168" cy="150" r="112" fill="rgba(240,237,232,.08)" stroke="#f0ede8" stroke-width="3"/><circle class="b" cx="272" cy="150" r="112" fill="#f0ede8"/><g clip-path="url(#vc)"><circle class="b glow" cx="272" cy="150" r="112" fill="#5eead4"/></g><g font-family="DM Sans,sans-serif" text-anchor="middle"><text class="a" x="100" y="146" font-size="28" font-weight="800" fill="#f0ede8">You</text><text class="a" x="100" y="172" font-size="14" font-weight="600" fill="#f0ede8" opacity=".85">your value</text><text class="b" x="340" y="146" font-size="28" font-weight="800" fill="#2c56ed">Them</text><text class="b" x="340" y="172" font-size="14" font-weight="600" fill="#2c56ed" opacity=".8">their belief</text><g class="mid"><text x="220" y="146" font-size="20" font-weight="800" fill="#080808">shared</text><text x="220" y="171" font-size="20" font-weight="800" fill="#080808">value</text></g></g></svg></div><div class="t"><h3>Permissionless Prospecting</h3><p>Connection comes from shared value. Give them something useful before they ask, and keep showing up.</p></div></div>
@@ -532,7 +533,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
         <div class="cm"><img src="media/plato/priya.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><div><b>Priya</b><span>Plans the touches</span></div></div>
         <div class="cm"><img src="media/plato/otis.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><div><b>Otis</b><span>Sends and tracks</span></div></div>
       </div>
-      <div class="btns"><a class="btn pri" href="/plato#demo">Try Plato free for a week <span class="a">→</span></a><a class="btn pap" href="/plato#demo">Book a free demo <span class="a">→</span></a></div>
+      <div class="btns"><a class="btn pri" href="/plato#demo">Try Plato free for a week <span class="a">→</span></a><a class="btn pap" href="/plato#top">Book a free demo <span class="a">→</span></a></div>
     </div>
     <button class="film rv d1" id="film" aria-label="Play the two-minute Plato film">
       <video id="fv" playsinline preload="none" poster="media/plato-lp/film-poster.jpg"><source src="media/plato-lp/plato-film-v2.mp4" type="video/mp4"></video>
