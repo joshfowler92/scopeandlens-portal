@@ -15968,11 +15968,19 @@ let SP20=null,SP20_AGAIN=false;
 (function(){const f=syncPush;syncPush=function(){const args=arguments;if(SP20){SP20_AGAIN=true;return SP20}
   SP20=(async()=>{try{await holdForSearch20();await f.apply(this,args)}finally{SP20=null;if(SP20_AGAIN){SP20_AGAIN=false;setTimeout(()=>syncPush(),2000)}}})();return SP20};
   try{window.syncPush=syncPush}catch(e){}})();
-/* a search the LinkedIn side drops for a moment: wait a few seconds and try once more before telling anyone */
+/* Amplify allows one LinkedIn search every 20 seconds. Plato keeps to that itself, waits out any pause Amplify asks for,
+   and tries a dropped search once more, so a pacing note never shows as a connection problem */
+let LAST_FP20=0;const FP_GAP20=21000;
+(function(){const f=ampCall;ampCall=async function(action){if(action==='find-people'){const wait=LAST_FP20+FP_GAP20-Date.now();if(wait>0)await new Promise(r=>setTimeout(r,wait));LAST_FP20=Date.now()}
+  return f.apply(this,arguments)}})();
 const AMP_BLIP20=/did not work just then|try again in a minute|taking longer than usual|could not be reached|Request failed \(50[234]\)/i;
-(function(){const f=ampFindPeople;ampFindPeople=async function(a){try{return await f.apply(this,arguments)}catch(e){const m=String((e&&e.message)||e||'');if(!AMP_BLIP20.test(m))throw e;
-    await new Promise(r=>setTimeout(r,6000));try{return await f.apply(this,arguments)}catch(e2){const m2=String((e2&&e2.message)||e2||'');
-      if(AMP_BLIP20.test(m2))throw new Error('Nora could not finish the search just now, twice. Nothing was lost. Try this agency or brand again in a few minutes.');throw e2}}}})();
+const AMP_PACE20=/try again in (\d+) seconds?|between searches|never sees a burst/i;
+(function(){const f=ampFindPeople;ampFindPeople=async function(a){let last='',blips=0;
+  for(let i=0;i<4;i++){try{return await f.apply(this,arguments)}catch(e){const m=String((e&&e.message)||e||'');last=m;
+    if(AMP_PACE20.test(m)){const n=+((m.match(/try again in (\d+) seconds?/i)||[])[1]||20);LAST_FP20=Date.now()+n*1000-FP_GAP20+1500;continue}
+    if(AMP_BLIP20.test(m)&&blips++<1)continue;
+    if(AMP_BLIP20.test(m))throw new Error('Nora could not finish the search just now, twice. Nothing was lost. Try this one again in a few minutes.');throw e}}
+  throw new Error(AMP_PACE20.test(last)?'Amplify is pacing searches to keep your account safe. Try this one again in a minute.':'Nora could not finish the search just now. Try again in a few minutes.')}})();
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;
