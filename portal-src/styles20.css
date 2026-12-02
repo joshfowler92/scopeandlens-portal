@@ -971,3 +971,118 @@ article.t20-out{animation:t20drop .5s ease}
 .rc20-w b{font-size:14px;line-height:1.35}
 .rc20-flash{animation:rc20f 1.2s ease}@keyframes rc20f{0%,60%{box-shadow:0 0 0 6px rgba(112,72,232,.35)}100%{box-shadow:none}}
 @media (max-width:760px){.rc20-s{grid-template-columns:1fr}.rc20-w{grid-template-columns:1fr}}
+
+/* ═══════════ v20j: the phone app ═══════════ */
+@media (max-width:900px){
+  /* type and touch */
+  input,select,textarea{font-size:16px!important}
+  .btn{min-height:44px}
+  #view{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+  .view-inner{padding-top:8px!important}
+  /* top bar: campaign name above the page title */
+  .topb #crumb{display:flex;flex-direction:column;justify-content:center;line-height:1.15;min-width:0}
+  .topb #crumb b{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m20-cn{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--brand,#2c56ed);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw;cursor:pointer}
+  .m20-dn{width:12px;height:12px;flex:none}
+  /* section heads: the top bar already says where you are */
+  .view-inner>.sh h1,.view-inner>.sh .h1,.view-inner>header.sh h1{font-size:26px!important;line-height:1.08!important;letter-spacing:-.03em}
+  .view-inner>.sh{margin-bottom:12px!important}
+  .view-inner>.sh .rule,.view-inner>.sh hr{display:none}
+  /* the campaign bar becomes a pinned four-step switcher */
+  .cb18{display:none!important}
+  .m20-st{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;margin:-8px calc(var(--m-pad,16px) * -1) 14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+  .m20-st button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border:0;border-radius:12px;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--mute);min-height:48px}
+  .m20-st i{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:800;border:1.5px solid var(--rule-2,#ccc);color:var(--mute)}
+  .m20-st i svg{width:12px;height:12px}
+  .m20-st button.dn i{background:#0b9f8a;border-color:#0b9f8a;color:#fff}
+  .m20-st button.on{background:var(--paper);color:var(--ink);box-shadow:0 2px 10px -4px rgba(16,18,27,.25)}
+  .m20-st button.on i{background:var(--brand,#2c56ed);border-color:var(--brand,#2c56ed);color:#fff}
+  /* filters: one button, a sheet */
+  #view .mk19{display:none!important}
+  .m20-tb{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+  .m20-fb{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule-2,#ccc);background:var(--paper);font:inherit;font-weight:700;font-size:14px;color:var(--ink)}
+  .m20-fb svg{width:16px;height:16px}.m20-fb .av,.m20-fb img,.m20-fb>span{width:22px;height:22px}
+  .m20-fb i{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--brand,#2c56ed);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+  .m20fs .mk19.m20-in{display:grid!important;gap:18px!important}
+  .m20fs .mk19-c{flex-wrap:wrap!important;overflow:visible!important;margin:0!important;padding:0!important}
+  .m20-fsf{position:sticky;bottom:0;padding:12px 0 calc(env(safe-area-inset-bottom,0px) + 8px);background:linear-gradient(transparent,var(--paper) 30%)}
+  .m20-fsf .btn{width:100%;justify-content:center;min-height:52px;font-size:16px}
+  /* sort tabs scroll instead of wrapping */
+  .seg18,.seg20{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .seg18::-webkit-scrollbar,.seg20::-webkit-scrollbar{display:none}
+  .seg18 button,.seg20 button{flex:none!important;white-space:nowrap!important}
+  .pk20-bar .seg20{display:flex!important;grid-template-columns:none}
+  /* brand cards: a shorter picture, the action where your thumb is */
+  .pb-cov{height:112px!important}
+  .pb-f .btn-primary,.pb-f .btn-line{width:100%}
+  /* plan your touchpoints: nothing wider than the screen */
+  .jb19-g{grid-template-columns:minmax(0,1fr)!important}
+  .jb19-m,.jb19-card,.jb19-rail{min-width:0!important;max-width:100%!important}
+  .jb19-rail{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rc20{padding:16px!important;box-shadow:4px 4px 0 #7048e8!important}
+  .rc20-h{gap:10px}.rc20-h b{font-size:17px}.rc20-h p{font-size:14px}
+  .rc20-s li{padding:12px}
+  .rc20-f .btn{width:100%;justify-content:center}
+  .rc20-w{grid-template-columns:1fr 1fr!important}.rc20-w>div{padding:8px 10px}.rc20-w b{font-size:13px}
+  /* Plato's reminders: a slim card above the tab bar; tap to read it all */
+  .pl-nudge.on{left:12px!important;right:12px!important;width:auto!important;bottom:calc(var(--tabh,64px) + var(--safeb,0px) + 12px)!important;padding:10px 12px!important;border-radius:18px!important;gap:10px!important;align-items:center!important;box-shadow:0 14px 30px -14px rgba(16,18,27,.5)!important;cursor:pointer}
+  .pl-nudge.on:not(.m20x) .grow{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px!important;line-height:1.35}
+  .pl-nudge.on:not(.m20x) .grow b:first-child{display:none}
+  .pl-nudge.on:not(.m20x) .grow .btn,.pl-nudge.on:not(.m20x) .grow button{display:none}
+  .pl-nudge.on:not(.m20x)>*:first-child{width:34px!important;height:34px!important;flex:none}
+  .pl-nudge.on.m20x{align-items:flex-start!important}
+  /* notifications come from the top, clear of the tab bar */
+  #toasts{top:calc(env(safe-area-inset-top,0px) + 62px)!important;bottom:auto!important;width:calc(100vw - 20px)!important}
+  .t20{padding:12px 40px 14px 12px;box-shadow:4px 4px 0 #080808}
+  .t20-b p{font-size:14.5px}.t20-i{width:30px;height:30px}
+  @keyframes t20in{from{transform:translateY(-20px);opacity:0}}
+  /* modals: sheets with the main button always in reach */
+  .modal .modal-foot{position:sticky;bottom:0;background:var(--paper);padding-top:12px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px);margin-top:14px;z-index:2;display:flex;gap:8px}
+  .modal .modal-foot .btn{flex:1;justify-content:center;min-height:50px}
+  .modal .modal-foot .btn-ghost{flex:0 0 auto}
+  /* agency profile: a compact header and two-up tiles */
+  .pf20-h{grid-template-columns:auto 1fr!important;gap:14px!important;padding:16px!important;margin:4px 0 18px!important;border-radius:20px!important}
+  .pf20-hav{width:72px!important;height:72px!important}.pf20-hav span,.pf20-hav img{inset:10px!important;font-size:19px!important}
+  .pf20-hm h1{font-size:22px!important}.pf20-hm p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pf20-hs{gap:4px 12px;font-size:12px;margin-top:6px}
+  .pf20-ha{grid-column:1/-1;flex-direction:row!important;flex-wrap:wrap}.pf20-ha .btn{flex:1;justify-content:center}.pf20-ha .btn-ghost{flex-basis:100%}
+  .pf20-gh h2{font-size:17px}.pf20-gh span{font-size:12.5px}
+  .pf20-gr{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .pf20-t{min-height:150px!important;padding:14px 12px 12px!important;border-radius:16px!important;gap:5px!important}
+  .pf20-t small,.pf20-peek{display:none!important}
+  .pf20-t b{font-size:14.5px!important;line-height:1.2}
+  .pf20-ti{width:36px;height:36px;border-radius:11px}.pf20-ti svg{width:18px;height:18px}
+  .pf20-tn{top:14px;right:12px;font-size:10.5px}
+  .pf20-go{font-size:12.5px}
+  .pf20-s{width:100vw!important;top:env(safe-area-inset-top,0px)!important;border-radius:0}
+  .pf20-sh{padding:10px 12px!important}
+  .pf20-sb{padding:16px 16px 0!important}
+  .pf20-sf .btn{flex:1;justify-content:center}
+  .pf20-paste{grid-template-columns:1fr!important}
+  .pf20-cg{grid-template-columns:1fr!important}
+  /* agency campaign prospects */
+  .ag20i-parts li{grid-template-columns:1fr auto}
+  /* settings and other tab rows scroll sideways */
+  .seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.seg>*{flex:none!important;white-space:nowrap}
+  /* company check */
+  .co20-top{flex-wrap:wrap}.co20 .row{flex-wrap:nowrap}
+  .co20-line{flex-wrap:wrap;padding:8px 12px}
+  .sen20-c .chip{min-height:38px}
+  /* the floating Plato button is in the tab bar on a phone */
+  #plato.tip-l{display:none!important}
+}
+@media (max-width:380px){.pf20-gr{grid-template-columns:1fr!important}.m20-st button{font-size:11px}.rc20-w{grid-template-columns:1fr!important}}
+@media (max-width:900px){
+  .pk-foot{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px!important;padding:10px 10px 10px 14px!important}
+  .pk-foot .lgs{display:none!important}
+  .pk-foot .grow{font-size:13px!important;white-space:normal}
+  .pk-foot .grow br{display:none}
+  .pk-foot .btn{font-size:14px!important;padding-inline:12px!important;min-height:46px}
+  body:has(#plNudge.on) .pk-foot,body:has(#plNudge.on) .sticky-cta{bottom:calc(var(--tabh,64px) + var(--safeb,0px) + 84px)!important}
+  .pf20-s{z-index:160!important}.pf20-scrim{z-index:159!important}
+  body.pf20-open #tabbar,body.pf20-open #plNudge{visibility:hidden}
+  .pf20-sf{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important}
+}
+@media (max-width:420px){.pk-foot{grid-template-columns:1fr!important}.pk-foot .btn{width:100%;justify-content:center}}
+@media (max-width:900px){.m20fs .mk19-l{white-space:nowrap!important}.m20fs .mk19-r{gap:8px!important}}
+@media (max-width:900px){.topb #crumb{flex:1 1 auto;align-items:flex-start!important;overflow:hidden}.m20-cn{max-width:100%!important}.topb #crumb b{max-width:100%}}
