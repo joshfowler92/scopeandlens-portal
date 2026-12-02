@@ -50,7 +50,7 @@ wantForm=function(){const P=wantProf();regRoles18();
     q(4,'pin','Where?',ch('region',Object.entries(L_REGIONS).concat([['any','Anywhere in the UK']])))+
     q(5,'user','Who do you want to talk to? Up to ten <span class="muted">· '+P.roles.length+' chosen</span>',roles,true)+
     q(6,'bulb','Which problems do your prospects have that you solve? Up to five, biggest first',probs,true)+
-    q(7,'eye','Pitch intelligence: which markets?','<div class="chips">'+PI_REG18.filter(([k])=>typeof mkOK19!=='function'||mkOK19(k)).map(([k,l])=>'<button class="chip'+(pir.includes(k)?' on':'')+'" onclick="piReg18(\''+k+'\')"><span class="ck">'+(pir.includes(k)?'✓':'')+'</span>'+l+'</button>').join('')+'</div><p class="small muted" style="margin:8px 0 0">Incumbent agencies and pitch likelihood for brands in these markets, where Scope & Lens has the data.</p>',true)+'</div>'};
+    q(7,'eye','Which markets do you sell into?','<div class="chips">'+PI_REG18.filter(([k])=>typeof mkOK19!=='function'||mkOK19(k)).map(([k,l])=>'<button class="chip'+(pir.includes(k)?' on':'')+'" onclick="piReg18(\''+k+'\')"><span class="ck">'+(pir.includes(k)?'✓':'')+'</span>'+l+'</button>').join('')+'</div><p class="small muted" style="margin:8px 0 0">Plato only shows and counts brands in these markets. Pitch intelligence covers them too, where Scope &amp; Lens has the data.</p>',true)+'</div>'};
 
 /* ── connected: LinkedIn and email, checked for real ── */
 let CONN18_BUSY=false;

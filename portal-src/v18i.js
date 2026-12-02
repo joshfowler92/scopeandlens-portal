@@ -15,7 +15,7 @@ function insNews18(){const mine=myBrandSet();const secs=new Set(insSecs());const
   S.campaigns.forEach(c=>campTargets(c).forEach(a=>{const n=a.news;if(!n||!n.text||!TRG18[n.type]||monthsAgo(String(n.date).slice(0,7))>6)return;const p=PROSPECTS.find(x=>norm(x.name)===norm(a.name))||{name:a.name,sector:a.sk,sub:a.sub||a.sector||''};out.push({p,n:{type:n.type,date:String(n.date).slice(0,7),text:n.text,src:n.src,pub:n.pub},on:true})}));
   const seen=new Set();return out.filter(x=>{const k=x.p.name+x.n.text;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>(b.on-a.on)||String(b.n.date).localeCompare(String(a.n.date)))}
 let INS18_T='';
-function insCard18(x,i){const T=TRG18[x.n.type];const q="'"+esc(x.p.name).replace(/'/g,"\\'")+"'";
+function insCard18(x,i){const T=TRG18[x.n.type];const q="'"+jsq(x.p.name)+"'";
   return '<article class="in18c'+(x.on?' on':'')+'" style="--c:'+T[2]+';--i:'+i+'"><div class="in18c-h">'+logo(x.p.name,36)+'<div class="grow"><b>'+esc(x.p.name)+'</b><small>'+esc(x.p.sub||secLabel(x.p.sector))+'</small></div><span class="in18c-t">'+ico(T[1])+esc(T[0])+'</span></div>'+
     '<p>'+esc(x.n.text)+'</p><div class="in18c-m"><span>'+ico('bolt')+'<b>Your move</b>'+esc(T[3])+'</span></div>'+
     '<div class="in18c-f"><small>'+esc(fmtYM(x.n.date))+(x.n.pub?' · '+(x.n.src?'<a href="'+esc(x.n.src)+'" target="_blank" rel="noopener">'+esc(x.n.pub)+'</a>':esc(x.n.pub)):'')+(x.on?' · <em>On your campaign</em>':'')+'</small>'+

@@ -26,7 +26,7 @@ function coModal20(a,d,busy){const dom=coHost20(d.domain||domainOf(a));
     '<div class="field"><label for="co20Web">Website</label><input class="inp" id="co20Web" placeholder="brand.co.uk" value="'+esc(dom)+'"></div>'+
     '<div class="modal-foot"><button class="btn btn-ghost" onclick="coSkip20()">Not now</button><button class="btn btn-primary" id="co20Ok" onclick="coSave20()"'+(busy?' disabled':'')+'>'+ico('check')+'Yes, this is right</button></div></div>'}
 let CO_D20={};
-async function coLook20(a,li){if(!isLive()){const g=li||coGuess20(a);return {linkedin:g,source:li?'given':'guess'}}
+async function coLook20(a,li){if(!li){const p=PROSPECTS.find(x=>norm(x.name)===norm(a.name));if(p&&p.li20)li=p.li20}if(!isLive()){const g=li||coGuess20(a);return {linkedin:g,source:li?'given':'guess'}}
   try{return await api('cocheck',{method:'POST',body:{name:String(a.name).replace(/\s*\(sample\)\s*$/i,''),domain:domainOf(a),linkedin:li||undefined}})}catch(e){toast(esc(e.message||'Could not check that page'));return {linkedin:li||'',source:li?'given':'none'}}}
 async function coConfirm20(aid,then){const a=accountById(aid);if(!a)return then&&then();if(CO_OPEN20&&!document.querySelector('#modal .co20'))CO_OPEN20=null;
   if(CO_OPEN20&&CO_OPEN20.aid!==aid){if(!CO_Q20.some(q=>q.aid===aid))CO_Q20.push({aid,then});return}
@@ -52,9 +52,14 @@ function coSave20(){if(!CO_OPEN20)return;const {aid,then}=CO_OPEN20;const a=acco
   toast(prev&&prev!==li&&a.people.length?'Saved. Search again and Nora will look at the right company. Remove anyone who is not at '+esc(a.name)+'.':'Saved. Nora will search '+esc(a.co20.name||a.name)+' on LinkedIn.');
   try{if(VIEW==='prospects'||VIEW==='people'||VIEW==='accounts')go(VIEW,VIEW_ARG,true)}catch(e){}
   if(then)setTimeout(then,150);else coNext20()}
-/* when a company goes on a list, confirm it */
-(function(){const f=toggleTarget;toggleTarget=function(name){const c=curCamp();const before=findAccountByName(name);const was=!!(before&&c&&c.targets.includes(before.id));
-  const r=f.apply(this,arguments);if(!was){setTimeout(()=>{try{const a=findAccountByName(name);const c2=curCamp();if(a&&c2&&c2.targets.includes(a.id)&&!coOk20(a))coConfirm20(a.id)}catch(e){}},450)}return r}})();
+/* whenever a company goes on a list, by any route (a card, a search, the brand page, adding a brand you know, adding the best in one go), confirm it */
+const CO_SEEN20=new Set(),CO_INIT20=new Set();
+function coWatch20(){try{if(!S||!S.campaigns)return;S.campaigns.forEach(c=>{const ids=c.targets||[];
+    if(!CO_INIT20.has(c.id)){CO_INIT20.add(c.id);ids.forEach(id=>CO_SEEN20.add(c.id+':'+id));return}
+    if(c.id!==S.cur){ids.forEach(id=>CO_SEEN20.add(c.id+':'+id));return}
+    ids.forEach(id=>{const k=c.id+':'+id;if(CO_SEEN20.has(k))return;CO_SEEN20.add(k);const a=accountById(id);if(a&&!coOk20(a))setTimeout(()=>coConfirm20(id),500)})})}catch(e){}}
+(function(){const f=save;save=function(){const r=f.apply(this,arguments);setTimeout(coWatch20,0);return r}})();
+setTimeout(coWatch20,1500);
 /* and before Nora searches for its people */
 (function(){const f=findDM;findDM=function(aid){const a=accountById(aid);if(a&&!coOk20(a)){coConfirm20(aid,()=>findDM(aid));return}return f.apply(this,arguments)}})();
 /* the search itself uses the confirmed page, name and website */

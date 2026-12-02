@@ -3,7 +3,7 @@
 /* ── 1. the LinkedIn mark, first, and one name for the deeper view: Get intel ── */
 const LI22='<svg class="li22-i" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.6h2.3V17H7.1zM8.25 6a1.33 1.33 0 1 1 0 2.66 1.33 1.33 0 0 1 0-2.66zM10.8 9.6H13v1h.03c.31-.58 1.06-1.2 2.18-1.2 2.33 0 2.76 1.53 2.76 3.53V17h-2.3v-3.6c0-.86-.02-1.97-1.2-1.97-1.2 0-1.38.94-1.38 1.9V17h-2.3z"/></svg>';
 function liBtn22(p,a,cls){const li=p.li||p.linkedin;return '<a class="li22'+(cls?' '+cls:'')+(li?'':' find')+'" href="'+esc(li||liOf18(p,a))+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="'+(li?'Open their LinkedIn':'Find them on LinkedIn')+'">'+LI22+'<span>'+(li?'LinkedIn':'Find on LinkedIn')+'</span></a>'}
-function intelBtn22(aid,name,cls){return '<button class="gi22'+(cls?' '+cls:'')+'" onclick="event.stopPropagation();ppl21(\''+aid+'\',\''+esc(name).replace(/'/g,"\\'")+'\')">'+ico('sparkle')+'<span>Get intel</span></button>'}
+function intelBtn22(aid,name,cls){return '<button class="gi22'+(cls?' '+cls:'')+'" onclick="event.stopPropagation();ppl21(\''+aid+'\',\''+jsq(name)+'\')">'+ico('sparkle')+'<span>Get intel</span></button>'}
 function av22(p,a,sz){const ph=p.photo||photoByName18(p.name,a);return '<span class="av22" style="--h:'+hue(p.name)+';width:'+sz+'px;height:'+sz+'px">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<b>'+esc(initials(p.name))+'</b></span>'}
 
 /* ── 2. the stakeholder map: three lanes you drag people between, everyone clickable for intel, removable ── */
@@ -18,11 +18,11 @@ function tierSet22(aid,pid,tier){const a=accountById(aid);const p=a&&a.people.fi
 function rmPerson22(aid,pid){const a=accountById(aid);const p=a&&a.people.find(x=>x.id===pid);if(!p)return;
   act('Removed '+p.name+' from '+a.name,()=>{a.people=a.people.filter(x=>x.id!==pid)},{refresh:false,quiet:true});closeOverlays();redraw22(aid);refreshNav()}
 function redraw22(aid){const el=document.getElementById('dm18-'+aid);const a=accountById(aid);if(el&&a){el.outerHTML=dmCard(a)}else go('prospects','people',true)}
-function chip22(a,p){const t=tierOf18(p);const hit=roleHit21(p.role||p.title);const nq=esc(p.name).replace(/'/g,"\\'");
+function chip22(a,p){const t=tierOf18(p);const hit=roleHit21(p.role||p.title);const nq=jsq(p.name);
   return '<div class="ch22" draggable="true" ondragstart="dragStart22(event,\''+a.id+'\',\'p\',\''+p.id+'\')" ondragend="dragEnd22(\''+a.id+'\')" onclick="ppl21(\''+a.id+'\',\''+nq+'\')" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')this.click()" title="Drag to another lane, or click for intel">'+
     '<span class="ch22-g" aria-hidden="true">⋮⋮</span>'+av22(p,a,38)+'<span class="ch22-m"><b>'+esc(p.name)+'</b><small>'+esc(p.role||'Role not set')+'</small><span class="ch22-ok">'+(p.liOk21?'<i class="li" title="LinkedIn confirmed">'+LI22+'</i>':'')+(p.emOk21?'<i class="em" title="Email confirmed">'+ico('mail')+'</i>':'')+(hit?'<i class="hit" title="Matches '+esc(hit)+'">'+ico('target')+'</i>':'')+'</span></span>'+
     '<button class="ch22-x" aria-label="Remove '+esc(p.name)+'" onclick="event.stopPropagation();rmPerson22(\''+a.id+'\',\''+p.id+'\')">'+ico('x')+'</button></div>'}
-function dossier22(a,p,isNew){const K=vk21(a.id,p.name);const V=VER21[K]||{};const hit=roleHit21(p.role||p.title);const nq=esc(p.name).replace(/'/g,"\\'");const E=email21(p,a);const ok=V.li||V.em;
+function dossier22(a,p,isNew){const K=vk21(a.id,p.name);const V=VER21[K]||{};const hit=roleHit21(p.role||p.title);const nq=jsq(p.name);const E=email21(p,a);const ok=V.li||V.em;
   return '<div class="v21 ds22'+(ok?' ok':'')+'" draggable="'+(ok?'true':'false')+'" ondragstart="dragStart22(event,\''+a.id+'\',\'s\',\''+nq+'\')" ondragend="dragEnd22(\''+a.id+'\')">'+
     '<div class="ds22-top">'+av22(p,a,44)+'<div class="ds22-n"><b>'+esc(p.name)+'</b>'+(isNew?'<span class="pb-new21">New</span>':'')+'<small>'+esc(p.role||p.title||'Role not shown')+(p.location?' · '+esc(p.location):'')+'</small></div></div>'+
     (hit?'<span class="v21-hit">'+ico('target')+'Matches '+esc(hit)+'</span>':'')+emLine21(p,a)+
@@ -55,7 +55,7 @@ ppl21=function(aid,name){const a=accountById(aid);if(!a)return;const k=norm(name
   const pr=PROSPECTS.find(x=>norm(x.name)===norm(a.name))||{};const role=p.role||p.title||'';const rk=roleKey21(role);const R=L_ROLES[rk];const tierK=p.tier18||senOf18(role);const tier=TIER18.find(t=>t[0]===tierK)||TIER18[2];
   const sec=L_SECTORS[pr.sector||a.sector]||null;const D=(typeof myDiscs==='function'?myDiscs():[]).filter(x=>DISC[x]);const probs=(S.setup.profile.problems||[]).map(x=>L_PROBLEMS[x]).filter(Boolean);
   let pl=null;try{pl=pr.name?pitch18(pr):null}catch(e){}const cs=(typeof cx18==='function'?cx18().cases:[])||[];const word=sec?secLabel(pr.sector||a.sector).split(/[ ,&]/)[0]:'';const cse=word?cs.find(x=>x&&new RegExp('\\b'+word,'i').test([x.client,x.problem,x.did,x.result].join(' '))):null;
-  const E=email21(p,a);const first=String(p.name).split(' ')[0];const hit=roleHit21(role);const nq=esc(p.name).replace(/'/g,"\\'");
+  const E=email21(p,a);const first=String(p.name).split(' ')[0];const hit=roleHit21(role);const nq=jsq(p.name);
   const cares=[R?R.cares:'',tierK==='c'?'the board’s view of marketing, and whether it pays back':tierK==='d'?'owning a brief that lands, and agencies that make them look good':'getting good work out of the door without endless rounds',sec?'what is moving in '+secLabel(pr.sector||a.sector).toLowerCase()+': '+sec.signals[0]:''].filter(Boolean);
   const interest=D.slice(0,3).map(x=>DISC[x].asset+(probs[0]?', built around '+probs[0].short:'')+' for '+a.name);
   const angles=[];if(pr.news&&pr.nt&&pr.nt!=='none')angles.push(['bolt','Their news','“'+clip21(pr.news,170)+'” Open with what it means for '+(R?String(R.label).split(/\s+or\s+/)[0].toLowerCase()+'s':'their team')+', not congratulations.']);

@@ -57,7 +57,7 @@ function cover18(p){const d=DOMAINS[p.name]||'';const h=hue(p.name);
 function news18(p){const L=(S.live.news[p.name]||{items:[]}).items;const n=(L[0]&&{type:L[0].type||p.nt,date:(L[0].date||'').slice(0,7),text:L[0].title||L[0].text,src:L[0].link||L[0].src,pub:L[0].source||L[0].pub})||(p.nt&&p.nt!=='none'&&p.news?{type:p.nt,date:p.nd,text:p.news,src:p.src,pub:p.pub}:null);
   if(!n)return '<div class="pb-now quiet"><b>Why now</b><p>No headline lately. A quiet account is easier to get noticed in.</p></div>';
   return '<div class="pb-now"><b>Why now <span>'+esc(L_TRIGGER_LABELS[n.type]||'News')+' · '+esc(fmtYM(n.date))+'</span></b><p>'+esc(n.text)+'</p>'+(n.src?'<a href="'+esc(n.src)+'" target="_blank" rel="noopener">'+esc(n.pub||'Source')+ico('ext')+'</a>':'')+'</div>'}
-function card18(x,on){const p=x.p;const q="'"+esc(p.name).replace(/'/g,"\\'")+"'";const pl=pitch18(p);
+function card18(x,on){const p=x.p;const q="'"+jsq(p.name)+"'";const pl=pitch18(p);
   return '<article class="pb'+(on?' on':'')+'">'+cover18(p)+'<div class="pb-b"><h3>'+esc(p.name)+'</h3><small class="pb-m">'+esc(p.sub)+' · '+esc(typeof place19==='function'?place19(p):String(p.city||'UK').split(',')[0])+' · '+esc((L_SIZES[p.size]||{label:''}).label)+'</small>'+
     '<div class="pb-sc"><button class="pb-fit" onclick="fitWhy(event,'+q+')" aria-label="Fit '+x.s+' out of 100. See why">'+ring18(x.s)+'<span><small>Fit</small><b>'+fitWord(x.s)+'</b></span></button>'+
     '<button class="pb-pl pl18-'+pl.lvl+'" onclick="pitchWhy(event,'+q+')" aria-label="Pitch likelihood '+pl.l+'. See why"><span class="bars"><i></i><i></i><i></i></span><span><small>Pitch likelihood</small><b>'+pl.l+'</b></span></button></div>'+

@@ -55,7 +55,7 @@ function adList19(){const D=adData19();let L=D.map(o=>Object.assign({o},adStats1
   if(AD19.q){const q=norm(AD19.q);L=L.filter(x=>norm(x.o.name).includes(q)||norm(x.o.holding+' '+x.o.group+' '+x.o.network).includes(q)||x.C.some(c=>norm(c.r.adv).includes(q)))}
   const by={clients:(a,b)=>b.C.length-a.C.length||b.spend-a.spend,spend:(a,b)=>b.spend-a.spend,risk:(a,b)=>b.risk-a.risk||b.C.length-a.C.length,az:(a,b)=>a.o.name.localeCompare(b.o.name,'en',{sensitivity:'base'})};
   return L.sort(by[AD19.sort]||by.clients)}
-function adTile19(x,i){const o=x.o;const h=hue(o.name);const q="'"+esc(o.k).replace(/'/g,"\\'")+"'";
+function adTile19(x,i){const o=x.o;const h=hue(o.name);const q="'"+jsq(o.k)+"'";
   const logos=x.C.slice().sort((a,b)=>(+b.r.s26||0)-(+a.r.s26||0)).slice(0,6);
   return '<button class="ad19-c" style="--h:'+h+';--i:'+(i%12)+'" onclick="adOpen19('+q+')">'+
     '<div class="ad19-cov"><span class="ad19-mono">'+esc(initials(o.name.replace(/\(sample\)/i,'')))+'</span>'+(o.holding||o.group?'<em>'+esc(o.holding||o.group)+'</em>':'')+'</div>'+
@@ -69,7 +69,7 @@ function adOpen19(k){const o=adData19().find(x=>x.k===k);if(!o)return;const x=ad
   const html='<div class="bf ad19-f"><div class="ad19-fh" style="--h:'+hue(o.name)+'"><button class="icon-btn bf-x" onclick="closeOverlays()" aria-label="Close">'+ico('x')+'</button><span class="ad19-mono big">'+esc(initials(o.name.replace(/\(sample\)/i,'')))+'</span><div><small>Agency directory</small><h2>'+esc(o.name)+'</h2><p>'+esc([o.network,o.group,o.holding].filter(Boolean).join(' · ')||'Media agency')+'</p></div></div>'+
     '<div class="ad19-fs"><span><b>'+x.C.length+'</b>client'+(x.C.length===1?'':'s')+'</span>'+(x.spend?'<span><b>'+money19(x.spend)+'</b>media spend they handle</span>':'')+'<span><b>'+x.risk+'</b>likely to pitch</span><span><b>'+x.geos.filter(g=>g!=='unk').map(g=>GEO19_L[g]||g).join(', ')+'</b>markets</span></div>'+
     '<h3 class="ad19-h3">'+ico('people')+'Their clients</h3><div class="ad19-t">'+rows.map(c=>{const r=c.r;const l=lv(r.prob);const p=PROSPECTS.find(q=>q.intel===r);const yrs=r.last?Math.max(0,Math.floor(daysAgo(r.last)/365)):null;
-      return '<div class="ad19-r"'+(p?' role="button" tabindex="0" onclick="openBrand(\''+esc(p.name).replace(/'/g,"\\'")+'\')"':'')+'>'+logo(r.adv,34)+'<div class="grow"><b>'+esc(r.adv)+'</b><small>'+esc([r.cat,r.country||(c.g!=='unk'?GEO19_L[c.g]:''),r.last?(yrs<1?'Won this year':'Since '+String(r.last).slice(0,4)):'',r.move].filter(Boolean).join(' · '))+'</small></div>'+(r.s26?'<span class="ad19-sp">'+money19(+r.s26)+'</span>':'')+'<span class="ad19-pl pl18-'+l[0]+'">'+esc(l[1])+'</span></div>'}).join('')+'</div>'+
+      return '<div class="ad19-r"'+(p?' role="button" tabindex="0" onclick="openBrand(\''+jsq(p.name)+'\')"':'')+'>'+logo(r.adv,34)+'<div class="grow"><b>'+esc(r.adv)+'</b><small>'+esc([r.cat,r.country||(c.g!=='unk'?GEO19_L[c.g]:''),r.last?(yrs<1?'Won this year':'Since '+String(r.last).slice(0,4)):'',r.move].filter(Boolean).join(' · '))+'</small></div>'+(r.s26?'<span class="ad19-sp">'+money19(+r.s26)+'</span>':'')+'<span class="ad19-pl pl18-'+l[0]+'">'+esc(l[1])+'</span></div>'}).join('')+'</div>'+
     '<p class="small muted" style="margin:16px 0 4px">From '+esc(INTEL_NAME.toLowerCase())+'. Pitch likelihood is the chance each client reviews its agency.</p></div>';
   drawer(html)}
 function adGrid19(){const L=adList19();const lim=AD19.lim||(IS_PH19()?10:24);

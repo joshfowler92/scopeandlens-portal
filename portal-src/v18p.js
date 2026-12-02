@@ -28,7 +28,7 @@ pRow=function(a,p,mine){const q="'"+a.id+"'";const li=p.li||p.linkedin;const ph=
       (mine&&p.note18?'<p class="dmp-n">'+ico('edit')+esc(p.note18)+'</p>':'')+'</div>'+
     '<div class="dmp-a">'+(li?'<a class="btn btn-line btn-xs dmp-li" href="'+esc(li)+'" target="_blank" rel="noopener">'+ico('linkedin')+'Profile</a>':'<a class="btn btn-ghost btn-xs dmp-li" href="'+esc(liOf18(p,a))+'" target="_blank" rel="noopener">'+ico('search')+'Find on LinkedIn</a>')+
       (mine?'<button class="btn btn-ghost btn-xs" onclick="noteFor18('+q+',\''+p.id+'\')">'+ico('edit')+(p.note18?'Note':'Add note')+'</button><button class="mini" onclick="openPersonForm('+q+',\''+p.id+'\')" data-tip="Edit">'+ico('settings')+'</button>':
-        '<button class="btn btn-primary btn-xs" onclick="addDM('+q+',\''+esc(p.name).replace(/'/g,"\\'")+'\',\''+esc(p.role||p.title||'').replace(/'/g,"\\'")+'\',\''+esc(li||'')+'\')">'+ico('plus')+'Add</button>')+'</div></div>'};
+        '<button class="btn btn-primary btn-xs" onclick="addDM('+q+',\''+jsq(p.name)+'\',\''+jsq(p.role||p.title||'')+'\',\''+esc(li||'')+'\')">'+ico('plus')+'Add</button>')+'</div></div>'};
 
 /* notes on anyone, used wherever that person shows up */
 function noteFor18(aid,pid){const a=accountById(aid);const p=a&&a.people.find(x=>x.id===pid);if(!p)return;

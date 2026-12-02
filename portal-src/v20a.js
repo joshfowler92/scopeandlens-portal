@@ -40,17 +40,23 @@ function agEnum20(on){const flip=(o,isAg)=>Object.getOwnPropertyNames(o).forEach
   else if(AG20.sizes){Object.keys(AG20.sizes).forEach(k=>Object.assign(L_SIZES[k],AG20.sizes[k]));AG20.sizes=null}}
 /* the agencies: our own list, every agency in pitch intelligence, and any Nora has found on the web */
 function agRec20(o){const r={name:o.name,sector:AG_SEC20[o.sector]?o.sector:'ag_creative',sub:o.sub||'Agency',city:o.city||'UK',region:o.region||'any',size:['S','M','L'].includes(o.size)?o.size:'M',nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:o.domain||'',geo:'uk',agency20:1};
-  if(o.clients&&o.clients.length)r.clients=o.clients.slice(0,12);if(o.intelAg)r.intelAg=1;if(o.found)r.found=o.found;if(r.domain&&!DOMAINS[r.name])DOMAINS[r.name]=r.domain;return r}
+  if(o.clients&&o.clients.length)r.clients=o.clients.slice(0,12);if(o.intelAg)r.intelAg=1;if(o.li20)r.li20=o.li20;if(o.indie20)r.indie20=1;if(o.checked20)r.checked20=o.checked20;if(o.found)r.found=o.found;if(r.domain&&!DOMAINS[r.name])DOMAINS[r.name]=r.domain;return r}
 function agFromIntel20(){const rows=(typeof INTEL==='object'&&INTEL.rows)||[];const by=new Map();
   rows.forEach(r=>{[r.agency,r.media].forEach(a=>{const n=String(a||'').replace(/\s*\(sample\)\s*$/i,m=>m).trim();if(!n||/in.?house|^none$|^n\/?a$|unknown|^-+$|direct/i.test(n))return;const k=norm(n);
     let x=by.get(k);if(!x){const net=r.network||r.group||r.holding||'';x={name:n,sector:'ag_media',sub:'Media agency'+(net&&!/independent/i.test(net)?', part of '+net:''),city:'UK',region:'any',size:net&&!/independent/i.test(net)?'L':'M',clients:[],intelAg:1};by.set(k,x)}
     if(r.adv&&!x.clients.includes(r.adv))x.clients.push(r.adv)})});
   return [...by.values()].sort((a,b)=>b.clients.length-a.clients.length)}
-function agUniverse20(){const out=[];const seen=new Set();const add=o=>{if(!o||!o.name)return;const k=norm(o.name);if(seen.has(k))return;seen.add(k);out.push(agRec20(o))};
+const AG_JUNK20=/^(wpp|publicis( groupe)?|omnicom( group| media group)?|interpublic( group)?|ipg( mediabrands)?|dentsu( international)?|havas( group)?|stagwell|s4 capital|various|multiple|tbc|n\/?a|none|unknown|in.?house.*|direct|client direct|no agency|self|internal)$/i;
+function agKey20(n){return String(n||'').toLowerCase().replace(/\(sample\)/g,'').replace(/[^a-z0-9]/g,'')}
+function agCheck20(n){return (AG20.checks||{})[agKey20(n)]||null}
+function agApply20(o){if(!o||!o.name||AG_JUNK20.test(String(o.name).trim()))return null;const c=agCheck20(o.name);if(!c)return o;if(!c.ok)return null;
+  const x=Object.assign({},o);if(c.website)x.domain=c.website;if(c.linkedin)x.li20=c.linkedin;if(c.size)x.size=c.size;if(c.city)x.city=c.city;x.checked20=c.at;
+  if(c.independent===false&&c.owner){x.size='L';x.sub=String(x.sub||'Agency').replace(/, part of .*$/,'')+', part of '+c.owner}else if(c.independent)x.indie20=1;return x}
+function agUniverse20(){const out=[];const seen=new Set();const add=o0=>{const o=agApply20(o0);if(!o||!o.name)return;const k=norm(o.name);if(seen.has(k))return;seen.add(k);out.push(agRec20(o))};
   (AG20.list||[]).forEach(add);(S.agFound20||[]).forEach(add);
-  agFromIntel20().forEach(o=>{const k=norm(o.name);const have=out.find(p=>norm(p.name)===k);if(have){have.clients=o.clients.slice(0,12);have.intelAg=1}else add(o)});return out}
+  agFromIntel20().forEach(o=>{if(!agApply20(o))return;const k=norm(o.name);const have=out.find(p=>norm(p.name)===k);if(have){have.clients=o.clients.slice(0,12);have.intelAg=1}else add(o)});return out}
 async function agLoad20(){if(AG20.list||AG20.loading||!isJosh20())return;AG20.loading=true;
-  try{if(typeof isLive==='function'&&isLive()&&!DEMO_MODE){const j=await api('agencies');AG20.list=j.agencies||[]}else AG20.list=AG_SAMPLE20}catch(e){AG20.list=[];toast('Could not load the agency list: '+esc(e.message||''))}
+  try{if(typeof isLive==='function'&&isLive()&&!DEMO_MODE){const j=await api('agencies');AG20.list=j.agencies||[];AG20.checks=j.checks||{}}else AG20.list=AG_SAMPLE20}catch(e){AG20.list=[];toast('Could not load the agency list: '+esc(e.message||''))}
   AG20.loading=false;agRefresh20()}
 const AG_SAMPLE20=[{name:'Harbour & Pine (sample)',sector:'ag_creative',sub:'Creative and advertising agency',city:'Bristol',region:'swales',size:'S'},{name:'Northlight Media (sample)',sector:'ag_media',sub:'Media agency',city:'Manchester',region:'north',size:'M'},{name:'Signal Fox (sample)',sector:'ag_digital',sub:'Digital and performance agency',city:'Leeds',region:'north',size:'S'},{name:'Greenhouse PR (sample)',sector:'ag_pr',sub:'PR and communications agency',city:'London',region:'lse',size:'S'},{name:'Studio Kite (sample)',sector:'ag_brand',sub:'Brand and design agency',city:'London',region:'lse',size:'S'},{name:'Lattice B2B (sample)',sector:'ag_b2b',sub:'B2B marketing agency',city:'Reading',region:'lse',size:'M'}];
 function agRefresh20(){if(!AG20.on)return;PROSPECTS.splice(0,PROSPECTS.length,...agUniverse20());if(VIEW==='prospects')go('prospects',VIEW_ARG,true)}
@@ -124,3 +130,25 @@ function agAdminCard20(){const on=agOn20();const n=(AG20.list||[]).length,ni=agF
 function agSwitch20(on){if(!isJosh20())return;S.setup.agencyCamps20=!!on;save();agSync20();if(on)agLoad20();toast(on?'Agency campaigns are on. Start one from New campaign.':'Agency campaigns are off. Your agency campaigns are kept.');renderShell();const el=$('#ag20Adm');if(el)el.outerHTML=agAdminCard20()}
 (function(){const f=VIEWS.admin_after;VIEWS.admin_after=async function(){const r=await f.apply(this,arguments);try{if(!isJosh20())return r;if(!AG20.list)agLoad20().then(()=>{const el=$('#ag20Adm');if(el)el.outerHTML=agAdminCard20()});const el=$('#adminBody');if(el&&!$('#ag20Adm'))el.insertAdjacentHTML('afterbegin',agAdminCard20())}catch(e){}return r}})();
 setTimeout(()=>{try{agReg20();if(agOn20()){agLoad20();agSync20()}}catch(e){}},400);
+/* the clean sweep: every agency on our list, every one in pitch intelligence and every one Nora found, checked against the web and its LinkedIn page.
+   Anything that is not a real, trading UK agency is taken out; owners, websites, sizes and LinkedIn pages are filled in */
+const AGV20={busy:false,done:0,total:0,stop:false};
+function agAllNames20(){const seen=new Set();const L=[];const push=o=>{if(!o||!o.name||AG_JUNK20.test(String(o.name).trim()))return;const k=agKey20(o.name);if(!k||seen.has(k))return;seen.add(k);L.push({name:String(o.name).replace(/\s*\(sample\)\s*$/i,''),domain:o.domain||'',city:o.city||''})};
+  (AG20.list||[]).forEach(push);agFromIntel20().forEach(push);(S.agFound20||[]).forEach(push);return L}
+function agVerHtml20(){const C=AG20.checks||{};const vals=Object.values(C);const bad=vals.filter(c=>!c.ok),ok=vals.filter(c=>c.ok);const all=agAllNames20();const left=all.filter(a=>!C[agKey20(a.name)]).length;
+  return '<div class="ag20-ver" id="ag20Ver"><b>Clean sweep</b><p class="small" style="margin:4px 0 8px">Nora checks each agency with a web search and its LinkedIn page, keeps real, trading UK agencies, notes who owns them and takes the rest out.</p>'+
+    (AGV20.busy?'<div class="ag20-bar"><i style="width:'+Math.round(100*AGV20.done/Math.max(1,AGV20.total))+'%"></i></div><p class="small">Checked '+AGV20.done+' of '+AGV20.total+'. You can leave this page open and carry on. <button class="link" onclick="AGV20.stop=true">Stop</button></p>':
+     '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-line btn-sm" onclick="agVerify20(false)"'+(left?'':' disabled')+'>'+ico('search')+(left?'Check '+left+' agenc'+(left===1?'y':'ies')+' not checked yet':'Every agency is checked')+'</button>'+(vals.length?'<button class="btn btn-ghost btn-sm" onclick="agVerify20(true)">Check them all again</button>':'')+'</div>')+
+    (vals.length?'<p class="small" style="margin:10px 0 4px"><b>'+ok.length+'</b> confirmed, <b>'+ok.filter(c=>c.independent).length+'</b> of them independent. <b>'+bad.length+'</b> taken out.</p>'+
+      (bad.length?'<details><summary class="small">See what was taken out and why</summary><ul class="small ag20-out">'+bad.slice(0,200).map(c=>'<li><b>'+esc(c.name)+'</b>: '+esc(c.reason||(!c.found?'Could not find it':!c.agency?'Not an agency':!c.uk?'Not in the UK':'No longer trading'))+'</li>').join('')+'</ul></details>':''):'')+'</div>'}
+async function agVerify20(force){if(!isJosh20()||AGV20.busy)return;if(!(typeof isLive==='function'&&isLive()&&!DEMO_MODE)){toast('The clean sweep runs once Plato is live');return}
+  if(!AG20.list){await agLoad20()}const C=AG20.checks=AG20.checks||{};const todo=agAllNames20().filter(a=>force||!C[agKey20(a.name)]);if(!todo.length){toast('Every agency is already checked');return}
+  Object.assign(AGV20,{busy:true,done:0,total:todo.length,stop:false});const paint=()=>{const el=$('#ag20Ver');if(el)el.outerHTML=agVerHtml20()};paint();let fails=0;
+  for(let i=0;i<todo.length&&!AGV20.stop;i+=4){const batch=todo.slice(i,i+4);
+    try{const j=await api('agencies',{method:'POST',body:{action:'verify',names:batch}});Object.assign(C,j.checks||{});fails+=(j.failed||[]).length}
+    catch(e){if(/429|lot of checking/i.test(e.message||'')){toast(esc(e.message));break}fails+=batch.length;await new Promise(r=>setTimeout(r,3000))}
+    AGV20.done=Math.min(todo.length,i+4);paint()}
+  AGV20.busy=false;paint();const bad=Object.values(C).filter(c=>!c.ok).length;
+  toast('Clean sweep done. '+bad+' taken out'+(fails?', '+fails+' could not be checked just now (run it again to retry them)':'')+'.');
+  if(AG20.on){PROSPECTS.splice(0,PROSPECTS.length,...agUniverse20())}}
+(function(){const f=agAdminCard20;agAdminCard20=function(){const h=f.apply(this,arguments);if(!agOn20())return h;const i=h.lastIndexOf('</div>');return h.slice(0,i)+agVerHtml20()+h.slice(i)}})();

@@ -6,6 +6,8 @@ function setUserKeys(email){const e=String(email||'guest').toLowerCase();KEY='sl
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* a string for a JS call inside an HTML attribute: escape for JS first, then for HTML, so names like Ella's Kitchen work */
+const jsq=s=>esc(String(s==null?'':s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\r?\n/g,' '));
 const DAY=864e5;
 const today=()=>new Date().toISOString().slice(0,10);
 const daysAgo=d=>Math.max(0,Math.floor((Date.now()-new Date(d).getTime())/DAY));
@@ -234,7 +236,7 @@ function engagedPeople(a){const m={};a.signals.forEach(s=>{if(!s.person)return;c
 /* the next best step for any account */
 function nextAction(a,s){s=s||scoreAccount(a);const last=a.signals.slice().sort((p,q)=>q.date.localeCompare(p.date))[0];
   if(a.stage==='opp'){const o=S.opps.find(x=>x.accountId===a.id&&x.lane!=='lost');return{ic:'pound',l:'Move the deal on',f:"openOppForm('"+(o?o.id:'')+"')"}}
-  if(last&&['reply','li_reply','meeting','call'].includes(last.type)&&daysAgo(last.date)<=5)return{ic:'chat',l:'Reply to '+((last.person||a.name).split(' ')[0]),f:"openLogSheet({acc:'"+a.id+"',type:'"+(last.type==='li_reply'?'li_msg':'email')+"',person:'"+esc(last.person||'').replace(/'/g,"\\'")+"'})"};
+  if(last&&['reply','li_reply','meeting','call'].includes(last.type)&&daysAgo(last.date)<=5)return{ic:'chat',l:'Reply to '+((last.person||a.name).split(' ')[0]),f:"openLogSheet({acc:'"+a.id+"',type:'"+(last.type==='li_reply'?'li_msg':'email')+"',person:'"+jsq(last.person||'')+"'})"};
   if(s.heat>=4)return{ic:'calendar',l:'Book a meeting',f:"openOppForm(null,'lead','"+a.id+"')"};
   if(!a.people.length)return{ic:'user',l:'Find who to speak to',f:"openAccount('"+a.id+"','people')"};
   if(s.heat>=2)return{ic:'send',l:'Follow up while warm',f:"openLogSheet({acc:'"+a.id+"',type:'li_msg'})"};

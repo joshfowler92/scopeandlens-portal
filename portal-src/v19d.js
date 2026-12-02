@@ -14,7 +14,7 @@ geo19=function(p){if(!p)return 'uk';if(p.geo)return p.geo;
   if(p.found&&S&&S.foundPros){const f=S.foundPros.find(x=>x.geo&&norm(x.name)===norm(p.name));if(f){if(f.country)p.country=f.country;return f.geo}}
   const k=norm(p.name);const G=(S&&S.geo19)||{};if(G[k])return G[k].g;
   geoQueue19(p);return 'unk'};
-function geoQueue19(p){if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;if(GEOB19>=12)return;GEOQ19.add(p.name);clearTimeout(GEOT19);GEOT19=setTimeout(geoRun19,900)}
+function geoQueue19(p){if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;if(GEOB19>=40)return;GEOQ19.add(p.name);clearTimeout(GEOT19);GEOT19=setTimeout(geoRun19,900)}
 async function geoRun19(){if(GEOBUSY19||!GEOQ19.size)return;GEOBUSY19=true;GEOB19++;
   const names=[...GEOQ19].slice(0,25);names.forEach(n=>GEOQ19.delete(n));
   try{const j=await api('discover',{method:'POST',body:{classify:names.map(n=>{const p=PROSPECTS.find(x=>x.name===n)||{};return{name:n,domain:DOMAINS[n]||p.domain||'',sub:p.sub||''}})}});

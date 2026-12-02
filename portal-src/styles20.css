@@ -817,3 +817,8 @@ body.ag20 .pb-pl,body.ag20 .pb-inc{display:none!important}
 .co20-line.ok>svg{color:#1a7f4b}
 .co20-line span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .co20-line a{color:#2c56ed}
+.ag20-ver{margin-top:16px;padding-top:14px;border-top:1px solid var(--line,#e5e1d8)}
+.ag20-bar{height:8px;border-radius:99px;background:var(--line,#eee);overflow:hidden;margin:6px 0}
+.ag20-bar i{display:block;height:100%;background:#2c56ed;transition:width .3s}
+.ag20-out{max-height:240px;overflow:auto;margin:6px 0 0;padding-left:18px}
+.ag20-ver svg{width:14px;height:14px}

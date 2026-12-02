@@ -2,7 +2,7 @@
    Plato's brief, your numbers, Today's Priorities across every campaign, who is showing intent,
    how each campaign is doing, and your team. Every block has an Ask Plato button that asks about that block. */
 function askPlato(q){if(S.setup.viewMode==='dot'){go('dot');setTimeout(()=>platoAsk(q),300);return}openDot();setTimeout(()=>platoAsk(q),250)}
-function plBtn(q,label){return '<button class="plb" onclick="askPlato(\''+esc(q).replace(/'/g,'\\\'')+'\')" data-tip="'+esc(q)+'">'+platoFace(20)+'<span>'+(label||'Ask Plato')+'</span></button>'}
+function plBtn(q,label){return '<button class="plb" onclick="askPlato(\''+jsq(q)+'\')" data-tip="'+esc(q)+'">'+platoFace(20)+'<span>'+(label||'Ask Plato')+'</span></button>'}
 function dueCount(c){try{if(!campLive(c)||!c.reach.steps)return 0;const steps=c.reach.steps.slice().sort((p,q)=>p.w-q.w);return campTargets(c).flatMap(a=>a.people.map(p=>dueNow(c,p.id,steps))).filter(Boolean).length}catch(e){return 0}}
 /* replies that have come in and not been answered: a reply with nothing sent to that brand since */
 function unanswered(){const out=[];S.accounts.forEach(a=>{const R=(a.signals||[]).filter(s=>['reply','li_reply'].includes(s.type)&&daysAgo(s.date)<=14).sort((x,y)=>String(y.date).localeCompare(String(x.date)))[0];if(!R)return;

@@ -48,7 +48,7 @@ function homeIntent18(){const R=intentRows();if(!R.length)return '<div class="ca
 /* ── 4. Insights, audited: one filter bar, a lead story, picture cards, then plays. Less text, more to look at ── */
 const INS18F={type:'',scope:'all',sec:''};
 function insPic18(x,big){const p=x.p;return '<div class="ip18-cov">'+(PROSPECTS.includes(p)?cover18(p):'<div class="pb-cov" style="--h:'+hue(p.name)+'"><span class="pb-lg">'+logo(p.name,46)+'</span></div>')+'</div>'}
-function insItem18(x,i,big){const T=TRG18[x.n.type];const q="'"+esc(x.p.name).replace(/'/g,"\\'")+"'";
+function insItem18(x,i,big){const T=TRG18[x.n.type];const q="'"+jsq(x.p.name)+"'";
   return '<article class="ip18'+(big?' big':'')+'" style="--c:'+T[2]+';--i:'+i+'">'+insPic18(x,big)+'<div class="ip18-b"><div class="ip18-k"><span>'+ico(T[1])+esc(T[0])+'</span><small>'+esc(fmtYM(x.n.date))+'</small>'+(x.on?'<em>On your campaign</em>':'')+'</div>'+
     '<h3>'+esc(x.p.name)+'</h3><p>'+esc(x.n.text)+'</p>'+
     '<details class="ip18-m"><summary>'+ico('bolt')+'Your move</summary><p>'+esc(T[3])+'</p><div class="row" style="gap:6px">'+plBtn('What should I send '+x.p.name+' after this news: '+x.n.text,'Draft it with Plato')+(x.on?'':'<button class="btn btn-line btn-xs" onclick="openBrand('+q+')">'+ico('plus')+'Look closer</button>')+'</div></details>'+

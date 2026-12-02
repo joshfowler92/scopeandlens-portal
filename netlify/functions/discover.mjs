@@ -46,13 +46,15 @@ ${geo ? 'Based in: ' + GEO[geo] + '.' : 'Based in: ' + (REGION[b.region] || REGI
 ${(b.problems || []).length ? 'The agency solves: ' + b.problems.slice(0, 6).join(', ') + '.' : ''}
 Do not include any of these: ${ex.slice(0, 250).join(', ') || 'none'}.
 Only include organisations you are confident exist and are ${geo ? 'based in ' + GEO[geo] : 'UK based'}. Prefer a mix of well-known and lesser-known names.\nOnly brands that advertise their own products or services. Never include agencies, consultancies, research or insight firms, media owners selling ad space, or anyone that sells marketing services.\nPut each one in the sector that matches what it actually sells (an organic food box company is fmcg, not travel), and make sub describe what it sells.
-Answer with JSON only: an array of objects with name, domain (official website), sector (one of ${Object.keys(SECTORS).join(', ')}), sub (what they do, under 6 words), ${geo ? 'city (HQ city), country (HQ country)' : 'city (UK HQ city), region (one of ' + Object.keys(REGION).filter(k => k !== 'any').join(', ') + ')'}, size (L, M or S).`;
+Answer with JSON only: an array of objects with name, domain (official website), sector (one of ${Object.keys(SECTORS).join(', ')}), sub (what they do, under 6 words), ${geo ? 'city (HQ city), country (HQ country)' : 'city (UK HQ city), country (HQ country, United Kingdom if UK headquartered), region (one of ' + Object.keys(REGION).filter(k => k !== 'any').join(', ') + ')'}, size (L, M or S).`;
   let list = [];
   try { const j = await claude({ model: process.env.DIGEST_MODEL || 'claude-haiku-5-5', max_tokens: 1400, messages: [{ role: 'user', content: ask }] }, 8500);
     const t = claudeText(await j.json()); const m = t.match(/\[[\s\S]*\]/); if (m) list = JSON.parse(m[0]); } catch { return bad('Nora could not search just now. Try again in a moment.', 502); }
   const seen = new Set(ex.map(n => n.toLowerCase()));
   const AG = /\b(agency|agencies|consultancy|consultants|marketing services|market research|insight|public relations|pr firm|media buying|creative studio|design studio)\b/i;
-  list = list.filter(c => c && c.name && c.domain && !seen.has(String(c.name).toLowerCase()) && !AG.test(String(c.sub || '') + ' ' + c.name)).slice(0, 14);
+  const UKC = /^(uk|u\.k\.|united kingdom|great britain|britain|england|scotland|wales|northern ireland|gb)$/i;
+  list = list.filter(c => c && c.name && c.domain && !seen.has(String(c.name).toLowerCase()) && !AG.test(String(c.sub || '') + ' ' + c.name)
+    && (geo || !c.country || UKC.test(String(c.country).trim()))).slice(0, 14);
   const ok = await Promise.all(list.map(c => alive(String(c.domain).replace(/^https?:\/\//, '').replace(/\/.*$/, ''))));
   const companies = list.filter((c, i) => ok[i]).map(c => ({ name: String(c.name).slice(0, 80), domain: String(c.domain).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').toLowerCase(),
     sector: SECTORS[c.sector] ? c.sector : (secs[0] || 'b2b'), sub: String(c.sub || '').slice(0, 60), city: String(c.city || (geo ? '' : 'UK')).slice(0, 40), country: geo ? String(c.country || '').slice(0, 40) : 'United Kingdom', geo: geo || 'uk', region: geo ? 'any' : (REGION[c.region] ? c.region : 'any'), size: ['L', 'M', 'S'].includes(c.size) ? c.size : 'M' }));

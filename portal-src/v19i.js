@@ -68,7 +68,7 @@ function winLine20(p,pt){const D=(typeof myDiscs==='function'?myDiscs():(S.setup
   else if(pt&&pt.lvl==='med')a='Build familiarity now, so you are on the list when they look: '+asset;
   else a='Lead with '+asset+', not a credentials deck';
   return a+(caseHit&&caseHit.client?', and show your '+caseHit.client+' story'+(caseHit.result?' ('+String(caseHit.result).replace(/\.$/,'')+')':''):'')}
-function lpRow20(x,i,chosen){const p=x.p,pt=x.pt;const on=chosen.has(norm(p.name));const q=esc(p.name).replace(/'/g,"\\'");const ag=p.intel&&p.intel.agency;const since=p.intel&&p.intel.last?String(p.intel.last).slice(0,4):'';
+function lpRow20(x,i,chosen){const p=x.p,pt=x.pt;const on=chosen.has(norm(p.name));const q=jsq(p.name);const ag=p.intel&&p.intel.agency;const since=p.intel&&p.intel.last?String(p.intel.last).slice(0,4):'';
   return '<div class="lp20-r" style="--i:'+(i%12)+'"><span class="lp20-n">'+(i+1)+'</span>'+logo(p.name,44)+
     '<div class="lp20-b"><div class="lp20-t"><b role="button" tabindex="0" onclick="openBrand(\''+q+'\')">'+esc(p.name)+'</b><small>'+esc([secLabel(p.sector),(L_SIZES[p.size]||{}).short,place19(p)].filter(Boolean).join(' · '))+'</small></div>'+
     '<p class="lp20-w">'+(()=>{const w=String(pt.short||pt.b&&pt.b[0]||'');return ag&&w.toLowerCase().includes(String(ag).toLowerCase())?'With <b>'+esc(ag)+'</b>'+(since?' since '+esc(since):'')+(()=>{const o=(pt.b||[]).find(t=>!String(t).toLowerCase().includes(String(ag).toLowerCase()));return o?' · '+esc(o):''})():esc(w)+(ag?' · With <b>'+esc(ag)+'</b>'+(since?' since '+esc(since):''):'')})()+'</p>'+
