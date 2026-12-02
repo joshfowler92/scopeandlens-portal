@@ -16,6 +16,19 @@ export default async (req) => {
   if (await limited('disc:' + u.email, 30, 3600)) return bad('That is a lot of searching. Try again in an hour.', 429);
   const b = await req.json().catch(() => ({}));
   /* classify: check the sector of brands found elsewhere, and spot agencies that slipped in */
+  /* revenue: the annual revenue band of brands the user already has, so they can filter by it */
+  if (Array.isArray(b.revenue)) {
+    const L = b.revenue.slice(0, 30).map(c => ({ name: String(c.name || '').slice(0, 80), domain: String(c.domain || '').slice(0, 80) })).filter(c => c.name);
+    if (!L.length) return json({ revenue: [] });
+    const q = `For each organisation below, give its annual revenue band from what is publicly reported (accounts, Companies House, annual reports, trusted press). Bands: r1 (under £10m), r2 (£10m to £50m), r3 (£50m to £250m), r4 (£250m to £1bn), r5 (over £1bn). Use "" when you genuinely do not know; never guess wildly.
+Answer with JSON only: an array of {"name", "rev"}.
+
+${L.map(c => '- ' + c.name + (c.domain ? ' (' + c.domain + ')' : '')).join('\n')}`;
+    try { const j = await claude({ model: process.env.DIGEST_MODEL || 'claude-haiku-5-5', max_tokens: 1200, messages: [{ role: 'user', content: q }] }, 8500);
+      const t = claudeText(await j.json()); const m = t.match(/\[[\s\S]*\]/); const R = m ? JSON.parse(m[0]) : [];
+      return json({ revenue: R.filter(r => r && r.name).map(r => ({ name: String(r.name).slice(0, 80), rev: /^r[1-5]$/.test(r.rev) ? r.rev : '' })) });
+    } catch { return json({ revenue: [] }); }
+  }
   if (Array.isArray(b.classify)) {
     const L = b.classify.slice(0, 25).map(c => ({ name: String(c.name || '').slice(0, 80), domain: String(c.domain || '').slice(0, 80), sub: String(c.sub || '').slice(0, 80) })).filter(c => c.name);
     if (!L.length) return json({ classified: [] });
@@ -26,12 +39,13 @@ Any category shown after a colon comes from a third-party data feed and is often
 Examples: Abel & Cole sells organic food boxes delivered to the door, so fmcg with sub "Organic food box delivery", never travel, hospitality or restaurants. LV= is Liverpool Victoria, the UK insurer (lv.com), so finance, never Louis Vuitton. Join the Dots is a research agency, so agency true.
 When a name could mean more than one organisation, use the domain first, then what the user is looking for, to pick the right one.${b.context ? ' The user is looking for: ' + String(b.context).slice(0, 300) + '.' : ''}
 Also give "country": the country where the organisation is headquartered, in English (for example United Kingdom, United States, Spain). Use your knowledge of the real organisation; a Spanish tourism board is Spain, a Kansas City car dealer group is United States.
-Answer with JSON only: an array of {"name", "sector", "sub" (what they sell, under 6 words), "agency" (true or false), "country"}.
+Also give "rev": its annual revenue band, one of r1 (under £10m), r2 (£10m to £50m), r3 (£50m to £250m), r4 (£250m to £1bn), r5 (over £1bn), from what is publicly reported (group revenue for a brand owned by a group only if the brand is not reported on its own). Use "" if you really do not know.
+Answer with JSON only: an array of {"name", "sector", "sub" (what they sell, under 6 words), "agency" (true or false), "country", "rev"}.
 
 ${L.map(c => '- ' + c.name + (c.domain ? ' (' + c.domain + ')' : '') + (c.sub ? ': ' + c.sub : '')).join('\n')}`;
     try { const j = await claude({ model: process.env.DIGEST_MODEL || 'claude-haiku-5-5', max_tokens: 1400, messages: [{ role: 'user', content: q }] }, 8500);
       const t = claudeText(await j.json()); const m = t.match(/\[[\s\S]*\]/); const R = m ? JSON.parse(m[0]) : [];
-      return json({ classified: R.filter(r => r && r.name).map(r => ({ name: String(r.name).slice(0, 80), sector: SECTORS[r.sector] ? r.sector : '', sub: String(r.sub || '').slice(0, 60), agency: r.agency === true, country: String(r.country || '').slice(0, 40) })) });
+      return json({ classified: R.filter(r => r && r.name).map(r => ({ name: String(r.name).slice(0, 80), sector: SECTORS[r.sector] ? r.sector : '', sub: String(r.sub || '').slice(0, 60), agency: r.agency === true, country: String(r.country || '').slice(0, 40), rev: /^r[1-5]$/.test(r.rev) ? r.rev : '' })) });
     } catch { return json({ classified: [] }); }
   }
   const secs = (b.sectors || []).filter(k => SECTORS[k]); const sizes = (Array.isArray(b.size) ? b.size : [b.size]).filter(k => SIZE[k]);
@@ -46,7 +60,7 @@ ${geo ? 'Based in: ' + GEO[geo] + '.' : 'Based in: ' + (REGION[b.region] || REGI
 ${(b.problems || []).length ? 'The agency solves: ' + b.problems.slice(0, 6).join(', ') + '.' : ''}
 Do not include any of these: ${ex.slice(0, 250).join(', ') || 'none'}.
 Only include organisations you are confident exist and are ${geo ? 'based in ' + GEO[geo] : 'UK based'}. Prefer a mix of well-known and lesser-known names.\nOnly brands that advertise their own products or services. Never include agencies, consultancies, research or insight firms, media owners selling ad space, or anyone that sells marketing services.\nPut each one in the sector that matches what it actually sells (an organic food box company is fmcg, not travel), and make sub describe what it sells.
-Answer with JSON only: an array of objects with name, domain (official website), sector (one of ${Object.keys(SECTORS).join(', ')}), sub (what they do, under 6 words), ${geo ? 'city (HQ city), country (HQ country)' : 'city (UK HQ city), country (HQ country, United Kingdom if UK headquartered), region (one of ' + Object.keys(REGION).filter(k => k !== 'any').join(', ') + ')'}, size (L, M or S).`;
+Answer with JSON only: an array of objects with name, domain (official website), sector (one of ${Object.keys(SECTORS).join(', ')}), sub (what they do, under 6 words), ${geo ? 'city (HQ city), country (HQ country)' : 'city (UK HQ city), country (HQ country, United Kingdom if UK headquartered), region (one of ' + Object.keys(REGION).filter(k => k !== 'any').join(', ') + ')'}, size (L, M or S), rev (annual revenue band: r1 (under £10m), r2 (£10m to £50m), r3 (£50m to £250m), r4 (£250m to £1bn), r5 (over £1bn)).${Array.isArray(b.rev) && b.rev.length ? ' Only include organisations whose revenue band is one of: ' + b.rev.filter(x => /^r[1-5]$/.test(x)).join(', ') + '.' : ''}`;
   let list = [];
   try { const j = await claude({ model: process.env.DIGEST_MODEL || 'claude-haiku-5-5', max_tokens: 1400, messages: [{ role: 'user', content: ask }] }, 8500);
     const t = claudeText(await j.json()); const m = t.match(/\[[\s\S]*\]/); if (m) list = JSON.parse(m[0]); } catch { return bad('Nora could not search just now. Try again in a moment.', 502); }
@@ -57,7 +71,7 @@ Answer with JSON only: an array of objects with name, domain (official website),
     && (geo || !c.country || UKC.test(String(c.country).trim()))).slice(0, 14);
   const ok = await Promise.all(list.map(c => alive(String(c.domain).replace(/^https?:\/\//, '').replace(/\/.*$/, ''))));
   const companies = list.filter((c, i) => ok[i]).map(c => ({ name: String(c.name).slice(0, 80), domain: String(c.domain).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').toLowerCase(),
-    sector: SECTORS[c.sector] ? c.sector : (secs[0] || 'b2b'), sub: String(c.sub || '').slice(0, 60), city: String(c.city || (geo ? '' : 'UK')).slice(0, 40), country: geo ? String(c.country || '').slice(0, 40) : 'United Kingdom', geo: geo || 'uk', region: geo ? 'any' : (REGION[c.region] ? c.region : 'any'), size: ['L', 'M', 'S'].includes(c.size) ? c.size : 'M' }));
+    sector: SECTORS[c.sector] ? c.sector : (secs[0] || 'b2b'), sub: String(c.sub || '').slice(0, 60), city: String(c.city || (geo ? '' : 'UK')).slice(0, 40), country: geo ? String(c.country || '').slice(0, 40) : 'United Kingdom', geo: geo || 'uk', region: geo ? 'any' : (REGION[c.region] ? c.region : 'any'), size: ['L', 'M', 'S'].includes(c.size) ? c.size : 'M', rev: /^r[1-5]$/.test(c.rev) ? c.rev : '' }));
   return json({ companies });
 };
 export const config = { path: '/api/discover' };

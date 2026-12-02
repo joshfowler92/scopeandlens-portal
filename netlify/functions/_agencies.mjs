@@ -12,6 +12,8 @@ export const AG_TYPES = {
   ag_b2b: 'B2B and technology marketing agencies',
   ag_exp: 'experiential and events agencies',
   ag_health: 'healthcare communications agencies',
+  ag_integrated: 'integrated and full-service marketing agencies',
+  ag_data: 'data, insight and CRM agencies',
 };
 export const AGENCIES = [
   // creative and advertising

@@ -6,7 +6,7 @@ import { json, bad, needUser, limited, claude, claudeText, safeUrl, store } from
 import { AGENCIES, AG_TYPES } from './_agencies.mjs';
 const JOSH = () => String(process.env.ADMIN_EMAIL || 'josh@scopeandlens.com').trim().toLowerCase();
 const isJosh = (u) => !!u && String(u.email || '').trim().toLowerCase() === JOSH();
-const SUB = { ag_creative: 'Creative and advertising agency', ag_media: 'Media agency', ag_digital: 'Digital and performance agency', ag_pr: 'PR and communications agency', ag_social: 'Social and content agency', ag_brand: 'Brand and design agency', ag_b2b: 'B2B marketing agency', ag_exp: 'Experiential agency', ag_health: 'Healthcare communications agency' };
+const SUB = { ag_creative: 'Creative and advertising agency', ag_media: 'Media agency', ag_digital: 'Digital and performance agency', ag_pr: 'PR and communications agency', ag_social: 'Social and content agency', ag_brand: 'Brand and design agency', ag_b2b: 'B2B marketing agency', ag_exp: 'Experiential agency', ag_health: 'Healthcare communications agency', ag_integrated: 'Integrated marketing agency', ag_data: 'Data, insight and CRM agency' };
 const SIZE = { S: 'small independents (under 50 people)', M: 'mid-sized independents (50 to 250 people)', L: 'larger agencies (over 250 people, or part of a network)' };
 const REGION = { north: 'the North of England', mide: 'the Midlands', lse: 'London and the South East', swales: 'the South West and Wales', scotni: 'Scotland and Northern Ireland', any: 'anywhere in the UK' };
 const host = (d) => String(d || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').toLowerCase();
@@ -17,11 +17,20 @@ export default async (req) => {
   if (!isJosh(u)) return bad('Agency campaigns are only for Josh', 403);
   if (req.method === 'GET') {
     const st = await store(); const checks = (await st.get('agver')) || {};
-    return json({ agencies: AGENCIES.map(([name, sector, city, region, size, domain]) => ({ name, sector, sub: SUB[sector], city, region, size, domain })), checks });
+    const nk = (n) => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const out = new Map();
+    AGENCIES.forEach(([name, sector, city, region, size, domain]) => out.set(nk(name), { name, sector, sub: SUB[sector], city, region, size, domain }));
+    const AGENCY_LIST = ((await st.get('aglist')) || {}).list || [];
+    AGENCY_LIST.forEach(a => { const k = nk(a.name); const have = out.get(k);
+      const x = { name: a.name, sector: a.sector, sub: a.sub || SUB[a.sector], city: a.city, region: a.region, size: '', domain: a.domain, news: a.news, nd: a.nd, src: a.src, people: a.people, status: a.status, notes: a.notes, cat: a.cat, mine: 1 };
+      out.set(k, have ? { ...have, ...Object.fromEntries(Object.entries(x).filter(([kk, v]) => v && !(kk === 'sub' && !a.sub) && !(kk === 'domain' && !a.domain))), size: have.size } : x); });
+    const meta = (await st.get('aglist')) || {};
+    return json({ agencies: [...out.values()], checks, mine: { count: (meta.list || []).length, at: meta.at || '', file: meta.file || '' } });
   }
   if (req.method !== 'POST') return bad('Method not allowed', 405);
   const body = await req.clone().json().catch(() => ({}));
   if (body.action === 'verify') return verify(body, u);
+  if (body.action === 'import') return importList(body);
   if (!process.env.ANTHROPIC_API_KEY) return bad('Not set up', 501);
   if (await limited('agdisc:' + u.email, 30, 3600)) return bad('That is a lot of searching. Try again in an hour.', 429);
   const b = await req.json().catch(() => ({}));
@@ -45,6 +54,18 @@ Answer with JSON only: an array of objects with name, domain (official website),
   return json({ companies });
 };
 
+/* Josh's own agency list, imported from his spreadsheet in Manage access. Kept in storage, never in the code */
+const TYPES = () => Object.keys(AG_TYPES);
+async function importList(b) {
+  const S = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+  const list = (Array.isArray(b.list) ? b.list : []).slice(0, 3000).map(a => ({
+    name: S(a.name, 100), sector: TYPES().includes(a.sector) ? a.sector : 'ag_creative', cat: S(a.cat, 60), sub: S(a.sub, 80), city: S(a.city, 50) || 'UK',
+    region: ['north', 'mide', 'lse', 'swales', 'scotni'].includes(a.region) ? a.region : 'any', domain: host(a.domain).slice(0, 80), news: S(a.news, 300), nd: /^\d{4}-\d{2}$/.test(a.nd) ? a.nd : '',
+    src: S(a.src, 40), people: (Array.isArray(a.people) ? a.people : []).slice(0, 4).map(p => [S(p[0], 60), S(p[1], 60)]).filter(p => p[0]), status: S(a.status, 40), notes: S(a.notes, 300) })).filter(a => a.name);
+  if (!list.length) return bad('No agencies found in that file');
+  const st = await store(); await st.set('aglist', { list, at: new Date().toISOString(), file: S(b.file, 120) });
+  return json({ ok: true, count: list.length });
+}
 /* check each agency against the web and its LinkedIn page: is it real, an agency, in the UK, still trading, and who owns it */
 const key = (n) => String(n || '').toLowerCase().replace(/\(sample\)/g, '').replace(/[^a-z0-9]/g, '');
 const liCo = (u) => { const m = String(u || '').match(/linkedin\.com\/(company|school|showcase)\/([^/?#\s"]+)/i); return m ? 'https://www.linkedin.com/' + m[1].toLowerCase() + '/' + m[2].toLowerCase() + '/' : ''; };
