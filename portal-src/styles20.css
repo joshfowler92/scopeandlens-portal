@@ -795,3 +795,25 @@ em.up{color:#087f5b}em.dn{color:#c92a2a}em.fl{color:var(--mute)}
 .ag20-stats b{color:var(--ink,#111);font-size:15px;margin-right:3px}
 .ag20-card .row svg{width:15px;height:15px}
 body.ag20 .pb-pl,body.ag20 .pb-inc{display:none!important}
+
+/* v20c: confirm the company */
+.co20 .sub{margin-bottom:14px}
+.co20-card{border:1.5px solid var(--line,#e2ded6);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:var(--card,#fff)}
+.co20-busy{display:flex;align-items:center;gap:12px;color:var(--muted,#666);min-height:64px}
+.co20-top{display:flex;gap:12px;align-items:flex-start}
+.co20-top .grow{display:flex;flex-direction:column;gap:3px;min-width:0}
+.co20-top b{font-size:16px}
+.co20-top a{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#2c56ed;word-break:break-all}
+.co20-top a svg{width:14px;height:14px;flex:none}
+.co20-src{font-size:12.5px;margin:10px 0 0;color:var(--muted,#666)}
+.co20-src.warn{color:#9a5b00;background:#fff6e5;padding:7px 10px;border-radius:8px}
+.co20-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0 0;font-size:13.5px}
+.co20-dl dt{color:var(--muted,#666)}
+.co20-dl dd{margin:0}
+.co20 .row .inp{flex:1}
+.co20 .row .btn svg,.co20-line svg{width:14px;height:14px}
+.co20-line{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 16px;border-bottom:1px solid var(--line,#eee);color:#9a5b00;background:#fffaf0}
+.co20-line.ok{color:var(--muted,#555);background:transparent}
+.co20-line.ok>svg{color:#1a7f4b}
+.co20-line span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.co20-line a{color:#2c56ed}
