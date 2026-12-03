@@ -69,3 +69,5 @@ composeMsg=(function(f){return function(s,a,p,c,o){const P=purposeOf(s);const ch
   const subj={give:pick([tool.n.replace(/^The /,'')+' for '+brand,'For '+brand]),follow:'Re: '+tool.n.replace(/^The /,''),proof:'A result you might like',checkin:'Quick one',idea:'An idea for '+brand}[P];
   return {subject:subj,body:body.replace(/ {2,}/g,' ').replace(/\.\./g,'.').trim()}}})(composeMsg);
 function esClean20(m){if(!m||!m.body)return m;m.body=String(m.body).replace(/\n*Yours to keep, whatever happens next\.?/g,'').replace(/If it helps, ([A-Z])/g,(x,y)=>y).replace(/ {2,}/g,' ');return m}
+(function(){try{if(S.live&&S.live.moves&&S.moves21v!==1){delete S.live.moves;S.moves21v=1;save()}}catch(e){}})();
+api=(function(f){return function(path,opts){if(path==='news?feed=moves')path+='&v=21';return f.call(this,path,opts)}})(api);

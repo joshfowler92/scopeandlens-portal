@@ -103,6 +103,7 @@ export default async (req) => {
     const score = (i) => { const days = i.date ? (now - Date.parse(i.date)) / 864e5 : 365; const rv = rel.some(w => i.title.toLowerCase().includes(w)) ? 2 : 0; return (W[i.type] || 0) + rv + (i.trade ? 1.5 : 0) - Math.min(12, days / 15); };
     let items = all.map(i => ({ ...i, rel: rel.some(w => i.title.toLowerCase().includes(w)) })).sort((a, b) => score(b) - score(a)).slice(0, feed === 'moves' ? 30 : 16);
     if (feed !== 'moves') { items = (await relevant(items, company, (u.searchParams.get('svc') || '').slice(0, 300), (u.searchParams.get('ag') || '').slice(0, 80))).slice(0, 10); await checkDates(items); items.sort((a, b) => (b.score20 || 0) - (a.score20 || 0) || String(b.date).localeCompare(String(a.date))); }
+    else { items = items.slice(0, 18); await checkDates(items); const cut = Date.now() - 45 * 864e5; items = items.filter(i => !i.date || Date.parse(i.date) >= cut).sort((a, b) => String(b.date).localeCompare(String(a.date))); }
     return json({ items, v: 21 }, 200, { 'Cache-Control': 'private, max-age=21600' });
   } catch (e) { return bad('News source unavailable', 502); }
 };
