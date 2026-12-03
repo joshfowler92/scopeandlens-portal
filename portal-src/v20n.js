@@ -129,7 +129,7 @@ wzBody20=(function(f){return function(c){const W=wz20(c);const R=c.reach;if(W.st
       '<details class="ev20-own"'+(att.some(x=>!ev.find(e=>e.n===x.n))||(W.host||[]).length?' open':'')+'><summary>'+ico('plus')+'Add another event, or one you are hosting</summary>'+wzEvList20('att','Events you are going to','','e.g. A local marketing breakfast')+wzEvList20('host','Events or webinars you are hosting','Priya invites your prospects a couple of weeks before.','e.g. Our spring briefing')+'</details>'+
       wzFoot20('mode','wzBuild20()','Build my plan')+'</div>'}
   if(W.step==='rev'){const L=R.steps||[];const by={};L.forEach(s=>by[s.ch]=(by[s.ch]||0)+1);const wk=R.weeks||12;
-    return wzRail20('rev')+'<div class="wz20-card"><h2>Your Plan</h2><p>'+L.length+' touchpoints over '+wk+' weeks. Nothing is written yet: Otis drafts each message in the week it is due and you approve it then, in Speak With Prospects.</p>'+
+    return wzRail20('rev')+'<div class="wz20-card"><h2>Your Plan</h2><p>'+L.length+' touchpoints over '+wk+' weeks. Nothing is written yet: Otis drafts each message in the week it is due and you approve it then, in Speak To Prospects.</p>'+
       '<div class="pl20-ch">'+Object.entries(by).map(([k,n])=>{const ch=REACH_CH.find(x=>x.k===k)||{l:k,ic:'send'};return '<span style="--c:'+((typeof CH_COL19!=='undefined'&&CH_COL19[k])||'#868e96')+'">'+ico(ch.ic)+'<b>'+n+'</b>'+esc(ch.l)+'</span>'}).join('')+'</div>'+
       plStrip20(c)+wzFoot20('det','wzConfirm20()','Confirm the plan')+'</div>'}
   return f.apply(this,arguments)}})(wzBody20);
@@ -141,7 +141,7 @@ VIEWS.reach=(function(f){return function(){const c=curCamp();if(!c||!c.reach)ret
   const h=String(f.apply(this,arguments));const t=document.createElement('template');t.innerHTML=h;const head=[...t.content.children].filter(e=>e.matches('.prail,.sh')).map(e=>e.outerHTML).join('');const L=c.reach.steps||[];const live=campLive(c);
   return head+'<section class="wz20 ok"><div class="wz20-card"><div class="wz20-okh"><span class="wz20-okb">'+ico('check')+'</span><div class="grow"><h2>Your Plan Is Ready</h2><p>'+L.length+' touchpoints over '+(c.reach.weeks||12)+' weeks. Otis drafts each message in the week it is due.</p></div>'+
     '<button class="btn btn-line btn-sm" onclick="wzReopen20()">'+ico('edit')+'Change the plan</button></div>'+plStrip20(c)+
-    '<div class="lc20"><div class="grow"><b>'+(live?esc(c.name)+' is live':'Next: launch '+esc(c.name))+'</b><small>'+(live?'Your approvals for this week are waiting in Speak With Prospects.':'Launching starts week one. Each message comes to you to approve in Speak With Prospects.')+'</small></div><button class="btn btn-primary btn-lg" onclick="wzLaunch20()">'+(live?'Speak With Prospects':'Launch campaign')+ico('arrow','a')+'</button></div></div>'+wzLi20(c)+'</section>'}})(VIEWS.reach);
+    '<div class="lc20"><div class="grow"><b>'+(live?esc(c.name)+' is live':'Next: launch '+esc(c.name))+'</b><small>'+(live?'Your approvals for this week are waiting in Speak To Prospects.':'Launching starts week one. Each message comes to you to approve in Speak To Prospects.')+'</small></div><button class="btn btn-primary btn-lg" onclick="wzLaunch20()">'+(live?'Speak To Prospects':'Launch campaign')+ico('arrow','a')+'</button></div></div>'+wzLi20(c)+'</section>'}})(VIEWS.reach);
 
 /* ── Speak With Prospects: one approvals queue ── */
 let SPQ20={all:false,pick:''};
@@ -182,3 +182,17 @@ refresh=(function(f){return function(){const sig=rsig20();const v=$('#view');if(
 /* less clutter: overdue reminders live in Speak To Prospects, not in a pop-up on every page; no levels on the team page */
 reminders=(function(f){return function(){return (f.apply(this,arguments)||[]).filter(r=>!/^over:/.test(r.id))}})(reminders);
 VIEWS.team=(function(f){return function(){return String(f.apply(this,arguments)).replace(/<span class="pill">Lv \d+<\/span>/g,'')}})(VIEWS.team);
+
+/* ── Speak To Prospects is its own place now: not a fourth campaign step ── */
+try{const m=MODULES.find(x=>x.k==='launch');if(m){delete m.n;m.l='Speak To Prospects';m.ls='Speak';m.t='Speak To Prospects';m.d='Speak To Prospects'}}catch(e){}
+try{const i=M20_STEPS.findIndex(x=>x[0]==='launch');if(i>-1)M20_STEPS.splice(i,1)}catch(e){}
+TITLE20.launch='Speak To <span class="serif">Prospects.</span>';
+handoff=(function(f){return function(k){if(k==='reach'||k==='launch'){const c=curCamp();const live=c&&campLive(c);return '<div class="handoff"><div class="grow"><b>'+(live?'Your approvals are waiting':'Next: launch the campaign')+'</b><small>'+(live?'Approve each message in Speak To Prospects and it goes out on LinkedIn or email.':'Then approve each message in Speak To Prospects.')+'</small></div><button class="btn btn-primary" onclick="'+(live?'spGo20()':'launchNow()')+'">'+(live?'Speak To Prospects':'Launch campaign')+ico('arrow','a')+'</button></div>'}try{return f.apply(this,arguments)}catch(e){return ''}}})(handoff);
+/* approving sends it: LinkedIn and email go out through the Easier Sales connection, nothing to copy */
+try{S.launch=S.launch||{};S.launch.mode='amplify'}catch(e){}
+lnSent18=(function(f){return function(c,pid,sid){const s=c&&c.reach&&c.reach.steps.find(x=>x.id===sid);const t0=toast;S.launch.mode='amplify';
+  toast=function(m){if(/^Approved|Amplify/.test(String(m))){const ch=s&&s.ch;m=ch==='linkedin'?(s.nonote?'Approved. Your connection request goes out on LinkedIn.':'Approved. Your message goes out on LinkedIn.'):ch==='email'?'Approved. Your email is on its way.':'Approved. Plato reminds you when it is time.'}return t0.apply(this,[m].concat([].slice.call(arguments,1)))};
+  try{return f.apply(this,arguments)}finally{toast=t0}}})(lnSent18);
+try{const i=OUT_K.indexOf('launch');if(i>-1)OUT_K.splice(i,1)}catch(e){}
+lnAct18=(function(f){return function(){try{S.launch=S.launch||{};S.launch.mode='amplify'}catch(e){}return f.apply(this,arguments)}})(lnAct18);
+try{const m=MODULES.find(x=>x.k==='launch');if(m)m.why='Approve each message and it goes straight out on LinkedIn or email through your Easier Sales connection.'}catch(e){}
