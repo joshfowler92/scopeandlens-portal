@@ -17660,7 +17660,7 @@ function tmAdd20(){const I=pfI20();I.team20.push({name:'',role:''});save();go('a
 
 /* ── the editors that changed ── */
 pfEditor20=(function(f){return function(k){const I=pfI20(),P=wantProf(),X=cx18();
-  if(k==='who'){return String(f.apply(this,arguments)).replace(/<section class="pf20-bx"><div class="pf20-bxh"><span>[^]*?Who the outreach comes from[^]*$/,'')+
+  if(k==='who'){const h=String(f.apply(this,arguments));const j=h.lastIndexOf('<section class="pf20-bx">');return (j>0?h.slice(0,j):h)+
     pfBox20('send','Who the outreach comes from','Messages are signed by this person.','<div class="ag18-g">'+pfF20('pfSn','sender','Name','e.g. Sam Patel')+pfF20('pfSr','senderRole','Role','e.g. Founder')+pfF20('pfSe','senderEmail','Email','e.g. sam@brightside.co.uk')+'</div>')}
   if(k==='team20'){const T=I.team20;
     return pfHd20('Team <span class="serif">Details.</span>','The people a brand would meet. Add a name, role and photo for each.')+
