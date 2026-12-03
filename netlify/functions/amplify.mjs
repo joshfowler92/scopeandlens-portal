@@ -16,7 +16,9 @@ export default async (req) => {
   const o = (await getOrgs()).find(x => x.id === u.orgId) || {};
   const connected = !!(process.env.AMPLIFY_API_URL && process.env.AMPLIFY_API_KEY);
   const enabled = connected && (!!o.premium || isFounder(u));
-  if (req.method === 'GET') return json({ connected, enabled, premium: !!o.premium });
+  if (req.method === 'GET') { let usage = null; try { const st0 = await store(); const me0 = String(u.email || '').toLowerCase(); const ln0 = String((await st0.get('ampas:' + me0)) || '').toLowerCase();
+    usage = await useGet(st0, ln0 || String(o.ampAccount || (isFounder(u) && process.env.AMPLIFY_ACCOUNT_EMAIL) || me0).toLowerCase()); } catch {}
+    return json({ connected, enabled, premium: !!o.premium, usage }); }
   if (!connected) return bad('Amplify is not connected yet', 501);
   let b; try { b = await req.json(); } catch { return bad('Send JSON'); }
   if (![...OPEN, ...PREMIUM].includes(b.action)) return bad('Unknown action');
@@ -42,11 +44,18 @@ export default async (req) => {
       body: JSON.stringify({ ...(b.payload || {}), account: { orgId: u.orgId, orgName: o.name || '', user: actAs, email: actAs, portalUser: me, premium: enabled } }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { const msg = String(j.error || j.message || '');
+      /* Easier Sales paces LinkedIn: about 8 searches an hour and 30 a day per LinkedIn account, counted across Plato and Easier Sales together */
+      if (r.status === 429 || /searches|seconds between searches|starts again/i.test(msg)) { const usage = await useCap(st, actAs, msg); console.log('amplify paced', JSON.stringify({ action: b.action, actAs, partner: msg.slice(0, 200) }));
+        return json({ error: msg, code: 'paced', usage }, 429); }
       if (/linkedin/i.test(msg) && /(no|not)\b.*(connect|account)/i.test(msg)) { console.log('amplify no_linkedin', JSON.stringify({ action: b.action, actAs, orgId: u.orgId, status: r.status, partner: msg.slice(0, 300) }));
         return json({ error: 'Amplify replied: "' + msg.slice(0, 200) + '" Plato asked it to act as ' + actAs + ' (workspace ' + (u.orgId || 'none') + ').', code: 'no_linkedin', actAs, orgId: u.orgId || '', partner: msg.slice(0, 300) }, 409); }
       console.log('amplify error', JSON.stringify({ action: b.action, actAs, status: r.status, partner: msg.slice(0, 300) }));
       return bad(msg || 'Amplify could not do that just now', 502); }
     if (b.action === 'find-people' || b.action === 'companies') console.log('amplify ' + b.action, JSON.stringify({ company: b.payload && b.payload.company, companyLinkedin: b.payload && b.payload.companyLinkedin, titles: b.payload && b.payload.titles, got: (j.people || j.companies || []).length, note: String(j.note || '').slice(0, 160) }));
+    if (b.action === 'find-people') { const P = Array.isArray(j.people) ? j.people : [];
+      if (P[0]) console.log('amplify person keys', JSON.stringify(Object.keys(P[0])).slice(0, 400), JSON.stringify(P[0]).slice(0, 400).replace(/"email":"[^"]*"/, '"email":"…"'));
+      P.forEach(p => { if (p && !p.title) { const pos = (Array.isArray(p.positions) && p.positions[0]) || p.currentPosition || p.position || {}; p.title = p.jobTitle || p.job_title || p.currentTitle || p.current_title || p.occupation || p.role || (typeof pos === 'string' ? pos : pos.title) || ''; } });
+      j.usage = await useAdd(st, actAs); }
     return json(j);
   } catch (e) { console.log('amplify unreachable', b.action, String(e && e.message || e).slice(0, 160)); return bad('Amplify could not be reached', 502); }
 };
@@ -80,3 +89,13 @@ async function linkConfirm(url) {
   return page('Confirmed.', 'Plato will now search and send through the Amplify account for ' + L.want + '. Go back and press Find decision makers again.');
 }
 export const config = { path: ['/api/amplify', '/api/amplify-hook', '/api/amplify-link'] };
+
+/* ── search usage, as Easier Sales counts it: per LinkedIn account, per UK day ── */
+const ukDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+async function useGet(st, who) { const d = (await st.get('ampuse:' + who)) || {}; const day = ukDay(); const n = d.day === day ? d.n || 0 : 0; const hr = (d.h || []).filter(t => Date.now() - t < 36e5);
+  const cap = d.capDay === day ? d.cap : null; return { today: Math.max(n, cap && cap.full ? 30 : 0), dayCap: 30, hour: hr.length, hourCap: 8, full: !!(cap && cap.full), until: cap && cap.until || '', note: cap && cap.msg || '' }; }
+async function useAdd(st, who) { const d = (await st.get('ampuse:' + who)) || {}; const day = ukDay(); const n = (d.day === day ? d.n || 0 : 0) + 1; const h = (d.h || []).filter(t => Date.now() - t < 36e5).concat(Date.now());
+  await st.set('ampuse:' + who, { ...d, day, n, h }); return useGet(st, who); }
+async function useCap(st, who, msg) { const d = (await st.get('ampuse:' + who)) || {}; const day = ukDay(); const full = /today'?s \d+ searches|starts again at midnight/i.test(msg);
+  const m = msg.match(/at (\d{1,2}:\d{2}\s?(?:am|pm))/i); const until = full ? 'midnight' : m ? m[1] : '';
+  await st.set('ampuse:' + who, { ...d, capDay: day, cap: { full, until, msg: msg.slice(0, 200), at: Date.now() } }); return useGet(st, who); }

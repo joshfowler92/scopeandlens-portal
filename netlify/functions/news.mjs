@@ -1,5 +1,51 @@
 // Live "why now" news for one brand: leadership changes and marketing moves first.
-import { json, bad, needUser } from './_lib.mjs';
+import { json, bad, needUser, claude, claudeText } from './_lib.mjs';
+/* ── dates checked against the publisher and Google, not just the feed ── */
+const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function relDate(s) { s = String(s || '').trim(); if (!s) return null; const now = Date.now();
+  let m = s.match(/(\d+)\s+(minute|hour|day|week|month|year)s?\s+ago/i);
+  if (m) { const n = +m[1]; const k = { minute: 6e4, hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6, year: 31536e6 }[m[2].toLowerCase()]; return new Date(now - n * k); }
+  m = s.match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/); if (m && MON[m[1].toLowerCase()] != null) return new Date(Date.UTC(+m[3], MON[m[1].toLowerCase()], +m[2]));
+  m = s.match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/); if (m && MON[m[2].toLowerCase()] != null) return new Date(Date.UTC(+m[3], MON[m[2].toLowerCase()], +m[1]));
+  const d = new Date(s); return isNaN(d) ? null : d; }
+async function timed(p, ms) { return Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]); }
+async function pageDate(url) {
+  if (!/^https?:\/\//.test(url) || /news\.google\./.test(url)) return null;
+  try { const c = new AbortController(); const t = setTimeout(() => c.abort(), 3000);
+    const r = await fetch(url, { signal: c.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ScopeLensPortal/1.0)' } }); clearTimeout(t);
+    if (!r.ok) return null; const h = (await r.text()).slice(0, 200000);
+    const m = h.match(/(?:article:published_time|og:published_time|datePublished|dc\.date|pubdate|publish-date|date_published)["']?\s*(?:content|:)\s*=?\s*["']([^"']{8,40})["']/i) || h.match(/"datePublished"\s*:\s*"([^"]+)"/i) || h.match(/<time[^>]+datetime=["']([^"']+)["']/i);
+    if (!m) return null; const d = new Date(m[1]); return isNaN(d) ? null : d; } catch { return null; } }
+const near = (a, b) => { const w = x => new Set(String(x).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(y => y.length > 3)); const A = w(a), B = w(b); let n = 0; A.forEach(x => B.has(x) && n++); return n / Math.max(3, Math.min(A.size, B.size)); };
+async function checkDates(items) {
+  const key = process.env.SERPER_API_KEY;
+  await Promise.all(items.map(async (i) => {
+    let link = /news\.google\./.test(i.link) ? '' : i.link; let sd = null;
+    if (key) { const j = await timed(fetch('https://google.serper.dev/news', { method: 'POST', headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ q: i.title, gl: 'uk', num: 5 }) }).then(r => r.ok ? r.json() : null).catch(() => null), 3000);
+      const hit = ((j && j.news) || []).find(x => near(x.title, i.title) >= 0.6); if (hit) { sd = relDate(hit.date); if (hit.link) link = hit.link; } }
+    const pd = link ? await timed(pageDate(link), 3200) : null;
+    const rd = i.date ? new Date(i.date) : null; const best = pd || [rd, sd].filter(Boolean).sort((a, b) => a - b)[0];
+    if (best && !isNaN(best)) { i.date = best.toISOString(); i.dateChecked = pd ? 'publisher' : sd ? 'google' : 'feed'; }
+    if (link) { i.link = link; i.src = link; }
+  }));
+  return items;
+}
+/* ── relevance: only news an agency could act on ── */
+const NOISE = /\b(named (the )?\d+(st|nd|rd|th)|toughest|hike|horoscope|quiz|recipe|weather|how to|where to|best .{0,30} (in|for) \d{4}|celebrity|lottery|crossword|wordle|football score|match report|share price (live|today)|stock (rises|falls) as)\b/i;
+async function relevant(items, company, svc, agency) {
+  if (!items.length) return items;
+  const base = items.filter(i => !NOISE.test(i.title));
+  if (!process.env.ANTHROPIC_API_KEY) return base.filter(i => i.type !== 'company' || i.trade);
+  try {
+    const prompt = `An agency${agency ? ' called ' + agency : ''} that sells ${svc || 'marketing, brand and creative services'} wants news about the brand ${company} that it could use in a pitch or a timely message: marketing leadership changes, agency moves and pitches, campaigns, rebrands, launches, results, expansion, deals, strategy shifts and problems the agency could help with.
+Mark each headline 2 (useful to the agency), 1 (loosely useful) or 0 (not about ${company} as a business, trivia, listicles, mentions in passing). Reply with JSON only: {"s":[numbers in order],"why":["under 14 words on why it matters to the agency, or empty"]}.
+${base.map((i, n) => (n + 1) + '. ' + i.title).join('\n')}`;
+    const r = await timed(claude({ model: process.env.NEWS_MODEL || 'claude-haiku-5-5', max_tokens: 900, messages: [{ role: 'user', content: prompt }] }, 6000), 6500);
+    if (!r || !r.ok) throw 0; const j = JSON.parse((claudeText(await r.json()).match(/\{[\s\S]*\}/) || ['{}'])[0]);
+    const S2 = j.s || []; const W = j.why || [];
+    return base.map((i, n) => ({ ...i, score20: +S2[n] || 0, why: String(W[n] || '').slice(0, 140) })).filter(i => i.score20 >= 1).sort((a, b) => b.score20 - a.score20);
+  } catch { return base.filter(i => i.type !== 'company' || i.trade); }
+}
 const TRADE = /campaignlive|marketingweek|thedrum|prweek|retailgazette|retail-week|thegrocer|lbbonline|marketing-beat|mediaweek|creativebrief|fashionunited|travelweekly|decisionmarketing/i;
 const TYPES = [
   ['pitch', /\b(pitch|pitching|review of its|reviews? (its )?(creative|media|pr|digital) (account|agenc)|tender|rfp|request for proposal|seeks? (a |an )?(new )?agency|search for (a |an )?(new )?agency|invites agencies|calls? (a )?(\w+ )?review|kicks? off (a |its )?(\w+ )?review|launch(es)? (a |its )?(\w+ )?review|(creative|media|pr|digital|agency|advertising) review)\b/i],
@@ -47,8 +93,9 @@ export default async (req) => {
     const seen = new Set(); const all = parse(trade, company, 15).map(i => ({ ...i, trade: true })).concat(parse(main, company, 20)).filter(i => { const k = i.title.toLowerCase().slice(0, 70); if (seen.has(k)) return false; seen.add(k); return true; });
     const now = Date.now(); const W = { pitch: 6, agency: 5, leadership: 4, brand: 3, deal: 2, launch: 2, results: 2, expansion: 1, restructure: 1, company: 0 };
     const score = (i) => { const days = i.date ? (now - Date.parse(i.date)) / 864e5 : 365; const rv = rel.some(w => i.title.toLowerCase().includes(w)) ? 2 : 0; return (W[i.type] || 0) + rv + (i.trade ? 1.5 : 0) - Math.min(12, days / 15); };
-    const items = all.map(i => ({ ...i, rel: rel.some(w => i.title.toLowerCase().includes(w)) })).sort((a, b) => score(b) - score(a)).slice(0, feed === 'moves' ? 30 : 12);
-    return json({ items }, 200, { 'Cache-Control': 'private, max-age=21600' });
+    let items = all.map(i => ({ ...i, rel: rel.some(w => i.title.toLowerCase().includes(w)) })).sort((a, b) => score(b) - score(a)).slice(0, feed === 'moves' ? 30 : 16);
+    if (feed !== 'moves') { items = (await relevant(items, company, (u.searchParams.get('svc') || '').slice(0, 300), (u.searchParams.get('ag') || '').slice(0, 80))).slice(0, 10); await checkDates(items); items.sort((a, b) => (b.score20 || 0) - (a.score20 || 0) || String(b.date).localeCompare(String(a.date))); }
+    return json({ items, v: 20 }, 200, { 'Cache-Control': 'private, max-age=21600' });
   } catch (e) { return bad('News source unavailable', 502); }
 };
 export const config = { path: '/api/news' };
