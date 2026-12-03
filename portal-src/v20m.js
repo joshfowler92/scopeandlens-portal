@@ -65,7 +65,7 @@ function wzBody20(c){const W=wz20(c);const R=c.reach;if(W.step==='build'&&!WZ_BU
     wzTimeline20(c)+wzFoot20('det','wzConfirm20()','Confirm the plan')+'</div>'+wzLi20(c)}
 (function(){const f=VIEWS.reach;VIEWS.reach=function(){const h=String(f.apply(this,arguments));const c=curCamp();if(!c||!c.reach)return h;
   try{const t=document.createElement('template');t.innerHTML=h;const R=t.content;R.querySelectorAll('.rc20,.jc18,.jc18-sum').forEach(e=>e.remove());R.querySelectorAll('.lr21').forEach(e=>e.remove());
-    const top=[...R.children].filter(e=>e.matches('.prail,.sh'));const head=top.map(e=>e.outerHTML).join('');
+    const top=[...R.children].filter(e=>e.matches('.prail,.sh,.cb18'));const head=top.map(e=>e.outerHTML).join('');
     if(!wzDone20(c))return head+'<section class="wz20">'+wzBody20(c)+'</section>';
     top.forEach(e=>e.remove());const rest=t.innerHTML;const L=c.reach.steps||[];
     return head+'<section class="wz20 ok"><div class="wz20-card"><div class="wz20-okh"><span class="wz20-okb">'+ico('check')+'</span><div class="grow"><h2>Your plan is confirmed</h2><p>'+L.length+' touchpoints over '+(c.reach.weeks||12)+' weeks. Plato shows you each message for a last look in the week it goes out.</p></div>'+

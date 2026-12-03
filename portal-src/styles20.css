@@ -1262,3 +1262,18 @@ body.side-min .sd-speak span,body.side-min .sd-speak em{display:none}
 .pf20-hav .pf20-lgc,.pf20-hav>span{left:13.5%!important;top:13.5%!important;width:73%!important;height:73%!important;right:auto!important;bottom:auto!important;box-sizing:border-box}
 @media(max-width:900px){.pf20-hav .pf20-lgc,.pf20-hav>span{left:13.5%!important;top:13.5%!important;width:73%!important;height:73%!important}}
 .pf20-hav{flex:none;aspect-ratio:1}
+
+/* ═══ v20o ═══ */
+.kit19-ring{width:96px!important;height:96px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center}
+.kit19-ring b{margin:0!important;font-size:20px}.kit19-ring small{margin:3px 0 0!important;font-size:9.5px!important;line-height:1;position:relative}
+.kt20-ed{cursor:pointer;transition:transform .15s,box-shadow .15s}.kt20-ed:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.kt20-pen{position:absolute;top:10px;right:40px;display:none;align-items:center;gap:4px;font-size:11.5px;font-weight:700;background:#fff;border:1px solid var(--line,#ddd);border-radius:99px;padding:3px 9px;color:#333}.kt20-pen svg{width:12px;height:12px}
+.kt20-ed:hover .kt20-pen,.kt20-ed:focus .kt20-pen{display:inline-flex}
+.ke20{min-width:min(520px,86vw)}.ke20 h2{margin:0 0 12px}
+.wz20-rail li{padding:0!important}.wz20-rail li button{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;border-radius:12px}
+.wz20-rail li button:hover{background:rgba(0,0,0,.04)}
+.pl20-w{cursor:pointer;font:inherit;color:inherit;text-align:left;background:var(--card,#fff);transition:border-color .15s,transform .15s}.pl20-w:hover{border-color:#ae3ec9;transform:translateY(-1px)}
+.pw20{min-width:min(560px,86vw)}.pw20 h2{margin:0 0 4px}.pw20-s{display:flex;gap:12px;align-items:flex-start;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 6%,transparent);border-radius:0 12px 12px 0;padding:10px 12px;margin-top:10px}
+.pw20-s b{display:block}.pw20-s small{color:var(--mute,#666);font-size:12px}.pw20-s p{margin:6px 0 0;font-size:13.5px;color:var(--ink2,#333)}
+.ev20-h{margin:8px 0 10px;font-size:16px}.ev20-w{color:var(--mute,#666);font-size:12px;line-height:1.35}
+.ev20-mo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#ae3ec9 6%,transparent)}.ev20-mo small{color:var(--mute,#666);flex:1;min-width:200px}
