@@ -32,8 +32,8 @@ ampCall=(function(f){return async function(action){const r=await f.apply(this,ar
 (function(){try{Object.values(S.live.people||{}).forEach(L=>(L.items||[]).forEach(p=>{if(!p.role&&(p.headline||p.title))p.role=p.title||p.headline}))}catch(e){}})();
 
 /* ── news: ask for agency-relevant stories, and refresh anything cached before dates were checked ── */
-api=(function(f){return function(path,opts){if(/^news\?company=/.test(path)){try{const svc=(wantProf().discs||[]).map(k=>(DISC[k]||{}).l).filter(Boolean).slice(0,8).join(', ');path+='&svc='+encodeURIComponent(svc)+'&ag='+encodeURIComponent(S.setup.agency||'')}catch(e){}}return f.call(this,path,opts)}})(api);
-(function(){try{const N=S.live&&S.live.news;if(N&&!S.news20v){Object.keys(N).forEach(k=>{const it=N[k]&&N[k].items||[];if(it.some(i=>!i.dateChecked))delete N[k]});S.news20v=1;save()}}catch(e){}})();
+api=(function(f){return function(path,opts){if(/^news\?company=/.test(path)){try{const svc=(wantProf().discs||[]).map(k=>(DISC[k]||{}).l).filter(Boolean).slice(0,8).join(', ');path+='&v=21&svc='+encodeURIComponent(svc)+'&ag='+encodeURIComponent(S.setup.agency||'')}catch(e){}}return f.call(this,path,opts)}})(api);
+(function(){try{const N=S.live&&S.live.news;if(N&&S.news21v!==1){Object.keys(N).forEach(k=>{const it=N[k]&&N[k].items||[];delete N[k]});S.news21v=1;save()}}catch(e){}})();
 
 /* ── the menu: New campaign sits with Campaigns, and Speak To Prospects in the brand style ── */
 navHTML=(function(f){return function(){let h=String(f.apply(this,arguments));const btn='<button class="sd-newc" id="sdNewC" onclick="newCampaignFlow()" data-tour="newcamp">'+ico('plus')+'<span>New campaign</span></button>';

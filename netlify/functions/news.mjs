@@ -18,14 +18,22 @@ async function pageDate(url) {
     if (!m) return null; const d = new Date(m[1]); return isNaN(d) ? null : d; } catch { return null; } }
 const near = (a, b) => { const w = x => new Set(String(x).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(y => y.length > 3)); const A = w(a), B = w(b); let n = 0; A.forEach(x => B.has(x) && n++); return n / Math.max(3, Math.min(A.size, B.size)); };
 async function checkDates(items) {
-  const key = process.env.SERPER_API_KEY;
+  const key = process.env.SERPER_API_KEY; const now = Date.now();
+  const ok = d => d && !isNaN(d) && d.getTime() <= now + 864e5 && d.getFullYear() > 2000;
+  const sp = (path, q) => key ? timed(fetch('https://google.serper.dev/' + path, { method: 'POST', headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ q, gl: 'uk', num: 10 }) }).then(r => r.ok ? r.json() : null).catch(() => null), 3500) : null;
   await Promise.all(items.map(async (i) => {
-    let link = /news\.google\./.test(i.link) ? '' : i.link; let sd = null;
-    if (key) { const j = await timed(fetch('https://google.serper.dev/news', { method: 'POST', headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ q: i.title, gl: 'uk', num: 5 }) }).then(r => r.ok ? r.json() : null).catch(() => null), 3000);
-      const hit = ((j && j.news) || []).find(x => near(x.title, i.title) >= 0.6); if (hit) { sd = relDate(hit.date); if (hit.link) link = hit.link; } }
-    const pd = link ? await timed(pageDate(link), 3200) : null;
-    const rd = i.date ? new Date(i.date) : null; const best = pd || [rd, sd].filter(Boolean).sort((a, b) => a - b)[0];
-    if (best && !isNaN(best)) { i.date = best.toISOString(); i.dateChecked = pd ? 'publisher' : sd ? 'google' : 'feed'; }
+    let link = /news\.google\./.test(i.link) ? '' : i.link; const D = []; const rd = i.date ? new Date(i.date) : null;
+    /* the same story elsewhere: Google News and Google web results, each with its own date */
+    const [jn, jw] = await Promise.all([sp('news', i.title), sp('search', '"' + i.title.slice(0, 90) + '"')]);
+    const hits = [...((jn && jn.news) || []), ...((jw && jw.organic) || [])].filter(x => near(x.title, i.title) >= 0.5);
+    hits.forEach(x => { const d = relDate(x.date); if (ok(d)) D.push({ d, how: 'google' }); if (!link && x.link) link = x.link; });
+    /* the publisher's own published date, from the first two matching pages */
+    const pages = [...new Set([link, ...hits.map(x => x.link)].filter(Boolean))].slice(0, 2);
+    const P = await Promise.all(pages.map(u => timed(pageDate(u), 3200))); P.forEach(d => { if (ok(d)) D.push({ d, how: 'publisher' }); });
+    if (ok(rd)) D.push({ d: rd, how: 'feed' });
+    /* a story is first published once: the earliest credible date is the real one, later dates are reprints and re-crawls */
+    D.sort((a, b) => a.d - b.d); const best = D[0];
+    if (best) { if (rd && Math.abs(best.d - rd) > 7 * 864e5) i.dateWas = rd.toISOString(); i.date = best.d.toISOString(); i.dateChecked = best.how; i.dateSources = D.length; }
     if (link) { i.link = link; i.src = link; }
   }));
   return items;
@@ -95,7 +103,7 @@ export default async (req) => {
     const score = (i) => { const days = i.date ? (now - Date.parse(i.date)) / 864e5 : 365; const rv = rel.some(w => i.title.toLowerCase().includes(w)) ? 2 : 0; return (W[i.type] || 0) + rv + (i.trade ? 1.5 : 0) - Math.min(12, days / 15); };
     let items = all.map(i => ({ ...i, rel: rel.some(w => i.title.toLowerCase().includes(w)) })).sort((a, b) => score(b) - score(a)).slice(0, feed === 'moves' ? 30 : 16);
     if (feed !== 'moves') { items = (await relevant(items, company, (u.searchParams.get('svc') || '').slice(0, 300), (u.searchParams.get('ag') || '').slice(0, 80))).slice(0, 10); await checkDates(items); items.sort((a, b) => (b.score20 || 0) - (a.score20 || 0) || String(b.date).localeCompare(String(a.date))); }
-    return json({ items, v: 20 }, 200, { 'Cache-Control': 'private, max-age=21600' });
+    return json({ items, v: 21 }, 200, { 'Cache-Control': 'private, max-age=21600' });
   } catch (e) { return bad('News source unavailable', 502); }
 };
 export const config = { path: '/api/news' };
