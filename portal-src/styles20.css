@@ -1277,3 +1277,19 @@ body.side-min .sd-speak span,body.side-min .sd-speak em{display:none}
 .pw20-s b{display:block}.pw20-s small{color:var(--mute,#666);font-size:12px}.pw20-s p{margin:6px 0 0;font-size:13.5px;color:var(--ink2,#333)}
 .ev20-h{margin:8px 0 10px;font-size:16px}.ev20-w{color:var(--mute,#666);font-size:12px;line-height:1.35}
 .ev20-mo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#ae3ec9 6%,transparent)}.ev20-mo small{color:var(--mute,#666);flex:1;min-width:200px}
+
+/* ═══ v20p: Otis, Launch Campaign ═══ */
+.gl20-hd{display:flex;gap:16px;align-items:center;margin:0 0 18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#14102e,#3b2f7a);color:#fff}
+.gl20-hd small{opacity:.75;font-weight:700;font-size:12px}.gl20-hd h2{margin:2px 0 4px;color:#fff;text-transform:none}.gl20-hd p{margin:0;opacity:.85}
+.gl20{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gl20-t{border:1px solid var(--line,#e6e3dc);border-radius:16px;padding:16px;background:var(--card,#fff);display:flex;flex-direction:column;gap:2px}
+.gl20-th{display:flex;align-items:center;gap:8px;margin-bottom:6px}.gl20-th span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}.gl20-th svg{width:16px;height:16px}.gl20-th b{flex:1}
+.gl20-big{font-size:30px;font-weight:800;line-height:1.1}.gl20-t>small{color:var(--mute,#666);font-size:12.5px}
+.gl20-lg{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.gl20-lg em{font-style:normal;font-size:12px;font-weight:700;align-self:center;color:var(--mute,#666)}
+.gl20-nm{font-size:12.5px;margin-top:8px;color:var(--ink2,#333)}.pl20-ch.sm{margin:10px 0 0}.pl20-ch.sm span{padding:4px 9px;font-size:12px}
+.gl20-cn{display:flex;gap:6px;align-items:center;font-size:12px;margin-top:10px;color:#c2410c}.gl20-cn.on{color:#0f8a5f}.gl20-cn svg{width:13px;height:13px}
+.gl20-pf{display:grid;gap:6px;margin:16px 0 0}.gl20-pf>b{margin-bottom:4px}
+.gl20-pf button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line,#e6e3dc);border-radius:10px;padding:10px 12px;background:var(--card,#fff);font:inherit;color:inherit;cursor:pointer}
+.gl20-pf button i{width:16px;height:16px;border-radius:50%;border:1.5px solid #e8590c}.gl20-pf button span{margin-left:auto;font-weight:700;color:#e8590c;font-size:12.5px}.gl20-pf button.ok{cursor:default;color:var(--mute,#666)}.gl20-pf button.ok svg{width:16px;height:16px;color:#0f8a5f}
+.gl20-go{margin-top:18px}
+@media(max-width:900px){.gl20{grid-template-columns:1fr 1fr}.gl20-hd{flex-direction:column;text-align:center}}
