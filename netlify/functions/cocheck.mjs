@@ -47,11 +47,46 @@ Reply with JSON only: {"linkedin":"https://www.linkedin.com/company/...","name":
     return { linkedin: li, name: S(j.name, 120), website: host(j.website), industry: S(j.industry, 80), size: S(j.size, 60), hq: S(j.hq, 100), about: S(j.about, 400), matches: j.matches !== false };
   } catch { return null; }
 }
+// A person's LinkedIn profile: their name and role at the agency, from what search engines show publicly.
+export function liPerson(u) {
+  const m = String(u || '').trim().match(/^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/([^/?#\s]+)/i);
+  return m ? 'https://www.linkedin.com/in/' + decodeURIComponent(m[1]).toLowerCase() + '/' : '';
+}
+function splitTitle(t, agency) {
+  t = dec(t).replace(/\s*[|\-–]\s*LinkedIn.*$/i, '').trim();
+  const parts = t.split(/\s+[-–|]\s+/).map(x => x.trim()).filter(Boolean);
+  const name = parts[0] || ''; let role = parts.slice(1).join(' - ');
+  if (agency && role) { const a = agency.toLowerCase(); role = role.split(/\s+-\s+/).filter(x => x.toLowerCase() !== a).join(' - ') || role; role = role.replace(new RegExp('\\s+(at|@)\\s+' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '.*$', 'i'), ''); }
+  return { name: S(name, 80), role: S(role, 100) };
+}
+async function personFind(url, agency) {
+  const key = process.env.SERPER_API_KEY || (typeof Netlify !== 'undefined' && Netlify.env ? Netlify.env.get('SERPER_API_KEY') : '');
+  const slug = url.replace(/\/$/, '').split('/').pop();
+  if (key) {
+    try {
+      const c = new AbortController(); const t = setTimeout(() => c.abort(), 5000);
+      const r = await fetch('https://google.serper.dev/search', { method: 'POST', signal: c.signal, headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ q: 'site:linkedin.com/in/' + slug + (agency ? ' ' + agency : ''), gl: 'uk', num: 5 }) });
+      clearTimeout(t);
+      if (r.ok) { const j = await r.json(); const hit = (j.organic || []).find(o => liPerson(o.link) === url) || (j.organic || []).find(o => /linkedin\.com\/in\//i.test(o.link || '') && String(o.link).toLowerCase().includes(slug));
+        if (hit) { const p = splitTitle(hit.title || '', agency); const sn = S(dec(hit.snippet || ''), 400); const yrs = (sn.match(/(\d{1,2})\+?\s+years?/i) || [])[1] || '';
+          if (p.name) return { linkedin: url, name: p.name, role: p.role, about: sn, years: yrs, source: 'search' }; } }
+    } catch {}
+  }
+  if (!process.env.ANTHROPIC_API_KEY) return null;
+  try {
+    const prompt = `Find the public LinkedIn profile ${url}${agency ? ' (they work at ' + S(agency, 80) + ')' : ''}. Use web search. Only report what you actually find; do not guess.
+Reply with JSON only: {"name":"","role":"their current job title${agency ? ' at ' + S(agency, 80) : ''}","years":"total years of experience if shown, else empty"}.`;
+    const r = await claude({ model: process.env.COCHECK_MODEL || 'claude-haiku-5-5', max_tokens: 300, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2 }], messages: [{ role: 'user', content: prompt }] }, 9300);
+    if (!r.ok) return null; const tx = claudeText(await r.json()); const m = tx.match(/\{[\s\S]*\}/); if (!m) return null; const j = JSON.parse(m[0]);
+    return j.name ? { linkedin: url, name: S(j.name, 80), role: S(j.role, 100), years: S(j.years, 6), source: 'web' } : null;
+  } catch { return null; }
+}
 export default async (req) => {
   const u = await needUser(req); if (!u) return bad('Sign in first', 401);
   if (req.method !== 'POST') return bad('Method not allowed', 405);
   if (await limited('cocheck:' + u.email, 120, 3600)) return bad('That is a lot of checks. Try again in an hour.', 429);
   const b = await req.json().catch(() => ({}));
+  if (b.person) { const pu = liPerson(b.person); if (!pu) return bad('That is not a LinkedIn profile. It should look like linkedin.com/in/name'); const p = await personFind(pu, S(b.agency, 80)); return json(p || { linkedin: pu, name: '', role: '', source: 'none' }); }
   const name = S(b.name, 120); const domain = host(b.domain); const given = liCompany(b.linkedin);
   if (!name && !given) return bad('Give a company name or a LinkedIn page');
   if (b.linkedin && !given) return bad('That is not a LinkedIn company page. It should look like linkedin.com/company/name');

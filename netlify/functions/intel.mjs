@@ -7,7 +7,19 @@
 // Each agency is given access in Manage access (org.intel). Admins always see it.
 import { json, bad, needUser, store, getOrgs , isFounder } from './_lib.mjs';
 const FIELDS = ['id', 'prob', 'cover', 'country', 'adv', 'parent', 'brands', 'cat', 'holding', 'group', 'network', 'agency', 'last', 'pcover', 'move', 'assign', 'media', 'consult', 's26', 'off26', 'dig26', 'dshare', 's25'];
-const tidy = (r) => { const o = {}; FIELDS.forEach(k => { const v = r[k]; if (v == null || v === '') return; o[k] = typeof v === 'number' ? v : String(v).slice(0, 300); }); return o; };
+const NULLISH = /^(null|undefined|none|n\/?a|tbc|tba|unknown|not known|-+|—|0|\.)$/i;
+const tidy = (r) => { const o = {}; FIELDS.forEach(k => { let v = r[k]; if (v == null || v === '') return; if (typeof v !== 'number') { v = String(v).replace(/\s+/g, ' ').trim().slice(0, 300); if (!v || NULLISH.test(v)) return; } o[k] = v; }); return o; };
+// One row per brand and agency: the same advertiser named twice (different case, spacing or a trailing Ltd) is kept once, with the fullest details.
+const key = (v) => String(v || '').toLowerCase().replace(/&/g, ' and ').replace(/\b(ltd|limited|plc|llc|inc|uk|group)\b\.?/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const filled = (r) => Object.keys(r).length + (+r.s26 || 0) / 1e6;
+const nm = (v) => (v ? (/[a-z]/.test(v) && /[A-Z]/.test(v) ? 2 : 0) - (/\b(ltd|limited|plc)\b/i.test(v) ? 1 : 0) : -9);
+const nice = (a, b) => (nm(a) >= nm(b) ? a : b);
+export function cleanRows(rows) {
+  const M = new Map();
+  for (const raw of rows || []) { const r = tidy(raw); if (!r.adv) continue; const k = key(r.adv) + '|' + key(r.agency); const was = M.get(k);
+    if (!was) M.set(k, r); else { const a = filled(r) >= filled(was) ? r : was, b = a === r ? was : r; const m = Object.assign({}, b, a); m.adv = nice(r.adv, was.adv); if (r.agency || was.agency) m.agency = nice(r.agency, was.agency); M.set(k, m); } }
+  return [...M.values()];
+}
 export default async (req) => {
   const u = await needUser(req); if (!u) return bad('Sign in first', 401);
   const s = await store(); const cfg = (await s.get('intel:config')) || { on: false };
@@ -16,14 +28,14 @@ export default async (req) => {
     const org = (await getOrgs()).find(o => o.id === u.orgId);
     const access = isFounder(u) || !!(org && org.intel);
     if (!cfg.on || !access || !meta) return json({ enabled: false, available: !!meta, on: !!cfg.on, access, count: meta ? meta.count : 0 });
-    return json({ enabled: true, rows: (await s.get('intel:rows')) || [], at: meta.at, count: meta.count, on: true });
+    return json({ enabled: true, rows: cleanRows((await s.get('intel:rows')) || []), at: meta.at, count: meta.count, on: true });
   }
   if (!isFounder(u)) return bad('Only Scope & Lens can manage this', 401);
   if (req.method === 'POST') {
     const b = await req.json().catch(() => null); if (!b) return bad('Bad request');
     if ('on' in b) { await s.set('intel:config', { on: !!b.on, at: new Date().toISOString() }); return json({ ok: true, on: !!b.on }); }
     if (!Array.isArray(b.rows) || !b.rows.length) return bad('No rows found in that file');
-    const rows = b.rows.slice(0, 5000).map(tidy).filter(r => r.adv);
+    const rows = cleanRows(b.rows.slice(0, 5000));
     await s.set('intel:rows', rows); await s.set('intel:meta', { at: new Date().toISOString(), count: rows.length, by: u.email, name: String(b.name || '').slice(0, 120) });
     return json({ ok: true, count: rows.length });
   }

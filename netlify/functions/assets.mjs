@@ -1,5 +1,5 @@
 // Gus builds a campaign's assets in one go, each tied to a prospect problem and how the agency fixes it.
-// POST /api/assets { feed, agency, uvp, different, proof, offer, services, sectors, roles, problem, hero }
+// POST /api/assets { feed, agency, uvp, different, proof, offer, services, sectors, roles, problem, hero, campaign, campSectors, titles, brands, triggers, best, offers, channels, numbers }
 //   -> { items: [{ slot, t, val, body }], ideas: [{ n, t, why }] }
 import { json, bad, needUser, limited, claude, claudeText } from './_lib.mjs';
 const SLOTS = ['hero', 'case', 'lipost', 'lipost', 'lipost', 'blog', 'video', 'screen'];
@@ -14,14 +14,19 @@ export default async (req) => {
 Agency: ${s(b.agency, 80)}. What they do best: ${s(b.uvp)}. Why them: ${s(b.different)}. Proof: ${s(b.proof)}. First offer: ${s(b.offer)}. Services: ${s(b.services)}.
 Prospects: ${(b.sectors || []).map(x => s(x, 60)).join(', ') || 'UK brands'}. People: ${(b.roles || []).map(x => s(x, 60)).join(', ') || 'marketing leaders'}.
 The prospect problem this campaign is about: ${s(b.problem, 200)}.${b.hero ? ' The hero piece is: ' + s(b.hero, 200) + '.' : ''}
+${b.campaign ? 'Campaign: ' + s(b.campaign, 120) + '.' : ''}${(b.campSectors || []).length ? ' This campaign targets only these sectors: ' + b.campSectors.map(x => s(x, 60)).join(', ') + '.' : ''}${(b.titles || []).length ? ' The people it speaks to have these job titles: ' + b.titles.map(x => s(x, 60)).join(', ') + '.' : ''}
+${(b.brands || []).length ? 'Brands on the list: ' + b.brands.map(x => s(x, 60)).join(', ') + '.' : ''}${(b.triggers || []).length ? ' Moments that make them need the agency: ' + b.triggers.map(x => s(x, 80)).join('; ') + '.' : ''}
+${(b.best || []).length ? 'What the agency does best: ' + b.best.map(x => s(x, 60)).join(', ') + '.' : ''}${(b.offers || []).length ? ' Offers the agency is happy to make: ' + b.offers.map(x => s(x, 120)).join('; ') + '.' : ''}${(b.channels || []).length ? ' The campaign reaches people through: ' + b.channels.map(x => s(x, 40)).join(', ') + '.' : ''}${(b.numbers || []).length ? ' Real numbers the agency can quote: ' + b.numbers.map(x => s(x, 120)).join('; ') + '.' : ''}
 What the agency told you about this campaign and the assets they have:
 """${s(b.feed, 4000)}"""
 
-Plan every asset the campaign needs. Be creative and specific to these sectors, never generic. Each asset must name the prospect problem and how this agency fixes it.
+Plan every asset the campaign needs. Pinpoint every asset and idea to this campaign: the sector, the problem and the job title. A head of ecommerce at a retailer and a fundraising director at a charity should never get the same piece.
+Each asset must name the sector, the prospect problem as that role feels it, and how this agency fixes it. Fit the channels the campaign uses. Only offer what the agency says it can offer.
+Never suggest generic assets: no generic newsletters, tips lists, trend reports for any industry, "ultimate guides", webinars on marketing in general or anything that would work for any agency and any brand.
 Answer with JSON only:
 {"items":[{"slot":"hero|case|lipost|blog|video|screen","t":"title","val":"one sentence: the value for the prospect, the problem it speaks to and how the agency fixes it","body":"the draft, under 80 words, ready to edit. Use [square brackets] for anything only the agency knows. Never invent results, clients or numbers."}],
 "ideas":[{"n":"short name","t":"one line: what it is","why":"one line: why this sector would value it"}]}
-Make exactly these slots in order: ${SLOTS.join(', ')}. Three ideas, each a different format, all specific to the sectors above.
+Make exactly these slots in order: ${SLOTS.join(', ')}. Three ideas, each a different format, each built for the job titles and sector above and the problem this campaign is about.
 Write in plain, warm, direct British English. No em dashes. No hype words. No "no strings attached" or "no catch".`;
   try {
     const r = await claude({ model: process.env.ASSETS_MODEL || process.env.DIGEST_MODEL || 'claude-haiku-5-5', max_tokens: 1800, messages: [{ role: 'user', content: ask }] }, 9500);

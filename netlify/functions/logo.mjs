@@ -94,7 +94,19 @@ export default async (req) => {
   const url = new URL(req.url);
   const d = String(url.searchParams.get('d') || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
   const name = String(url.searchParams.get('n') || '').trim().slice(0, 80);
-  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) return new Response('', { status: 400 });
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) {
+    /* no website: a name alone, looked up in Google Images (used for agencies in the directory) */
+    if (name.length < 2) return new Response('', { status: 400 });
+    const ip0 = req.headers.get('x-nf-client-connection-ip') || 'x'; let st0 = null; try { st0 = await store(); } catch {}
+    const ck0 = 'logon1:' + createHash('sha1').update(name.toLowerCase()).digest('hex').slice(0, 14);
+    const cdn0 = u => '/.netlify/images?url=' + encodeURIComponent(u) + '&w=192&h=192&fit=contain&q=85';
+    if (st0) { try { const h = await st0.get(ck0); if (h && Date.now() - h.ts < 14 * 864e5) return h.u ? new Response('', { status: 302, headers: { location: h.u, 'cache-control': 'public, max-age=604800' } }) : new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=86400' } }); } catch {} }
+    if (await limited('logo:' + ip0, 1500, 3600)) return new Response('', { status: 429 });
+    const G = (await serperLogo(name, '')) || []; let u = '';
+    if (G.length) { const Z = await Promise.all(G.map(x => sizeOf(x))); const i = Z.findIndex(z => z && z.w >= 96); if (i > -1) u = cdn0(Z[i].url || G[i]); }
+    if (st0) { try { await st0.set(ck0, { u, ts: Date.now() }); } catch {} }
+    return u ? new Response('', { status: 302, headers: { location: u, 'cache-control': 'public, max-age=604800' } }) : new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=86400' } });
+  }
   const dbg = url.searchParams.get('dbg') === '1';
   const ip = req.headers.get('x-nf-client-connection-ip') || 'x';
   const fallback = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(d) + '&sz=256';
