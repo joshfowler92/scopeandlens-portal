@@ -6121,6 +6121,21 @@ body.side-min .sd-newc span{display:none}
 @media(prefers-reduced-motion:reduce){.sd-speak,.sd-speak::after{animation:none!important}}
 .dmm18 small{display:block;color:var(--mute,#666);font-size:12px;margin-top:6px}
 
+/* ═══ v20r: your sending ═══ */
+.sq20{border:1px solid var(--line,#e6e3dc);border-radius:16px;background:var(--card,#fff);padding:14px 16px;margin:0 0 16px}
+.sq20-h{display:flex;gap:12px;align-items:center}.sq20-h b{display:block;font-size:15px}.sq20-h small{color:var(--mute,#666);font-size:12.5px}.sq20-e{color:#c92a2a}
+.sq20-k{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 4px}.sq20-k span{border:1px solid var(--line,#e6e3dc);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mute,#666)}.sq20-k b{display:block;font-size:20px;color:var(--ink,#111)}
+.sq20-k .warn{border-color:#e8590c66;background:#e8590c0a}.sq20-k .bad{border-color:#c92a2a66;background:#c92a2a0a}
+.sq20-note{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#9a3d05;background:#e8590c0d;border-radius:10px;padding:8px 10px;margin:8px 0 0}.sq20-note svg{width:14px;height:14px;flex:none;margin-top:2px}
+.sq20-d,.sq20-why2{margin-top:10px}.sq20-d>summary,.sq20-why2>summary{cursor:pointer;font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:center;list-style:none}.sq20-d>summary::-webkit-details-marker,.sq20-why2>summary::-webkit-details-marker{display:none}
+.sq20-d>summary span{background:var(--soft,#eee);border-radius:99px;padding:0 8px;font-size:12px}.sq20-why2>summary svg{width:14px;height:14px}
+.sq20-l{display:grid;gap:6px;margin-top:8px;max-height:360px;overflow:auto}
+.sq20-r{display:flex;gap:10px;align-items:center;border:1px solid var(--line,#eee);border-radius:10px;padding:8px 10px}.sq20-r b{display:block;font-size:13.5px}.sq20-r b small{font-weight:500;color:var(--mute,#666)}.sq20-r small{display:block;color:var(--mute,#666);font-size:12px}.sq20-why{color:#9a3d05!important}
+.sq20-ci{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);flex:none}.sq20-ci svg{width:14px;height:14px}
+.sq20-s{font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);white-space:nowrap}
+.sq20-why2>div{font-size:13px;color:var(--ink2,#333);padding:6px 2px 0}.sq20-why2 ul{margin:6px 0 0;padding-left:18px}.sq20-why2 li{margin:3px 0}
+@media(max-width:900px){.sq20-k{grid-template-columns:repeat(3,1fr)}}
+
 </style>
 </head>
 <body>
@@ -18018,6 +18033,38 @@ composeMsg=(function(f){return function(s,a,p,c,o){const P=purposeOf(s);const ch
 function esClean20(m){if(!m||!m.body)return m;m.body=String(m.body).replace(/\n*Yours to keep, whatever happens next\.?/g,'').replace(/If it helps, ([A-Z])/g,(x,y)=>y).replace(/ {2,}/g,' ');return m}
 (function(){try{if(S.live&&S.live.moves&&S.moves21v!==1){delete S.live.moves;S.moves21v=1;save()}}catch(e){}})();
 api=(function(f){return function(path,opts){if(path==='news?feed=moves')path+='&v=21';return f.call(this,path,opts)}})(api);
+
+/* ═══════════ v20r: Plato approves, Easier Sales sends. A live view of what is waiting, queued and sent ═══════════ */
+const SQ20={at:0,busy:false,err:''};
+const SQ_MAP20=s=>{s=String(s||'').toLowerCase();if(/propos|pending|await|review|draft/.test(s))return 'review';if(/sent|deliver|accept|done|complete/.test(s))return 'sent';if(/fail|error|reject|bounce|invalid/.test(s))return 'failed';if(/cancel|withdraw|remove/.test(s))return 'cancelled';if(/queue|schedul|approv|wait|ready|sending/.test(s))return 'queued';return s||'queued'};
+function sqFind20(id){for(const c of S.campaigns||[]){const o=(c.out18||[]).find(x=>x.id===id||x.ref===id);if(o)return o}return null}
+ampSend=(function(f){return async function(it){const r=await f.apply(this,arguments);try{const o=sqFind20(it.id);if(o){if(!r){o.status='failed';o.why=/email/i.test(it.err||'')&&/not offered|road/i.test(it.err||'')?'Easier Sales cannot send email from Plato yet. Copy it and send it from your inbox for now.':(it.err||'Easier Sales did not accept it')}
+  else{o.status=SQ_MAP20(r.status||'queued');if(r.scheduledFor||r.sendAt||r.eta)o.when=r.scheduledFor||r.sendAt||r.eta;if(r.reason||r.note)o.why=r.reason||r.note}save()}}catch(e){}return r}})(ampSend);
+async function sqPoll20(force){const c=curCamp();if(!c||!ampOn()||SQ20.busy)return;if(!force&&Date.now()-SQ20.at<45e3)return;
+  const L=(c.out18||[]).filter(o=>['sending','queued','review'].includes(o.status)).slice(0,60);SQ20.at=Date.now();if(!L.length){sqPaint20();return}
+  SQ20.busy=true;try{const j=await ampCall('status',{ids:L.map(o=>o.id),refs:L.map(o=>o.ref||'')});(j.items||[]).forEach(it=>{const o=sqFind20(it.id)||sqFind20(it.ref);if(!o)return;o.status=SQ_MAP20(it.status);
+    o.when=it.scheduledFor||it.sendAt||it.eta||o.when||'';if(it.sentAt)o.sentAt=it.sentAt;o.why=it.reason||it.error||it.note||(o.status==='review'?'':o.why||'')});SQ20.err='';save()}
+  catch(e){SQ20.err=String(e.message||'Could not reach Easier Sales')}SQ20.busy=false;sqPaint20()}
+function sqCancel20(id){const o=sqFind20(id);if(!o)return;ampCall('cancel',{id:o.id,ref:o.ref||''}).then(()=>{o.status='cancelled';save();toast('Cancelled. It will not go out.');sqPaint20()}).catch(e=>toast('Could not cancel it: '+esc(e.message||'Easier Sales did not respond')))}
+function sqCopy20(id){const o=sqFind20(id);if(o&&o.text){copyText(o.text);toast('Copied')}}
+const SQ_L20={review:['Waiting in Easier Sales','#e8590c'],queued:['Queued to send','#2c56ed'],sending:['Handing over…','#868e96'],sent:['Sent','#0f8a5f'],failed:['Needs you','#c92a2a'],cancelled:['Cancelled','#868e96'],copied:['Copied','#868e96']};
+function sqWhen20(o){const t=o.status==='sent'?(o.sentAt||''):o.when||'';if(!t)return o.status==='queued'?'Goes out at a human pace in working hours':'';const d=new Date(t);if(isNaN(d))return String(t);
+  const same=d.toDateString()===new Date().toDateString();return (o.status==='sent'?'Sent ':'Goes out ')+(same?'today':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))+' at '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+function sqPanel20(c){const O=(c.out18||[]);const T=O.filter(o=>String(o.at).slice(0,10)===today());const n=k=>O.filter(o=>o.status===k).length;const amp=ampOn();
+  const rows=O.filter(o=>o.status!=='copied').slice(0,25);const ago=SQ20.at?Math.max(0,Math.round((Date.now()-SQ20.at)/6e4)):null;
+  return '<section class="sq20" id="sq20"><div class="sq20-h"><div class="grow"><b>Your sending</b><small>'+(amp?'Approve in Plato and Easier Sales sends it from your LinkedIn and inbox. '+(SQ20.err?'<span class="sq20-e">Could not check just now: '+esc(SQ20.err)+'</span>':ago!=null?'Checked '+(ago?ago+' min ago':'just now')+'.':''):'Connect Easier Sales in Settings so approved messages send themselves.')+'</small></div>'+(amp?'<button class="btn btn-line btn-sm" onclick="sqPoll20(true)"'+(SQ20.busy?' disabled':'')+'>'+ico('loop')+(SQ20.busy?'Checking…':'Check now')+'</button>':'')+'</div>'+
+    '<div class="sq20-k"><span><b>'+T.length+'</b>approved today</span><span><b>'+(n('queued')+n('sending'))+'</b>queued to send</span><span class="'+(n('review')?'warn':'')+'"><b>'+n('review')+'</b>waiting in Easier Sales</span><span><b>'+n('sent')+'</b>sent</span><span class="'+(n('failed')?'bad':'')+'"><b>'+n('failed')+'</b>need you</span></div>'+
+    (n('review')?'<p class="sq20-note">'+ico('info')+'Some approved messages are still waiting for a second approval inside Easier Sales. Plato now marks everything you approve as approved, so this should stop once Easier Sales reads that flag.</p>':'')+
+    (rows.length?'<details class="sq20-d"'+(SQ20.open?' open':'')+' ontoggle="SQ20.open=this.open"><summary>Every message you have approved<span>'+rows.length+'</span></summary><div class="sq20-l">'+rows.map(o=>{const L=SQ_L20[o.status]||[o.status,'#868e96'];const ch=REACH_CH.find(x=>x.k===o.ch)||{ic:'send',l:o.ch};
+      return '<div class="sq20-r"><span class="sq20-ci" style="--c:'+((typeof CH_COL19!=='undefined'&&CH_COL19[o.ch])||'#868e96')+'">'+ico(o.conn?'linkedin':ch.ic)+'</span><div class="grow"><b>'+esc(o.person)+' <small>'+esc(o.brand||'')+'</small></b><small>'+esc(o.conn?'Connection request':o.step||ch.l)+(sqWhen20(o)?' · '+esc(sqWhen20(o)):'')+'</small>'+(o.why?'<small class="sq20-why">'+esc(o.why)+'</small>':'')+'</div><span class="sq20-s" style="--c:'+L[1]+'">'+esc(L[0])+'</span>'+
+        (['queued','review'].includes(o.status)?'<button class="lnk" onclick="sqCancel20(\''+o.id+'\')">Cancel</button>':o.status==='failed'&&o.text?'<button class="lnk" onclick="sqCopy20(\''+o.id+'\')">Copy</button>':'')+'</div>'}).join('')+'</div></details>':'')+
+    '<details class="sq20-why2"><summary>'+ico('info')+'Why there are limits</summary><div><p>Easier Sales sends from your own LinkedIn account and inbox, so it paces everything the way a careful person would. That keeps your account safe and your messages looking human.</p><ul>'+
+      '<li><b>Connection requests</b> go out one at a time, spread through the working day.</li><li><b>Messages and emails</b> go out in working hours, never in a burst.</li><li><b>Searches for people</b> are capped at about 8 an hour and 30 a day per LinkedIn account, shared with anything you do in Easier Sales directly.</li><li>When a daily level is reached, the rest wait in the queue and go out the next working day. Nothing is lost.</li></ul></div></details></section>'}
+function sqPaint20(){const e=$('#sq20');const c=curCamp();if(e&&c)e.outerHTML=sqPanel20(c)}
+VIEWS.launch=(function(f){return function(){const h=String(f.apply(this,arguments));const c=curCamp();if(!c||!campLive(c))return h;setTimeout(()=>sqPoll20(),300);return h.replace('<div class="sp20">',sqPanel20(c)+'<div class="sp20">')}})(VIEWS.launch);
+setInterval(()=>{try{if(VIEW==='launch'&&document.visibilityState==='visible')sqPoll20()}catch(e){}},50e3);
+/* Later and reject in Plato mean nothing goes to Easier Sales; a queued one can be cancelled from the list above */
+lnSent18=(function(f){return function(){const r=f.apply(this,arguments);setTimeout(()=>{try{sqPaint20();setTimeout(()=>sqPoll20(true),4000)}catch(e){}},600);return r}})(lnSent18);
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;

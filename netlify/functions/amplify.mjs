@@ -7,7 +7,7 @@
 import crypto from 'node:crypto';
 import { json, bad, needUser, getOrgs, store, getUsers , isFounder, validEmail, sendMail } from './_lib.mjs';
 const OPEN = ['companies', 'people', 'profile', 'find-people', 'link-account'];
-const PREMIUM = ['enrich', 'send', 'campaign', 'pause', 'resume', 'approve', 'status', 'events'];
+const PREMIUM = ['enrich', 'send', 'campaign', 'pause', 'resume', 'approve', 'status', 'events', 'cancel', 'update', 'queue'];
 export default async (req) => {
   const url = new URL(req.url);
   if (url.pathname === '/api/amplify-hook') return hook(req);
@@ -38,6 +38,8 @@ export default async (req) => {
   if (want && validEmail(want) && want !== me && !sameDomain && !isFounder(u) && want !== linked) return json({ error: 'Confirm ' + want + ' first. We can send it a one-click link.', code: 'confirm_as', want }, 409);
   const actAs = (want && validEmail(want) && (sameDomain || isFounder(u) || want === linked)) ? want : linked ? linked : String(o.ampAccount || (isFounder(u) && process.env.AMPLIFY_ACCOUNT_EMAIL) || me).toLowerCase();
   if (b.payload) delete b.payload.as;
+  /* Plato is where the person approves. Anything Plato sends is already approved by them, so it should go straight into the send queue, not wait for a second approval in Easier Sales. */
+  if (['send', 'update', 'campaign'].includes(b.action) && b.payload) Object.assign(b.payload, { approved: true, approval: b.action === 'campaign' ? (b.payload.approval || 'each') : 'approved', approvedBy: String(u.email || ''), approvedAt: new Date().toISOString(), source: 'plato', skipReview: true });
   try {
     const r = await fetch(process.env.AMPLIFY_API_URL.replace(/\/$/, '') + '/' + b.action, { method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.AMPLIFY_API_KEY },
@@ -52,6 +54,7 @@ export default async (req) => {
       console.log('amplify error', JSON.stringify({ action: b.action, actAs, status: r.status, partner: msg.slice(0, 300) }));
       return bad(msg || 'Amplify could not do that just now', 502); }
     if (b.action === 'find-people' || b.action === 'companies') console.log('amplify ' + b.action, JSON.stringify({ company: b.payload && b.payload.company, companyLinkedin: b.payload && b.payload.companyLinkedin, titles: b.payload && b.payload.titles, got: (j.people || j.companies || []).length, note: String(j.note || '').slice(0, 160) }));
+    if (['send', 'status', 'cancel', 'update', 'queue'].includes(b.action)) console.log('amplify ' + b.action + ' ok', JSON.stringify(j).slice(0, 600));
     if (b.action === 'find-people') { const P = Array.isArray(j.people) ? j.people : [];
       if (P[0]) console.log('amplify person keys', JSON.stringify(Object.keys(P[0])).slice(0, 400), JSON.stringify(P[0]).slice(0, 400).replace(/"email":"[^"]*"/, '"email":"…"'));
       P.forEach(p => { if (p && !p.title) { const pos = (Array.isArray(p.positions) && p.positions[0]) || p.currentPosition || p.position || {}; p.title = p.jobTitle || p.job_title || p.currentTitle || p.current_title || p.occupation || p.role || (typeof pos === 'string' ? pos : pos.title) || ''; } });
