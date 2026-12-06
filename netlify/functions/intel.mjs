@@ -6,6 +6,7 @@
 //   DELETE            admin: remove the data
 // Each agency is given access in Manage access (org.intel). Admins always see it.
 import { json, bad, needUser, store, getOrgs , isFounder } from './_lib.mjs';
+import { createHash } from 'node:crypto';
 const FIELDS = ['id', 'prob', 'cover', 'country', 'adv', 'parent', 'brands', 'cat', 'holding', 'group', 'network', 'agency', 'last', 'pcover', 'move', 'assign', 'media', 'consult', 's26', 'off26', 'dig26', 'dshare', 's25'];
 const NULLISH = /^(null|undefined|none|n\/?a|tbc|tba|unknown|not known|-+|—|0|\.)$/i;
 const tidy = (r) => { const o = {}; FIELDS.forEach(k => { let v = r[k]; if (v == null || v === '') return; if (typeof v !== 'number') { v = String(v).replace(/\s+/g, ' ').trim().slice(0, 300); if (!v || NULLISH.test(v)) return; } o[k] = v; }); return o; };
@@ -30,7 +31,29 @@ export default async (req) => {
     if (!cfg.on || !access || !meta) return json({ enabled: false, available: !!meta, on: !!cfg.on, access, count: meta ? meta.count : 0 });
     return json({ enabled: true, rows: cleanRows((await s.get('intel:rows')) || []), at: meta.at, count: meta.count, on: true });
   }
+  /* ── Plato Prospect & Pitch Intelligence (v2): one profile per brand, merged from Nielsen, COMvergence Spotlight and GAMA ── */
+  const url = new URL(req.url);
+  if (req.method === 'GET' && url.searchParams.get('v2')) {
+    const org = (await getOrgs()).find(o => o.id === u.orgId); const access = isFounder(u) || !!(org && org.intel);
+    const meta = (await s.get('intel2:meta')) || null;
+    if (!cfg.on || !access || !meta) return json({ enabled: false, available: !!meta });
+    if (url.searchParams.get('v2') === 'index') return json({ enabled: true, meta, index: (await s.get('intel2:index')) || [] }, 200, { 'Cache-Control': 'private, max-age=3600' });
+    const keys = String(url.searchParams.get('k') || '').split('|').map(x => x.trim()).filter(Boolean).slice(0, 30); const out = {};
+    const pitch = cleanRows((await s.get('intel:rows')) || []); const pk = (v) => String(v || '').toLowerCase().replace(/&/g, ' and ').replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(ltd|limited|plc|llp|llc|inc|corp|corporation|co|company|uk|u k|gb|group|holdings?|international|intl|the|sa|ag|gmbh|nv|bv|se|spa|ab|as|oy)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    const shards = {};
+    for (const k of keys) { const sh = shardOf(k); if (!(sh in shards)) shards[sh] = (await s.get('intel2:p:' + sh)) || {}; const p = shards[sh][k];
+      const rows = pitch.filter(r => pk(r.adv) === k || pk(r.parent) === k); if (p || rows.length) out[k] = { ...(p || { k }), pp: rows.slice(0, 12) }; }
+    return json({ enabled: true, profiles: out });
+  }
   if (!isFounder(u)) return bad('Only Scope & Lens can manage this', 401);
+  if (req.method === 'POST' && url.searchParams.get('v2')) {
+    const b = await req.json().catch(() => null); if (!b) return bad('Bad request');
+    if (b.step === 'index') { await s.set('intel2:index', (b.index || []).slice(0, 20000)); await s.set('intel2:meta', { at: new Date().toISOString(), count: (b.index || []).length, src: b.src || [], by: u.email, data: b.at || '' }); return json({ ok: true }); }
+    if (b.step === 'shard') { if (!/^[a-z0-9_]{1,2}$/.test(b.id || '')) return bad('Bad shard'); await s.set('intel2:p:' + b.id, b.profiles || {}); return json({ ok: true }); }
+    if (b.step === 'classify') { const base = process.env.URL || 'https://scopeandlens.com';
+      fetch(base + '/.netlify/functions/intel-classify-background', { method: 'POST', headers: { 'x-plato-job': jobKey() } }).catch(() => {}); return json({ ok: true, started: true }); }
+    return bad('Unknown step');
+  }
   if (req.method === 'POST') {
     const b = await req.json().catch(() => null); if (!b) return bad('Bad request');
     if ('on' in b) { await s.set('intel:config', { on: !!b.on, at: new Date().toISOString() }); return json({ ok: true, on: !!b.on }); }
@@ -42,4 +65,6 @@ export default async (req) => {
   if (req.method === 'DELETE') { await s.del('intel:rows'); await s.del('intel:meta'); return json({ ok: true }); }
   return bad('Method not allowed', 405);
 };
+export const shardOf = (k) => { const c = String(k || '_')[0]; return /[a-z0-9]/.test(c) ? c : '_'; };
+export const jobKey = () => createHash('sha256').update('intel-job:' + (process.env.SESSION_SECRET || 'x')).digest('hex').slice(0, 32);
 export const config = { path: '/api/intel' };
