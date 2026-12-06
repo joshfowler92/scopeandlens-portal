@@ -1498,3 +1498,4 @@ body.side-min .sdf20 b{display:none}
 .drawer.on:has(.pk20){visibility:visible;pointer-events:auto;transition:transform .45s var(--spring),opacity .3s,visibility 0s}
 .fm20-x{position:absolute;top:14px;right:14px}
 .fm20-sc{position:relative}
+.pb-inc .sp20{white-space:nowrap;background:#f3f0ff;color:#7048e8}

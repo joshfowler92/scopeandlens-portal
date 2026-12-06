@@ -90,7 +90,7 @@ export default async (req) => {
   const admin = await needAdmin(req); if (!admin) return bad('Admins only', 401);
   if (path === '/api/requests') {
     const R = await requests();
-    if (req.method === 'GET') return json({ requests: R.filter(r => r.status === 'pending'), recent: R.filter(r => r.status !== 'pending').slice(0, 20), orgs: await getOrgs() });
+    if (req.method === 'GET') { const users0 = await getUsers(); return json({ requests: R.filter(r => r.status === 'pending'), recent: R.filter(r => r.status === 'approved' && users0.some(x => x.email === r.email && x.status !== 'removed')).slice(0, 20), orgs: await getOrgs() }); }
     const b = await body(req); const r = R.find(x => x.id === b.id); if (!r) return bad('Request not found', 404);
     if (b.action === 'decline') { r.status = 'declined'; r.done = now; await saveRequests(R); return json({ ok: true }); }
     const o = b.orgId ? (await getOrgs()).find(x => x.id === b.orgId) || await ensureOrg(r.agency) : await ensureOrg(b.orgName || r.agency);
@@ -103,7 +103,8 @@ export default async (req) => {
   }
   if (path === '/api/users') {
     const users = await getUsers();
-    if (req.method === 'GET') { const st = await store(); const list = await Promise.all(users.map(async x => ({ ...publicUser(x), photo: ((await st.get('photo:' + x.email)) || {}).img || '' }))); return json({ users: list, orgs: await getOrgs() }); }
+    if (req.method === 'GET') { const st = await store(); const live = users.filter(x => x.status !== 'removed'); const list = await Promise.all(live.map(async x => ({ ...publicUser(x), photo: ((await st.get('photo:' + x.email)) || {}).img || '' })));
+      /* only agencies that still have someone in them */ const used = new Set(live.map(x => x.orgId)); return json({ users: list, orgs: (await getOrgs()).filter(o => used.has(o.id)) }); }
     const b = await body(req);
     if (req.method === 'POST' && b.action === 'org') { if (!isFounder(admin) && ('premium' in b || 'paid' in b || 'intel' in b)) return bad('Only Scope & Lens can switch on paid features', 403); const orgs = await getOrgs(); const o = orgs.find(x => x.id === b.orgId); if (!o) return bad('No such organisation', 404); if ('premium' in b) o.premium = !!b.premium; if ('paid' in b) o.paid = !!b.paid; if ('intel' in b) o.intel = !!b.intel; if (b.name) o.name = String(b.name).slice(0, 80); await saveOrgs(orgs); return json({ ok: true, org: o }); }
     /* which markets an agency, or one person in it, can look in. null means every market. */
