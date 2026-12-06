@@ -16,7 +16,7 @@ const PF20=[
   {k:'ideal20',t:'Your ideal client',ic:'heart',g:'win',d:'The client you want ten more of, and who is not a fit',col:'#0f8a5f'},
   {k:'sell',t:'How you sell',ic:'megaphone',g:'win',d:'The problem you remove, the moments that matter, how you win',col:'#0f8a5f'},
   {k:'services20',t:'Services, pricing and next step',ic:'pound',g:'win',d:'What you sell, how you charge, and what you ask brands to do',col:'#0f8a5f'}];
-const PFG20=[['basics','The basics','Who you are and how you sound'],['proof','Why brands choose you','Your proof, in their language'],['win','Who you want to win, and how','What Nora and Easier Sales target']];
+const PFG20=[['basics','The basics','Who you are and how you sound'],['proof','Why brands choose you','Your proof, in their language'],['win','Who you want to win, and how','What Nora targets']];
 const OLD_PF20=['read','who','value','cases','want','sell','voice'];
 const pfTxt20=v=>String(v||'').trim();
 function pfI20(){const I=agInfo();I.clients20=I.clients20||[];I.team20=I.team20||[];return I}
@@ -105,7 +105,7 @@ function pfEditor20(k){const I=pfI20(),X=cx18();
     pfF20('pfAc','accred20','Partnerships and accreditations','e.g. Google Premier Partner, Meta Business Partner, B Corp, ISO 27001',2)+
     pfF20('pfPr','press20','Press, rankings and speaking','e.g. The Drum Indie 100, talk at Festival of Marketing',2)+
     pfF20('pfFd','founded','Founded','e.g. 2014');
-  if(k==='ideal20')return pfHd20('Your ideal <span class="serif">client.</span>','The client you would take ten more of. Nora uses this to rank brands, and Easier Sales uses it to target.')+
+  if(k==='ideal20')return pfHd20('Your ideal <span class="serif">client.</span>','The client you would take ten more of. Nora uses this to rank and target brands.')+
     pfF20('pfId','ideal20','Describe them','e.g. A UK challenger brand with £20m to £200m revenue, a new marketing director and a board asking for growth',3)+
     pfF20('pfDm','dms20','Who you usually deal with','e.g. Marketing director, head of brand, sometimes the CEO',2)+
     pfF20('pfDs','dealsize20','A typical first project or retainer','e.g. £40k project, then £15k a month')+

@@ -195,4 +195,4 @@ lnSent18=(function(f){return function(c,pid,sid){const s=c&&c.reach&&c.reach.ste
   try{return f.apply(this,arguments)}finally{toast=t0}}})(lnSent18);
 try{const i=OUT_K.indexOf('launch');if(i>-1)OUT_K.splice(i,1)}catch(e){}
 lnAct18=(function(f){return function(){try{S.launch=S.launch||{};S.launch.mode='amplify'}catch(e){}return f.apply(this,arguments)}})(lnAct18);
-try{const m=MODULES.find(x=>x.k==='launch');if(m)m.why='Approve each message and it goes straight out on LinkedIn or email through your Easier Sales connection.'}catch(e){}
+try{const m=MODULES.find(x=>x.k==='launch');if(m)m.why='Approve each message and it goes straight out on LinkedIn or email through your connected LinkedIn and inbox.'}catch(e){}

@@ -6268,6 +6268,35 @@ body.side-min .sd-find span,body.side-min .sd-find em{display:none}
 .mk19:has(details.dd20[open]),.fm20-bar:has(details.dd20[open]){z-index:80}
 .mk19:has(.dd20){justify-content:flex-start!important;grid-template-columns:none!important}.mk19:has(.dd20) .mk19-r{width:auto!important;flex:none!important;grid-template-columns:none!important;margin:0!important;padding:0!important}.mk19:has(.dd20) .mk19-l{min-width:0!important;width:auto!important}
 .mk19.mk20:has(.dd20){flex-direction:row!important;align-items:center!important}
+/* v20u sidebar: New campaign only with Campaigns open, collapsible footer, and some life */
+.sd18:has(#nav-camps .sd18-tg:not(.open)) .sd-newc{display:none!important}
+.sdf20{display:flex;align-items:center;gap:8px;width:calc(100% - 28px);margin:2px 14px 4px;padding:6px 10px;border:0;background:transparent;border-radius:8px;font:inherit;font-size:12px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.sdf20:hover{background:var(--paper-2);color:var(--ink-2)}.sdf20 svg{width:14px;transition:transform .3s var(--ease)}
+.sd18-foot.min .sdf20 svg{transform:rotate(180deg)}
+.sd18-foot>.sd-i{transition:max-height .35s var(--ease),opacity .25s,padding .3s,margin .3s;max-height:60px;overflow:hidden}
+.sd18-foot.min>.sd-i:not(.on){max-height:0;opacity:0;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;pointer-events:none}
+body.side-min .sdf20 b{display:none}
+.sd-i{position:relative;transition:background .2s,transform .25s var(--spring)!important}
+.sd-i:hover{transform:translateX(3px)}
+.sd-i>svg{transition:transform .35s var(--spring),color .2s}
+.sd-i:hover>svg{transform:scale(1.15) rotate(-6deg);color:var(--sc,var(--brand))}
+.sd-i.on::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;border-radius:3px;background:var(--sc,var(--brand));animation:sdi20 .4s var(--spring)}
+@keyframes sdi20{from{transform:scaleY(0)}}
+.sd-i .sd-c{animation:sdc20 2.8s ease-in-out infinite}@keyframes sdc20{0%,85%,100%{transform:scale(1)}92%{transform:scale(1.18)}}
+.sd-speak::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);animation:fd20s 4.5s ease-in-out infinite;pointer-events:none}
+.sd-speak{overflow:hidden}
+.card,.pb{transition:transform .25s var(--spring),box-shadow .25s}
+@media(prefers-reduced-motion:reduce){.sd-i,.sd-i>svg,.sd-i .sd-c,.sd-speak::after{animation:none!important;transition:none!important}}
+.lix20{margin-top:26px;padding:20px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:var(--shadow)}
+.lix20-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}.lix20-h h3{margin:0 0 4px}.lix20-h p{margin:0;color:var(--mute);font-size:14px}
+.lix20-drop{display:flex;gap:14px;align-items:center;padding:16px;border:2px dashed #0a66c2;border-radius:14px;background:#f0f7ff;cursor:pointer;transition:background .2s,transform .2s}.lix20-drop:hover{background:#e3f0ff;transform:translateY(-2px)}
+.lix20-drop>svg{width:26px;height:26px;color:#0a66c2}.lix20-drop b{display:block}.lix20-drop small{color:var(--mute)}
+.lix20-how{margin-top:12px;font-size:14px}.lix20-how summary{cursor:pointer;font-weight:600;display:flex;gap:6px;align-items:center}.lix20-how summary svg{width:16px}.lix20-how ol{margin:10px 0;padding-left:20px;line-height:1.6}.lix20-how a{font-weight:600;display:inline-flex;gap:4px;align-items:center}.lix20-how a svg{width:14px}
+.lix20-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-bottom:14px}
+.lix20-o{padding:12px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);animation:pk20in .4s var(--ease) both;animation-delay:calc(var(--i)*50ms)}
+.lix20-oh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.lix20-oh b{flex:1}.lix20-oh em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--paper-2)}.lix20-oh em.camp{background:#d3f9d8;color:#2b8a3e}.lix20-oh em.acct{background:var(--brand-soft);color:var(--brand)}
+.lix20-p{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--rule)}.lix20-p b{display:block;font-size:14px}.lix20-p small{color:var(--mute);font-size:12px}
+.lix20-ok{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:700;color:#2b8a3e}.lix20-ok svg{width:14px}
 
 </style>
 </head>
@@ -15815,8 +15844,8 @@ function srcRow20(k,st,txt){const el=$('#src20-'+k);if(!el)return;el.className='
   const T=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('timeout'),ms))]);
   const jobs=[];const t0=Date.now();const tick=setInterval(()=>{const sec=Math.round((Date.now()-t0)/1000);if(!document.body.contains(o)){clearInterval(tick);return}o.querySelectorAll('.src20-r.run .src20-s').forEach(el=>{el.innerHTML='<span class="spin"></span>Searching · '+sec+'s'+(sec>=10?'<small>LinkedIn can take 20 to 30 seconds</small>':'')})},1000);
   /* LinkedIn through Amplify */
-  if(live&&typeof ampLiveSearch==='function'&&ampLiveSearch()){const n0=PROSPECTS.length;jobs.push(T(ampCompanies(P,campTargets(c).map(a=>a.name)).then(()=>srcRow20('li','ok','+'+Math.max(0,PROSPECTS.length-n0)+' companies')).catch(()=>srcRow20('li','no','Could not reach Amplify')),32000).then(v=>{if(v==='timeout')srcRow20('li','no','Still searching. New companies will be added when LinkedIn answers')}))}
-  else setTimeout(()=>srcRow20('li',DEMO_MODE?'ok':'off',DEMO_MODE?'Sample companies':'Connect Amplify to search LinkedIn'),DEMO_MODE?900:300);
+  if(live&&typeof ampLiveSearch==='function'&&ampLiveSearch()){const n0=PROSPECTS.length;jobs.push(T(ampCompanies(P,campTargets(c).map(a=>a.name)).then(()=>srcRow20('li','ok','+'+Math.max(0,PROSPECTS.length-n0)+' companies')).catch(()=>srcRow20('li','no','Could not reach LinkedIn')),32000).then(v=>{if(v==='timeout')srcRow20('li','no','Still searching. New companies will be added when LinkedIn answers')}))}
+  else setTimeout(()=>srcRow20('li',DEMO_MODE?'ok':'off',DEMO_MODE?'Sample companies':'Connect LinkedIn in Settings to search it'),DEMO_MODE?900:300);
   /* the web, through Nora */
   if(live){jobs.push(T(api('discover',{method:'POST',body:{sectors:secs,size:types19(),geo:PK19.geo&&PK19.geo!=='uk'?PK19.geo:'',region:P.region||'any',problems:(P.problems||[]).map(k=>(L_PROBLEMS[k]||{label:k}).label),exclude:PROSPECTS.map(p=>p.name).concat(S.accounts.map(a=>a.name)).slice(-600)}}).then(j=>{
       const add=(j.companies||[]).filter(co=>co&&co.name&&!PROSPECTS.some(p=>norm(p.name)===norm(co.name)));
@@ -17026,7 +17055,7 @@ const PF20=[
   {k:'ideal20',t:'Your ideal client',ic:'heart',g:'win',d:'The client you want ten more of, and who is not a fit',col:'#0f8a5f'},
   {k:'sell',t:'How you sell',ic:'megaphone',g:'win',d:'The problem you remove, the moments that matter, how you win',col:'#0f8a5f'},
   {k:'services20',t:'Services, pricing and next step',ic:'pound',g:'win',d:'What you sell, how you charge, and what you ask brands to do',col:'#0f8a5f'}];
-const PFG20=[['basics','The basics','Who you are and how you sound'],['proof','Why brands choose you','Your proof, in their language'],['win','Who you want to win, and how','What Nora and Easier Sales target']];
+const PFG20=[['basics','The basics','Who you are and how you sound'],['proof','Why brands choose you','Your proof, in their language'],['win','Who you want to win, and how','What Nora targets']];
 const OLD_PF20=['read','who','value','cases','want','sell','voice'];
 const pfTxt20=v=>String(v||'').trim();
 function pfI20(){const I=agInfo();I.clients20=I.clients20||[];I.team20=I.team20||[];return I}
@@ -17115,7 +17144,7 @@ function pfEditor20(k){const I=pfI20(),X=cx18();
     pfF20('pfAc','accred20','Partnerships and accreditations','e.g. Google Premier Partner, Meta Business Partner, B Corp, ISO 27001',2)+
     pfF20('pfPr','press20','Press, rankings and speaking','e.g. The Drum Indie 100, talk at Festival of Marketing',2)+
     pfF20('pfFd','founded','Founded','e.g. 2014');
-  if(k==='ideal20')return pfHd20('Your ideal <span class="serif">client.</span>','The client you would take ten more of. Nora uses this to rank brands, and Easier Sales uses it to target.')+
+  if(k==='ideal20')return pfHd20('Your ideal <span class="serif">client.</span>','The client you would take ten more of. Nora uses this to rank and target brands.')+
     pfF20('pfId','ideal20','Describe them','e.g. A UK challenger brand with £20m to £200m revenue, a new marketing director and a board asking for growth',3)+
     pfF20('pfDm','dms20','Who you usually deal with','e.g. Marketing director, head of brand, sometimes the CEO',2)+
     pfF20('pfDs','dealsize20','A typical first project or retainer','e.g. £40k project, then £15k a month')+
@@ -17393,7 +17422,7 @@ PF20.splice(0,PF20.length,
   {k:'sell',t:'How you sell',ic:'megaphone',g:'win',d:'The problems you remove, the numbers you shout about, who you beat',col:'#0f8a5f'},
   {k:'offer20',t:'The offer',ic:'gift',g:'win',d:'What you put on the table to open the door, and the next step',col:'#0f8a5f'});
 OLD_PF20.splice(0,OLD_PF20.length,'read');
-PFG20.splice(0,PFG20.length,['basics','The basics','Who you are and how you sound'],['proof','Why brands choose you','Your proof, in their language'],['win','Who you want to win, and how','What Nora, Gus and Easier Sales work from']);
+PFG20.splice(0,PFG20.length,['basics','The basics','Who you are and how you sound'],['proof','Why brands choose you','Your proof, in their language'],['win','Who you want to win, and how','What Nora and Gus work from']);
 
 const pfN20=a=>Array.isArray(a)?a.length:0;
 pfPct20=function(k){const I=pfI20(),O=S.setup.offer||{},P=wantProf(),X=cx18();const f=L=>L.filter(Boolean).length/L.length;
@@ -17514,7 +17543,7 @@ function pfSave20(){const a=document.activeElement;if(a&&a.matches&&a.matches('.
       ls20('numbers','Numbers you would shout about',{max:5,ph:'e.g. Average client stays four years',hint:'Real numbers only. Otis quotes these word for word.'})+
       ls20('rivals','Who you come up against',{ph:'e.g. Big network agencies',sugg:['Big network agencies','In-house teams','Freelancers','Specialist boutiques','Consultancies','Doing nothing']})+
       ls20('winBy','How you win against them',{max:3,ph:'e.g. We move in weeks, not quarters'});
-  if(k==='offer20')return pfHd20('The <span class="serif">offer.</span>','What you put on the table so a brand has a reason to talk now. Easier Sales and Otis build your openers from these.')+
+  if(k==='offer20')return pfHd20('The <span class="serif">offer.</span>','What you put on the table so a brand has a reason to talk now. Otis builds your openers from these.')+
       ls20('offers20','What you can offer a brand',{max:5,ph:'e.g. A free audit of their last campaign',sugg:['A free audit of their last campaign','A 90 minute workshop','A point of view on their category','A benchmark against their rivals','A quick win in 30 days']})+
       ls20('doors20','Door openers',{max:5,ph:'e.g. Research we ran on their audience',hint:'Something useful you can send before anyone asks for a meeting.',sugg:['An idea for their next launch','Research we ran on their audience','A short video teardown of their site','A one page plan for their next quarter','An invite to our next event']})+
       ls20('ways20','Ways in',{ph:'e.g. A warm intro',sugg:['A warm intro','An event we are both at','A webinar','A LinkedIn conversation','A shared client','A podcast invite','A round table']})+
@@ -17982,7 +18011,7 @@ lnSent18=(function(f){return function(c,pid,sid){const s=c&&c.reach&&c.reach.ste
   try{return f.apply(this,arguments)}finally{toast=t0}}})(lnSent18);
 try{const i=OUT_K.indexOf('launch');if(i>-1)OUT_K.splice(i,1)}catch(e){}
 lnAct18=(function(f){return function(){try{S.launch=S.launch||{};S.launch.mode='amplify'}catch(e){}return f.apply(this,arguments)}})(lnAct18);
-try{const m=MODULES.find(x=>x.k==='launch');if(m)m.why='Approve each message and it goes straight out on LinkedIn or email through your Easier Sales connection.'}catch(e){}
+try{const m=MODULES.find(x=>x.k==='launch');if(m)m.why='Approve each message and it goes straight out on LinkedIn or email through your connected LinkedIn and inbox.'}catch(e){}
 
 /* ═══════════ v20o: demo fixes ═══════════
    Asset tiles open for editing once filled. The plan steps can be revisited at any time, weeks open for detail,
@@ -18079,7 +18108,7 @@ VIEWS.golive20=function(){const c=curCamp();
       glTile20('people','#2f9e44','Decision makers',ppl,'people Otis will speak to','<div class="gl20-nm">'+tg.flatMap(a=>a.people.slice(0,1).map(p=>esc(p.name.split(' ')[0])+' at '+esc(a.name))).slice(0,3).join(', ')+'</div>',"go('prospects','people')")+
       glTile20('gift','#e8590c','What you give',kd+'/4',g?esc(g.n):'Your campaign kit','',"go('give')")+
       glTile20('send','#ae3ec9','The plan',L.length,'touchpoints over '+(R.weeks||12)+' weeks','<div class="pl20-ch sm">'+chs.map(k=>{const ch=REACH_CH.find(x=>x.k===k)||{l:k,ic:'send'};return '<span style="--c:'+((typeof CH_COL19!=='undefined'&&CH_COL19[k])||'#868e96')+'">'+ico(ch.ic)+esc(ch.l)+'</span>'}).join('')+'</div>',"go('reach')")+
-      glTile20('user','#2c56ed','Sent by',esc((I.sender||S.setup.you||'You').split(' ')[0]),esc([I.senderRole,S.setup.agency].filter(Boolean).join(', ')),'<div class="gl20-cn'+(conn?' on':'')+'">'+ico(conn?'check':'info')+(conn?'LinkedIn and email connected through Easier Sales':'Connect LinkedIn and email in Settings so approved messages send')+'</div>',conn?'':"go('settings','connections')")+
+      glTile20('user','#2c56ed','Sent by',esc((I.sender||S.setup.you||'You').split(' ')[0]),esc([I.senderRole,S.setup.agency].filter(Boolean).join(', ')),'<div class="gl20-cn'+(conn?' on':'')+'">'+ico(conn?'check':'info')+(conn?'LinkedIn and email connected':'Connect LinkedIn and email in Settings so approved messages send')+'</div>',conn?'':"go('settings','connections')")+
       glTile20('calendar','#0c8599','Starts',(live?'Live':esc(fmtDate(start))),live?'week '+Math.max(1,campWk(c).n||1)+' of '+(R.weeks||12):'week one of '+(R.weeks||12),live?'':'<input class="inp sm" type="date" aria-label="Start date" value="'+esc(start)+'" onchange="glStart20(this.value)" style="margin-top:8px">','')+
     '</div>'+
     (pf.length&&!live?'<div class="gl20-pf"><b>Otis’s checks</b>'+pf.map(x=>'<button class="'+(x.ok?'ok':'')+'" onclick="'+(x.ok?'':x.f)+'">'+(x.ok?ico('check'):'<i></i>')+esc(x.t)+(x.ok?'':'<span>Fix</span>')+'</button>').join('')+'</div>':'')+
@@ -18102,14 +18131,14 @@ ampCall=(function(f){return async function(action){try{const r=await f.apply(thi
   catch(e){const m=String((e&&e.message)||'');if(action==='find-people'&&/searches|starts again|seconds between/i.test(m)){await ampUse20();try{dmUseSync20()}catch(x){}}throw e}}})(ampCall);
 function dmUseSync20(){if(!AMPU20)return;S.dmSearch18={date:today(),n:Math.min(DM_DAY18,Math.round((AMPU20.today||0)*DM_DAY18/(AMPU20.dayCap||30)))};save()}
 dmUse18=function(){if(AMPU20&&AMPU20.full)return 999;return 0};
-function dmLeftTxt20(){const u=AMPU20;if(!u)return 'LinkedIn searches are paced: about 8 an hour and 30 a day, shared with your Easier Sales account';
+function dmLeftTxt20(){const u=AMPU20;if(!u)return 'LinkedIn searches are paced: about 8 an hour and 30 a day per LinkedIn account';
   if(u.full)return 'Today’s 30 LinkedIn searches are used. Searching starts again at midnight';
-  const left=Math.max(0,(u.dayCap||30)-(u.today||0));return left+' of '+(u.dayCap||30)+' LinkedIn searches left today'+(u.hour>=(u.hourCap||8)?', next one in under an hour':'')+'. Searches made in Easier Sales count too'}
+  const left=Math.max(0,(u.dayCap||30)-(u.today||0));return left+' of '+(u.dayCap||30)+' LinkedIn searches left today'+(u.hour>=(u.hourCap||8)?', next one in under an hour':'')+''}
 dmCard=(function(f){return function(a){return String(f.apply(this,arguments)).replace(/<small class="dm22-left">[\s\S]*?<\/small>/,'<small class="dm22-left">'+ico('linkedin')+esc(dmLeftTxt20())+'</small>')}})(dmCard);
 dmMeter18=function(){if(!ampOn())return '';const u=AMPU20||{today:0,dayCap:30};const n=u.full?30:(u.today||0);const pct=Math.min(100,n/(u.dayCap||30)*100);
   return '<div class="dmm18'+(u.full?' out':'')+'"><div class="dmm18-t">'+ico('search')+'<b>LinkedIn searches today</b><span>'+n+' of '+(u.dayCap||30)+'</span></div><div class="dmm18-b"><i style="width:'+pct+'%"></i></div><small>'+esc(dmLeftTxt20())+'.</small></div>'};
 noLinkedIn18=(function(f){return function(msg){if(/searches|starts again|seconds between/i.test(String(msg))){const u=AMPU20;
-  modal('<h2>'+(u&&u.full||/today'?s \d+ searches|midnight/i.test(msg)?'Today’s LinkedIn searches are used':'A short pause between searches')+'</h2><p class="sub">'+esc(msg)+'</p><p class="sub">Easier Sales paces searches on your LinkedIn account, about 8 an hour and 30 a day, so LinkedIn never sees a rush. Searches made in Easier Sales itself count towards the same 30. Plato only uses a search when you ask it to find people.</p><div class="modal-foot"><button class="btn btn-primary" onclick="closeOverlays()">Got it</button></div>');return}return f.apply(this,arguments)}})(noLinkedIn18);
+  modal('<h2>'+(u&&u.full||/today'?s \d+ searches|midnight/i.test(msg)?'Today’s LinkedIn searches are used':'A short pause between searches')+'</h2><p class="sub">'+esc(msg)+'</p><p class="sub">Plato paces searches on your LinkedIn account, about 8 an hour and 30 a day, so LinkedIn never sees a rush. Plato only uses a search when you ask it to find people.</p><div class="modal-foot"><button class="btn btn-primary" onclick="closeOverlays()">Got it</button></div>');return}return f.apply(this,arguments)}})(noLinkedIn18);
 /* don't spend a search on a brand you searched today, unless you mean to */
 findDM=(function(f){return async function(aid){const a=accountById(aid);if(a&&ampOn()&&a.dmLast20&&Date.now()-a.dmLast20<12*36e5&&!FDM_OK20[aid]){const u=AMPU20;
   modal('<h2>Search '+esc(a.name)+' again?</h2><p class="sub">You searched '+esc(a.name)+' '+Math.max(1,Math.round((Date.now()-a.dmLast20)/6e4))+' minutes ago. Another search uses 1 of your '+(u?Math.max(0,(u.dayCap||30)-(u.today||0)):'30')+' LinkedIn searches left today and may find the same people.</p><div class="modal-foot"><button class="btn btn-ghost" onclick="closeOverlays()">Not now</button><button class="btn btn-primary" onclick="FDM_OK20[\''+aid+'\']=1;closeOverlays();findDM(\''+aid+'\')">Search again</button></div>');return}
@@ -18171,28 +18200,28 @@ api=(function(f){return function(path,opts){if(path==='news?feed=moves')path+='&
 const SQ20={at:0,busy:false,err:''};
 const SQ_MAP20=s=>{s=String(s||'').toLowerCase();if(/propos|pending|await|review|draft/.test(s))return 'review';if(/sent|deliver|accept|done|complete/.test(s))return 'sent';if(/fail|error|reject|bounce|invalid/.test(s))return 'failed';if(/cancel|withdraw|remove/.test(s))return 'cancelled';if(/queue|schedul|approv|wait|ready|sending/.test(s))return 'queued';return s||'queued'};
 function sqFind20(id){for(const c of S.campaigns||[]){const o=(c.out18||[]).find(x=>x.id===id||x.ref===id);if(o)return o}return null}
-ampSend=(function(f){return async function(it){const r=await f.apply(this,arguments);try{const o=sqFind20(it.id);if(o){if(!r){o.status='failed';o.why=/email/i.test(it.err||'')&&/not offered|road/i.test(it.err||'')?'Easier Sales cannot send email from Plato yet. Copy it and send it from your inbox for now.':(it.err||'Easier Sales did not accept it')}
+ampSend=(function(f){return async function(it){const r=await f.apply(this,arguments);try{const o=sqFind20(it.id);if(o){if(!r){o.status='failed';o.why=/email/i.test(it.err||'')&&/not offered|road/i.test(it.err||'')?'Email sending from Plato is not switched on yet. Copy it and send it from your inbox for now.':(it.err||'The sending service did not accept it')}
   else{o.status=SQ_MAP20(r.status||'queued');if(r.scheduledFor||r.sendAt||r.eta)o.when=r.scheduledFor||r.sendAt||r.eta;if(r.reason||r.note)o.why=r.reason||r.note}save()}}catch(e){}return r}})(ampSend);
 async function sqPoll20(force){const c=curCamp();if(!c||!ampOn()||SQ20.busy)return;if(!force&&Date.now()-SQ20.at<45e3)return;
   const L=(c.out18||[]).filter(o=>['sending','queued','review'].includes(o.status)).slice(0,60);SQ20.at=Date.now();if(!L.length){sqPaint20();return}
   SQ20.busy=true;try{const j=await ampCall('status',{ids:L.map(o=>o.id),refs:L.map(o=>o.ref||'')});(j.items||[]).forEach(it=>{const o=sqFind20(it.id)||sqFind20(it.ref);if(!o)return;o.status=SQ_MAP20(it.status);
     o.when=it.scheduledFor||it.sendAt||it.eta||o.when||'';if(it.sentAt)o.sentAt=it.sentAt;o.why=it.reason||it.error||it.note||(o.status==='review'?'':o.why||'')});SQ20.err='';save()}
-  catch(e){SQ20.err=String(e.message||'Could not reach Easier Sales')}SQ20.busy=false;sqPaint20()}
-function sqCancel20(id){const o=sqFind20(id);if(!o)return;ampCall('cancel',{id:o.id,ref:o.ref||''}).then(()=>{o.status='cancelled';save();toast('Cancelled. It will not go out.');sqPaint20()}).catch(e=>toast('Could not cancel it: '+esc(e.message||'Easier Sales did not respond')))}
+  catch(e){SQ20.err=String(e.message||'Could not reach the sending service')}SQ20.busy=false;sqPaint20()}
+function sqCancel20(id){const o=sqFind20(id);if(!o)return;ampCall('cancel',{id:o.id,ref:o.ref||''}).then(()=>{o.status='cancelled';save();toast('Cancelled. It will not go out.');sqPaint20()}).catch(e=>toast('Could not cancel it: '+esc(e.message||'The sending service did not respond')))}
 function sqCopy20(id){const o=sqFind20(id);if(o&&o.text){copyText(o.text);toast('Copied')}}
-const SQ_L20={review:['Waiting in Easier Sales','#e8590c'],queued:['Queued to send','#2c56ed'],sending:['Handing over…','#868e96'],sent:['Sent','#0f8a5f'],failed:['Needs you','#c92a2a'],cancelled:['Cancelled','#868e96'],copied:['Copied','#868e96']};
+const SQ_L20={review:['Waiting to send','#e8590c'],queued:['Queued to send','#2c56ed'],sending:['Handing over…','#868e96'],sent:['Sent','#0f8a5f'],failed:['Needs you','#c92a2a'],cancelled:['Cancelled','#868e96'],copied:['Copied','#868e96']};
 function sqWhen20(o){const t=o.status==='sent'?(o.sentAt||''):o.when||'';if(!t)return o.status==='queued'?'Goes out at a human pace in working hours':'';const d=new Date(t);if(isNaN(d))return String(t);
   const same=d.toDateString()===new Date().toDateString();return (o.status==='sent'?'Sent ':'Goes out ')+(same?'today':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))+' at '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
 function sqPanel20(c){const O=(c.out18||[]);const T=O.filter(o=>String(o.at).slice(0,10)===today());const n=k=>O.filter(o=>o.status===k).length;const amp=ampOn();
   const rows=O.filter(o=>o.status!=='copied').slice(0,25);const ago=SQ20.at?Math.max(0,Math.round((Date.now()-SQ20.at)/6e4)):null;
-  return '<section class="sq20" id="sq20"><div class="sq20-h"><div class="grow"><b>Your sending</b><small>'+(amp?'Approve in Plato and Easier Sales sends it from your LinkedIn and inbox. '+(SQ20.err?'<span class="sq20-e">Could not check just now: '+esc(SQ20.err)+'</span>':ago!=null?'Checked '+(ago?ago+' min ago':'just now')+'.':''):'Connect Easier Sales in Settings so approved messages send themselves.')+'</small></div>'+(amp?'<button class="btn btn-line btn-sm" onclick="sqPoll20(true)"'+(SQ20.busy?' disabled':'')+'>'+ico('loop')+(SQ20.busy?'Checking…':'Check now')+'</button>':'')+'</div>'+
-    '<div class="sq20-k"><span><b>'+T.length+'</b>approved today</span><span><b>'+(n('queued')+n('sending'))+'</b>queued to send</span><span class="'+(n('review')?'warn':'')+'"><b>'+n('review')+'</b>waiting in Easier Sales</span><span><b>'+n('sent')+'</b>sent</span><span class="'+(n('failed')?'bad':'')+'"><b>'+n('failed')+'</b>need you</span></div>'+
-    (n('review')?'<p class="sq20-note">'+ico('info')+'Some approved messages are still waiting for a second approval inside Easier Sales. Plato now marks everything you approve as approved, so this should stop once Easier Sales reads that flag.</p>':'')+
+  return '<section class="sq20" id="sq20"><div class="sq20-h"><div class="grow"><b>Your sending</b><small>'+(amp?'Approve in Plato and it sends from your LinkedIn and inbox. '+(SQ20.err?'<span class="sq20-e">Could not check just now: '+esc(SQ20.err)+'</span>':ago!=null?'Checked '+(ago?ago+' min ago':'just now')+'.':''):'Connect your LinkedIn in Settings so approved messages send themselves.')+'</small></div>'+(amp?'<button class="btn btn-line btn-sm" onclick="sqPoll20(true)"'+(SQ20.busy?' disabled':'')+'>'+ico('loop')+(SQ20.busy?'Checking…':'Check now')+'</button>':'')+'</div>'+
+    '<div class="sq20-k"><span><b>'+T.length+'</b>approved today</span><span><b>'+(n('queued')+n('sending'))+'</b>queued to send</span><span class="'+(n('review')?'warn':'')+'"><b>'+n('review')+'</b>waiting for a second approval</span><span><b>'+n('sent')+'</b>sent</span><span class="'+(n('failed')?'bad':'')+'"><b>'+n('failed')+'</b>need you</span></div>'+
+    (n('review')?'<p class="sq20-note">'+ico('info')+'Some approved messages are still waiting for a second approval. Plato marks everything you approve as approved, so these should clear on their own shortly.</p>':'')+
     (rows.length?'<details class="sq20-d"'+(SQ20.open?' open':'')+' ontoggle="SQ20.open=this.open"><summary>Every message you have approved<span>'+rows.length+'</span></summary><div class="sq20-l">'+rows.map(o=>{const L=SQ_L20[o.status]||[o.status,'#868e96'];const ch=REACH_CH.find(x=>x.k===o.ch)||{ic:'send',l:o.ch};
       return '<div class="sq20-r"><span class="sq20-ci" style="--c:'+((typeof CH_COL19!=='undefined'&&CH_COL19[o.ch])||'#868e96')+'">'+ico(o.conn?'linkedin':ch.ic)+'</span><div class="grow"><b>'+esc(o.person)+' <small>'+esc(o.brand||'')+'</small></b><small>'+esc(o.conn?'Connection request':o.step||ch.l)+(sqWhen20(o)?' · '+esc(sqWhen20(o)):'')+'</small>'+(o.why?'<small class="sq20-why">'+esc(o.why)+'</small>':'')+'</div><span class="sq20-s" style="--c:'+L[1]+'">'+esc(L[0])+'</span>'+
         (['queued','review'].includes(o.status)?'<button class="lnk" onclick="sqCancel20(\''+o.id+'\')">Cancel</button>':o.status==='failed'&&o.text?'<button class="lnk" onclick="sqCopy20(\''+o.id+'\')">Copy</button>':'')+'</div>'}).join('')+'</div></details>':'')+
-    '<details class="sq20-why2"><summary>'+ico('info')+'Why there are limits</summary><div><p>Easier Sales sends from your own LinkedIn account and inbox, so it paces everything the way a careful person would. That keeps your account safe and your messages looking human.</p><ul>'+
-      '<li><b>Connection requests</b> go out one at a time, spread through the working day.</li><li><b>Messages and emails</b> go out in working hours, never in a burst.</li><li><b>Searches for people</b> are capped at about 8 an hour and 30 a day per LinkedIn account, shared with anything you do in Easier Sales directly.</li><li>When a daily level is reached, the rest wait in the queue and go out the next working day. Nothing is lost.</li></ul></div></details></section>'}
+    '<details class="sq20-why2"><summary>'+ico('info')+'Why there are limits</summary><div><p>Plato sends from your own LinkedIn account and inbox, so it paces everything the way a careful person would. That keeps your account safe and your messages looking human.</p><ul>'+
+      '<li><b>Connection requests</b> go out one at a time, spread through the working day.</li><li><b>Messages and emails</b> go out in working hours, never in a burst.</li><li><b>Searches for people</b> are capped at about 8 an hour and 30 a day per LinkedIn account.</li><li>When a daily level is reached, the rest wait in the queue and go out the next working day. Nothing is lost.</li></ul></div></details></section>'}
 function sqPaint20(){const e=$('#sq20');const c=curCamp();if(e&&c)e.outerHTML=sqPanel20(c)}
 VIEWS.launch=(function(f){return function(){const h=String(f.apply(this,arguments));const c=curCamp();if(!c||!campLive(c))return h;setTimeout(()=>sqPoll20(),300);return h.replace('<div class="sp20">',sqPanel20(c)+'<div class="sp20">')}})(VIEWS.launch);
 setInterval(()=>{try{if(VIEW==='launch'&&document.visibilityState==='visible')sqPoll20()}catch(e){}},50e3);
@@ -18512,6 +18541,55 @@ function bg20(){try{if(!S||!S.setup||!S.setup.agency)return;const F=fm20();const
 setTimeout(()=>{if(INT2.on)bg20();else setTimeout(bg20,6000)},5000);
 IC.chev=IC.chev||'<path d="M6 9l6 6 6-6"/>';IC.sparkle=IC.sparkle||'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>';
 renderNotifs=(function(f){return function(){const r=f.apply(this,arguments);try{$$('#notifPanel .ni').forEach(el=>{const n=S.notifications.find(x=>x.id===el.dataset.n);if(n&&n.go){const k=n.go;el.onclick=()=>{n.read=true;save();renderBell();closeOverlays();if(k==='find20')fmOpen20();else if(k==='launch')spGo20();else go(k)}}})}catch(e){}return r}})(renderNotifs);
+
+/* ═══════════ v20u: a livelier, tidier sidebar ═══════════ */
+let SDF20=(()=>{try{return localStorage.getItem('plato-sdf20')==='1'}catch(e){return false}})();
+function sdf20Toggle(){SDF20=!SDF20;try{localStorage.setItem('plato-sdf20',SDF20?'1':'0')}catch(e){}sdf20Apply()}
+function sdf20Apply(){const f=$('.sd18-foot');if(!f)return;f.classList.toggle('min',SDF20);const b=$('#sdf20');if(b){b.setAttribute('aria-expanded',String(!SDF20));b.querySelector('b').textContent=SDF20?'Show menu':'Hide menu'}}
+renderShell=(function(f){return function(){const r=f.apply(this,arguments);try{const ft=$('.sd18-foot');if(ft&&!$('#sdf20')){ft.insertAdjacentHTML('afterbegin','<button class="sdf20" id="sdf20" onclick="sdf20Toggle()" aria-expanded="true">'+ico('chev')+'<b>Hide menu</b></button>');sdf20Apply()}}catch(e){}return r}})(renderShell);
+refreshNav=(function(f){return function(){const r=f.apply(this,arguments);try{if($('.sd18-foot')&&!$('#sdf20'))renderShell();sdf20Apply()}catch(e){}return r}})(refreshNav);
+
+/* ═══════════ LinkedIn data export: who you already know at the brands you want ═══════════
+   Read in the browser. Only the people who work at your prospects are kept; nothing else leaves the page. */
+async function unzip20(buf){const d=new DataView(buf);let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-70000);i--){if(d.getUint32(i,true)===0x06054b50){e=i;break}}if(e<0)throw new Error('That does not look like a zip file');
+  const n=d.getUint16(e+10,true);let p=d.getUint32(e+16,true);const out={};const td=new TextDecoder();
+  for(let k=0;k<n;k++){const meth=d.getUint16(p+10,true),csz=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),off=d.getUint32(p+42,true);
+    const name=td.decode(new Uint8Array(buf,p+46,nl));p+=46+nl+xl+cl;const base=name.split('/').pop();if(!/^(connections|messages)\.csv$/i.test(base))continue;
+    const lnl=d.getUint16(off+26,true),lxl=d.getUint16(off+28,true);const raw=new Uint8Array(buf,off+30+lnl+lxl,csz);
+    out[base.toLowerCase()]=meth===0?td.decode(raw):await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}return out}
+function csv20(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+function liTable20(t,want){const R=csv20(t);const h=R.findIndex(r=>r.some(c=>want.test(c)));if(h<0)return [];const H=R[h].map(x=>x.trim().toLowerCase());return R.slice(h+1).filter(r=>r.length>2).map(r=>Object.fromEntries(H.map((k,i)=>[k,(r[i]||'').trim()])))}
+async function liImport20(files){const st=$('#liX20s');const say=t=>{if(st)st.innerHTML=t};try{say('<span class="spin"></span> Reading your export…');let C='',M='';
+  for(const f of files){if(/\.zip$/i.test(f.name)){const z=await unzip20(await f.arrayBuffer());C=C||z['connections.csv']||'';M=M||z['messages.csv']||''}else if(/connections/i.test(f.name))C=await f.text();else if(/messages/i.test(f.name))M=await f.text()}
+  if(!C&&!M)throw new Error('Could not find Connections.csv or messages.csv in that file');
+  const conns=liTable20(C,/^first name$/i);const msgs=liTable20(M,/^conversation id$/i);
+  const orgs=new Map();const addOrg=(n,kind,id)=>{const k=k20(n);if(k&&k.length>1&&!orgs.has(k))orgs.set(k,{n,kind,id})};
+  (S.campaigns||[]).forEach(c=>campTargets(c).forEach(a=>addOrg(a.name,'camp',a.id)));(S.accounts||[]).forEach(a=>addOrg(a.name,'acct',a.id));PROSPECTS.forEach(p=>addOrg(p.name,'pros'));
+  const last={};msgs.forEach(m=>{const d=m.date||'';[m['sender profile url'],...(m['recipient profile urls']||'').split(/[,;]\s*/)].forEach(u=>{u=(u||'').replace(/\/$/,'').toLowerCase();if(!u)return;const x=last[u]=last[u]||{n:0,d:''};x.n++;if(d>x.d)x.d=d})});
+  const hits=[];conns.forEach(c=>{const co=c.company||'';const k=k20(co);if(!k)return;let o=orgs.get(k);if(!o){for(const [kk,v] of orgs){if(kk.length>3&&(k===kk||k.startsWith(kk+' ')||kk.startsWith(k+' '))){o=v;break}}}if(!o)return;
+    const u=(c.url||'').replace(/\/$/,'');const m=last[u.toLowerCase()]||null;hits.push({name:((c['first name']||'')+' '+(c['last name']||'')).trim(),role:c.position||'',li:u,email:c['email address']||'',on:c['connected on']||'',org:o.n,kind:o.kind,aid:o.id||'',msgs:m?m.n:0,lastMsg:m?m.d.slice(0,10):''})});
+  S.liX20={at:new Date().toISOString(),total:conns.length,convs:Object.keys(last).length,hits:hits.slice(0,800)};save();say('');toast('✓ Matched '+hits.length+' of your '+conns.length.toLocaleString('en-GB')+' connections');go(VIEW,VIEW_ARG,true)}
+  catch(e){say('<span class="warn">'+esc(e.message||String(e))+'</span>')}}
+function liPanel20(){const X=S.liX20;const how='<details class="lix20-how"><summary>'+ico('info')+'How to get your LinkedIn export</summary><ol><li>On LinkedIn, open <b>Me</b>, then <b>Settings &amp; Privacy</b>, then <b>Data privacy</b>.</li><li>Choose <b>Get a copy of your data</b>, tick <b>Connections</b> and <b>Messages</b>, and press <b>Request archive</b>.</li><li>LinkedIn emails you a link, usually within 10 minutes. Download the zip.</li><li>Drop the zip here. Plato reads it in your browser and keeps only the people who work at your prospects.</li></ol><a href="https://www.linkedin.com/mypreferences/d/download-my-data" target="_blank" rel="noopener">Open LinkedIn’s download page '+ico('arrow')+'</a></details>';
+  const drop='<label class="lix20-drop">'+ico('upload')+'<span><b>'+(X?'Upload a newer export':'Upload your LinkedIn export')+'</b><small>The zip LinkedIn sends you, or Connections.csv and messages.csv</small></span><input type="file" accept=".zip,.csv" multiple hidden onchange="liImport20([...this.files])"></label><div id="liX20s" class="small"></div>';
+  if(!X)return '<section class="lix20"><div class="lix20-h"><span class="lix20-i">'+logo({name:'LinkedIn',domain:'linkedin.com'},34)+'</span><div class="grow"><h3>Who do you already know?</h3><p>Upload your LinkedIn export and Plato finds your connections at the brands you are targeting, and who you have already messaged, so you start warm.</p></div></div>'+drop+how+'</section>';
+  const H=X.hits;const grp={};H.forEach(h=>{(grp[h.org]=grp[h.org]||[]).push(h)});const order=Object.keys(grp).sort((a,b)=>{const r=g=>g[0].kind==='camp'?0:g[0].kind==='acct'?1:2;return r(grp[a])-r(grp[b])||grp[b].length-grp[a].length});
+  const inCamp=H.filter(h=>h.kind==='camp').length;
+  return '<section class="lix20"><div class="lix20-h"><span class="lix20-i">'+logo({name:'LinkedIn',domain:'linkedin.com'},34)+'</span><div class="grow"><h3>'+H.length+' people you know at your prospects</h3><p>'+(inCamp?inCamp+' work at brands in your campaigns. ':'')+'From '+X.total.toLocaleString('en-GB')+' connections and '+X.convs.toLocaleString('en-GB')+' conversations, read '+esc(fmtAgo20(X.at))+'.</p></div></div>'+
+    '<div class="lix20-g">'+order.slice(0,40).map((o,i)=>{const L=grp[o];const k=L[0].kind;return '<div class="lix20-o" style="--i:'+i+'"><div class="lix20-oh">'+logo(o,30)+'<b>'+esc(o)+'</b><em class="'+k+'">'+(k==='camp'?'In a campaign':k==='acct'?'On your list':'A prospect')+'</em></div>'+
+      L.slice(0,6).map(h=>{const a=findAccountByName(h.org);const has=a&&(a.people||[]).some(p=>(p.li&&h.li&&p.li.replace(/\/$/,'')===h.li)||norm(p.name)===norm(h.name));
+        return '<div class="lix20-p"><div class="grow"><b>'+esc(h.name)+'</b><small>'+esc(h.role||'Role not shared')+(h.msgs?' · '+h.msgs+' message'+(h.msgs===1?'':'s')+(h.lastMsg?', last '+esc(fmtYM(h.lastMsg.slice(0,7))):''):' · Connected '+esc(h.on))+'</small></div>'+(h.li?'<a class="icon-btn" href="'+esc(h.li)+'" target="_blank" rel="noopener" title="Check their profile">'+ico('linkedin')+'</a>':'')+
+          (has?'<span class="lix20-ok">'+ico('check')+'Attached</span>':'<button class="btn btn-line btn-xs" onclick="liAttach20(\''+jsq(h.li||h.name)+'\')">'+ico('plus')+'Attach</button>')+'</div>'}).join('')+(L.length>6?'<small class="muted">and '+(L.length-6)+' more</small>':'')+'</div>'}).join('')+'</div>'+drop+'</section>'}
+function liAttach20(key){const h=(S.liX20&&S.liX20.hits||[]).find(x=>x.li===key||x.name===key);if(!h)return;
+  modal('<div class="ac20"><h2>Attach '+esc(h.name)+' to '+esc(h.org)+'</h2><p class="sub">Check it is the right person, then confirm their details. Plato adds them to the brand, so outreach goes to someone you already know.</p>'+
+    '<div class="field"><label>Name</label><input class="inp" id="la20n" value="'+esc(h.name)+'"></div><div class="field"><label>Role</label><input class="inp" id="la20r" value="'+esc(h.role)+'"></div>'+
+    '<div class="field"><label>LinkedIn profile</label><div class="row" style="gap:8px"><input class="inp grow" id="la20l" value="'+esc(h.li)+'">'+(h.li?'<a class="btn btn-line btn-sm" href="'+esc(h.li)+'" target="_blank" rel="noopener">'+ico('linkedin')+'Check</a>':'')+'</div></div>'+
+    '<div class="field"><label>Email</label><input class="inp" id="la20e" type="email" value="'+esc(h.email)+'" placeholder="Only if they shared it with you"></div>'+
+    '<div class="modal-foot"><button class="btn btn-ghost" onclick="closeOverlays()">Cancel</button><button class="btn btn-primary" onclick="liAttachGo20(\''+jsq(key)+'\')">'+ico('check')+'Confirm and attach</button></div></div>')}
+function liAttachGo20(key){const h=(S.liX20.hits||[]).find(x=>x.li===key||x.name===key);if(!h)return;const a=ensureAccount(h.org,{});a.people=a.people||[];
+  const p={id:uid(),name:$('#la20n').value.trim()||h.name,role:$('#la20r').value.trim(),li:$('#la20l').value.trim(),email:$('#la20e').value.trim(),known20:1,src:'LinkedIn connection'};
+  const ex=a.people.find(x=>norm(x.name)===norm(p.name));if(ex)Object.assign(ex,{role:p.role||ex.role,li:p.li||ex.li,email:p.email||ex.email,known20:1});else a.people.unshift(p);save();closeOverlays();toast('✓ '+p.name+' attached to '+h.org);go(VIEW,VIEW_ARG,true)}
+VIEWS.launch=(function(f){return function(){const h=String(f.apply(this,arguments));return h+liPanel20()}})(VIEWS.launch);
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;

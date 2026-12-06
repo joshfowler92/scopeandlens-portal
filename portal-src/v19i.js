@@ -34,8 +34,8 @@ function srcRow20(k,st,txt){const el=$('#src20-'+k);if(!el)return;el.className='
   const T=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('timeout'),ms))]);
   const jobs=[];const t0=Date.now();const tick=setInterval(()=>{const sec=Math.round((Date.now()-t0)/1000);if(!document.body.contains(o)){clearInterval(tick);return}o.querySelectorAll('.src20-r.run .src20-s').forEach(el=>{el.innerHTML='<span class="spin"></span>Searching · '+sec+'s'+(sec>=10?'<small>LinkedIn can take 20 to 30 seconds</small>':'')})},1000);
   /* LinkedIn through Amplify */
-  if(live&&typeof ampLiveSearch==='function'&&ampLiveSearch()){const n0=PROSPECTS.length;jobs.push(T(ampCompanies(P,campTargets(c).map(a=>a.name)).then(()=>srcRow20('li','ok','+'+Math.max(0,PROSPECTS.length-n0)+' companies')).catch(()=>srcRow20('li','no','Could not reach Amplify')),32000).then(v=>{if(v==='timeout')srcRow20('li','no','Still searching. New companies will be added when LinkedIn answers')}))}
-  else setTimeout(()=>srcRow20('li',DEMO_MODE?'ok':'off',DEMO_MODE?'Sample companies':'Connect Amplify to search LinkedIn'),DEMO_MODE?900:300);
+  if(live&&typeof ampLiveSearch==='function'&&ampLiveSearch()){const n0=PROSPECTS.length;jobs.push(T(ampCompanies(P,campTargets(c).map(a=>a.name)).then(()=>srcRow20('li','ok','+'+Math.max(0,PROSPECTS.length-n0)+' companies')).catch(()=>srcRow20('li','no','Could not reach LinkedIn')),32000).then(v=>{if(v==='timeout')srcRow20('li','no','Still searching. New companies will be added when LinkedIn answers')}))}
+  else setTimeout(()=>srcRow20('li',DEMO_MODE?'ok':'off',DEMO_MODE?'Sample companies':'Connect LinkedIn in Settings to search it'),DEMO_MODE?900:300);
   /* the web, through Nora */
   if(live){jobs.push(T(api('discover',{method:'POST',body:{sectors:secs,size:types19(),geo:PK19.geo&&PK19.geo!=='uk'?PK19.geo:'',region:P.region||'any',problems:(P.problems||[]).map(k=>(L_PROBLEMS[k]||{label:k}).label),exclude:PROSPECTS.map(p=>p.name).concat(S.accounts.map(a=>a.name)).slice(-600)}}).then(j=>{
       const add=(j.companies||[]).filter(co=>co&&co.name&&!PROSPECTS.some(p=>norm(p.name)===norm(co.name)));

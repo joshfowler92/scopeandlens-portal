@@ -67,7 +67,7 @@ PF20.splice(0,PF20.length,
   {k:'sell',t:'How you sell',ic:'megaphone',g:'win',d:'The problems you remove, the numbers you shout about, who you beat',col:'#0f8a5f'},
   {k:'offer20',t:'The offer',ic:'gift',g:'win',d:'What you put on the table to open the door, and the next step',col:'#0f8a5f'});
 OLD_PF20.splice(0,OLD_PF20.length,'read');
-PFG20.splice(0,PFG20.length,['basics','The basics','Who you are and how you sound'],['proof','Why brands choose you','Your proof, in their language'],['win','Who you want to win, and how','What Nora, Gus and Easier Sales work from']);
+PFG20.splice(0,PFG20.length,['basics','The basics','Who you are and how you sound'],['proof','Why brands choose you','Your proof, in their language'],['win','Who you want to win, and how','What Nora and Gus work from']);
 
 const pfN20=a=>Array.isArray(a)?a.length:0;
 pfPct20=function(k){const I=pfI20(),O=S.setup.offer||{},P=wantProf(),X=cx18();const f=L=>L.filter(Boolean).length/L.length;
@@ -188,7 +188,7 @@ function pfSave20(){const a=document.activeElement;if(a&&a.matches&&a.matches('.
       ls20('numbers','Numbers you would shout about',{max:5,ph:'e.g. Average client stays four years',hint:'Real numbers only. Otis quotes these word for word.'})+
       ls20('rivals','Who you come up against',{ph:'e.g. Big network agencies',sugg:['Big network agencies','In-house teams','Freelancers','Specialist boutiques','Consultancies','Doing nothing']})+
       ls20('winBy','How you win against them',{max:3,ph:'e.g. We move in weeks, not quarters'});
-  if(k==='offer20')return pfHd20('The <span class="serif">offer.</span>','What you put on the table so a brand has a reason to talk now. Easier Sales and Otis build your openers from these.')+
+  if(k==='offer20')return pfHd20('The <span class="serif">offer.</span>','What you put on the table so a brand has a reason to talk now. Otis builds your openers from these.')+
       ls20('offers20','What you can offer a brand',{max:5,ph:'e.g. A free audit of their last campaign',sugg:['A free audit of their last campaign','A 90 minute workshop','A point of view on their category','A benchmark against their rivals','A quick win in 30 days']})+
       ls20('doors20','Door openers',{max:5,ph:'e.g. Research we ran on their audience',hint:'Something useful you can send before anyone asks for a meeting.',sugg:['An idea for their next launch','Research we ran on their audience','A short video teardown of their site','A one page plan for their next quarter','An invite to our next event']})+
       ls20('ways20','Ways in',{ph:'e.g. A warm intro',sugg:['A warm intro','An event we are both at','A webinar','A LinkedIn conversation','A shared client','A podcast invite','A round table']})+
