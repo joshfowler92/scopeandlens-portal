@@ -4,7 +4,9 @@
 // Claude suggests real UK organisations that fit. Each one's website is then opened to confirm it exists,
 // and anything that cannot be confirmed is dropped. No news is invented: these arrive without a news story.
 import { json, bad, needUser, limited, claude, claudeText, safeUrl } from './_lib.mjs';
-const SECTORS = { retail: 'retail and ecommerce', fmcg: 'food, drink and consumer goods', finance: 'financial services and insurance', travel: 'travel, hospitality and leisure', health: 'health, beauty and wellbeing', tech: 'technology and software', auto: 'automotive and mobility', charity: 'charities and non-profits', b2b: 'B2B and professional services', media: 'media, entertainment and telecoms' };
+import { SECTORS20 } from './_sectors.mjs';
+const SECTORS = Object.fromEntries(Object.entries(SECTORS20).map(([k, v]) => [k, v.toLowerCase()]));
+SECTORS.leisure += ' (zoos, theme parks, attractions, venues, hotels)'; SECTORS.wellbeing += ' (gyms, fitness, wellness)';
 const SIZE = { L: 'large household names (over 1,000 staff)', M: 'mid-sized brands (roughly 100 to 1,000 staff)', S: 'challenger and scale-up brands (under 100 staff)' };
 const REGION = { north: 'the North of England', mide: 'the Midlands', lse: 'London and the South East', swales: 'the South West and Wales', scotni: 'Scotland and Northern Ireland', any: 'anywhere in the UK' };
 async function alive(d) { const u = safeUrl(d); if (!u) return false; const c = new AbortController(); const t = setTimeout(() => c.abort(), 3000);
@@ -70,8 +72,8 @@ Answer with JSON only: an array of objects with name, domain (official website),
   list = list.filter(c => c && c.name && c.domain && !seen.has(String(c.name).toLowerCase()) && !AG.test(String(c.sub || '') + ' ' + c.name)
     && (geo || !c.country || UKC.test(String(c.country).trim()))).slice(0, 14);
   const ok = await Promise.all(list.map(c => alive(String(c.domain).replace(/^https?:\/\//, '').replace(/\/.*$/, ''))));
-  const companies = list.filter((c, i) => ok[i]).map(c => ({ name: String(c.name).slice(0, 80), domain: String(c.domain).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').toLowerCase(),
-    sector: SECTORS[c.sector] ? c.sector : (secs[0] || 'b2b'), sub: String(c.sub || '').slice(0, 60), city: String(c.city || (geo ? '' : 'UK')).slice(0, 40), country: geo ? String(c.country || '').slice(0, 40) : 'United Kingdom', geo: geo || 'uk', region: geo ? 'any' : (REGION[c.region] ? c.region : 'any'), size: ['L', 'M', 'S'].includes(c.size) ? c.size : 'M', rev: /^r[1-5]$/.test(c.rev) ? c.rev : '' }));
+  const companies = list.filter((c, i) => ok[i] && SECTORS[c.sector] && (!secs.length || secs.includes(c.sector))).map(c => ({ name: String(c.name).slice(0, 80), domain: String(c.domain).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').toLowerCase(),
+    sector: c.sector, sub: String(c.sub || '').slice(0, 60), city: String(c.city || (geo ? '' : 'UK')).slice(0, 40), country: geo ? String(c.country || '').slice(0, 40) : 'United Kingdom', geo: geo || 'uk', region: geo ? 'any' : (REGION[c.region] ? c.region : 'any'), size: ['L', 'M', 'S'].includes(c.size) ? c.size : 'M', rev: /^r[1-5]$/.test(c.rev) ? c.rev : '' }));
   return json({ companies });
 };
 export const config = { path: '/api/discover' };
