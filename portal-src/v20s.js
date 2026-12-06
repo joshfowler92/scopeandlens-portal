@@ -90,7 +90,7 @@ function brandFile20(name){const p=PROSPECTS.find(x=>x.name===name)||(()=>{const
     tile('fit','#2f9e44','Fit',x?x.s+'<i>/100</i>':'Not scored',x?fitWord(x.s):'Outside your sectors',x?ringSvg20(x.s,'#2f9e44',54):'')+
     tile('pitch',lc,'Pitch likelihood',pl.l,pl.src==='data'?'COMvergence Pitch Predictor':pl.src==='plato'?'Plato estimate':'From news',meter20(pl.lvl))+
     tile('agency','#1971c2','Agency relationships',esc(inc||(pr&&pr.ukag)||'Not known'),inc?(e&&e.since?'Since '+e.since:'Incumbent media agency'):'Tap for what we know','<span class="pk20-ag">'+(inc?logo(inc,26):ico('people'))+'</span>')+
-    tile('spend','#7950f2','Media spend',last?money20(last):(e&&e.usd?'$'+e.usd+'m':'Not in our data'),last?'UK offline, 2025'+(e&&e.tr!=null?' · '+(e.tr>=0?'up ':'down ')+Math.abs(Math.round(e.tr*100))+'%':''):(e&&e.usd?'Global budget':'Tap for what we know'),ys?spark20(ys):'')+
+    tile('spend','#7950f2','Media spend',last?money20(last):(e&&e.usd?'$'+e.usd+'m':'Not in our data'),last?'UK offline, '+((e&&e.uy)||'2025')+(e&&e.tr!=null?' · '+(e.tr>=0?'up ':'down ')+Math.abs(Math.round(e.tr*100))+'%':''):(e&&e.usd?'Global budget':'Tap for what we know'),ys?spark20(ys):'')+
     tile('why',t.c||'#7950f2','Why now',t.l,esc(t.s),'<span class="pk20-wd">'+ico(t.k==='now'?'bolt':t.k==='warm'?'pulse':'leaf')+'</span>')+'</div>';
   drawer('<div class="pk20">'+
     '<div class="pk20-hero"><div class="pk20-cov">'+(typeof art19==='function'?art19(p):'')+(live20()?'<img src="/api/cover?n='+encodeURIComponent(name)+'&d='+encodeURIComponent(d)+'&s='+encodeURIComponent(p.sector||'')+'" data-d="'+esc(d)+'" alt="" referrerpolicy="no-referrer" onload="covLoad18(this)" onerror="covErr20(this)">':'')+'</div>'+
