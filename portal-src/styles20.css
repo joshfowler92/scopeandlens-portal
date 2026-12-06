@@ -1484,3 +1484,12 @@ body.side-min .sdf20 b{display:none}
 .lix20-oh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.lix20-oh b{flex:1}.lix20-oh em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--paper-2)}.lix20-oh em.camp{background:#d3f9d8;color:#2b8a3e}.lix20-oh em.acct{background:var(--brand-soft);color:var(--brand)}
 .lix20-p{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--rule)}.lix20-p b{display:block;font-size:14px}.lix20-p small{color:var(--mute);font-size:12px}
 .lix20-ok{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:700;color:#2b8a3e}.lix20-ok svg{width:14px}
+.in20-tabs{display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap}
+.in20-tabs button{display:flex;gap:10px;align-items:center;padding:12px 18px;border:1.5px solid var(--rule-2);border-radius:14px;background:var(--paper);font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:transform .2s var(--spring),border-color .2s,box-shadow .2s}
+.in20-tabs button:hover{transform:translateY(-2px);border-color:var(--brand)}.in20-tabs button svg{width:18px}
+.in20-tabs button em{font-style:normal;font-size:12px;min-width:24px;height:24px;padding:0 7px;border-radius:99px;display:grid;place-items:center;background:var(--paper-2)}
+.in20-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:4px 4px 0 var(--brand)}.in20-tabs button.on em{background:var(--brand);color:#fff}
+.ip20-add{float:right;margin:-2px 0 6px 8px}
+/* reports */
+.view-inner:has(.rp18,.rep18,.rpt19,.reports) .card,.rp18 .card,[class*="rep"] .kpi,[class*="rp1"] .kpi{transition:transform .25s var(--spring),box-shadow .25s,border-color .2s}
+.view-inner:has(.rp18,.rep18,.rpt19,.reports) .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(8,8,8,.1)}

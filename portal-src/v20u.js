@@ -2,8 +2,9 @@
 let SDF20=(()=>{try{return localStorage.getItem('plato-sdf20')==='1'}catch(e){return false}})();
 function sdf20Toggle(){SDF20=!SDF20;try{localStorage.setItem('plato-sdf20',SDF20?'1':'0')}catch(e){}sdf20Apply()}
 function sdf20Apply(){const f=$('.sd18-foot');if(!f)return;f.classList.toggle('min',SDF20);const b=$('#sdf20');if(b){b.setAttribute('aria-expanded',String(!SDF20));b.querySelector('b').textContent=SDF20?'Show menu':'Hide menu'}}
-renderShell=(function(f){return function(){const r=f.apply(this,arguments);try{const ft=$('.sd18-foot');if(ft&&!$('#sdf20')){ft.insertAdjacentHTML('afterbegin','<button class="sdf20" id="sdf20" onclick="sdf20Toggle()" aria-expanded="true">'+ico('chev')+'<b>Hide menu</b></button>');sdf20Apply()}}catch(e){}return r}})(renderShell);
-refreshNav=(function(f){return function(){const r=f.apply(this,arguments);try{if($('.sd18-foot')&&!$('#sdf20'))renderShell();sdf20Apply()}catch(e){}return r}})(refreshNav);
+function sdf20Ensure(){const ft=$('.sd18-foot');if(ft&&!$('#sdf20'))ft.insertAdjacentHTML('afterbegin','<button class="sdf20" id="sdf20" onclick="sdf20Toggle()" aria-expanded="true">'+ico('chev')+'<b>Hide menu</b></button>');sdf20Apply()}
+renderShell=(function(f){return function(){const r=f.apply(this,arguments);try{sdf20Ensure()}catch(e){}return r}})(renderShell);
+refreshNav=(function(f){return function(){const r=f.apply(this,arguments);try{sdf20Ensure()}catch(e){}return r}})(refreshNav);
 
 /* ═══════════ LinkedIn data export: who you already know at the brands you want ═══════════
    Read in the browser. Only the people who work at your prospects are kept; nothing else leaves the page. */
@@ -46,3 +47,16 @@ function liAttachGo20(key){const h=(S.liX20.hits||[]).find(x=>x.li===key||x.name
   const p={id:uid(),name:$('#la20n').value.trim()||h.name,role:$('#la20r').value.trim(),li:$('#la20l').value.trim(),email:$('#la20e').value.trim(),known20:1,src:'LinkedIn connection'};
   const ex=a.people.find(x=>norm(x.name)===norm(p.name));if(ex)Object.assign(ex,{role:p.role||ex.role,li:p.li||ex.li,email:p.email||ex.email,known20:1});else a.people.unshift(p);save();closeOverlays();toast('✓ '+p.name+' attached to '+h.org);go(VIEW,VIEW_ARG,true)}
 VIEWS.launch=(function(f){return function(){const h=String(f.apply(this,arguments));return h+liPanel20()}})(VIEWS.launch);
+
+/* ═══════════ Insights & Signals: two feeds, brands you target and brands you do not yet ═══════════ */
+INS18F.scope=INS18F.scope==='all'?'new':INS18F.scope;
+insNews18=(function(f){return function(){const L=f.apply(this,arguments);return INS_NEW20?L.filter(x=>!x.on):L}})(insNews18);
+let INS_NEW20=false;
+VIEWS.insights=(function(f){return function(a){if(a==='agencies')return f.apply(this,arguments);const sc=INS18F.scope;let all=[];INS_NEW20=false;try{const k=INS18F.scope;INS18F.scope='all';all=insNews18();INS18F.scope=k}catch(e){}
+  const nOn=all.filter(x=>x.on).length,nNew=all.length-nOn;if(sc==='new')INS18F.scope='all';INS_NEW20=sc==='new';let h;try{h=String(f.apply(this,arguments))}finally{INS18F.scope=sc;INS_NEW20=false}
+  const tabs='<div class="in20-tabs">'+[['mine','On your campaigns',nOn,'target'],['new','Not targeted yet',nNew,'radar']].map(([k,l,n,ic])=>'<button class="'+(sc===k?'on':'')+'" onclick="INS18F.scope=\''+k+'\';go(\'insights\',null,true)">'+ico(ic)+'<span>'+l+'</span><em>'+n+'</em></button>').join('')+'</div>';
+  h=h.replace(/<label><small>Brands<\/small><select name="scope"[\s\S]*?<\/select><\/label>/,'');
+  return h.replace('<div class="ib18">',tabs+'<div class="ib18">')}})(VIEWS.insights);
+insItem18=(function(f){return function(x){let h=String(f.apply(this,arguments));if(!x.on){const q="'"+jsq(x.p.name)+"'";h=h.replace('<h3>','<button class="btn btn-primary btn-xs ip20-add" onclick="addToCamp20('+q+')">'+ico('plus')+'Add to campaign</button><h3>')}return h}})(insItem18);
+
+/* ═══════════ Reports: hover and colour ═══════════ */

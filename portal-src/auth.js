@@ -23,7 +23,7 @@ function nameFromEmail(e){const n=String(e||'').split('@')[0].split(/[._-]/)[0];
 
 /* the sign in screen */
 function showLogin(msg){const el=document.createElement('div');el.id='login';el.className='login';
-  el.innerHTML='<div class="lg-l">'+BLOBS+'<div class="lg-mark">'+SL_MARK('#f0ede8',2.4)+'</div><div><div class="lg-k">Scope &amp; Lens</div><h1>Meet <span class="serif">Plato.</span></h1><p>Find the brands worth your time, give them something useful first, and see who leans in. All in one place.</p></div>'+
+  el.innerHTML='<div class="lg-l">'+BLOBS+'<div class="lg-mark">'+SL_MARK('#f0ede8',2.4)+'</div><div><div class="lg-k">Scope &amp; Lens</div><h1>Meet <span class="serif">Plato.</span></h1><p>Who to target and why. What to send and how to say it. Sent for you, at a human pace. All your prospecting in about ten minutes a day.</p></div>'+
     '<ul class="lg-sys">'+SYS().map(m=>'<li><span>'+(m.k==='launch'?'🚀':m.n)+'</span><b>'+m.l+'</b>'+esc(m.q)+'</li>').join('')+'</ul></div>'+
     '<form class="lg-r" onsubmit="event.preventDefault();doLogin()"><div class="lg-box"><h2>Sign in</h2><p class="muted">Welcome back. Use the details Scope &amp; Lens sent you.</p>'+
       '<div class="field"><label for="liE">Email</label><input class="inp" id="liE" type="email" autocomplete="username" placeholder="you@youragency.com" required></div>'+
