@@ -24,7 +24,8 @@ export function cleanRows(rows) {
 export default async (req) => {
   const u = await needUser(req); if (!u) return bad('Sign in first', 401);
   const s = await store(); const cfg = (await s.get('intel:config')) || { on: false };
-  if (req.method === 'GET') {
+  const v2q = new URL(req.url).searchParams.get('v2');
+  if (req.method === 'GET' && !v2q) {
     const meta = (await s.get('intel:meta')) || null;
     const org = (await getOrgs()).find(o => o.id === u.orgId);
     const access = isFounder(u) || !!(org && org.intel);

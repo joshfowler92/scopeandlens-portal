@@ -40,10 +40,21 @@ function fm20(){S.fm20=S.fm20||{seen:[],batches:[],sort:'fit',pending:[]};const 
   if(!F.prefs)F.prefs={secs:(P.sectors||[]).slice(),geo:'uk',types:types19().slice()};return F}
 const FM_SORT20=[['fit','Best fit'],['pitch','Likely to pitch'],['review','In review'],['moves','Recent agency moves'],['az','All brands A to Z']];
 function fmP20(n){return PROSPECTS.find(p=>p.name===n)}
-function fitF20(p){let x=null;try{x=fitP(p)}catch(e){}if(x)return x;const P=S.setup.profile;const keep=P.sectors;try{P.sectors=(keep||[]).concat(p.sector);x=fitP(p)}catch(e){}finally{P.sectors=keep}return x}
+function fitF20(p){let x=null;try{x=fitP(p)}catch(e){}if(x)return x;return fitFB20(p)}
+/* a brand outside the campaign's own sectors still gets an honest score, from what was asked for in Find More Prospects */
+const FB20=new Map();
+function fitFB20(p){if(!p)return null;const k=p.name+'|'+p.sector+'|'+p.size;if(FB20.has(k))return FB20.get(k);const pr=(S.fm20&&S.fm20.prefs)||{secs:[],types:[]};
+  let pl={lvl:'low'};try{pl=pitch18(p)}catch(e){}const t=timing20(p);const ty=pr.types&&pr.types.length&&pr.types.length<3?pr.types:null;
+  const parts=[{k:'need',l:'Likely to need help',pts:{high:30,med:21,low:12}[pl.lvl]||12,max:35,t:{high:'Likely to review its agencies soon',med:'Could review in the next 18 months',low:'No sign of a review yet'}[pl.lvl]},
+    {k:'size',l:'Size',pts:!ty||ty.includes(p.size)?20:8,max:25,t:(L_SIZES[p.size]||{label:'Size unknown'}).label+(!ty||ty.includes(p.size)?', the size you asked for':', outside the size you asked for')},
+    {k:'sector',l:'Sector and speciality',pts:pr.secs.includes(p.sector)?20:10,max:25,t:(secLabel(p.sector)||'Sector unknown')+(pr.secs.includes(p.sector)?', one you asked for':'')},
+    {k:'time',l:'Timing',pts:t.pts,max:10,t:t.l+': '+t.s.charAt(0).toLowerCase()+t.s.slice(1)},
+    {k:'place',l:'Location',pts:4,max:5,t:p.city?String(p.city).split(',')[0]:'In the UK'}];
+  const s=Math.min(99,parts.reduce((a,q)=>a+q.pts,0));const why=[];if(pl.lvl==='high')why.push(['bolt','Likely to pitch']);if(t.k==='now')why.push(['bolt','Good moment']);why.push(['layers','Your sector']);
+  const x={p,s,why:why.slice(0,3),parts,intel:false};FB20.set(k,x);return x}
 function fmSec20(){const F=fm20();const n=F.prefs.secs.length;return n?(n>2?F.prefs.secs.slice(0,2).map(secLabel).join(', ')+' +'+(n-2):F.prefs.secs.map(secLabel).join(', ')):'Any sector'}
 function fmDD20(k,label,icon,sum,opts){return '<div class="fm20-f"><small>'+ico(icon)+label+'</small><details class="dd20 fm20-dd" id="fmdd-'+k+'"><summary><span>'+esc(sum)+'</span>'+ico('chev')+'</summary><div class="dd20-p">'+opts+'</div></details></div>'}
-VIEWS.find20=function(){const F=fm20();const pr=F.prefs;const live=live20();
+VIEWS.find20=function(){const F=fm20();try{fmRestore20()}catch(e){}const pr=F.prefs;const live=live20();
   const secO=SEC_ORDER20.filter(k=>L_SECTORS[k]).map(k=>'<label class="dd20-o"><input type="checkbox" '+(pr.secs.includes(k)?'checked':'')+' onchange="fmPref20(\'secs\',\''+k+'\',this.checked)"><span>'+esc(L_SECTORS[k].label)+'</span></label>').join('');
   const geoO=GEO19.map(([k,l])=>'<label class="dd20-o"><input type="radio" name="fmgeo" '+(pr.geo===k?'checked':'')+' onchange="fmPref20(\'geo\',\''+k+'\',1)"><span>'+esc(l)+'</span></label>').join('');
   const typO=TYPE19.map(([k,l])=>'<label class="dd20-o"><input type="checkbox" '+(pr.types.includes(k)?'checked':'')+' onchange="fmPref20(\'types\',\''+k+'\',this.checked)"><span>'+esc(l)+'</span></label>').join('');
@@ -56,7 +67,8 @@ VIEWS.find20=function(){const F=fm20();const pr=F.prefs;const live=live20();
   const tabs='<div class="fm20-sort">'+FM_SORT20.map(([k,l])=>'<button class="'+(F.sort===k?'on':'')+'" onclick="fm20().sort=\''+k+'\';save();go(\'find20\',null,true)">'+l+'</button>').join('')+'</div>';
   return head+bar+msg+'<div class="fm20-tb">'+tabs+'<span class="muted small">'+n+' brand'+(n===1?'':'s')+' found so far</span></div>'+fmList20()}
 function fmAll20(){const F=fm20();const seen=new Set();const out=[];F.batches.forEach(b=>b.names.forEach(nm=>{const p=fmP20(nm);if(p&&!seen.has(nm)){seen.add(nm);out.push(p)}}));return out}
-function fmCard20(p){const x=fitF20(p);if(!x)return '';const a=findAccountByName(p.name);const on=!!(a&&(S.campaigns||[]).some(c=>c.targets.includes(a.id)));try{return card18(x,on)}catch(e){return ''}}
+function fmCard20(p){const x=fitF20(p);if(!x)return '';const a=findAccountByName(p.name);const on=!!(a&&(S.campaigns||[]).some(c=>c.targets.includes(a.id)));try{return card18(x,on)}catch(e){console.error('card',p.name,e);try{return card18(fitFB20(p),on)}catch(e2){return fmMini20(p,on)}}}
+function fmMini20(p,on){const q="'"+jsq(p.name)+"'";return '<article class="pb fm20-mini" onclick="openBrand('+q+')">'+cover18(p)+'<div class="pb-b"><h3>'+esc(p.name)+'</h3><p class="small muted">'+esc([p.sub,secLabel(p.sector)].filter(Boolean).join(' · '))+'</p><button class="btn '+(on?'btn-line':'btn-primary')+' btn-sm" onclick="event.stopPropagation();addToCamp20('+q+')">'+ico(on?'check':'plus')+(on?'In a campaign':'Add to campaign')+'</button></div></article>'}
 function fmList20(){const F=fm20();const lv={high:0,med:1,low:2};const pl=p=>{try{return pitch18(p)}catch(e){return {lvl:'low'}}};
   const grid=L=>'<div class="pb-g fm20-grid">'+L.map(fmCard20).join('')+'</div>';
   if(F.sort==='fit')return F.batches.map((b,i)=>{const L=b.names.map(fmP20).filter(Boolean).sort((a,c)=>((fitF20(c)||{}).s||0)-((fitF20(a)||{}).s||0));if(!L.length)return '';
@@ -101,15 +113,16 @@ async function fmGoIn20(){const F=fm20();const pr=F.prefs;if(!pr.secs.length){to
   got.forEach(p=>{if(!PROSPECTS.some(x=>norm(x.name)===norm(p.name))){PROSPECTS.push(p);if(p.domain)DOMAINS[p.name]=p.domain}});
   const names=got.map(p=>p.name);F.seen=[...new Set(F.seen.concat(names.map(norm)))].slice(-3000);
   const secs=[...new Set(got.map(p=>p.sector))].filter(Boolean);
-  if(names.length){F.batches.unshift({at:new Date().toISOString(),names,secs});F.batches=F.batches.slice(0,30);S.foundPros=(S.foundPros||[]).concat(got.filter(p=>p.via20!=='intel').map(p=>Object.assign({},p))).slice(-400);
+  if(names.length){F.batches.unshift({at:new Date().toISOString(),names,secs});F.batches=F.batches.slice(0,30);S.foundPros=(S.foundPros||[]).concat(got.map(p=>Object.assign({},p))).slice(-600);
     F.last={n:names.length,t:'Found '+names.length+' new prospect'+(names.length===1?'':'s')+' in '+listJoin20(secs.slice(0,4).map(secLabel))+'.',s:'They are at the top. Open any brand for its pitch intel, or add them to a campaign and Plato finds the decision makers.'};F.sort='fit'}
   else{F.watch={at:new Date().toISOString(),prefs:JSON.parse(JSON.stringify(pr))};F.last={n:0,t:'Nothing new right now.',s:'You have seen every brand that fits these choices. Plato keeps looking and will tell you as soon as it finds more. Try another sector or type in the meantime.'}}
   save();o.remove();go('find20',null,true);
   if(live&&API_INFO&&API_INFO.news&&names.length){S.live.news=S.live.news||{};(async()=>{for(let i=0;i<Math.min(12,names.length);i+=4){await Promise.all(names.slice(i,i+4).map(async n=>{try{const j=await api('news?company='+encodeURIComponent(n)+'&domain='+encodeURIComponent(DOMAINS[n]||''));S.live.news[n]={ts:new Date().toISOString(),items:j.items||[]}}catch(e){}}))}save();if(VIEW==='find20')go('find20',null,true)})()}}
 function listJoin20(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 /* keep found brands across reloads (they live in S.foundPros or the intel index) */
-(function(){const f=window.loadFound20;setTimeout(()=>{try{const F=S.fm20;if(!F)return;F.batches.forEach(b=>b.names.forEach(n=>{if(fmP20(n))return;const fp=(S.foundPros||[]).find(x=>norm(x.name)===norm(n));if(fp){PROSPECTS.push(Object.assign({nt:'none',nd:'',news:'',src:'',pub:'',all:[]},fp));if(fp.domain)DOMAINS[fp.name]=fp.domain;return}
-  const e=int2Of(n);if(e)PROSPECTS.push({name:e.n,sector:e.sec,sub:e.cat||'',city:'',region:'any',size:(e.uk||0)>=5e6?'L':(e.uk||0)>=1e6?'M':'S',nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:'',geo:'uk',via20:'intel'})}))}catch(e){}},2600)})();
+function fmRestore20(){const F=S&&S.fm20;if(!F)return;F.batches.forEach(b=>b.names.forEach(n=>{if(fmP20(n))return;const fp=(S.foundPros||[]).find(x=>norm(x.name)===norm(n));if(fp){PROSPECTS.push(Object.assign({nt:'none',nd:'',news:'',src:'',pub:'',all:[]},fp));if(fp.domain)DOMAINS[fp.name]=fp.domain;return}
+  const e=int2Of(n);if(e&&e.sec)PROSPECTS.push({name:e.n,sector:e.sec,sub:e.cat||'',city:'',region:'any',size:(e.uk||0)>=5e6?'L':(e.uk||0)>=1e6?'M':'S',nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:'',geo:'uk',via20:'intel'})}))}
+setTimeout(()=>{try{fmRestore20()}catch(e){}},2600);
 /* add several brands to campaigns in one go */
 function addManyToCamp20(names){names=(names||[]).filter(Boolean);const C=S.campaigns||[];if(!C.length){toast('Start a campaign first');newCampaignFlow();return}const cur=curCamp();
   modal('<div class="ac20"><h2>Add '+names.length+' brand'+(names.length===1?'':'s')+' to a campaign</h2><p class="sub">Plato adds each brand and its decision makers, then queues the outreach for you to approve in Speak To Prospects.</p><div class="ac20-l">'+C.map(c=>'<label class="ac20-c"><input type="checkbox" value="'+c.id+'"'+(c.id===(cur&&cur.id)?' checked':'')+'><span class="grow"><b>'+esc(c.name)+'</b><small>'+(campLive(c)?'Live':'Not launched yet')+' · '+campTargets(c).length+' brands</small></span></label>').join('')+'</div>'+
@@ -128,7 +141,7 @@ function fmOpen20(){const F=fm20();if(F.pending&&F.pending.length){F.batches.uns
 /* ── 5. Plato works in the background: new brands found, and outreach queued ── */
 function bg20(){try{if(!S||!S.setup||!S.setup.agency)return;const F=fm20();const day=today();if(F.bgDay===day)return;F.bgDay=day;
   if(INT2.on){const known=fmKnown20();(F.pending||[]).forEach(n=>known.add(norm(n)));const L=fmIntel20(F.prefs,known,8);
-    if(L.length){L.forEach(p=>{if(!fmP20(p.name))PROSPECTS.push(p)});F.pending=(F.pending||[]).concat(L.map(p=>p.name));F.seen=[...new Set(F.seen.concat(L.map(p=>norm(p.name))))];
+    if(L.length){L.forEach(p=>{if(!fmP20(p.name))PROSPECTS.push(p)});S.foundPros=(S.foundPros||[]).concat(L.map(p=>Object.assign({},p))).slice(-600);F.pending=(F.pending||[]).concat(L.map(p=>p.name));F.seen=[...new Set(F.seen.concat(L.map(p=>norm(p.name))))];
       notify({title:'Plato found '+L.length+' prospect'+(L.length===1?'':'s')+' that might be a good fit',body:'In '+listJoin20([...new Set(L.map(p=>secLabel(p.sector)))].slice(0,3))+'. Open Find More Prospects to see them.',ic:'🔭',go:'find20'})}}
   const q=typeof spDue20==='function'?spDue20():0;if(q&&S.spBg20!==day){S.spBg20=day;notify({title:'Plato queued '+q+' message'+(q===1?'':'s')+' for you',body:'They are ready to approve in Speak To Prospects.',ic:'💬',go:'launch'})}
   save();refreshNav()}catch(e){}}

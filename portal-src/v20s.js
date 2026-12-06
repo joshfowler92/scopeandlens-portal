@@ -8,7 +8,7 @@ IC.leaf=IC.leaf||'<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19
 const INT2={idx:null,map:null,prof:{},on:false,meta:null};
 function k20(n){let s=String(n||'').toLowerCase().replace(/&/g,' and ').replace(/’/g,"'").replace(/\(.*?\)/g,' ').replace(/[^a-z0-9' ]+/g,' ').replace(/'/g,'');
   s=s.replace(/\b(ltd|limited|plc|llp|llc|inc|corp|corporation|co|company|uk|u k|gb|group|holdings?|international|intl|the|sa|ag|gmbh|nv|bv|se|spa|ab|as|oy)\b/g,' ');return s.replace(/\s+/g,' ').trim()}
-async function int2Load(){try{if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;const j=await api('intel?v2=index');if(j&&j.enabled){INT2.on=true;INT2.idx=j.index||[];INT2.meta=j.meta;INT2.map=new Map(INT2.idx.map(x=>[x.k,x]));
+async function int2Load(){try{if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;const j=await api('intel?v2=index');if(j&&j.enabled){INT2.on=true;INT2.idx=j.index||[];INT2.meta=j.meta;INT2.map=new Map(INT2.idx.map(x=>[x.k,x]));try{fmRestore20()}catch(e){}
   try{if(VIEW==='prospects'||VIEW==='find20')go(VIEW,VIEW_ARG,true)}catch(e){}}}catch(e){}}
 setTimeout(int2Load,1800);
 function int2Of(name){if(!INT2.map||!name)return null;return INT2.map.get(k20(name))||null}
@@ -81,7 +81,7 @@ function meter20(lvl){const n={high:3,med:2,low:1}[lvl]||0;return '<span class="
 function spark20(ys){const Y=['2021','2022','2023','2024','2025','2026'].filter(y=>ys&&ys[y]!=null);if(Y.length<2)return '';const m=Math.max(...Y.map(y=>ys[y]))||1;
   return '<svg class="sk20" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="'+Y.map((y,i)=>(i*120/(Y.length-1)).toFixed(1)+','+(34-ys[y]/m*30).toFixed(1)).join(' ')+'"/></svg>'}
 function brandFile20(name){const p=PROSPECTS.find(x=>x.name===name)||(()=>{const a=findAccountByName(name)||{};return {name,sector:a.sk||'',sub:a.sub||'',city:a.city||'',size:'',domain:a.domain||''}})();
-  const x=fitP(p);const pl=pitch18(p);const t=timing20(p);const w=whyNow20(p);const e=int2Of(name);const pr=int2P(name);const r=p.intel&&intelOn()?p.intel:null;const q="'"+jsq(name)+"'";
+  const x=(typeof fitF20==='function'?fitF20(p):fitP(p));const pl=pitch18(p);const t=timing20(p);const w=whyNow20(p);const e=int2Of(name);const pr=int2P(name);const r=p.intel&&intelOn()?p.intel:null;const q="'"+jsq(name)+"'";
   const a=findAccountByName(name);const inAny=a&&(S.campaigns||[]).some(c=>c.targets.includes(a.id));const d=DOMAINS[name]||p.domain||'';
   const inc=r&&!/in.?house/i.test(r.agency||'')?r.agency:(e&&e.ag)||'';const lc={high:'#e03131',med:'#f08c00',low:'#868e96'}[pl.lvl];
   const ys=(pr&&pr.ys)||null;const last=ys?(ys['2025']||ys['2026']||0):(e&&e.uk)||0;
@@ -144,7 +144,7 @@ function pkFollow20(name){return '<div class="pk20-s"><h3>'+ico('eye')+'Keep an 
 async function prospectPack20(name){toast('📄 Building the Prospect Pack…');try{if(INT2.on)await int2Prof([name]);const p=PROSPECTS.find(x=>x.name===name)||{name,sector:'',sub:''};
   try{await Promise.all(['800 20px "DM Sans"','700 20px "DM Sans"','500 20px "DM Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
   const C=pdfCol();const need=['target','radar','people','pound','bolt','check','x','pulse','leaf','grid'];const IM={};await Promise.all(need.flatMap(k=>[C.brand,'#ffffff',C.ink,C.mute].map(async col=>{IM[k+col]=await iconImg(k,col)})));
-  const x=fitP(p),pl=pitch18(p),t=timing20(p),w=whyNow20(p),e=int2Of(name),pr=int2P(name);const ag=(p.intel&&p.intel.agency)||(e&&e.ag)||'';
+  const x=(typeof fitF20==='function'?fitF20(p):fitP(p)),pl=pitch18(p),t=timing20(p),w=whyNow20(p),e=int2Of(name),pr=int2P(name);const ag=(p.intel&&p.intel.agency)||(e&&e.ag)||'';
   const lg=await imgFrom(S.brand&&S.brand.logo);const pages=[];const mk=fn=>{const cv=document.createElement('canvas');cv.width=Math.round(PW*PS);cv.height=Math.round(PH*PS);const c2=cv.getContext('2d');c2.scale(PS,PS);const D=pdfDraw(c2,C,IM);D.R(0,0,PW,PH,C.bg);fn(D);pages.push(cv.toDataURL('image/jpeg',.92))};
   const foot=(D,n)=>{D.line(44,PH-40,PW-44,PH-40,C.rule,1);D.T('Prospect Pack · '+name,44,PH-20,{s:12,w:600,c:C.mute,max:700});D.T((S.setup.agency||'')+' · made with Plato · '+n,PW-44,PH-20,{s:12,w:600,c:C.mute,al:'right'})};
   mk(D=>{D.R(0,0,520,PH,C.brand);if(lg){const r=lg.width/lg.height,h=50,ww=Math.min(200,h*r);D.R(52,52,ww+24,h+24,'#ffffff');D.x.drawImage(lg,64,64,ww,h)}
