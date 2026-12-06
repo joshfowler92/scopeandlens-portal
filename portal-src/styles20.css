@@ -1493,3 +1493,8 @@ body.side-min .sdf20 b{display:none}
 /* reports */
 .view-inner:has(.rp18,.rep18,.rpt19,.reports) .card,.rp18 .card,[class*="rep"] .kpi,[class*="rp1"] .kpi{transition:transform .25s var(--spring),box-shadow .25s,border-color .2s}
 .view-inner:has(.rp18,.rep18,.rpt19,.reports) .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(8,8,8,.1)}
+/* the closed brand file must never block the page */
+.drawer:has(.pk20):not(.on){visibility:hidden;pointer-events:none;transition:transform .45s var(--spring),opacity .3s,visibility 0s .3s}
+.drawer.on:has(.pk20){visibility:visible;pointer-events:auto;transition:transform .45s var(--spring),opacity .3s,visibility 0s}
+.fm20-x{position:absolute;top:14px;right:14px}
+.fm20-sc{position:relative}
