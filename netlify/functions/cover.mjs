@@ -133,11 +133,17 @@ export default async (req) => {
   const send0 = u => new Response('', { status: 302, headers: { location: '/.netlify/images?url=' + encodeURIComponent(u) + '&w=720&h=405&fit=cover&position=center&q=78', 'cache-control': 'public, max-age=604800' } });
   /* every answer is kept for two weeks (misses for a day), so each brand is only worked out once for everyone */
   let st = null; try { st = await store(); } catch {}
-  const ck = 'cov4:' + (norm(brand) + '|' + d + '|' + sec).slice(0, 140);
+  const ck = 'cov5:' + (norm(brand) + '|' + d + '|' + sec).slice(0, 140);
   const send = async u => { if (st) { try { await st.set(ck, { u, ts: Date.now() }); } catch {} } return send0(u); };
   const none = async () => { if (st) { try { await st.set(ck, { u: '', ts: Date.now() }); } catch {} } return new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=21600' } }); };
   if (st && url.searchParams.get('dbg') !== '1') { try { const h = await st.get(ck); if (h && Date.now() - h.ts < (h.u ? 14 : 1) * 864e5) return h.u ? send0(h.u) : new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=21600' } }); } catch {} }
 
+  /* 0. the brand's own share image, when we know its website */
+  let P0 = null;
+  if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) && !dbg) {
+    try { P0 = await sitePictures(d); const S0 = await Promise.all(P0.slice(0, 2).map(async u => ({ u, sz: await measure(u, 2500) })));
+      const ok0 = S0.find(x => goodShape(x.sz)); if (ok0) return send(ok0.u); } catch {}
+  }
   /* 1. Google Images, if a key is set */
   const dbg = url.searchParams.get('dbg') === '1'; const log = { serperKey: !!process.env.SERPER_API_KEY, cseKey: !!(process.env.GOOGLE_CSE_KEY && process.env.GOOGLE_CSE_ID), similarNames: dbg ? Object.keys(process.env).filter(k => /serp|google|cse/i.test(k)).map(k => JSON.stringify(k)) : undefined, viaNetlifyEnv: dbg && typeof Netlify !== 'undefined' && Netlify.env ? !!Netlify.env.get('SERPER_API_KEY') : undefined };
   const q = isShort(brand) ? brand + ' ' + (SECQ[sec] || 'company') + ' uk' : brand + ' ' + (HINT[sec] || 'brand');
@@ -157,13 +163,15 @@ export default async (req) => {
 
   /* 2. the brand's own marketing picture */
   if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) {
-    const P = await sitePictures(d);
+    const P = P0 || await sitePictures(d);
     const sized = await Promise.all(P.map(async u => ({ u, sz: await measure(u) })));
-    const ok = sized.filter(x => goodShape(x.sz)).sort((a, b) => b.sz.w - a.sz.w)[0];
+    /* a share image (og:image) is made to be shown as a wide card, so trust it even when its host will not let us measure it */
+    const ok = sized.filter(x => goodShape(x.sz)).sort((a, b) => b.sz.w - a.sz.w)[0] || sized.find(x => !x.sz);
     log.site = sized.map(x => ({ u: x.u.slice(0, 120), sz: x.sz }));
     if (ok) { if (dbg) return Response.json({ ...log, pick: ok.u }); return send(ok.u); }
   }
   if (dbg) return Response.json({ ...log, pick: null });
+  console.log('cover miss', JSON.stringify({ brand, d, sec, serper: log.serper, cse: log.cse, ranked: (log.ranked || []).length, site: (log.site || []).length }));
   return none();
 };
 export const config = { path: '/api/cover' };

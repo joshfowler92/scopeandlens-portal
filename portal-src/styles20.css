@@ -1503,12 +1503,12 @@ body.side-min .sdf20 b{display:none}
 /* spend on cards: never cut off */
 .pb-inc{flex-wrap:wrap;row-gap:4px}.pb-inc .sp20{white-space:normal;flex-basis:100%;margin-left:0;width:max-content;max-width:100%;overflow-wrap:anywhere}
 /* prospect toggles */
-.pf20{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
-.pf20 button{display:inline-flex;gap:8px;align-items:center;padding:9px 14px;border:1.5px solid var(--rule-2);border-radius:999px;background:var(--paper);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:transform .2s var(--spring),border-color .2s,background .2s}
-.pf20 button svg{width:16px}.pf20 button em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--paper-2)}
-.pf20 button:hover{transform:translateY(-2px);border-color:var(--brand)}.pf20 button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.pf20 button.on em{background:var(--brand);color:#fff}
-#view.pf20-media .pb-g .pb:not(.m20),#view.pf20-new .pb-g .pb:not(.n20){display:none!important}
-.pf20e{padding:20px;border:1.5px dashed var(--rule-2);border-radius:14px;color:var(--mute);text-align:center}
+.pft21{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.pft21 button{display:inline-flex;gap:8px;align-items:center;padding:9px 14px;border:1.5px solid var(--rule-2);border-radius:999px;background:var(--paper);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:transform .2s var(--spring),border-color .2s,background .2s}
+.pft21 button svg{width:16px}.pft21 button em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--paper-2)}
+.pft21 button:hover{transform:translateY(-2px);border-color:var(--brand)}.pft21 button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.pft21 button.on em{background:var(--brand);color:#fff}
+#view.pft21-media .pb-g .pb:not(.m20),#view.pft21-new .pb-g .pb:not(.n20){display:none!important}
+.pft21e{padding:20px;border:1.5px dashed var(--rule-2);border-radius:14px;color:var(--mute);text-align:center}
 .nw20{position:absolute;z-index:3;top:10px;left:10px;display:inline-flex;gap:5px;align-items:center;padding:4px 10px;border-radius:99px;background:#0ca678;color:#fff;font-size:11.5px;font-weight:800;box-shadow:0 4px 12px rgba(12,166,120,.35);animation:pk20in .5s var(--spring) both}.nw20 svg{width:13px}
 .pb-cov{position:relative}
 /* LinkedIn nudge in Speak */
@@ -1628,3 +1628,27 @@ body.side-min .sdf20 b{display:none}
 @media(max-width:900px){.ev21-map{float:none;width:auto;position:static;margin:0 0 12px}.evs21>div{grid-template-columns:1fr}}
 .view-inner:has(.sp21w){max-width:min(1560px,100%)!important}
 .sp21w{grid-template-columns:minmax(0,1fr) 300px}
+/* v20y: network side panel */
+.ei21-2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.ls21{position:sticky;top:76px;padding:16px;border-radius:18px;background:var(--paper);border:1.5px solid var(--rule-2);display:flex;flex-direction:column;gap:12px}
+.ls21.empty{background:linear-gradient(160deg,#f0f7ff,var(--paper));border-color:#0a66c2;align-items:flex-start}.ls21.empty h3{margin:4px 0 0;font-size:19px}.ls21.empty p{margin:0;color:var(--ink-2);font-size:14px}
+.ls21-lg{line-height:0}.ls21 header{display:flex;gap:10px;align-items:center}.ls21 header small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#0a66c2}.ls21 header b{font-size:15px}
+.ls21-g{display:flex;flex-wrap:wrap;gap:6px}.ls21-g button{padding:6px 10px;border-radius:99px;border:1px solid var(--rule-2);background:var(--bg);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.ls21-g button em{font-style:normal;color:var(--mute)}
+.ls21-g button.on{background:#0a66c2;border-color:#0a66c2;color:#fff}.ls21-g button.on em{color:#d0e4ff}
+.ls21-s{font-size:13px;padding:8px 10px}
+.ls21-l{display:flex;flex-direction:column;gap:4px;max-height:520px;overflow:auto;margin:0 -6px;padding:0 6px}
+.ls21-o{display:flex;gap:10px;align-items:center;padding:8px;border:0;border-radius:12px;background:none;font:inherit;text-align:left;cursor:pointer;animation:pk20in .35s var(--ease) both;animation-delay:calc(var(--i)*30ms);transition:background .15s}
+.ls21-o:hover{background:var(--bg)}.ls21-o b{display:block;font-size:13.5px}.ls21-o small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.ls21-o .b{font-style:normal;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:99px}.ls21-o .b.camp{background:#d3f9d8;color:#2b8a3e}.ls21-o .b.high{background:#ffe3e3;color:#c92a2a}
+.ls21-o .n{flex:none;min-width:26px;height:26px;border-radius:99px;background:#e7f0ff;color:#0a66c2;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ls21-all{align-self:stretch;justify-content:center}
+.lo21 header{display:flex;gap:14px;align-items:center}.lo21 h2{margin:0}.lo21 header small{color:var(--mute)}
+.modal.wide{width:min(1100px,calc(100vw - 28px))!important}.lo21-all .lix21{margin:0;box-shadow:none;border:0;padding:0}
+/* built with */
+.bw21-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:8px}
+.bw21-c{padding:12px;border-radius:12px;background:var(--paper);border:1px solid var(--rule);animation:pk20in .4s var(--ease) both;animation-delay:calc(var(--i)*50ms)}
+.bw21-c>small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+.bw21-c span{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;padding:3px 0}.bw21-c i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:800;color:#fff;background:hsl(var(--h) 50% 50%)}
+/* where the data comes from */
+.ds21{margin-top:12px;font-size:13px}.ds21 summary{cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-weight:700;color:var(--ink-2)}.ds21 summary svg{width:15px}.ds21 p{color:var(--mute);margin:8px 0 0}
+@media(max-width:1100px){.ei21-2{grid-template-columns:1fr}.ls21{position:static}}
