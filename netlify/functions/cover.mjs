@@ -96,9 +96,12 @@ function scoreSearch(c, name, domain, sec) {
   if (STOCK.test(c.url + ' ' + c.page) || NOLOAD.test(c.url)) return -1; if (/\.(svg|gif|ico)(\?|$)/i.test(c.url)) return -1;
   if (!goodShape(c)) return -1;
   const text = norm(c.title + ' ' + decodeURIComponent(c.url.split('/').pop() || '')); if (BAD.test(text)) return -1;
-  const T = tokens(name); const hit = T.filter(w => text.includes(w)).length; const own = domain && (host(c.url).endsWith(domain) || host(c.page).endsWith(domain));
+  const T = tokens(name); const hit = T.filter(w => text.includes(w)).length;
+  /* no website known: a host that carries the brand's own name (virginmoney.com for Virgin Money) is most likely its own site */
+  const glued = T.join(''); const brandHost = !domain && glued.length >= 4 && [host(c.url), host(c.page)].some(h => h && h.split('.').some(l => l === glued || l.replace(/-/g, '') === glued));
+  const own = (domain && (host(c.url).endsWith(domain) || host(c.page).endsWith(domain))) || brandHost;
   let s = (own ? 40 : 0) + (T.length ? Math.round(30 * hit / T.length) : 0); if (!hit && !own) s -= 20;
-  if (!own && lookalike(c.url, c.page, T, domain)) return -1;
+  if (!own && domain && lookalike(c.url, c.page, T, domain)) return -1;
   if (!own && isShort(name) && !(SECT[sec] || SECT.b2b).test(text)) return -1;
   if (MARKET.test(host(c.url) + ' ' + host(c.page))) s -= 30;
   const r = c.w / c.h; s += r >= 1.4 && r <= 2 ? 20 : 8; s += Math.min(15, Math.round(c.w / 160)); return s;
@@ -130,7 +133,7 @@ export default async (req) => {
   const send0 = u => new Response('', { status: 302, headers: { location: '/.netlify/images?url=' + encodeURIComponent(u) + '&w=720&h=405&fit=cover&position=center&q=78', 'cache-control': 'public, max-age=604800' } });
   /* every answer is kept for two weeks (misses for a day), so each brand is only worked out once for everyone */
   let st = null; try { st = await store(); } catch {}
-  const ck = 'cov3:' + (norm(brand) + '|' + d + '|' + sec).slice(0, 140);
+  const ck = 'cov4:' + (norm(brand) + '|' + d + '|' + sec).slice(0, 140);
   const send = async u => { if (st) { try { await st.set(ck, { u, ts: Date.now() }); } catch {} } return send0(u); };
   const none = async () => { if (st) { try { await st.set(ck, { u: '', ts: Date.now() }); } catch {} } return new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=21600' } }); };
   if (st && url.searchParams.get('dbg') !== '1') { try { const h = await st.get(ck); if (h && Date.now() - h.ts < (h.u ? 14 : 1) * 864e5) return h.u ? send0(h.u) : new Response('', { status: 404, headers: { 'cache-control': 'public, max-age=21600' } }); } catch {} }

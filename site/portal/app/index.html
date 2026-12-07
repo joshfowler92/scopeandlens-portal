@@ -6312,6 +6312,135 @@ body.side-min .sdf20 b{display:none}
 .fm20-x{position:absolute;top:14px;right:14px}
 .fm20-sc{position:relative}
 .pb-inc .sp20{white-space:nowrap;background:#f3f0ff;color:#7048e8}
+/* ═══ v20w ═══ */
+/* spend on cards: never cut off */
+.pb-inc{flex-wrap:wrap;row-gap:4px}.pb-inc .sp20{white-space:normal;flex-basis:100%;margin-left:0;width:max-content;max-width:100%;overflow-wrap:anywhere}
+/* prospect toggles */
+.pf20{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.pf20 button{display:inline-flex;gap:8px;align-items:center;padding:9px 14px;border:1.5px solid var(--rule-2);border-radius:999px;background:var(--paper);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:transform .2s var(--spring),border-color .2s,background .2s}
+.pf20 button svg{width:16px}.pf20 button em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--paper-2)}
+.pf20 button:hover{transform:translateY(-2px);border-color:var(--brand)}.pf20 button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.pf20 button.on em{background:var(--brand);color:#fff}
+#view.pf20-media .pb-g .pb:not(.m20),#view.pf20-new .pb-g .pb:not(.n20){display:none!important}
+.pf20e{padding:20px;border:1.5px dashed var(--rule-2);border-radius:14px;color:var(--mute);text-align:center}
+.nw20{position:absolute;z-index:3;top:10px;left:10px;display:inline-flex;gap:5px;align-items:center;padding:4px 10px;border-radius:99px;background:#0ca678;color:#fff;font-size:11.5px;font-weight:800;box-shadow:0 4px 12px rgba(12,166,120,.35);animation:pk20in .5s var(--spring) both}.nw20 svg{width:13px}
+.pb-cov{position:relative}
+/* LinkedIn nudge in Speak */
+.lix20-nudge{display:flex;gap:14px;align-items:center;width:100%;margin-top:22px;padding:14px 18px;border:1.5px solid #0a66c2;border-radius:14px;background:linear-gradient(90deg,#f0f7ff,#fff);font:inherit;text-align:left;cursor:pointer;transition:transform .2s var(--spring)}
+.lix20-nudge:hover{transform:translateY(-2px)}.lix20-nudge span{flex:1}.lix20-nudge b{display:block}.lix20-nudge small{color:var(--mute)}.lix20-nudge>svg{width:18px;color:#0a66c2}
+/* Who you already know */
+.lix21{margin:22px 0;padding:24px;border:1.5px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow)}
+.lix21.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center;background:linear-gradient(120deg,#f0f7ff 0%,var(--paper) 60%);border-color:#0a66c2}
+.lix21-k{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#0a66c2}.lix21-k svg{width:15px}
+.lix21 h2{margin:8px 0 8px;font-size:30px;letter-spacing:-.02em;line-height:1.1}.lix21 p{color:var(--ink-2);max-width:760px;margin:0 0 14px}
+.lix21-art{position:relative;height:230px}.lix21-art span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;padding:10px;background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(10,102,194,.25)}
+.lix21-art i{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 16px rgba(8,8,8,.12);background:hsl(calc(var(--i)*55 + 190) 60% 72%);left:calc(50% + cos(calc(var(--i)*60deg))*110px - 23px);top:calc(50% + sin(calc(var(--i)*60deg))*86px - 23px);animation:lx21f 4s ease-in-out infinite;animation-delay:calc(var(--i)*-.6s)}
+@keyframes lx21f{50%{transform:translateY(-8px)}}
+.lix21-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lix21-g{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.lix21-g button{display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border:1.5px solid var(--rule-2);border-radius:12px;background:var(--bg);font:inherit;font-weight:700;cursor:pointer;transition:all .2s}
+.lix21-g button svg{width:16px}.lix21-g button em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--paper-2)}
+.lix21-g button.on{background:#0a66c2;border-color:#0a66c2;color:#fff}.lix21-g button.on em{background:rgba(255,255,255,.2);color:#fff}
+.lix21-s{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.lix21-s>small{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-right:6px}
+.lix21-s button{padding:6px 12px;border:1px solid var(--rule-2);border-radius:99px;background:var(--paper);font:inherit;font-size:13px;cursor:pointer}.lix21-s button em{font-style:normal;color:var(--mute);font-size:12px}
+.lix21-s button.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:700}.lix21-s .clr{border:0;background:none;text-decoration:underline}
+.lx21-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.lx21-o{display:flex;flex-direction:column;border:1.5px solid var(--rule-2);border-radius:16px;background:var(--bg);overflow:hidden;animation:pk20in .4s var(--ease) both;animation-delay:calc(var(--i)*40ms);transition:transform .25s var(--spring),box-shadow .25s}
+.lx21-o:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(8,8,8,.1)}
+.lx21-o header{display:flex;gap:12px;align-items:center;padding:14px 14px 10px}.lx21-o header b{display:block;font-size:15.5px}.lx21-o header small{color:var(--mute);font-size:12.5px}
+.lx21-o .b{font-style:normal;display:inline-flex;gap:4px;align-items:center;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}.lx21-o .b svg{width:12px}
+.lx21-o .b.camp{background:#d3f9d8;color:#2b8a3e}.lx21-o .b.high{background:#ffe3e3;color:#c92a2a}.lx21-o .b.fit{background:var(--brand-soft);color:var(--brand)}
+.lx21-p{padding:0 14px}.lx21-p>div{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}.lx21-p b{display:block;font-size:14px}.lx21-p small{display:block;color:var(--mute);font-size:12px}.lx21-p small.m{color:#0a66c2;display:flex;gap:4px;align-items:center}.lx21-p small.m svg{width:12px}
+.lx21-p .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e7f0ff;color:#0a66c2;font-weight:800;font-size:13px}
+.lx21-p .more{display:block;padding:6px 0 0;color:var(--mute)}
+.lx21-o footer{display:flex;gap:8px;justify-content:flex-end;margin-top:auto;padding:10px 14px 14px}
+.lx21-more{margin:16px auto 0;display:flex}
+/* Engagement & Intent */
+.ei21-k{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:6px 0 20px}
+.ei21-k>div{position:relative;padding:18px;border-radius:16px;background:var(--paper);border:1.5px solid var(--rule-2);overflow:hidden;animation:pk20in .45s var(--ease) both;animation-delay:calc(var(--i)*60ms)}
+.ei21-k>div::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,transparent)}
+.ei21-k span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.ei21-k span svg{width:20px}
+.ei21-k b{display:block;font-size:34px;letter-spacing:-.03em;margin-top:10px;line-height:1}.ei21-k small{color:var(--mute);font-size:13px}
+.ei21-s{margin-top:8px}.ei21-sh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.ei21-sh h2{margin:0;font-size:24px}
+.ei21-tg{display:inline-flex;padding:4px;border-radius:12px;background:var(--paper-2);border:1px solid var(--rule)}.ei21-tg button{border:0;background:none;font:inherit;font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;display:flex;gap:8px;align-items:center}.ei21-tg button em{font-style:normal;font-size:12px;color:var(--mute)}
+.ei21-tg button.on{background:var(--ink);color:var(--paper)}.ei21-tg button.on em{color:var(--paper)}
+.eo21-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.eo21{border-radius:18px;background:var(--paper);border:1.5px solid var(--rule-2);overflow:hidden;cursor:pointer;animation:pk20in .45s var(--ease) both;animation-delay:calc(var(--i)*50ms);transition:transform .25s var(--spring),box-shadow .25s}
+.eo21:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(8,8,8,.12)}
+.eo21-cov{position:relative;height:110px;overflow:hidden;background:hsl(var(--h,220) 50% 88%)}.eo21-cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.eo21-cov .pb-lg{position:absolute;left:14px;bottom:-18px;z-index:2;background:#fff;border-radius:12px;padding:4px;box-shadow:0 6px 16px rgba(8,8,8,.15);line-height:0}
+.eo21-b{padding:24px 16px 16px}.eo21-t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.eo21-t b{font-size:16px;line-height:1.25}
+.ht21{flex:none;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--paper-2);white-space:nowrap}.ht21.h3{background:#ffe3e3;color:#c92a2a}.ht21.h2{background:#fff0e0;color:#d9480f}.ht21.h1{background:#fff9db;color:#e67700}
+.eo21-pp{display:flex;align-items:center;margin:14px 0 10px}.eo21-pp .fc21{margin-right:-8px;border:2.5px solid var(--paper)}.eo21-pp small{margin-left:16px;color:var(--mute);font-size:12.5px}
+.fc21{flex:none;width:var(--s);height:var(--s);border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;font-size:calc(var(--s)*.36);font-weight:800;color:#fff;background:hsl(var(--h,220) 55% 52%)}.fc21.more{background:var(--ink);font-size:11px}
+.eo21-ch{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.eo21-ch span{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--paper-2);color:var(--ink-2)}.eo21-ch span svg{width:14px}.eo21-ch small{color:var(--mute);font-size:12px;margin-left:4px}
+.eo21-f{display:flex;gap:8px;margin-top:14px}
+.ep21-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.ep21{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 14px 16px;border-radius:18px;background:var(--paper);border:1.5px solid var(--rule-2);animation:pk20in .4s var(--ease) both;animation-delay:calc(var(--i)*35ms);transition:transform .25s var(--spring),box-shadow .25s}
+.ep21:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(8,8,8,.1)}
+.ep21>.fc21{margin-bottom:10px;box-shadow:0 8px 20px rgba(8,8,8,.12)}.ep21 b{font-size:15px}.ep21 small{color:var(--mute);font-size:12.5px}.ep21 small.o{font-weight:700;color:var(--ink-2)}
+.ep21-a{display:inline-flex;gap:5px;align-items:center;margin-top:10px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--paper-2)}.ep21-a svg{width:13px}
+.ep21-dm{margin-top:6px;display:inline-flex;gap:4px;align-items:center;font-size:11px;font-weight:800;color:#2b8a3e}.ep21-dm svg{width:12px}
+.ep21-li{position:absolute;top:10px;right:10px;color:#0a66c2}.ep21-li svg{width:18px}
+/* home: your ten minutes */
+.hn21{margin:22px 0 6px;padding:24px;border-radius:22px;background:var(--paper);border:1.5px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hn21::before{content:"";position:absolute;inset:-40% -10% auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(76,110,245,.12),transparent 65%);animation:hn21b 9s ease-in-out infinite}
+@keyframes hn21b{50%{transform:translate(-60px,40px)}}
+.hn21-h{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative}.hn21-k{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--brand)}.hn21-k svg{width:15px}
+.hn21-h h2{margin:6px 0 0;font-size:28px;letter-spacing:-.02em}
+.hn21-ring{position:relative;width:76px;height:76px;flex:none}.hn21-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.hn21-ring circle{fill:none;stroke:var(--rule);stroke-width:7}.hn21-ring .fg{stroke:#0ca678;stroke-linecap:round;stroke-dasharray:170;stroke-dashoffset:calc(170 - 170*var(--p)/100);animation:hn21r 1.4s var(--ease) both}
+@keyframes hn21r{from{stroke-dashoffset:170}}.hn21-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;padding-bottom:10px}.hn21-ring small{position:absolute;bottom:17px;width:100%;text-align:center;font-size:10px;color:var(--mute)}
+.hn21-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px;position:relative}
+.hn21-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;min-height:200px;border:1.5px solid var(--rule-2);border-radius:18px;background:var(--bg);font:inherit;text-align:left;cursor:pointer;overflow:hidden;animation:pk20in .5s var(--ease) both;animation-delay:calc(var(--i)*80ms);transition:transform .3s var(--spring),box-shadow .3s,border-color .2s}
+.hn21-t::after{content:"";position:absolute;right:-50px;bottom:-50px;width:150px;height:150px;border-radius:50%;background:color-mix(in srgb,var(--c) 10%,transparent);transition:transform .5s var(--ease)}
+.hn21-t:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(8,8,8,.12);border-color:var(--c)}.hn21-t:hover::after{transform:scale(1.6)}
+.hn21-i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.hn21-i svg{width:21px}
+.hn21-n{font-size:40px;letter-spacing:-.04em;line-height:1;margin-top:8px;color:var(--c)}.hn21-l{font-weight:800;font-size:15px}.hn21-t small{color:var(--mute);font-size:12.5px;line-height:1.4}
+.hn21-v{display:flex;margin-top:auto;padding-top:10px;position:relative;z-index:1}.hn21-v .fc21{margin-right:-8px;border:2.5px solid var(--bg);animation:lx21f 3.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}
+.hn21-lg{margin-right:-6px;line-height:0;border-radius:9px;box-shadow:0 0 0 2.5px var(--bg);animation:lx21f 3.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}
+.hn21-go{position:absolute;right:16px;top:18px;color:var(--c);transition:transform .25s var(--spring)}.hn21-go svg{width:18px}.hn21-t:hover .hn21-go{transform:translateX(4px)}
+.hn21-live{display:flex;gap:10px;align-items:center;margin-top:16px;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--rule);overflow:hidden;position:relative}
+.hn21-live .dot{width:9px;height:9px;border-radius:50%;background:#e03131;box-shadow:0 0 0 0 rgba(224,49,49,.5);animation:hn21p 1.6s infinite}@keyframes hn21p{70%{box-shadow:0 0 0 8px rgba(224,49,49,0)}}
+.hn21-live>b{font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.hn21-tk{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.hn21-tk>div{display:flex;gap:28px;width:max-content;animation:hn21m 60s linear infinite}.hn21-tk:hover>div{animation-play-state:paused}
+@keyframes hn21m{to{transform:translateX(-50%)}}
+.hn21-tk span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-size:13px}.hn21-tk .fc21{--s:22px!important;width:22px;height:22px;font-size:9px}.hn21-tk i{font-style:normal;color:var(--mute)}
+@media(max-width:900px){.hn21-g{grid-template-columns:1fr 1fr}.ei21-k{grid-template-columns:repeat(2,1fr)}.lix21.hero{grid-template-columns:1fr}.lix21-art{display:none}}
+@media(prefers-reduced-motion:reduce){.hn21-tk>div,.lix21-art i,.hn21-v .fc21,.hn21-lg,.hn21::before{animation:none!important}}
+/* v20x touchpoint templates */
+.tp21{cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s,border-color .2s}.tp21:hover{transform:translateX(4px);box-shadow:0 8px 22px rgba(8,8,8,.08);border-color:var(--c)!important}
+.tp21::after{content:"See message";margin-left:auto;align-self:center;font-size:11.5px;font-weight:700;color:var(--brand);opacity:0;transition:opacity .2s;white-space:nowrap}.tp21:hover::after{opacity:1}
+.tp21-hint{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mute);margin:6px 0 12px}.tp21-hint svg{width:15px}
+.tp21 h2{margin-bottom:4px}.tp21-l{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 6px}
+.tp21 textarea{width:100%;font:inherit;font-size:15px;line-height:1.55;resize:vertical}.tp21-n{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mute);background:var(--paper-2);padding:10px 12px;border-radius:10px;margin-top:12px}.tp21-n svg{width:16px;flex:none;margin-top:2px}
+/* host something */
+.evs21{margin:14px 0 18px;padding:18px;border-radius:16px;background:linear-gradient(120deg,#fff4e6,var(--paper));border:1.5px solid #f08c00}
+.evs21>b{display:flex;gap:8px;align-items:center;font-size:16px}.evs21>b svg{width:18px;color:#f08c00}.evs21>small{display:block;color:var(--mute);margin:4px 0 12px}
+.evs21>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.evs21 button{text-align:left;padding:14px;border:1.5px solid var(--rule-2);border-radius:12px;background:var(--paper);font:inherit;cursor:pointer;transition:transform .2s var(--spring),border-color .2s}
+.evs21 button:hover{transform:translateY(-3px);border-color:#f08c00}.evs21 em{font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#d9480f}.evs21 button b{display:block;margin:4px 0}.evs21 button small{color:var(--mute);font-size:12.5px}
+/* events: covers and a map */
+.ev20-c{overflow:hidden;position:relative}.ev21-cov{height:96px;margin:-14px -14px 10px;background:hsl(var(--h,200) 45% 86%);position:relative;overflow:hidden}.ev21-cov img{width:100%;height:100%;object-fit:cover;display:block}
+.ev21-cov.art{background:linear-gradient(135deg,hsl(var(--h) 60% 80%),hsl(calc(var(--h) + 40) 60% 70%))}
+.ev21-map{float:left;width:230px;margin:0 18px 12px 0;padding:14px;border-radius:16px;background:var(--paper);border:1.5px solid var(--rule-2);position:sticky;top:80px}
+.ev21-map svg{width:100%;height:auto;display:block}.ev21-map path{fill:#e7ecf7;stroke:#b8c2e0;stroke-width:1.2;stroke-linejoin:round}
+.ev21-pin{animation:fm20pop .5s var(--spring) both;animation-delay:calc(var(--i)*80ms);transform-box:fill-box;transform-origin:center}.ev21-pin circle{fill:#e8590c}.ev21-pin .h{fill:rgba(232,89,12,.22);animation:hn21p2 2.2s ease-out infinite}
+@keyframes hn21p2{0%{opacity:1}100%{opacity:.2}}.ev21-pin text{font-size:8px;font-weight:800;fill:#fff;text-anchor:middle}
+.ev21-mk{text-align:center;font-size:12.5px;color:var(--mute);margin-top:6px}.ev21-mk b{color:var(--ink)}
+.ev20-mo{clear:both}
+/* Speak To Prospects: the side panel */
+.sp21w{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.sp21x{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px;animation:pk20in .4s var(--ease)}
+.sp21-pc{border-radius:16px;overflow:hidden;background:var(--paper);border:1.5px solid var(--rule-2)}.sp21-pc .pb-cov{height:96px}.sp21-pc .pb-lg{bottom:-16px}
+.sp21-pb{padding:22px 14px 14px;display:flex;flex-direction:column;gap:4px}.sp21-pb b{font-size:16px}.sp21-pb small{color:var(--mute)}.sp21-pb .btn{align-self:flex-start;margin-top:8px}
+.sp21-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sp21-ch span{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--paper-2)}
+.sp21-ch .f{background:#d3f9d8;color:#2b8a3e}.sp21-ch .p.high{background:#ffe3e3;color:#c92a2a}.sp21-ch .p.med{background:#fff0e0;color:#d9480f}.sp21-ch .t{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.sp21-s{padding:14px;border-radius:16px;background:var(--paper);border:1.5px solid var(--rule-2)}.sp21-s h4{display:flex;gap:6px;align-items:center;margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}.sp21-s h4 svg{width:15px}
+.sp21-s ul{margin:0;padding-left:16px;display:grid;gap:7px;font-size:13.5px;line-height:1.45}.sp21-s li b{font-weight:700}
+.sp21-q{display:flex;flex-wrap:wrap;gap:6px}.sp21-q button{padding:7px 12px;border-radius:99px;border:1.5px solid var(--rule-2);background:var(--bg);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}.sp21-q button:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+.sp21-as{display:grid;gap:6px}.sp21-as button{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);font:inherit;cursor:pointer}.sp21-as button:hover{border-color:var(--brand)}.sp21-as svg{width:16px;flex:none;color:var(--brand);margin-top:2px}.sp21-as b{display:block;font-size:13px}.sp21-as small{color:var(--mute);font-size:12px}
+.sp21-flash{animation:sp21f .8s var(--ease)}@keyframes sp21f{0%{background:#fff3bf}100%{background:inherit}}
+@media(max-width:1200px){.sp21w{grid-template-columns:1fr}.sp21x{position:static}}
+@media(max-width:900px){.ev21-map{float:none;width:auto;position:static;margin:0 0 12px}.evs21>div{grid-template-columns:1fr}}
+.view-inner:has(.sp21w){max-width:min(1560px,100%)!important}
+.sp21w{grid-template-columns:minmax(0,1fr) 300px}
 
 </style>
 </head>
@@ -18278,7 +18407,7 @@ function timing20(p){if(!p)return {k:'seed',l:'Plant the seed',s:'A good time to
   if(pl.lvl==='med'||bn)return {k:'warm',l:'Worth a nudge',s:bn?'News in the last six months to build on':'Could review in the next 18 months',pts:6,c:'#f08c00'};
   return {k:'seed',l:'Plant the seed',s:'Nothing pressing, a good time to start a conversation for later',pts:3,c:'#7950f2'}}
 fitP=(function(f){return function(p){const x0=f.apply(this,arguments);if(!x0||!x0.parts)return x0;const x=Object.assign({},x0,{parts:x0.parts.slice(),why:(x0.why||[]).slice()});const t=timing20(p);const i=x.parts.findIndex(q=>q.k==='time');
-  if(i>-1){const old=x.parts[i].pts;x.parts[i]=Object.assign({},x.parts[i],{pts:t.pts,t:t.l+': '+t.s.charAt(0).toLowerCase()+t.s.slice(1)});x.s=Math.max(0,Math.min(100,x.s-old+t.pts))}
+  if(i>-1){const old=x.parts[i].pts;x.parts[i]=Object.assign({},x.parts[i],{pts:t.pts,t:t.l+': '+t.s.charAt(0).toLowerCase()+t.s.slice(1)});x.s=Math.max(0,Math.min(100,Math.round((+x.s||0)-(+old||0)+(+t.pts||0))))}
   const e=int2Of(p.name);if(e&&!x.parts.some(q=>q.k==='media')){const big=(e.uk||0)>=1e6||(e.usd||0)>=5;x.parts.push({k:'media',l:'Media budget',pts:0,max:0,t:e.uk?'Spends about '+money20(e.uk)+' a year on UK offline media':'Global media budget about $'+e.usd+'m',info:1});if(big)x.why=[['pound','Real media budget']].concat(x.why||[]).slice(0,3)}
   return x}})(fitP);
 
@@ -18297,7 +18426,7 @@ cover18=function(p){const d=DOMAINS[p.name]||p.domain||'';const h=hue(p.name);co
   return '<div class="pb-cov" style="--h:'+h+'">'+(typeof art19==='function'?art19(p):'')+img+'<span class="pb-lg">'+logo(p.name,46)+'</span></div>'};
 function covErr20(i){if(i.dataset.d&&!i.dataset.shot){i.dataset.shot=1;i.src=shotSrc18(i.dataset.d);return}i.remove()}
 logo=(function(f){return function(n,sz){try{const nm=typeof n==='string'?n:(n&&n.name)||'';const d=typeof n==='object'&&n&&n.domain||(typeof DOMAINS!=='undefined'&&DOMAINS[nm])||((S.domains||{})[norm(nm)])||'';
-  if(!d&&nm.length>1&&live20()&&typeof agLogo20==='function'&&!(n&&n.img))return agLogo20(nm,sz)}catch(e){}return f.apply(this,arguments)}})(logo);
+  if(!d&&nm.length>1&&live20()&&typeof agLogo20==='function'&&!(n&&n.img)&&((n&&n.__ag)||(typeof AG_LIST20!=='undefined'&&AG_LIST20.has(norm(nm)))))return agLogo20(nm,sz)}catch(e){}return f.apply(this,arguments)}})(logo);
 
 /* ── the card ── */
 card18=(function(f){return function(x,on){let h=String(f.apply(this,arguments));const q="'"+jsq(x.p.name)+"'";
@@ -18334,7 +18463,7 @@ function brandFile20(name){const p=PROSPECTS.find(x=>x.name===name)||(()=>{const
   const tiles='<div class="pk20-ts">'+
     tile('fit','#2f9e44','Fit',x?x.s+'<i>/100</i>':'Not scored',x?fitWord(x.s):'Outside your sectors',x?ringSvg20(x.s,'#2f9e44',54):'')+
     tile('pitch',lc,'Pitch likelihood',pl.l,pl.src==='data'?'COMvergence Pitch Predictor':pl.src==='plato'?'Plato estimate':'From news',meter20(pl.lvl))+
-    tile('agency','#1971c2','Agency relationships',esc(inc||(pr&&pr.ukag)||'Not known'),inc?(e&&e.since?'Since '+e.since:'Incumbent media agency'):'Tap for what we know','<span class="pk20-ag">'+(inc?logo(inc,26):ico('people'))+'</span>')+
+    tile('agency','#1971c2','Agency relationships',esc(inc||(pr&&pr.ukag)||'Not known'),inc?(e&&e.since?'Since '+e.since:'Incumbent media agency'):'Tap for what we know','<span class="pk20-ag">'+(inc?logo({name:inc,__ag:1},26):ico('people'))+'</span>')+
     tile('spend','#7950f2','Media spend',last?money20(last):(e&&e.usd?'$'+e.usd+'m':'Not in our data'),last?'UK offline, '+((e&&e.uy)||'2025')+(e&&e.tr!=null?' · '+(e.tr>=0?'up ':'down ')+Math.abs(Math.round(e.tr*100))+'%':''):(e&&e.usd?'Global budget':'Tap for what we know'),ys?spark20(ys):'')+
     tile('why',t.c||'#7950f2','Why now',t.l,esc(t.s),'<span class="pk20-wd">'+ico(t.k==='now'?'bolt':t.k==='warm'?'pulse':'leaf')+'</span>')+'</div>';
   drawer('<div class="pk20">'+
@@ -18643,7 +18772,7 @@ insItem18=(function(f){return function(x){let h=String(f.apply(this,arguments));
 incRow18=(function(f){return function(p){if(p&&p.intel&&intelOn())return f.apply(this,arguments);const e=typeof int2Of==='function'?int2Of(p&&p.name):null;
   if(!e||!(e.ag||e.uk||e.usd))return f.apply(this,arguments);
   const sp=e.uk?money20(e.uk)+' UK media'+(e.tr!=null&&Math.abs(e.tr)>=0.1?' · '+(e.tr>0?'up ':'down ')+Math.abs(Math.round(e.tr*100))+'%':''):e.usd?'$'+e.usd+'m global media':'';
-  return '<div class="pb-inc" data-tip="Nielsen Ad Intel and COMvergence">'+(e.ag?logo(e.ag,22):ico('people'))+'<span><small>Media agency'+(e.since?' · since '+e.since:'')+'</small><b>'+esc(e.ag||'Not known')+'</b></span>'+(sp?'<em class="yrs sp20">'+esc(sp)+'</em>':'')+'</div>'}})(incRow18);
+  return '<div class="pb-inc" data-tip="Nielsen Ad Intel and COMvergence">'+(e.ag?logo({name:e.ag,__ag:1},22):ico('people'))+'<span><small>Media agency'+(e.since?' · since '+e.since:'')+'</small><b>'+esc(e.ag||'Not known')+'</b></span>'+(sp?'<em class="yrs sp20">'+esc(sp)+'</em>':'')+'</div>'}})(incRow18);
 
 /* ═══════════ v20v: every Nielsen advertiser, matched to every brand Plato shows ═══════════
    Nielsen lists legal and trading names, so most brands do not match by name alone. The server scores every advertiser,
@@ -18693,6 +18822,265 @@ int2Upload=async function(f){if(!f)return;const pg=$('#i2p');const say=t=>{if(pg
   await api('intel?v2=1',{method:'POST',body:{step:'classify'}});
   say('Done. '+d.index.length.toLocaleString('en-GB')+' brands with full profiles'+(d.nl?' and '+d.nl.adv.length.toLocaleString('en-GB')+' Nielsen advertisers':'')+' loaded. Plato is sorting brands into sectors and matching your prospects in the background.');toast('✓ Intelligence loaded');INT2.nl=null;INT2.m={};int2Load()}catch(e){say('Could not load it: '+(e.message||e));toast('Could not load that file')}};
 intelAdminLoad=(function(f){return async function(){await f.apply(this,arguments);try{const j=await api('intel?v2=index');const el=$('.i2a small');if(el&&j.meta)el.textContent=(j.meta.count||0).toLocaleString('en-GB')+' brands with full profiles'+(j.nl?', '+(j.nl.count||0).toLocaleString('en-GB')+' Nielsen advertisers':', Nielsen advertisers not loaded yet')+' · loaded '+String(j.meta.at).slice(0,10)+'. Upload plato-intel-v2.json.gz to refresh it.'}catch(e){}}})(intelAdminLoad);
+
+/* ═══════════ v20w: 7 Dec feedback. Real logos and covers, sector fixes, prospect toggles, Who You Already Know,
+   a rebuilt Engagement & Intent, and a living home page ═══════════ */
+
+/* ── 1. Logos and covers: find the brand's real website first, then use it. Never guess a brand's logo from its name
+      alone, that is how LV= got Louis Vuitton's. (v20s now only does name lookups for agencies.) ── */
+const AG_LIST20=new Set();
+/* when a website arrives, swap in the cover too */
+domFetch=(function(f){return async function(){await f.apply(this,arguments);try{document.querySelectorAll('img[data-cn]').forEach(i=>{const n=i.dataset.cn;const d=DOMAINS[n]||(S.domains||{})[norm(n)];if(d&&!i.dataset.d){i.dataset.d=d;i.dataset.shot='';i.src='/api/cover?n='+encodeURIComponent(n)+'&d='+encodeURIComponent(d)+'&s='+encodeURIComponent(i.dataset.s||'')}})}catch(e){}}})(domFetch);
+cover18=function(p){const d=DOMAINS[p.name]||p.domain||((S.domains||{})[norm(p.name)])||'';if(d&&!DOMAINS[p.name])DOMAINS[p.name]=d;const h=hue(p.name);const s=p.sector||'';
+  if(!d&&live20()&&!DOM_TRIED.has(norm(p.name))){DOM_Q.add(p.name);clearTimeout(DOM_T);DOM_T=setTimeout(domFetch,300)}
+  const img=live20()?'<img src="/api/cover?n='+encodeURIComponent(p.name)+'&d='+encodeURIComponent(d)+'&s='+encodeURIComponent(s)+'" data-cn="'+esc(p.name)+'" data-s="'+esc(s)+'" data-d="'+esc(d)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onload="covLoad18(this)" onerror="covErr20(this)">':'';
+  return '<div class="pb-cov" style="--h:'+h+'">'+(typeof art19==='function'?art19(p):'')+img+'<span class="pb-lg">'+logo(d?{name:p.name,domain:d}:p.name,46)+'</span></div>'};
+covErr20=function(i){if(i.dataset.d&&!i.dataset.shot){i.dataset.shot=1;i.src=shotSrc18(i.dataset.d);return}i.style.display='none'};
+/* look up websites for every brand on screen straight away, in the background, so covers and logos are ready */
+function domWarm20(){try{if(!live20())return;const want=[];const add=n=>{if(n&&!DOMAINS[n]&&!((S.domains||{})[norm(n)])&&!DOM_TRIED.has(norm(n)))want.push(n)};
+  (S.campaigns||[]).forEach(c=>campTargets(c).forEach(a=>add(a.name)));try{fmAll20(true).forEach(p=>add(p.name))}catch(e){}PROSPECTS.slice(0,400).forEach(p=>add(p.name));
+  want.slice(0,240).forEach(n=>DOM_Q.add(n));if(want.length){clearTimeout(DOM_T);DOM_T=setTimeout(domFetch,200)}}catch(e){}}
+setTimeout(domWarm20,2500);
+
+/* ── 2. Sectors: gambling, games and toys are not banking ── */
+try{INTEL_CAT.unshift([/gambl|betting|lotter|casino|poker|bingo|games|toys|gaming/i,'gaming'],[/insur/i,'insurance'],[/alcohol|beer|spirit|wine|cider/i,'alcohol'],[/fashion|apparel|clothing|luxury|beauty|cosmetic/i,'fashion'],[/restaurant|quick service|qsr/i,'restaurants'],[/hotel|leisure|hospitality|attraction/i,'leisure'],[/telecom|broadband/i,'telecom'],[/energy|utilit/i,'energy'],[/real estate|property|housebuild/i,'property'],[/government|public sector|education|council/i,'public'],[/fitness|gym|wellbeing/i,'wellbeing'])}catch(e){}
+function secFix20(){try{PROSPECTS.forEach(p=>{const cat=(p.intel&&p.intel.cat)||p.cat||'';if(!cat)return;if(/gambl|bett|lotter|casino|poker|bingo|games|toys/i.test(cat)&&p.sector!=='gaming')p.sector='gaming';else if(/insur/i.test(cat)&&p.sector==='finance')p.sector='insurance'});
+  if(INT2.idx)INT2.idx.forEach(e=>{if(/gambl|bett|lotter|casino|poker|games|toys/i.test(e.cat||''))e.sec='gaming'})}catch(e){}}
+setTimeout(secFix20,1500);setTimeout(secFix20,6000);
+intelAttach=(function(f){return function(){const r=f.apply(this,arguments);secFix20();return r}})(intelAttach);
+
+/* ── 3. Settings: alerts have their own page now ── */
+VIEWS.settings=(function(f){return function(tab){if(tab==='alerts'){setTimeout(()=>go('alerts20'),0);tab='workspace'}return String(f.call(this,tab)).replace(/<button[^>]*'alerts'[^>]*>[\s\S]*?<\/button>/,'')}})(VIEWS.settings);
+
+/* ── 4. Sending: one platform. What you approve is sent ── */
+sqPanel20=(function(f){return function(c){let h=String(f.apply(this,arguments));
+  h=h.replace(/<span class="(warn)?"><b>(\d+)<\/b>waiting for a second approval<\/span>/,'').replace(/<p class="sq20-note">[\s\S]*?<\/p>/,'');
+  try{const O=c.out18||[];const nRev=O.filter(o=>o.status==='review').length;if(nRev)h=h.replace(/<span><b>(\d+)<\/b>sent<\/span>/,(m,n)=>'<span><b>'+(+n+nRev)+'</b>sent</span>')}catch(e){}return h}})(sqPanel20);
+try{if(typeof SQ_L20!=='undefined'&&SQ_L20.review)SQ_L20.review=['Sent','#2f9e44']}catch(e){}
+
+/* ── 5. Find Your Prospects: media insights found, and just found ── */
+let PFT21='all';
+function pfNew20(p){try{const t=p.found?Date.now()-new Date(p.found):1e12;if(t<14*864e5)return true;return !!(S.fm20&&S.fm20.batches.some(b=>Date.now()-new Date(b.at)<14*864e5&&b.names.includes(p.name)))}catch(e){return false}}
+function pfMedia20(p){try{const e=int2Of(p.name);return !!(e&&(e.uk||e.usd))||!!(p.intel&&intelOn())}catch(e){return false}}
+card18=(function(f){return function(x,on){let h=String(f.apply(this,arguments));try{const p=x.p;const m=pfMedia20(p),n=pfNew20(p);
+  h=h.replace(/^(\s*<\w+ class="pb)/,'$1'+(m?' m20':'')+(n?' n20':''));if(n)h=h.replace('<div class="pb-cov"','<div class="pb-cov"><span class="nw20">'+ico('sparkle')+'Just found</span>').replace('<span class="nw20">'+ico('sparkle')+'Just found</span><div class="pb-cov"','<div class="pb-cov"><span class="nw20">'+ico('sparkle')+'Just found</span>');
+  }catch(e){}return h}})(card18);
+function pfBar20(){const P=PROSPECTS.filter(p=>!p.demo||DEMO_MODE);const nm=P.filter(pfMedia20).length,nn=P.filter(pfNew20).length;
+  return '<div class="pf20" role="tablist">'+[['all','All prospects','',''],['media','Media insights found',nm,'pound'],['new','Just found',nn,'sparkle']].map(([k,l,n,ic])=>'<button class="'+(PFT21===k?'on':'')+'" onclick="PFT21=\''+k+'\';pfApply20()">'+(ic?ico(ic):'')+'<span>'+l+'</span>'+(n!==''?'<em>'+n+'</em>':'')+'</button>').join('')+'</div>'}
+function pfApply20(){document.querySelectorAll('.pf20 button').forEach((b,i)=>b.classList.toggle('on',['all','media','new'][i]===PFT21));const v=$('#view');if(v){v.classList.toggle('pf20-media',PFT21==='media');v.classList.toggle('pf20-new',PFT21==='new')}
+  const g=document.querySelectorAll('.pb-g .pb');const vis=[...g].filter(c=>getComputedStyle(c).display!=='none').length;const e=$('#pf20e');if(e)e.hidden=vis>0}
+VIEWS.prospects=(function(f){return function(){let h=String(f.apply(this,arguments));const i=h.indexOf('<div class="pb-g');if(i>-1)h=h.slice(0,i)+pfBar20()+'<p id="pf20e" class="pf20e" hidden>Nothing here with these choices yet. Try Find More Prospects, or switch back to all prospects.</p>'+h.slice(i);setTimeout(pfApply20,0);return h}})(VIEWS.prospects);
+try{FM_SORT20.splice(1,0,['media','Media insights found'])}catch(e){}
+fmList20=(function(f){return function(){const F=fm20();if(F.sort!=='media')return f.apply(this,arguments);const L=fmAll20().filter(pfMedia20).sort((a,b)=>((int2Of(b.name)||{}).uk||0)-((int2Of(a.name)||{}).uk||0));
+  return L.length?'<div class="pb-g fm20-grid">'+L.map(fmCard20).join('')+'</div>':'<div class="fm20-empty sm"><p>None of the brands found so far have media spend in our data yet. Plato keeps matching them in the background.</p></div>'}})(fmList20);
+
+/* ── 6. Who you already know: your LinkedIn network, organised and ranked ── */
+VIEWS.launch=(function(f){return function(){const h=String(f.apply(this,arguments));const i=h.indexOf('<section class="lix20">');return (i>-1?h.slice(0,i):h)+(S.liX20?'':'<button class="lix20-nudge" onclick="go(\'signals\');setTimeout(()=>{const e=document.getElementById(\'lix\');if(e)e.scrollIntoView({behavior:\'smooth\'})},300)">'+logo({name:'LinkedIn',domain:'linkedin.com'},26)+'<span><b>Start warm: who do you already know?</b><small>Upload your LinkedIn export and Plato finds your connections at your prospects.</small></span>'+ico('arrow')+'</button>')}})(VIEWS.launch);
+let LIX20={g:'all',sec:[],more:0};
+function liSec20(h){const a=findAccountByName(h.org);const p=PROSPECTS.find(x=>x.name===h.org);const e=int2Of(h.org);return (a&&a.sk)||(p&&p.sector)||(e&&e.sec)||''}
+function liPri20(h){let pl={lvl:'low'};try{const p=PROSPECTS.find(x=>x.name===h.org)||{name:h.org};pl=pitch18(p)}catch(e){}let fit=0;try{const p=PROSPECTS.find(x=>x.name===h.org);const x=p&&fitP(p);fit=x?x.s:0}catch(e){}
+  return {camp:h.kind==='camp',high:pl.lvl==='high',fit,score:(h.kind==='camp'?100:0)+(pl.lvl==='high'?50:pl.lvl==='med'?20:0)+fit/5+(h.msgs?10:0)}}
+function liGroups20(){const X=S.liX20;const by={};(X.hits||[]).forEach(h=>{(by[h.org]=by[h.org]||{org:h.org,kind:h.kind,P:[],sec:liSec20(h)}).P.push(h)});
+  const O=Object.values(by).map(o=>Object.assign(o,liPri20(o.P[0]),{msgs:o.P.reduce((s,h)=>s+(h.msgs||0),0)}));O.forEach(o=>o.score+=Math.min(20,o.P.length*3));return O.sort((a,b)=>b.score-a.score)}
+function liPanel20(){const X=S.liX20;const how='<details class="lix20-how"><summary>'+ico('info')+'How to get your LinkedIn export, in two minutes</summary><ol><li>On LinkedIn, open <b>Me</b>, then <b>Settings &amp; Privacy</b>, then <b>Data privacy</b>.</li><li>Choose <b>Get a copy of your data</b>, tick <b>Connections</b> and <b>Messages</b>, then <b>Request archive</b>.</li><li>LinkedIn emails you a link, usually within 10 minutes. Download the zip.</li><li>Drop the zip here. Plato reads it in your browser and keeps only the people at your prospects.</li></ol><a href="https://www.linkedin.com/mypreferences/d/download-my-data" target="_blank" rel="noopener">Open LinkedIn’s download page '+ico('arrow')+'</a></details>';
+  const drop=(t,s)=>'<label class="lix20-drop">'+ico('upload')+'<span><b>'+t+'</b><small>'+s+'</small></span><input type="file" accept=".zip,.csv" multiple hidden onchange="liImport20([...this.files])"></label><div id="liX20s" class="small"></div>';
+  if(!X)return '<section class="lix21 hero" id="lix"><div class="lix21-l"><span class="lix21-k">'+ico('people')+'Start warm</span><h2>Who do you <span class="serif">already know?</span></h2><p>Before you wait for anyone to engage, check your own network. Upload your LinkedIn export and Plato shows the people you already know at your prospects, organised by industry and ranked by who matters most right now: brands in your campaigns first, then the ones likely to pitch.</p>'+drop('Upload your LinkedIn export','The zip LinkedIn emails you, or Connections.csv and messages.csv')+how+'</div><div class="lix21-art" aria-hidden="true">'+[0,1,2,3,4,5].map(i=>'<i style="--i:'+i+'"></i>').join('')+'<span>'+logo({name:'LinkedIn',domain:'linkedin.com'},54)+'</span></div></section>';
+  const O=liGroups20();const G={all:O,camp:O.filter(o=>o.camp),high:O.filter(o=>!o.camp&&o.high),fit:O.filter(o=>!o.camp&&!o.high&&o.fit>=60),other:O.filter(o=>!o.camp&&!o.high&&o.fit<60)};
+  const secs={};O.forEach(o=>{const k=o.sec||'other';secs[k]=(secs[k]||0)+1});
+  const L=G[LIX20.g].filter(o=>!LIX20.sec.length||LIX20.sec.includes(o.sec||'other'));const ppl=O.reduce((s,o)=>s+o.P.length,0);const lim=24+LIX20.more*24;
+  const tile=(o,i)=>{const a=findAccountByName(o.org);const has=h=>a&&(a.people||[]).some(p=>(p.li&&h.li&&p.li.replace(/\/$/,'')===h.li)||norm(p.name)===norm(h.name));
+    return '<article class="lx21-o" style="--i:'+(i%12)+'"><header>'+logo(o.org,40)+'<div class="grow"><b>'+esc(o.org)+'</b><small>'+esc(o.sec?secLabel(o.sec):'Sector not known')+'</small></div>'+(o.camp?'<em class="b camp">'+ico('target')+'In a campaign</em>':o.high?'<em class="b high">'+ico('radar')+'Likely to pitch</em>':o.fit>=60?'<em class="b fit">'+o.fit+' fit</em>':'')+'</header>'+
+      '<div class="lx21-p">'+o.P.slice(0,5).map(h=>'<div><span class="av">'+esc(initials(h.name))+'</span><div class="grow"><b>'+esc(h.name)+'</b><small>'+esc(h.role||'Role not shared')+'</small>'+(h.msgs?'<small class="m">'+ico('chat')+h.msgs+' message'+(h.msgs===1?'':'s')+(h.lastMsg?', last '+esc(fmtYM(h.lastMsg.slice(0,7))):'')+'</small>':'')+'</div>'+(h.li?'<a class="icon-btn" href="'+esc(h.li)+'" target="_blank" rel="noopener" data-tip="Check they still work there">'+ico('linkedin')+'</a>':'')+(has(h)?'<span class="lix20-ok">'+ico('check')+'Attached</span>':'<button class="btn btn-line btn-xs" onclick="liAttach20(\''+jsq(h.li||h.name)+'\')">'+ico('plus')+'Attach</button>')+'</div>').join('')+(o.P.length>5?'<small class="more">and '+(o.P.length-5)+' more</small>':'')+'</div>'+
+      '<footer><button class="btn btn-ghost btn-xs" onclick="openBrand(\''+jsq(o.org)+'\')">'+ico('eye')+'Prospect card</button>'+(o.camp?'':'<button class="btn btn-primary btn-xs" onclick="addToCamp20(\''+jsq(o.org)+'\')">'+ico('plus')+'Add to campaign</button>')+'</footer></article>'};
+  return '<section class="lix21" id="lix"><div class="lix21-h"><span class="lix21-k">'+ico('people')+'Your network</span><h2>You already know <span class="serif">'+ppl+' people</span> at '+O.length+' of your prospects</h2><p>'+G.camp.length+' are in your campaigns, '+G.high.length+' more are likely to pitch. Start with them. People move on, so check each profile before you attach them.</p>'+
+      '<div class="lix21-a"><label class="btn btn-line btn-sm">'+ico('upload')+'Upload a newer export<input type="file" accept=".zip,.csv" multiple hidden onchange="liImport20([...this.files])"></label><button class="btn btn-ghost btn-sm" onclick="liRemove20()">'+ico('x')+'Remove my LinkedIn data</button><span class="muted small">Read '+esc(fmtAgo20(X.at))+' from '+X.total.toLocaleString('en-GB')+' connections</span></div><div id="liX20s" class="small"></div></div>'+
+    '<div class="lix21-g">'+[['all','Everyone',O.length,'people'],['camp','In your campaigns',G.camp.length,'target'],['high','Likely to pitch',G.high.length,'radar'],['fit','Strong fit',G.fit.length,'check'],['other','Other prospects',G.other.length,'grid']].map(([k,l,n,ic])=>'<button class="'+(LIX20.g===k?'on':'')+'" onclick="LIX20.g=\''+k+'\';LIX20.more=0;liRedraw20()">'+ico(ic)+'<span>'+l+'</span><em>'+n+'</em></button>').join('')+'</div>'+
+    '<div class="lix21-s"><small>Industry</small>'+Object.entries(secs).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<button class="'+(LIX20.sec.includes(k)?'on':'')+'" onclick="liSecT20(\''+k+'\')">'+esc(k==='other'?'Not known':secLabel(k))+' <em>'+n+'</em></button>').join('')+(LIX20.sec.length?'<button class="clr" onclick="LIX20.sec=[];liRedraw20()">Clear</button>':'')+'</div>'+
+    (L.length?'<div class="lx21-grid">'+L.slice(0,lim).map(tile).join('')+'</div>'+(L.length>lim?'<button class="btn btn-line lx21-more" onclick="LIX20.more++;liRedraw20()">Show '+Math.min(24,L.length-lim)+' more of '+(L.length-lim)+'</button>':''):'<p class="muted">Nobody in this group yet.</p>')+'</section>'}
+function liSecT20(k){const i=LIX20.sec.indexOf(k);if(i>-1)LIX20.sec.splice(i,1);else LIX20.sec.push(k);liRedraw20()}
+function liRedraw20(){const el=$('#lix');if(el)el.outerHTML=liPanel20()}
+function liRemove20(){modal('<h2>Remove your LinkedIn data?</h2><p class="sub">Plato forgets the connections and messages it matched. People you already attached to a brand stay attached. You can upload a new export any time.</p><div class="modal-foot"><button class="btn btn-ghost" onclick="closeOverlays()">Keep it</button><button class="btn btn-primary" onclick="delete S.liX20;save();closeOverlays();go(VIEW,VIEW_ARG,true);toast(\'LinkedIn data removed\')">Remove it</button></div>')}
+
+/* ── 7. Engagement & Intent, rebuilt: organisations first, real faces, no decoration ── */
+let EI21='orgs';
+VIEWS.signals=(function(f){return function(){let rows=[];try{rows=intentRows()}catch(e){}const P=(()=>{try{return engagers18(rows)}catch(e){return []}})();
+  const head=secHead('signals','Engagement &amp; <span class="serif">Intent.</span>');
+  if(!rows.length){let h=String(f.apply(this,arguments));const i=h.indexOf('</h1>');return h.replace(/(<div class="ei20">)/,liPanel20()+'$1')}
+  const hot=rows.filter(r=>r.s.heat>=4);const d30=Date.now()-30*864e5;const acts=rows.flatMap(r=>(r.a.signals||[]).map(s=>Object.assign({a:r.a},s)));
+  const n=t=>acts.filter(s=>t.includes(s.type)&&new Date(s.date)>=d30).length;
+  const K=[['people',rows.length,'Organisations engaging','#4c6ef5'],['user',P.length,'People engaging','#7950f2'],['chat',n(['li_reply','reply']),'Replies, last 30 days','#2f9e44'],['calendar',n(['meeting']),'Meetings, last 30 days','#f08c00'],['bolt',hot.length,'Hot right now','#e03131']];
+  const face=(x,sz)=>x.photo?'<img class="fc21" src="'+esc(x.photo)+'" alt="" referrerpolicy="no-referrer" style="--s:'+sz+'px" onerror="this.outerHTML=\'<span class=&quot;fc21&quot; style=&quot;--s:'+sz+'px&quot;>'+esc(initials(x.name))+'</span>\'">':'<span class="fc21" style="--s:'+sz+'px;--h:'+hue(x.name)+'">'+esc(initials(x.name))+'</span>';
+  const pplOf=r=>P.filter(x=>x.a&&x.a.id===r.a.id);
+  const orgT=(r,i)=>{const pp=pplOf(r);const last=(r.a.signals||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];const fl=r.s.heat>=5?3:r.s.heat>=4?2:r.s.heat>=3?1:0;const p=PROSPECTS.find(x=>x.name===r.a.name)||{name:r.a.name,sector:r.a.sk};
+    return '<article class="eo21" style="--i:'+(i%12)+'" onclick="openAccount(\''+r.a.id+'\')">'+cover18(p).replace('pb-cov','eo21-cov')+'<div class="eo21-b"><div class="eo21-t"><b>'+esc(r.a.name)+'</b><span class="ht21 h'+fl+'">'+(fl?'🔥'.repeat(fl)+' ':'')+esc(r.s.label)+'</span></div>'+
+      '<div class="eo21-pp">'+pp.slice(0,5).map(x=>face(x,34)).join('')+(pp.length>5?'<span class="fc21 more" style="--s:34px">+'+(pp.length-5)+'</span>':'')+'<small>'+pp.length+' '+(pp.length===1?'person':'people')+' engaging</small></div>'+
+      '<div class="eo21-ch">'+(r.s.fams||[]).slice(0,5).map(k=>'<span data-tip="'+esc(k)+'">'+ico({linkedin:'linkedin',email:'mail',content:'doc',ads:'megaphone',conversation:'chat',web:'eye',events:'calendar'}[k]||'pulse')+'</span>').join('')+(last?'<small>'+esc((ACT18[last.type]||['',last.type])[1])+' · '+esc(rel(String(last.date).slice(0,10)))+'</small>':'')+'</div>'+
+      '<div class="eo21-f"><button class="btn btn-primary btn-xs" onclick="event.stopPropagation();spGo20()">'+ico('chat')+'Speak to them</button><button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openBrand(\''+jsq(r.a.name)+'\')">'+ico('eye')+'Prospect card</button></div></div></article>'};
+  const pT=(x,i)=>{const t=x.acts.slice().sort((p,q)=>String(q.date).localeCompare(String(p.date)))[0]||{};return '<article class="ep21" style="--i:'+(i%16)+'">'+face(x,58)+'<b>'+esc(x.name)+'</b><small>'+esc(x.role||'')+'</small><small class="o">'+esc(x.a?x.a.name:'')+'</small><span class="ep21-a">'+ico((ACT18[t.type]||['pulse'])[0])+esc((ACT18[t.type]||['',t.type||''])[1])+' · '+esc(rel(String(t.date||'').slice(0,10)))+'</span>'+(x.dm?'<span class="ep21-dm">'+ico('target')+'Decision maker</span>':'')+(x.li||(x.dm&&x.dm.li)?'<a class="ep21-li" href="'+esc(x.li||x.dm.li)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+ico('linkedin')+'</a>':'')+'</article>'};
+  const camps=S.campaigns||[];
+  return head+'<div class="ei21-k">'+K.map(([ic,v,l,c],i)=>'<div style="--c:'+c+';--i:'+i+'"><span>'+ico(ic)+'</span><b data-count="'+v+'">'+v+'</b><small>'+l+'</small></div>').join('')+'</div>'+
+    (S.liX20?'':liPanel20())+
+    '<section class="ei21-s"><div class="ei21-sh"><h2>Who is leaning in</h2><div class="ei21-tg">'+[['orgs','By organisation',rows.length],['people','By person',P.length]].map(([k,l,c])=>'<button class="'+(EI21===k?'on':'')+'" onclick="EI21=\''+k+'\';go(\'signals\',null,true)">'+l+'<em>'+c+'</em></button>').join('')+'</div></div>'+
+    (EI21==='orgs'?'<div class="eo21-g">'+rows.slice(0,24).map(orgT).join('')+'</div>':'<div class="ep21-g">'+P.slice(0,48).map(pT).join('')+'</div>')+'</section>'+
+    (S.liX20?liPanel20():'')}})(VIEWS.signals);
+
+/* ── 8. Home: your ten minutes, alive ── */
+VIEWS.home=(function(f){return function(){let h=String(f.apply(this,arguments));try{const i=h.indexOf('</section>');if(i>-1)h=h.slice(0,i+10)+homeNow21()+h.slice(i+10)}catch(e){}return h}})(VIEWS.home);
+function homeNow21(){if(homeNow21.busy)return '';homeNow21.busy=1;try{
+  let due=0,Q=[];try{(S.campaigns||[]).filter(c=>campLive(c)&&c.reach&&c.reach.steps).forEach(c=>{const s=SPQ20.all;SPQ20.all=false;const D=lnDue18(c).due;SPQ20.all=s;due+=D.length;Q=Q.concat(D.slice(0,6))})}catch(e){}
+  let rows=[];try{rows=intentRows()}catch(e){}const hot=rows.filter(r=>r.s.heat>=4);let P=[];try{P=engagers18(hot)}catch(e){}
+  const F=S.fm20;const newN=(F&&F.pending&&F.pending.length)||(F&&F.batches&&F.batches[0]&&Date.now()-new Date(F.batches[0].at)<7*864e5?F.batches[0].names.length:0);const newL=F&&F.batches&&F.batches[0]?F.batches[0].names.slice(0,5):[];
+  const X=S.liX20;const known=X?X.hits.filter(h=>h.kind==='camp').length:0;
+  const av=(n,i)=>'<span class="fc21" style="--s:30px;--h:'+hue(n)+';--i:'+i+'">'+esc(initials(n))+'</span>';
+  const T=[{k:'speak',n:due,l:due===1?'message to approve':'messages to approve',s:due?'Each one starts with something useful. Approve, tweak or redraft.':'All caught up. Plato will queue the next ones.',c:'#4c6ef5',ic:'chat',go:'spGo20()',vis:Q.slice(0,4).map((d,i)=>av(((d.x&&d.x.p&&d.x.p.name)||d.x&&d.x.a&&d.x.a.name||'?'),i)).join('')},
+    {k:'hot',n:hot.length,l:hot.length===1?'organisation leaning in':'organisations leaning in',s:hot.length?'Reply while it is warm: '+hot.slice(0,2).map(r=>r.a.name).join(' and ')+'.':'Nobody hot yet. Accepts, clicks and replies land here first.',c:'#e03131',ic:'bolt',go:"go('signals')",vis:P.slice(0,4).map((x,i)=>x.photo?'<img class="fc21" src="'+esc(x.photo)+'" style="--s:30px;--i:'+i+'" alt="">':av(x.name,i)).join('')},
+    {k:'new',n:newN,l:newN===1?'new prospect found':'new prospects found',s:newN?'Fresh brands that fit, none you have seen before.':'Press Find More Prospects for a fresh set.',c:'#0ca678',ic:'radar',go:'fmOpen20()',vis:newL.map((n,i)=>'<span class="hn21-lg" style="--i:'+i+'">'+logo(n,30)+'</span>').join('')},
+    {k:'know',n:X?known||X.hits.length:0,l:X?(known?'people you know in your campaigns':'people you know at prospects'):'Who do you already know?',s:X?'Warm introductions beat cold messages. Start here.':'Upload your LinkedIn export to start warm.',c:'#0a66c2',ic:'people',go:"go('signals');setTimeout(()=>{const e=document.getElementById('lix');if(e)e.scrollIntoView({behavior:'smooth'})},300)",vis:''}];
+  const done=T.filter(t=>t.k!=='know'&&!t.n).length;
+  const tick=(()=>{const A=[];rows.slice(0,12).forEach(r=>(r.a.signals||[]).filter(s=>s.person).slice(-2).forEach(s=>A.push({a:r.a.name,p:s.person,t:s.type,d:s.date})));return A.sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,12)})();
+  return '<section class="hn21"><div class="hn21-h"><div><span class="hn21-k">'+ico('clock')+'Your ten minutes today</span><h2>Four things, then you are done.</h2></div><div class="hn21-ring" style="--p:'+Math.round(done/3*100)+'"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle class="fg" cx="32" cy="32" r="27"/></svg><b>'+done+'/3</b><small>clear</small></div></div>'+
+    '<div class="hn21-g">'+T.map((t,i)=>'<button class="hn21-t" style="--c:'+t.c+';--i:'+i+'" onclick="'+t.go+'"><span class="hn21-i">'+ico(t.ic)+'</span><b class="hn21-n">'+(t.k==='know'&&!X?'':t.n)+'</b><span class="hn21-l">'+esc(t.l)+'</span><small>'+esc(t.s)+'</small><span class="hn21-v">'+t.vis+'</span><span class="hn21-go">'+ico('arrow')+'</span></button>').join('')+'</div>'+
+    (tick.length?'<div class="hn21-live"><span class="dot"></span><b>Live</b><div class="hn21-tk"><div>'+tick.concat(tick).map(x=>'<span>'+av(x.p,0)+'<b>'+esc(x.p)+'</b> '+esc(((ACT18[x.t]||['',x.t])[1]||'').toLowerCase())+' · '+esc(x.a)+' <i>'+esc(rel(String(x.d).slice(0,10)))+'</i></span>').join('')+'</div></div></div>':'')+'</section>'}
+  finally{homeNow21.busy=0}}
+
+/* ═══════════ v20x: messages that read like a person wrote them, events at the heart of every campaign,
+   templates you can see and edit, a map of events, and a Speak To Prospects that explains itself ═══════════
+   How Plato writes, in one breath: lead with them, not you. Say plainly what you are giving and why it is useful now.
+   Free, no strings. One easy question. Invite people to things you host: 1-to-1 (a coffee at an event they are at),
+   1-to-few (a small breakfast or roundtable with peers), 1-to-many (a short webinar or LinkedIn Live). */
+
+const W21=t=>String(t||'').replace(/\s+/g,' ').replace(/\s+([.,!?])/g,'$1').replace(/\.\./g,'.').trim();
+function you21(t){return String(t||'').replace(/\bfrom them\b/g,'from you').replace(/\btheir\b/g,'your').replace(/\bthey\b/g,'you').replace(/\bthem\b/g,'you').replace(/\bThey\b/g,'You').replace(/\bTheir\b/g,'Your')}
+function tok21(m,a,p,c,tool){const me=(S.setup.you||'').split(' ')[0];const first=(p&&p.name||'').split(' ')[0]||'there';
+  return String(m||'').replace(/\{first\}/g,first).replace(/\{brand\}/g,a&&a.name||'your team').replace(/\{asset\}/g,tool?tool.n.replace(/^The /,'the '):'what we made').replace(/\{me\}/g,me).replace(/\{agency\}/g,S.setup.agency||'').replace(/\{role\}/g,(p&&p.role)||'')}
+function hostEv21(c){try{const W=wz20(c);return (W.host||[]).concat(W.web||[]).filter(e=>e.n)}catch(e){return []}}
+composeMsg=(function(f){return function(s,a,p,c,o){
+  try{c=c||curCamp();o=Object.assign({},S.compose,o||{});const tool=(()=>{try{return (s&&s.w>=6&&c.assets[1]?toolById(c.assets[1]):toolById(c.assets[0]))||toolsFor()[0]}catch(e){return null}})();
+    /* a touchpoint with its own words (yours, or an event invitation) */
+    if(s&&s.m&&!o.fresh){const body=tok21(s.m,a,p,c,tool);return {subject:s.subj?tok21(s.subj,a,p,c,tool):(s.ev20?'An invitation for '+(a&&a.name||'you'):'For '+(a&&a.name||'you')),body:W21p(body)}}
+    const P=purposeOf(s);const ch=s&&s.ch;if(!(ch==='email'||ch==='linkedin')||!['connect','thanks','give','ligive','follow','proof','checkin','idea'].includes(P))return f.apply(this,arguments);
+    const li=ch==='linkedin';const first=(p&&p.name||'').split(' ')[0]||'there';const brand=a&&a.name||'your team';const me=(S.setup.you||'').split(' ')[0];
+    const seed=(o.seed||0)+hsh((brand)+(p&&p.name||'')+(s&&s.id||''));const pick=arr=>arr[Math.abs(seed)%arr.length];
+    const sector=secLabel((a&&a.sk)||S.setup.profile.sectors[0]||'retail').toLowerCase().replace(/ and /g,' and ');
+    const prob=W21(PROB().short||'').replace(/\.$/,'');const n=o.inc&&o.inc.includes('news')?esNews20(a&&a.news):'';
+    const asset=tool?tool.n.replace(/^The /,'the '):'a short piece';const Asset=tool?tool.n:'A short piece';
+    const what=tool&&tool.what?you21(W21(String(tool.what).split(/(?<=[.!?])\s/).slice(0,2).join(' '))).replace(/\.$/,''):'';
+    const why=tool&&tool.t?you21(W21(tool.t)).replace(/\?$/,'').replace(/\.$/,''):'';const q=(()=>{const m=tool&&String(tool.t||'').match(/[^.?!]*\?/g);return m?you21(W21(m[m.length-1])):''})();
+    const cs=(o.inc||[]).includes('case')?caseFor(a):null;const ev=hostEv21(c)[0];
+    const short=o.len==='short';const warm=o.tone==='warm';
+    let L=[],subj='';
+    if(P==='connect'){/* a LinkedIn note: short, no link, no pitch */
+      L.push(n?pick(['Saw the news about '+n.charAt(0).toLowerCase()+n.slice(1)+'. ','Congratulations on '+n.charAt(0).toLowerCase()+n.slice(1)+'. ']):'');
+      L.push(pick(['We work with '+sector+' brands on '+prob+', so '+brand+' is one I follow.','I spend most of my time with '+sector+' brands, mainly on '+prob+'.']));L.push(pick(['Would be good to be connected.','Hope you don’t mind me connecting.']));
+      return {subject:'',body:W21p('Hi '+first+', '+L.join(' ')+(me?'\n\n'+me:''))}}
+    if(P==='thanks'){L.push('Thanks for connecting, '+first+'.');L.push(tool?'We put together '+asset+' for '+brand+(what?': '+what.charAt(0).toLowerCase()+what.slice(1):'')+'.':'');L.push('Happy to send it over if it’s useful. No strings.');
+      return {subject:'',body:W21p(L.join(' ')+(me?'\n\n'+me:''))}}
+    if(P==='give'||P==='ligive'){
+      L.push(n?pick(['Saw the news about '+n.charAt(0).toLowerCase()+n.slice(1)+', so this felt like good timing.','With '+n.charAt(0).toLowerCase()+n.slice(1)+', I thought this might be useful.']):pick(['We made something for '+brand+' that I think you’ll find useful.','I put something together for '+brand+' and wanted you to have it.']));
+      L.push(tool?(n?'We made '+asset+' for '+brand+'. ':Asset+'. ')+(what?what.charAt(0).toUpperCase()+what.slice(1)+'.':''):'');
+      if(q&&!short)L.push('It answers one question: '+q.charAt(0).toLowerCase()+q.slice(1));
+      if(cs&&cs.client&&cs.result&&!short)L.push('We did the same for '+W21(cs.client)+', and it '+W21(cs.result).replace(/^./,x=>x.toLowerCase()).replace(/\.$/,'')+'.');
+      L.push(pick(['It’s free, and yours to keep either way.','No pitch attached, it’s yours to keep.']));L.push(pick(['Want me to send it over?','Shall I send it across?','Would it be useful?']));
+      subj=pick([Asset.replace(/^The /,'')+' for '+brand,'Made this for '+brand]);}
+    if(P==='follow'){L.push(pick(['Did '+asset+' land OK?','Just checking '+asset+' reached you.']));L.push(q?'The quickest way in is the question it answers: '+q.charAt(0).toLowerCase()+q.slice(1):'');
+      L.push(ev&&!short?'We’re also hosting '+ev.n+(ev.d?' on '+fmtDate(ev.d):'')+', a small group, no pitches. Happy to save you a seat.':'');L.push(pick(['Happy to talk it through in 15 minutes if useful.','If it would help, I can walk you through it.']));subj='Re: '+Asset.replace(/^The /,'');}
+    if(P==='proof'){if(cs&&cs.client&&cs.result){L.push('A quick one I thought you’d find useful.');L.push('We recently worked with '+W21(cs.client)+': '+W21(cs.result).replace(/\.$/,'')+'.');L.push('There might be something similar in it for '+brand+'.');L.push('Worth a conversation?')}
+      else{L.push('I’ve been thinking about '+brand+' and '+prob+'.');L.push(ev?'It’s the topic at '+ev.n+(ev.d?' on '+fmtDate(ev.d):'')+', a small group of people in your seat. Would you like to come?':'Would a short conversation help? No pitch, just ideas.')}subj='A result you might like';}
+    if(P==='checkin'){L.push(pick(['How are things shaping up at '+brand+'?','Hope the quarter is going well at '+brand+'.']));L.push(ev?'We’re hosting '+ev.n+(ev.d?' on '+fmtDate(ev.d):'')+'. It’s small, a handful of people in your seat, no pitches. I’d love you to come.':'If there’s anything we can help with, even a second opinion, I’m here.');L.push(ev?'Shall I save you a seat?':'');subj=ev?'An invitation':'Quick one';}
+    if(P==='idea'){L.push('One idea for '+brand+(why?': '+why.charAt(0).toLowerCase()+why.slice(1):'')+'.');L.push('Worth 15 minutes to talk it through?');subj='An idea for '+brand;}
+    const greet=o.tone==='formal'?(li?'Hello ':'Dear ')+first+',':'Hi '+first+',';L=L.filter(Boolean);
+    let body=greet+'\n\n'+(li?L.join(' '):L.join('\n\n'));if(!li)body+='\n\n'+(o.sign||(warm?'Speak soon':'Cheers'))+(me?',\n'+me:'');else if(me)body+='\n\n'+me;
+    return {subject:subj,body:W21p(body)}}catch(e){return f.apply(this,arguments)}}})(composeMsg);
+function W21p(b){return String(b).replace(/[ \t]{2,}/g,' ').replace(/ +\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/\.\./g,'.').replace(/ —|— /g,', ').trim()}
+
+/* ── events: every event the person adds is in the plan, with a host-led invitation ── */
+const EV_KIND21={att:{w:-1,t:'Ask if they are going to {ev}',m:'Hi {first}, are you going to {ev}? A few of us will be there. Would be good to grab a coffee and say hello if you’re around.\n\n{me}',ch:'linkedin',k:'1-to-1'},
+  host:{w:-2,t:'Invite them to {ev}',m:'Hi {first},\n\nWe’re hosting {ev}{when}: a small group of people in your seat from {sector} brands, one good conversation, no pitches.\n\nI’d love you to join us. Shall I save you a seat?\n\nCheers,\n{me}',ch:'email',k:'1-to-few'},
+  web:{w:-2,t:'Invite them to {ev}',m:'Hi {first},\n\nWe’re running {ev}{when}, a short session for {sector} marketing leaders. No sales pitch, just what we’re seeing work right now.\n\nThought it might be useful for you and the team at {brand}. Want me to send you the link?\n\nCheers,\n{me}',ch:'email',k:'1-to-many'}};
+function evSync21(c){try{c=c||curCamp();const R=c.reach;if(!R||!R.steps||!R.steps.length)return 0;const W=wz20(c);const wk=R.weeks||12;const ch=k=>(R.ch||[]).includes(k);let n=0;const sector=(campSecs(c).map(secLabel)[0]||'your sector').toLowerCase();
+  const keep=new Set();['att','host','web'].forEach(kind=>(W[kind]||[]).filter(e=>e.n).forEach(e=>{const key=kind+'|'+e.n;keep.add(key);if(R.steps.some(s=>s.ev21===key||(s.ev20&&s.t&&s.t.includes(e.n))))return;
+    const K=EV_KIND21[kind];const w=wzWeek20(c,e.d,wk);const via=K.ch==='email'&&!ch('email')?'linkedin':K.ch;
+    R.steps.push({id:uid(),ch:via,w:Math.max(1,w+K.w),ev20:1,ev21:key,kind21:K.k,t:K.t.replace('{ev}',e.n),m:K.m.replace(/\{ev\}/g,e.n).replace('{when}',e.d?' on '+fmtDate(e.d):'').replace('{sector}',sector)});
+    R.steps.push({id:uid(),ch:'event',task:1,w:Math.max(1,w),ev20:1,ev21:key+'|day',t:(kind==='att'?'Meet them at ':'Run ')+e.n,m:kind==='att'?'Find {first} at '+e.n+'. Say hello and mention what you sent.':'Your event. Say hello to everyone from your list who comes, and follow up the next day.'});n++}));
+  /* events removed from the list leave the plan too */
+  R.steps=R.steps.filter(s=>!s.ev21||keep.has(s.ev21.replace(/\|day$/,'')));R.steps.sort((a,b)=>a.w-b.w);if(n)save();return n}catch(e){return 0}}
+wzEv20=(function(f){return function(){const r=f.apply(this,arguments);if(evSync21())go(VIEW,VIEW_ARG,true);return r}})(wzEv20);
+evGoX20=(function(f){return function(){const r=f.apply(this,arguments);if(evSync21())go(VIEW,VIEW_ARG,true);return r}})(evGoX20);
+wzBuild20=(function(f){return function(){const r=f.apply(this,arguments);setTimeout(()=>{evSync21()},3200);return r}})(wzBuild20);
+/* nothing hosted yet: offer the three formats, one click each */
+function evSuggest21(){return '<div class="evs21"><b>'+ico('sparkle')+'Host something. It is the best reason to get in touch.</b><small>Pick a format and Plato adds the invitations to your plan. Change the name and date any time.</small><div>'+
+  [['host','A breakfast roundtable','1-to-few','8 to 10 people in the same seat, one topic, no pitches'],['web','A 30-minute webinar','1-to-many','What you are seeing work right now, open to everyone on your list'],['att','Coffee at an event they attend','1-to-1','Meet in person at an event already in the diary']].map(([k,n,lab,d])=>'<button onclick="evAdd21(\''+k+'\',\''+jsq(n)+'\')"><em>'+lab+'</em><b>'+n+'</b><small>'+d+'</small></button>').join('')+'</div></div>'}
+function evAdd21(kind,name){const c=curCamp();const W=wz20(c);W[kind]=W[kind]||[];if(kind==='att'){go('reach',null,true);toast('Pick an event below that you are going to');return}
+  const d=new Date(Date.now()+42*864e5);W[kind].push({n:name.replace(/^A /,'Our '),d:d.toISOString().slice(0,10)});if(!W.ch.includes('event'))W.ch.push('event');save();evSync21(c);go('reach',null,true);toast('Added. Plato wrote the invitations into your plan.')}
+
+/* ── touchpoints: open any of them to see, edit or redraft the message ── */
+wzTimeline20=(function(f){return function(c,compact){let h=String(f.apply(this,arguments));if(compact)return h;const R=c.reach;const W=R.weeks||12;const L=R.steps||[];const order=[];for(let w=1;w<=W;w++)L.filter(s=>s.w===w).forEach(s=>order.push(s));
+  let i=0;h=h.replace(/<div class="wz20-s"/g,m=>{const s=order[i++];return s?'<div class="wz20-s tp21" role="button" tabindex="0" onclick="tpEdit21(\''+s.id+'\')" title="See and edit this message"':m});
+  return h.replace(/(<div class="wz20-tl)/,'<p class="tp21-hint">'+ico('edit')+'Click any touchpoint to see the message Plato will draft, and change it if you like.</p>$1')}})(wzTimeline20);
+let TP21={seed:0};
+function tpSample21(c){const T=campTargets(c);for(const a of T){const p=(a.people||[])[0];if(p)return {a,p}}return {a:T[0]||{name:'Example Brand',sk:(campSecs(c)[0]||'retail')},p:{name:'Sam Example',role:'Head of Marketing'}}}
+function tpEdit21(id){const c=curCamp();const s=(c.reach.steps||[]).find(x=>x.id===id);if(!s)return;TP21={seed:0,id};const {a,p}=tpSample21(c);
+  if(s.task&&!s.m){modal('<h2>'+esc(s.t)+'</h2><p class="sub">This one is yours to do: Plato reminds you on the day. There is no message to send.</p><div class="modal-foot"><button class="btn btn-primary" onclick="closeOverlays()">OK</button></div>');return}
+  const m=composeMsg(s,a,p,c,{seed:0});const ch=REACH_CH.find(x=>x.k===s.ch)||{l:s.ch};
+  modal('<div class="tp21"><h2>'+esc(s.t)+'</h2><p class="sub">Week '+s.w+' · '+esc(ch.l)+(s.kind21?' · '+esc(s.kind21):'')+'. Shown for '+esc(p.name)+' at '+esc(a.name)+'. Plato fills in each person’s name and brand.</p>'+
+    (s.ch==='email'?'<label class="tp21-l">Subject</label><input class="inp" id="tpSj" value="'+esc(m.subject||'')+'">':'')+'<label class="tp21-l">Message</label><textarea class="inp" id="tpMsg" rows="11">'+esc(m.body)+'</textarea>'+
+    '<p class="tp21-n">'+ico('info')+'This is the conversation starter. If they reply, Plato keeps to the plan but the conversation takes over, so you answer them in your own words.</p>'+
+    '<div class="modal-foot"><button class="btn btn-ghost" onclick="tpRedraft21()">'+ico('loop')+'Redraft</button>'+(s.m?'<button class="btn btn-ghost" onclick="tpReset21()">Back to Plato’s draft</button>':'')+'<span class="grow"></span><button class="btn btn-ghost" onclick="closeOverlays()">Cancel</button><button class="btn btn-primary" onclick="tpSave21()">'+ico('check')+'Use this for everyone</button></div></div>')}
+function tpRedraft21(){const c=curCamp();const s=(c.reach.steps||[]).find(x=>x.id===TP21.id);if(!s)return;const {a,p}=tpSample21(c);TP21.seed++;const m=composeMsg(s,a,p,c,{seed:TP21.seed,fresh:1});const t=$('#tpMsg');if(t)t.value=m.body;const j=$('#tpSj');if(j&&m.subject)j.value=m.subject}
+function tpSave21(){const c=curCamp();const s=(c.reach.steps||[]).find(x=>x.id===TP21.id);if(!s)return;const {a,p}=tpSample21(c);const first=(p.name||'').split(' ')[0];const me=(S.setup.you||'').split(' ')[0];
+  const T=t=>String(t||'').split(a.name).join('{brand}').replace(new RegExp('\\b'+first.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','g'),'{first}').replace(me?new RegExp('\\n'+me+'$'):/$^/,'\n{me}');
+  s.m=T(($('#tpMsg')||{}).value);const j=$('#tpSj');if(j)s.subj=T(j.value);save();closeOverlays();toast('Saved. Every message at this touchpoint now starts from your version.');go(VIEW,VIEW_ARG,true)}
+function tpReset21(){const c=curCamp();const s=(c.reach.steps||[]).find(x=>x.id===TP21.id);if(!s)return;if(s.ev21){toast('Event invitations keep their wording. Edit it instead.');return}delete s.m;delete s.subj;save();closeOverlays();tpEdit21(TP21.id)}
+
+/* ── events: covers, and a map of where they are ── */
+const UKC21={london:[51.507,-0.128],manchester:[53.48,-2.24],birmingham:[52.486,-1.89],edinburgh:[55.953,-3.19],glasgow:[55.864,-4.25],leeds:[53.8,-1.549],liverpool:[53.408,-2.99],bristol:[51.454,-2.587],newcastle:[54.978,-1.617],cardiff:[51.48,-3.18],belfast:[54.597,-5.93],sheffield:[53.38,-1.47],nottingham:[52.95,-1.15],brighton:[50.82,-0.137],cambridge:[52.205,0.119],oxford:[51.752,-1.258],reading:[51.454,-0.978],southampton:[50.909,-1.404],aberdeen:[57.149,-2.094],dundee:[56.462,-2.97],leicester:[52.637,-1.135],york:[53.96,-1.08],bath:[51.38,-2.36],exeter:[50.718,-3.533],norwich:[52.63,1.297],'milton keynes':[52.04,-0.76],coventry:[52.408,-1.51],harrogate:[53.99,-1.54],cheltenham:[51.9,-2.07],swansea:[51.62,-3.94],plymouth:[50.375,-4.14],bournemouth:[50.72,-1.88],stratford:[51.54,-0.0],excel:[51.508,0.03],olympia:[51.496,-0.21],farnborough:[51.29,-0.76],'north west':[53.6,-2.6]};
+const UKO21=[[[51.13,1.31],[51.39,1.38],[51.54,.71],[51.94,1.28],[52.48,1.75],[52.93,1.3],[52.94,.49],[53.14,.34],[53.58,.11],[54.08,-.19],[54.49,-.61],[54.69,-1.21],[54.91,-1.38],[55.77,-2],[56,-2.52],[56.06,-3.2],[56.28,-2.58],[56.46,-2.97],[56.56,-2.58],[57.15,-2.09],[57.5,-1.78],[57.69,-2],[57.6,-3.4],[57.48,-4.22],[57.86,-3.8],[58.44,-3.09],[58.64,-3.07],[58.59,-3.52],[58.62,-5],[57.9,-5.16],[57.28,-5.71],[57,-5.83],[56.41,-5.47],[55.31,-5.8],[55.46,-4.63],[54.9,-5.02],[54.63,-4.86],[54.97,-3.6],[54.64,-3.55],[54.49,-3.6],[54.11,-3.23],[54.07,-2.86],[53.82,-3.05],[53.65,-3],[53.4,-3],[53.34,-3.4],[53.32,-3.83],[53.31,-4.63],[52.79,-4.75],[52.41,-4.08],[52.08,-4.66],[51.88,-5.27],[51.71,-5.04],[51.67,-4.7],[51.6,-3.95],[51.46,-3.17],[51.64,-2.67],[51.35,-2.98],[51.2,-3.47],[51.2,-4.12],[51.02,-4.53],[50.41,-5.08],[50.07,-5.71],[49.96,-5.2],[50.15,-5.07],[50.37,-4.14],[50.22,-3.64],[50.62,-3.41],[50.72,-2.94],[50.52,-2.45],[50.61,-1.96],[50.8,-1.1],[50.73,-.79],[50.82,-.14],[50.74,.25],[50.85,.58],[50.91,.98]],
+  [[54.6,-5.93],[54.85,-5.82],[55.22,-6.15],[55.2,-6.65],[55.0,-7.32],[54.83,-7.47],[54.48,-8.09],[54.3,-7.9],[54.18,-6.34],[54.06,-6],[54.37,-5.55]]];
+const xy21=(la,lo)=>[((lo+8.6)*0.6*38).toFixed(1),((59.2-la)*38).toFixed(1)];
+function evCity21(e){const t=String((e.v||'')+' '+(e.n||'')).toLowerCase();if(/online|virtual|webinar/.test(t))return null;for(const k in UKC21)if(t.includes(k))return UKC21[k];return /uk|united kingdom|england/.test(t)?UKC21.london:null}
+function evMap21(E){const pts=E.map(e=>({e,c:evCity21(e)})).filter(x=>x.c);const on=E.filter(e=>/online|virtual|webinar/i.test((e.v||'')+' '+e.n)).length;
+  const grp={};pts.forEach(x=>{const k=x.c.join();(grp[k]=grp[k]||{c:x.c,L:[]}).L.push(x.e)});
+  return '<div class="ev21-map"><svg viewBox="0 0 230 360" role="img" aria-label="Where the events are">'+UKO21.map(P=>'<path d="M'+P.map(p=>xy21(p[0],p[1]).join(',')).join('L')+'Z"/>').join('')+
+    Object.values(grp).map((g,i)=>{const [x,y]=xy21(g.c[0],g.c[1]);return '<g class="ev21-pin" style="--i:'+i+'"><circle cx="'+x+'" cy="'+y+'" r="'+(6+Math.min(6,g.L.length*2))+'" class="h"/><circle cx="'+x+'" cy="'+y+'" r="5"/><title>'+esc(g.L.map(e=>e.n).join(', '))+'</title>'+(g.L.length>1?'<text x="'+x+'" y="'+(+y+3.5)+'">'+g.L.length+'</text>':'')+'</g>'}).join('')+'</svg>'+
+    '<div class="ev21-mk"><b>'+pts.length+'</b> in person'+(on?' · <b>'+on+'</b> online':'')+'</div></div>'}
+function evCov21(name,host){return live20()?'<div class="ev21-cov"><img src="/api/cover?n='+encodeURIComponent(name)+'&d='+encodeURIComponent(host||'')+'&s=events" alt="" loading="lazy" referrerpolicy="no-referrer" onload="covLoad18(this)" onerror="this.remove()"></div>':'<div class="ev21-cov art" style="--h:'+hue(name)+'"></div>'}
+wzBody20=(function(f){return function(c){let h=String(f.apply(this,arguments));const W=wz20(c);
+  if(W.step==='det'){let E=[];try{E=evSpot20(c).concat(c.reach.evx20||[])}catch(e){}
+    h=h.replace(/<div class="ev20-c([^"]*)"><div class="ev20-t">([\s\S]*?)<b class="ev20-n">([^<]*)<\/b>/g,(m,cl,t,n)=>{const e=E.find(x=>esc(x.n)===n)||{};let hs='';try{hs=new URL(e.u).hostname.replace(/^www\./,'')}catch(x){}return '<div class="ev20-c'+cl+'">'+evCov21(e.n||n,hs)+'<div class="ev20-t">'+t+'<b class="ev20-n">'+n+'</b>'});
+    let done=false;h=h.replace(/<div class="ev20">/g,m=>{if(done)return m;done=true;return E.length?evMap21(E)+m:m});
+    if(!(W.host||[]).length&&!(W.web||[]).length)h=h.replace('<details class="ev20-own"',evSuggest21()+'<details class="ev20-own"')}
+  if(W.step==='rev'){try{evSync21(c)}catch(e){}if(!(W.host||[]).length&&!(W.web||[]).length&&!h.includes('evs21'))h=h.replace(/(<div class="wz20-tl)/,evSuggest21()+'$1')}
+  return h}})(wzBody20);
+
+/* ── Speak To Prospects: why this message, what to add, how to make it better ── */
+function sp21Cur(){const t=$('#dkTop');if(!t)return null;const c=curCamp();const pid=t.dataset.pid,sid=t.dataset.sid;let a=null,p=null;
+  for(const x of campTargets(c)){const q=(x.people||[]).find(y=>y.id===pid);if(q){a=x;p=q;break}}const s=((c.reach&&c.reach.steps)||[]).find(x=>x.id===sid);return a&&s?{a,p,s,c}:null}
+function sp21Panel(){const X=sp21Cur();if(!X)return '';const {a,p,s,c}=X;const P=PROSPECTS.find(x=>x.name===a.name)||{name:a.name,sector:a.sk,sub:a.sub||'',domain:a.domain||''};
+  let fit=null,pl={lvl:'low',l:'Low'},t=null,w=null,e=null;try{fit=fitF20?fitF20(P):fitP(P)}catch(x){}if(!fit||!(fit.s>=15))fit=null;try{pl=pitch18(P)}catch(x){}try{t=timing20(P);w=whyNow20(P)}catch(x){}try{e=int2Of(a.name)}catch(x){}
+  const P1={give:'Lead with something useful and ask for nothing',ligive:'Lead with something useful and ask for nothing',connect:'A short note so they accept: no link, no pitch',thanks:'Thank them and offer the useful thing',follow:'Check it landed, and point to the one bit worth reading',proof:'Show a result like the one they want',checkin:'Keep in touch, and give a reason to reply',idea:'One specific idea, easy to say yes to'}[purposeOf(s)]||(s.ev20?'A host-led invitation: people say yes to things, not pitches':'Keep the conversation moving');
+  const news=(()=>{try{return bestNews18(P)[0]}catch(x){return null}})();
+  const tools=(c.assets||[]).map(toolById).filter(Boolean);const bank=((bankOf(c)||{}).items||[]).filter(i=>i.url||i.title);
+  return '<aside class="sp21x" id="sp21x"><div class="sp21-pc">'+cover18(P)+'<div class="sp21-pb"><b>'+esc(a.name)+'</b><small>'+esc([P.sub,secLabel(a.sk||P.sector)].filter(Boolean).join(' · '))+'</small>'+
+      '<div class="sp21-ch">'+(fit?'<span class="f">'+fit.s+' fit</span>':'')+'<span class="p '+pl.lvl+'">'+esc(pl.l)+' pitch likelihood</span>'+(t?'<span class="t" style="--c:'+(t.c||'#7950f2')+'">'+esc(t.l)+'</span>':'')+'</div>'+
+      '<button class="btn btn-line btn-xs" onclick="openBrand(\''+jsq(a.name)+'\')">'+ico('eye')+'Open the prospect card</button></div></div>'+
+    '<div class="sp21-s"><h4>'+ico('info')+'Why this message</h4><ul><li><b>Week '+s.w+' · '+esc(s.t)+'.</b> '+esc(P1)+'.</li>'+(w?'<li><b>Why now:</b> '+esc(w.b)+'</li>':'')+(news?'<li><b>In the news:</b> '+esc(news.text)+'</li>':'')+(e&&(e.ag||e.uk)?'<li><b>What we know:</b> '+esc([e.ag?'media with '+e.ag:'',e.uk?money20(e.uk)+' UK media spend':''].filter(Boolean).join(', '))+'.</li>':'')+(p&&p.role?'<li><b>Who:</b> '+esc(p.name)+', '+esc(p.role)+'.</li>':'')+'</ul></div>'+
+    '<div class="sp21-s"><h4>'+ico('loop')+'Make it better</h4><div class="sp21-q">'+[['short','Shorter'],['warm','Warmer'],news?['news','Lead with their news']:null,hostEv21(c).length?['event','Invite to our event']:null,['angle','Another angle']].filter(Boolean).map(([k,l])=>'<button onclick="sp21Re(\''+k+'\')">'+l+'</button>').join('')+'</div></div>'+
+    ((tools.length||bank.length)?'<div class="sp21-s"><h4>'+ico('doc')+'Add a campaign asset</h4><div class="sp21-as">'+bank.slice(0,4).map(i=>'<button onclick="sp21Asset(\'b\',\''+jsq(i.id)+'\')">'+ico('link')+'<span><b>'+esc(i.title||'Asset')+'</b><small>Adds a trackable link</small></span></button>').join('')+tools.slice(0,3).map(T=>'<button onclick="sp21Asset(\'t\',\''+jsq(T.id)+'\')">'+ico('doc')+'<span><b>'+esc(T.n)+'</b><small>'+esc(W21(T.t).slice(0,70))+'</small></span></button>').join('')+'</div></div>':'')+'</aside>'}
+function sp21Re(k){const X=sp21Cur();if(!X)return;const {a,p,s,c}=X;const o={seed:(sp21Re.n=(sp21Re.n||0)+1),fresh:1};if(k==='short')o.len='short';if(k==='warm')o.tone='warm';if(k==='news')o.inc=['news'];
+  let m;if(k==='event'){const ev=hostEv21(c)[0];const first=(p.name||'').split(' ')[0];const me=(S.setup.you||'').split(' ')[0];m={subject:'An invitation for '+a.name,body:'Hi '+first+',\n\nWe’re hosting '+ev.n+(ev.d?' on '+fmtDate(ev.d):'')+': a small group of people in your seat, one good conversation, no pitches.\n\nI’d love you to join us. Shall I save you a seat?\n\nCheers,\n'+me}}
+  else m=composeMsg(s,a,p,c,o);const t=$('#dkMsg');if(t){t.value=m.body;t.dispatchEvent(new Event('input',{bubbles:true}));t.classList.remove('sp21-flash');void t.offsetWidth;t.classList.add('sp21-flash')}const j=$('#dkSj');if(j&&m.subject){j.value=m.subject;j.dispatchEvent(new Event('input',{bubbles:true}))}}
+function sp21Asset(kind,id){const X=sp21Cur();if(!X)return;const {a,p,s,c}=X;const t=$('#dkMsg');if(!t)return;let line='';
+  if(kind==='b'){const i=((bankOf(c)||{}).items||[]).find(x=>x.id===id);if(!i)return;let u=i.url||'';try{u=trackUrl(c,a,p,s)||u}catch(e){}line='Here it is: '+(i.title||'')+(u?' '+u:'')}
+  else{const T=toolById(id);if(!T)return;line='I can send over '+T.n.replace(/^The /,'the ')+' for '+a.name+': '+you21(W21(String(T.what||T.t).split(/(?<=[.!?])\s/)[0])).replace(/^./,x=>x.toLowerCase()).replace(/\.$/,'')+'.'}
+  const v=t.value;const at=v.search(/\n\n(Cheers|Speak soon|Thanks|Best)/);t.value=at>-1?v.slice(0,at)+'\n\n'+line+v.slice(at):v+'\n\n'+line;t.dispatchEvent(new Event('input',{bubbles:true}));toast('Added to the message')}
+VIEWS.launch=(function(f){return function(){const h=String(f.apply(this,arguments));setTimeout(sp21Mount,0);return h}})(VIEWS.launch);
+function sp21Mount(){const d=$('.dk18');if(!d)return;try{const q=$('#sq20'),vi=$('#view .view-inner');if(q&&vi&&!q.dataset.moved){q.dataset.moved=1;vi.appendChild(q)}}catch(e){}const old=$('#sp21x');const html=sp21Panel();if(!html){if(old)old.remove();return}
+  if(old)old.outerHTML=html;else{let wrap=d.closest('.sp21w');if(!wrap){wrap=document.createElement('div');wrap.className='sp21w';d.parentNode.insertBefore(wrap,d);wrap.appendChild(d)}wrap.insertAdjacentHTML('beforeend',html)}}
+lnAct18=(function(f){return function(){const r=f.apply(this,arguments);setTimeout(sp21Mount,700);return r}})(lnAct18);
+
+/* the week view: every touchpoint opens its message */
+plWeek20=(function(f){return function(w){const r=f.apply(this,arguments);try{const c=curCamp();const L=(c.reach.steps||[]).filter(x=>x.w===w);document.querySelectorAll('.pw20 .pw20-s').forEach((el,i)=>{const s=L[i];if(!s)return;el.classList.add('tp21');el.setAttribute('role','button');el.onclick=()=>{closeOverlays();setTimeout(()=>tpEdit21(s.id),60)}})}catch(e){}return r}})(plWeek20);
+wzBody20=(function(f){return function(c){return String(f.apply(this,arguments)).replace('Tap a week to see what happens in it.','Tap a week to see, edit or redraft the messages in it.')}})(wzBody20);
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;

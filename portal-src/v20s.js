@@ -33,7 +33,7 @@ function timing20(p){if(!p)return {k:'seed',l:'Plant the seed',s:'A good time to
   if(pl.lvl==='med'||bn)return {k:'warm',l:'Worth a nudge',s:bn?'News in the last six months to build on':'Could review in the next 18 months',pts:6,c:'#f08c00'};
   return {k:'seed',l:'Plant the seed',s:'Nothing pressing, a good time to start a conversation for later',pts:3,c:'#7950f2'}}
 fitP=(function(f){return function(p){const x0=f.apply(this,arguments);if(!x0||!x0.parts)return x0;const x=Object.assign({},x0,{parts:x0.parts.slice(),why:(x0.why||[]).slice()});const t=timing20(p);const i=x.parts.findIndex(q=>q.k==='time');
-  if(i>-1){const old=x.parts[i].pts;x.parts[i]=Object.assign({},x.parts[i],{pts:t.pts,t:t.l+': '+t.s.charAt(0).toLowerCase()+t.s.slice(1)});x.s=Math.max(0,Math.min(100,x.s-old+t.pts))}
+  if(i>-1){const old=x.parts[i].pts;x.parts[i]=Object.assign({},x.parts[i],{pts:t.pts,t:t.l+': '+t.s.charAt(0).toLowerCase()+t.s.slice(1)});x.s=Math.max(0,Math.min(100,Math.round((+x.s||0)-(+old||0)+(+t.pts||0))))}
   const e=int2Of(p.name);if(e&&!x.parts.some(q=>q.k==='media')){const big=(e.uk||0)>=1e6||(e.usd||0)>=5;x.parts.push({k:'media',l:'Media budget',pts:0,max:0,t:e.uk?'Spends about '+money20(e.uk)+' a year on UK offline media':'Global media budget about $'+e.usd+'m',info:1});if(big)x.why=[['pound','Real media budget']].concat(x.why||[]).slice(0,3)}
   return x}})(fitP);
 
@@ -52,7 +52,7 @@ cover18=function(p){const d=DOMAINS[p.name]||p.domain||'';const h=hue(p.name);co
   return '<div class="pb-cov" style="--h:'+h+'">'+(typeof art19==='function'?art19(p):'')+img+'<span class="pb-lg">'+logo(p.name,46)+'</span></div>'};
 function covErr20(i){if(i.dataset.d&&!i.dataset.shot){i.dataset.shot=1;i.src=shotSrc18(i.dataset.d);return}i.remove()}
 logo=(function(f){return function(n,sz){try{const nm=typeof n==='string'?n:(n&&n.name)||'';const d=typeof n==='object'&&n&&n.domain||(typeof DOMAINS!=='undefined'&&DOMAINS[nm])||((S.domains||{})[norm(nm)])||'';
-  if(!d&&nm.length>1&&live20()&&typeof agLogo20==='function'&&!(n&&n.img))return agLogo20(nm,sz)}catch(e){}return f.apply(this,arguments)}})(logo);
+  if(!d&&nm.length>1&&live20()&&typeof agLogo20==='function'&&!(n&&n.img)&&((n&&n.__ag)||(typeof AG_LIST20!=='undefined'&&AG_LIST20.has(norm(nm)))))return agLogo20(nm,sz)}catch(e){}return f.apply(this,arguments)}})(logo);
 
 /* ── the card ── */
 card18=(function(f){return function(x,on){let h=String(f.apply(this,arguments));const q="'"+jsq(x.p.name)+"'";
@@ -89,7 +89,7 @@ function brandFile20(name){const p=PROSPECTS.find(x=>x.name===name)||(()=>{const
   const tiles='<div class="pk20-ts">'+
     tile('fit','#2f9e44','Fit',x?x.s+'<i>/100</i>':'Not scored',x?fitWord(x.s):'Outside your sectors',x?ringSvg20(x.s,'#2f9e44',54):'')+
     tile('pitch',lc,'Pitch likelihood',pl.l,pl.src==='data'?'COMvergence Pitch Predictor':pl.src==='plato'?'Plato estimate':'From news',meter20(pl.lvl))+
-    tile('agency','#1971c2','Agency relationships',esc(inc||(pr&&pr.ukag)||'Not known'),inc?(e&&e.since?'Since '+e.since:'Incumbent media agency'):'Tap for what we know','<span class="pk20-ag">'+(inc?logo(inc,26):ico('people'))+'</span>')+
+    tile('agency','#1971c2','Agency relationships',esc(inc||(pr&&pr.ukag)||'Not known'),inc?(e&&e.since?'Since '+e.since:'Incumbent media agency'):'Tap for what we know','<span class="pk20-ag">'+(inc?logo({name:inc,__ag:1},26):ico('people'))+'</span>')+
     tile('spend','#7950f2','Media spend',last?money20(last):(e&&e.usd?'$'+e.usd+'m':'Not in our data'),last?'UK offline, '+((e&&e.uy)||'2025')+(e&&e.tr!=null?' · '+(e.tr>=0?'up ':'down ')+Math.abs(Math.round(e.tr*100))+'%':''):(e&&e.usd?'Global budget':'Tap for what we know'),ys?spark20(ys):'')+
     tile('why',t.c||'#7950f2','Why now',t.l,esc(t.s),'<span class="pk20-wd">'+ico(t.k==='now'?'bolt':t.k==='warm'?'pulse':'leaf')+'</span>')+'</div>';
   drawer('<div class="pk20">'+

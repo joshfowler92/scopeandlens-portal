@@ -65,4 +65,4 @@ insItem18=(function(f){return function(x){let h=String(f.apply(this,arguments));
 incRow18=(function(f){return function(p){if(p&&p.intel&&intelOn())return f.apply(this,arguments);const e=typeof int2Of==='function'?int2Of(p&&p.name):null;
   if(!e||!(e.ag||e.uk||e.usd))return f.apply(this,arguments);
   const sp=e.uk?money20(e.uk)+' UK media'+(e.tr!=null&&Math.abs(e.tr)>=0.1?' · '+(e.tr>0?'up ':'down ')+Math.abs(Math.round(e.tr*100))+'%':''):e.usd?'$'+e.usd+'m global media':'';
-  return '<div class="pb-inc" data-tip="Nielsen Ad Intel and COMvergence">'+(e.ag?logo(e.ag,22):ico('people'))+'<span><small>Media agency'+(e.since?' · since '+e.since:'')+'</small><b>'+esc(e.ag||'Not known')+'</b></span>'+(sp?'<em class="yrs sp20">'+esc(sp)+'</em>':'')+'</div>'}})(incRow18);
+  return '<div class="pb-inc" data-tip="Nielsen Ad Intel and COMvergence">'+(e.ag?logo({name:e.ag,__ag:1},22):ico('people'))+'<span><small>Media agency'+(e.since?' · since '+e.since:'')+'</small><b>'+esc(e.ag||'Not known')+'</b></span>'+(sp?'<em class="yrs sp20">'+esc(sp)+'</em>':'')+'</div>'}})(incRow18);
