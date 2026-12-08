@@ -6466,6 +6466,148 @@ body.side-min .sdf20 b{display:none}
 .ds21{margin-top:12px;font-size:13px}.ds21 summary{cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-weight:700;color:var(--ink-2)}.ds21 summary svg{width:15px}.ds21 p{color:var(--mute);margin:8px 0 0}
 @media(max-width:1100px){.ei21-2{grid-template-columns:1fr}.ls21{position:static}}
 
+/* v21a: shared drill-downs, New labels, search panel centred */
+.fmc21{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:14px;background:var(--paper-2);border:1px solid var(--rule);margin:0 0 12px;max-width:100%}
+.fmc21 button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-weight:600;font-size:13.5px;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--ink-2);transition:background .2s,color .2s}
+.fmc21 button svg{width:14px;color:#0ca678}
+.fmc21 button em{font-style:normal;font-size:11.5px;font-weight:800;min-width:20px;padding:1px 6px;border-radius:99px;background:var(--paper);color:var(--ink);text-align:center}
+.fmc21 button:hover{background:var(--paper)}
+.fmc21 button.on{background:var(--ink);color:var(--paper)}.fmc21 button.on svg{color:#63e6be}.fmc21 button.on em{background:rgba(255,255,255,.18);color:var(--paper)}
+.fmc21 button.zero{opacity:.5}
+.fm20-tb:has(.fmc21){display:block}.fm20-tb #fm20n:empty{display:none}
+.fmh21{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px;padding:12px 16px;border-radius:14px;background:var(--paper);border:1.5px solid var(--rule-2)}
+.fmh21 b{font-size:16px}.fmh21 span{color:var(--ink-2);font-size:14px;flex:1;min-width:200px}
+.nw21-b{position:absolute;z-index:4;top:10px;left:10px;display:inline-flex;gap:5px;align-items:center;padding:5px 11px;border-radius:99px;background:#0ca678;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 14px rgba(12,166,120,.4);animation:pk20in .5s var(--spring) both}.nw21-b svg{width:13px}
+.pb.nw21{outline:2.5px solid #0ca678;outline-offset:-1px}
+.pk20-bar .seg18{display:none!important}
+.cf21-msg{margin:0 0 12px}
+/* the campaign search panel shared a class with a small chip, which pushed it to the corner */
+.scan18.src20{display:grid!important;place-items:center;padding:0;border:0;border-radius:0;gap:0;font-size:inherit;font-weight:inherit}
+.scan18.src20 .fx20-in{margin:auto}
+/* v21b: Nora at work */
+.nr21{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 14px;padding:14px 18px;border-radius:20px;background:linear-gradient(110deg,color-mix(in srgb,#0ca678 10%,var(--paper)) 0%,var(--paper) 60%);border:1.5px solid color-mix(in srgb,#0ca678 30%,var(--rule-2));position:relative;overflow:hidden}
+.nr21::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-100%);animation:nr21sh 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes nr21sh{60%,100%{transform:translateX(100%)}}
+.nr21-a{position:relative;flex:none;display:grid;place-items:center}
+.nr21-a i{position:absolute;inset:-6px;border-radius:50%;border:2px solid #0ca678;opacity:0;animation:nr21p 2.4s ease-out infinite}.nr21-a i+i{animation-delay:1.2s}
+@keyframes nr21p{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.nr21-t{flex:1;min-width:220px}.nr21-t>b{display:block;font-size:15px}.nr21-t small{color:var(--ink-2);font-size:13px}.nr21-t small b{color:#0ca678}
+.nr21-sp{display:flex;align-items:flex-end;gap:4px;height:34px}
+.nr21-sp i{width:8px;height:calc(4px + var(--v) * 30px);border-radius:3px;background:#0ca678;opacity:calc(.35 + var(--v) * .65);transform-origin:bottom;animation:nr21b .6s var(--spring) both;animation-delay:calc(var(--i) * 60ms)}
+@keyframes nr21b{from{transform:scaleY(0)}}
+.nr21-lg{display:flex}.nr21-lg span{margin-left:-8px;border-radius:50%;box-shadow:0 0 0 2.5px var(--paper);animation:pk20in .5s var(--spring) both;animation-delay:calc(var(--i) * 80ms)}.nr21-lg span:first-child{margin-left:0}
+.nr21-lg .lg{border-radius:50%!important}
+.nr21.h{margin:18px 0}
+@media (prefers-reduced-motion:reduce){.nr21::after,.nr21-a i{animation:none}}
+/* notifications panel */
+.nf21-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}.nf21-h>b{font-size:18px}.nf21-h .row{gap:6px;align-items:center}
+#notifPanel .nr21{margin:0 12px 10px;padding:10px 12px;gap:10px;border-radius:14px}#notifPanel .nr21-t>b{font-size:13px}#notifPanel .nr21-t small{font-size:12px}#notifPanel .nr21 .btn{display:none}
+.nf21-f{display:flex;gap:4px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule)}
+.nf21-f button{flex:none;display:inline-flex;gap:5px;align-items:center;border:0;background:transparent;font:600 12.5px var(--sans);padding:6px 10px;border-radius:99px;color:var(--ink-2);cursor:pointer}
+.nf21-f button.on{background:var(--ink);color:var(--paper)}.nf21-f em{font-style:normal;font-size:10.5px;font-weight:800;background:#e03131;color:#fff;border-radius:99px;padding:0 6px}
+.nf21-b{overflow:auto;padding:4px 8px 10px;flex:1}
+.nf21-g{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 8px 4px}
+.nf21-i{display:flex;gap:11px;padding:10px 8px;border-radius:12px;cursor:pointer;position:relative;transition:background .15s}
+.nf21-i:hover{background:var(--paper-2)}
+.nf21-i.un::before{content:"";position:absolute;left:-2px;top:18px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.nf21-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c)}.nf21-ic svg{width:16px}
+.nf21-i b{display:block;font-size:13.5px;line-height:1.35}.nf21-i:not(.un) b{font-weight:600;color:var(--ink-2)}
+.nf21-i p{margin:2px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.nf21-lg{display:flex;align-items:center;gap:4px;margin-top:7px}.nf21-lg em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);margin-left:2px}
+.nf21-m{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11.5px;color:var(--muted)}
+.nf21-go{display:inline-flex;gap:3px;align-items:center;font-weight:700;color:var(--c)}.nf21-go svg{width:12px}
+.nf21-e{text-align:center;padding:28px 16px;display:grid;justify-items:center;gap:6px}.nf21-e p{margin:0;color:var(--ink-2);font-size:13px}
+/* choose what you hear about */
+.ap21{margin:0 0 18px}.ap21 h3{font-size:18px;margin:0 0 10px}
+.ap21-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.ap21-t{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--paper);border:1.5px solid var(--rule-2)}
+.ap21-t.on{border-color:color-mix(in srgb,var(--c) 45%,var(--rule-2))}
+.ap21-i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c)}.ap21-i svg{width:18px}
+.ap21-t b{display:block;font-size:14.5px}.ap21-t p{margin:2px 0 0;font-size:13px;color:var(--ink-2);line-height:1.4}
+/* v21c: covers */
+.pb-cov:has(.cv21){background:#222}
+svg.cv21{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pb-cov:has(img[src]:not([style*="display: none"])) .cv21{transition:opacity .3s}
+/* the plan as a sequence */
+.sq21{display:grid;gap:14px;margin-top:14px}
+.sq21-p{border:1.5px solid var(--rule-2);border-radius:18px;background:var(--paper);padding:6px;animation:pk20in .45s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+.sq21-ph{display:flex;align-items:center;gap:12px;padding:10px 12px 8px}
+.sq21-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-weight:800;font-size:14px;flex:none}
+.sq21-ph b{display:block;font-size:16px}.sq21-ph small{color:var(--ink-2);font-size:13px}
+.sq21-r{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;font:inherit;color:inherit;padding:10px 12px;border-radius:12px;cursor:pointer;transition:background .15s}
+.sq21-r:hover{background:var(--paper-2)}.sq21-r:hover .sq21-v{color:var(--brand)}
+.sq21-w{flex:none;width:34px;font-weight:800;font-size:12.5px;color:var(--muted)}
+.sq21-i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c)}.sq21-i svg{width:16px}
+.sq21-r b{display:block;font-size:14.5px}.sq21-r small{display:block;color:var(--ink-2);font-size:12.5px;line-height:1.4;margin-top:1px}
+.sq21-c{flex:none;font-size:12px;font-weight:700;color:var(--c);white-space:nowrap}
+.sq21-v{flex:none;display:inline-flex;gap:4px;align-items:center;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}.sq21-v svg{width:13px}
+@media (max-width:760px){.sq21-c,.sq21-v{display:none}}
+/* a touchpoint as a template */
+.tq21-h{display:flex;gap:14px;align-items:center;margin-bottom:14px}.tq21-h small{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}.tq21-h h2{margin:2px 0 0}
+.tq21-i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c)}.tq21-i svg{width:22px}
+.tq21-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.tq21-why>div{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 7%,var(--paper));border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.tq21-why small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}.tq21-why p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
+.tq21-t{border:1.5px solid var(--rule-2);border-radius:16px;padding:14px 16px;background:var(--card,#fff)}
+.tq21-th{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}.tq21-th span{color:var(--muted)}
+.tq21-sj{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed var(--rule-2)}.tq21-sj small{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}.tq21-sj div{font-weight:700}
+.tq21-b{font-size:14.5px;line-height:1.6}
+.tq21 mark,.tq21-th mark{background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);border-radius:6px;padding:0 5px;font-weight:700}
+.tq21-n{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-2);margin:12px 0 0}.tq21-n svg{width:16px;flex:none;margin-top:2px}
+/* v21d: you are in Speak To Prospects */
+.sd-speak.on{outline:3px solid #63e6be!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(99,230,190,.25),0 10px 26px rgba(44,86,237,.45)!important;animation:none!important}
+.sd-speak.on::after{content:"You are here";position:absolute;right:-6px;top:-10px;background:#63e6be;color:#0b3d2e;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.02em}
+body.side-min .sd-speak.on::after{display:none}
+body.in-speak21 #view{background:linear-gradient(180deg,rgba(44,86,237,.08) 0,transparent 340px)}
+body.in-speak21 .topbar,body.in-speak21 header.top{box-shadow:inset 0 -3px 0 #2c56ed}
+.spy21{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:6px 14px 6px 10px;border-radius:99px;background:linear-gradient(135deg,#14102e,#2c56ed);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.02em}
+.spy21 .dot{width:8px;height:8px;border-radius:50%;background:#63e6be;box-shadow:0 0 0 0 rgba(99,230,190,.7);animation:spy21 1.8s infinite}
+@keyframes spy21{70%{box-shadow:0 0 0 8px rgba(99,230,190,0)}100%{box-shadow:0 0 0 0 rgba(99,230,190,0)}}
+.spm21{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.spm21 button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--rule-2);background:var(--paper);font:inherit;color:var(--ink);cursor:pointer;transition:all .2s}
+.spm21 button>svg{width:22px;flex:none;color:#2c56ed}
+.spm21 button span{flex:1}.spm21 b{display:block;font-size:15.5px}.spm21 small{color:var(--ink-2);font-size:12.5px}
+.spm21 em{font-style:normal;font-weight:800;font-size:14px;min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:var(--paper-2)}
+.spm21 em.hot{background:#e03131;color:#fff}
+.spm21 button.on{background:linear-gradient(135deg,#14102e,#2c3a8c 60%,#2c56ed);color:#fff;border-color:transparent;box-shadow:0 12px 28px -12px rgba(44,86,237,.6)}
+.spm21 button.on small{color:rgba(255,255,255,.75)}.spm21 button.on>svg{color:#63e6be}.spm21 button.on em{background:rgba(255,255,255,.18);color:#fff}.spm21 button.on em.hot{background:#e03131}
+/* conversations */
+.cv21{display:grid;grid-template-columns:300px minmax(0,1fr) 290px;gap:14px;align-items:start}
+.cv21-l{border:1.5px solid var(--rule-2);border-radius:18px;background:var(--card,#fff);overflow:hidden;max-height:calc(100dvh - 180px);overflow-y:auto;position:sticky;top:10px}
+.cv21-f{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--card,#fff);z-index:2}
+.cv21-f button{flex:1;display:inline-flex;justify-content:center;gap:5px;border:0;background:transparent;font:600 12px var(--sans);padding:6px 4px;border-radius:9px;cursor:pointer;color:var(--ink-2)}
+.cv21-f button.on{background:var(--ink);color:var(--paper)}.cv21-f em{font-style:normal;opacity:.7}
+.cv21-i{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:transparent;font:inherit;color:inherit;padding:12px;cursor:pointer;position:relative}
+.cv21-i:hover{background:var(--paper-2)}.cv21-i.on{background:color-mix(in srgb,#2c56ed 9%,var(--card,#fff));box-shadow:inset 3px 0 0 #2c56ed}
+.cv21-i b{display:block;font-size:14px}.cv21-i small{display:block;font-size:12px;color:var(--muted)}.cv21-i p{margin:3px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv21-i.un b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e03131;margin-left:6px;vertical-align:middle}
+.cv21-t{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:11px;color:var(--muted)}
+.cv21-t em{font-style:normal;font-weight:800;font-size:10.5px;padding:2px 7px;border-radius:99px;background:#fff0f0;color:#e03131}.cv21-t em.mt{background:#e6fcf5;color:#0ca678}
+.cv21-av{position:relative;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:hsl(225 60% 92%);color:#2c3a8c;font-weight:800;font-size:13px}
+.cv21-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}.cv21-av i{position:absolute;right:-4px;bottom:-4px;border-radius:6px;box-shadow:0 0 0 2px var(--card,#fff)}.cv21-av.lg{width:44px;height:44px}
+.cv21-c{border:1.5px solid var(--rule-2);border-radius:18px;background:var(--card,#fff);display:flex;flex-direction:column;min-height:560px;max-height:calc(100dvh - 180px);overflow:hidden}
+.cv21-c header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--rule)}.cv21-c header b{display:block;font-size:16px}.cv21-c header small{color:var(--muted)}
+.cv21-ms{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+.cv21-m{display:flex;flex-direction:column;max-width:78%}.cv21-m.me{align-self:flex-end;align-items:flex-end}
+.cv21-bb{padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.5;background:var(--card,#fff);border:1px solid var(--rule-2);border-bottom-left-radius:6px}
+.cv21-m.me .cv21-bb{background:#2c56ed;color:#fff;border-color:transparent;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
+.cv21-m small{font-size:11px;color:var(--muted);margin-top:4px;padding:0 4px}
+.cv21-sys{align-self:center;font-size:12px;color:var(--muted);background:var(--paper-2);padding:6px 12px;border-radius:99px;text-align:center;max-width:90%}
+.cv21-sg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 14px;border-top:1px solid var(--rule)}
+.cv21-ot{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink-2);margin-right:4px}
+.cv21-sg button{border:1.5px solid color-mix(in srgb,#2c56ed 35%,var(--rule-2));background:color-mix(in srgb,#2c56ed 6%,var(--card,#fff));color:#2c3a8c;font:700 12.5px var(--sans);padding:6px 12px;border-radius:99px;cursor:pointer}
+.cv21-sg button:hover{background:#2c56ed;color:#fff}
+.cv21-cp{padding:0 14px 14px}.cv21-cp textarea{width:100%;resize:vertical;min-height:90px}
+.cv21-ca{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}.cv21-chn{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-right:6px}.cv21-chn svg{width:14px}
+.cv21-x{position:sticky;top:10px;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:var(--paper);border:1.5px solid var(--rule-2)}
+.cv21-xh{display:flex;gap:10px;align-items:center}.cv21-xh b{display:block}.cv21-xh small{color:var(--muted)}
+.cv21-k{display:flex;gap:8px}.cv21-k span{flex:1;display:flex;flex-direction:column;padding:8px 10px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--rule-2);font-size:11px;color:var(--muted)}.cv21-k b{font-size:16px;color:var(--ink)}
+.cv21-k .high b{color:#2f9e44}.cv21-k .med b{color:#e8590c}
+.cv21-xs small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.cv21-xs p{margin:3px 0 0;font-size:13px;line-height:1.45}
+.cv21-empty{text-align:center;padding:50px 20px;display:grid;justify-items:center;gap:8px;border:1.5px dashed var(--rule-2);border-radius:20px}.cv21-empty p{max-width:460px;color:var(--ink-2);margin:0 0 8px}.cv21-empty.sm{border:0;padding:30px}
+@media (max-width:1200px){.cv21{grid-template-columns:260px minmax(0,1fr)}.cv21-x{display:none}}
+@media (max-width:800px){.cv21,.spm21{grid-template-columns:1fr}.cv21-l{position:static;max-height:300px}}
+
 </style>
 </head>
 <body>
@@ -10562,13 +10704,14 @@ function digestSummary(S,since,now){now=now||new Date().toISOString();since=sinc
     .map(r=>({name:r.a.name,heat:r.h.label,why:'Engaging, but no conversation yet',move:(r.a.people||[]).some(p=>p.phone)?'A warm call: they have engaged and you have a number':'Send the next useful thing, or invite them to a room of peers'}));
   const conversations=rows.flatMap(r=>r.f.filter(s=>conv.has(s.type)).map(s=>({name:r.a.name,person:s.person||'',what:DG_L[s.type],date:String(s.date).slice(0,10)}))).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,8);
   const newProspects=A.filter(a=>String(a.created||'')>=sinceD).slice(0,10).map(a=>({name:a.name,sector:a.sector||'',people:(a.people||[]).length,news:a.news?a.news.text:''}));
+  const FM=S.fm20||{};const fp=S.foundPros||[];const spotted=[...new Set((FM.batches||[]).filter(b=>String(b.at)>=since).flatMap(b=>b.names||[]).concat(FM.pending||[]))].slice(0,12).map(n=>{const x=fp.find(q=>q.name===n)||{};return{name:n,sector:x.secL||(typeof secLabel==='function'&&x.sector?secLabel(x.sector):''),city:String(x.city||'').split(',')[0]}});
   const live=(S.campaigns||[]).filter(c=>c.status==='live');
   const active=deals.filter(o=>['lead','opportunity','brief','pitch'].includes(o.lane));const fy=(()=>{const n=new Date(now);const m=((+(S.setup&&S.setup.fyMonth))||1)-1;let y=n.getUTCFullYear();if(n.getUTCMonth()<m)y--;return new Date(Date.UTC(y,m,1)).toISOString().slice(0,10)})();
   const won=deals.filter(o=>o.lane==='won'&&(!o.closed||o.closed>=fy));const wonVal=won.reduce((t,o)=>t+(+o.value||0),0)+(+(S.setup&&S.setup.otherRevenue)||0);
   const moved=deals.filter(o=>String(o.updated||o.created||'')>=sinceD).slice(0,8).map(o=>({name:o.name,stage:(DG_LANES[o.lane]||[o.lane])[0],value:dgMoney(o.value,cur),won:o.lane==='won'}));
   const pipe={won:dgMoney(wonVal,cur),target:dgMoney((S.setup&&S.setup.target)||0,cur),pct:(S.setup&&S.setup.target)?Math.round(wonVal/S.setup.target*100):0,active:dgMoney(active.reduce((t,o)=>t+(+o.value||0),0),cur),weighted:dgMoney(active.reduce((t,o)=>t+(+o.value||0)*((DG_LANES[o.lane]||[0,0])[1])/100,0),cur),deals:active.length};
-  return{agency:(S.setup&&S.setup.agency)||'Your agency',you:(S.setup&&S.setup.you)||'',since,now,warming,leanIn,conversations,newProspects,moved,pipe,live:live.map(c=>c.name),quiet:!warming.length&&!conversations.length&&!newProspects.length&&!moved.length}}
-function digestSubject(D,freq){const bits=[];if(D.conversations.length)bits.push(D.conversations.length+' conversation'+(D.conversations.length===1?'':'s'));if(D.warming.length)bits.push(D.warming.length+' warming up');if(D.newProspects.length)bits.push(D.newProspects.length+' new prospect'+(D.newProspects.length===1?'':'s'));
+  return{agency:(S.setup&&S.setup.agency)||'Your agency',you:(S.setup&&S.setup.you)||'',since,now,warming,leanIn,conversations,newProspects,spotted,moved,pipe,live:live.map(c=>c.name),quiet:!warming.length&&!conversations.length&&!newProspects.length&&!spotted.length&&!moved.length}}
+function digestSubject(D,freq){const bits=[];if(D.conversations.length)bits.push(D.conversations.length+' conversation'+(D.conversations.length===1?'':'s'));if(D.warming.length)bits.push(D.warming.length+' warming up');if(D.newProspects.length)bits.push(D.newProspects.length+' new prospect'+(D.newProspects.length===1?'':'s'));if((D.spotted||[]).length)bits.push(D.spotted.length+' new organisation'+(D.spotted.length===1?'':'s')+' spotted');
   return D.agency+' new business '+({daily:'daily',weekly:'weekly',fortnightly:'fortnightly',monthly:'monthly'}[freq]||'')+' digest'+(bits.length?': '+bits.join(', '):'')}
 function digestHTML(D,o){o=o||{};const brand=o.brand||'#2c56ed';const e=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const day=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long'});const url=o.url||'';
@@ -10583,9 +10726,10 @@ function digestHTML(D,o){o=o||{};const brand=o.brand||'#2c56ed';const e=s=>Strin
     sec('Warming up','Who engaged since the last digest',D.warming.map(x=>item(e(x.name)+' <span style="font-weight:400;color:#55524d">· '+e(x.heat)+'</span>',e(x.what))).join(''))+
     sec('Worth leaning into','Engaged, but no conversation yet',D.leanIn.map(x=>item(e(x.name),e(x.why),'Next: '+e(x.move))).join(''))+
     sec('New prospects','Added to your campaigns',D.newProspects.map(x=>item(e(x.name),e([x.sector,x.people?x.people+' decision maker'+(x.people===1?'':'s'):''].filter(Boolean).join(' · ')),x.news?e(x.news.slice(0,140)):'')).join(''))+
+    sec('Nora spotted','New organisations that could be a good fit. See them in Find More Prospects',(D.spotted||[]).map(x=>item(e(x.name),e([x.sector,x.city].filter(Boolean).join(' · ')))).join(''))+
     sec('Pipeline','Deals that moved',D.moved.map(x=>item(e(x.name),e(x.stage+' · '+x.value),x.won?'Won':'' )).join(''))+
     (url?'<tr><td style="padding:22px 28px 26px"><a href="'+e(url)+'" style="display:inline-block;background:'+brand+';color:#ffffff;font:700 15px Helvetica,Arial,sans-serif;text-decoration:none;padding:12px 20px">Open Plato</a></td></tr>':'')+
-    '<tr><td style="padding:16px 28px 22px;border-top:1px solid #e7e3dc;font:12px/1.5 Helvetica,Arial,sans-serif;color:#77736c">You get this because you set up a digest in Plato. Change how often, or switch it off, in Settings, Alerts.</td></tr></table></td></tr></table></body></html>'}
+    '<tr><td style="padding:16px 28px 22px;border-top:1px solid #e7e3dc;font:12px/1.5 Helvetica,Arial,sans-serif;color:#77736c">You get this because you set up a digest in Plato. Change how often, or switch it off, from the notifications panel in Plato.</td></tr></table></td></tr></table></body></html>'}
 if(typeof module!=='undefined'&&module.exports)module.exports={digestSummary,digestHTML,digestSubject};
 
 /* ═══════════ v12 shared state ═══════════ */
@@ -19226,6 +19370,272 @@ IC.more=IC.more||'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6
 /* v20z: Find More Prospects uses the same title and subtitle style as Speak To Prospects. Nothing else changes. */
 VIEWS.find20=(function(f){return function(){const h=String(f.apply(this,arguments));
   return h.replace(/<div class="ph fm20-ph"><div style="flex:1;min-width:0"><h1 class="h-xl">([\s\S]*?)<\/h1><p class="lede">([\s\S]*?)<\/p><\/div><\/div>/,'<div class="sh plain"><div class="sh-l"><h1 class="sh-t">$1</h1><p class="sh-p">$2</p></div></div>')}})(VIEWS.find20);
+
+/* ═══════════ v21a: one way of finding prospects.
+   Find More Prospects and the campaign's Find Your Prospects share the same search, the same drill-downs and the same New labels.
+   Fixes: cards vanishing (a toggle hid every card because the card markup never carried its class), the search panel sitting off to one side. ═══════════ */
+
+/* ── 1. the drill-downs a new business director actually uses ── */
+function fmNewSet21(){try{const F=fm20();const b=F.batches[0];return b&&Date.now()-new Date(b.at)<14*864e5?new Set(b.names):new Set()}catch(e){return new Set()}}
+function news21(p){try{return newsOf18(p)||[]}catch(e){return []}}
+function dAgo21(d){const t=new Date(String(d||'').length<=7?String(d)+'-15':d);return isNaN(t)?999:(Date.now()-t)/864e5}
+function lead21(p){return news21(p).some(n=>(n.type==='leadership'||/appoint|joins as|named (new )?(cmo|chief marketing|marketing director)|new (cmo|chief marketing officer|marketing director)/i.test(n.text||''))&&dAgo21(n.date)<=365)}
+function inNews21(p){return news21(p).some(n=>dAgo21(n.date)<=45)}
+function know21(p){const X=S.liX20;if(!X||!X.hits)return 0;const k=norm(p.name);return X.hits.filter(h=>norm(h.org||'')===k).length}
+function md21(p){try{return int2Of(p.name)||{}}catch(e){return {}}}
+function isNew21(p){return fmNewSet21().has(p.name)||(typeof pfNew20==='function'&&pfNew20(p))}
+const FMF21=[
+  ['fit','Best Fit','Ranked by how well each brand fits what you do.',null],
+  ['new','Just Found','The newest brands Plato found for you, none you have seen before.',isNew21],
+  ['review','In Review Now','Their agency account is up for grabs. Get in before the shortlist closes.',p=>{const m=move21(p);return !!(m&&m.k==='review')}],
+  ['pitch','Likely To Pitch','The signals point to an agency review in the next 12 months.',p=>{try{return pitch18(p).lvl==='high'}catch(e){return false}}],
+  ['leader','New Marketing Leader','A new CMO or marketing director in the last year. New leaders often review their agencies.',lead21],
+  ['rising','Spend Rising','UK media spend up 10% or more on last year. More budget, more need.',p=>(md21(p).tr||0)>=.1],
+  ['big','£1m+ Media Spend','Spending over £1m a year on UK media, from Nielsen.',p=>(md21(p).uk||0)>=1e6],
+  ['moves','Just Moved Agency','Appointed a new agency recently. Too soon to pitch, the right time to plant a seed.',p=>{const m=move21(p);return !!(m&&m.k==='moved')}],
+  ['news','In The News','Something happened in the last six weeks. A natural reason to get in touch.',inNews21],
+  ['know','You Know Someone','Someone in your LinkedIn network works there. Start warm.',p=>know21(p)>0],
+  ['az','A To Z','Every brand, alphabetically.',null]];
+function fmF21(k){return FMF21.find(f=>f[0]===k)||FMF21[0]}
+function fmChips21(list,cur,fn){const cnt=f=>f[3]?list.filter(p=>{try{return f[3](p)}catch(e){return false}}).length:list.length;
+  return '<div class="fmc21" role="tablist">'+FMF21.map(f=>{const n=cnt(f);return '<button class="'+(cur===f[0]?'on':'')+(f[3]&&!n?' zero':'')+'" onclick="'+fn.replace('$',"'"+f[0]+"'")+'" title="'+esc(f[2])+'">'+(f[0]==='new'?ico('sparkle'):'')+'<span>'+esc(f[1])+'</span>'+(f[0]!=='fit'&&f[0]!=='az'?'<em>'+n+'</em>':'')+'</button>'}).join('')+'</div>'}
+function fmSortL21(k,L){const fs=p=>((fitF20(p)||{}).s||0);if(k==='az')return L.sort((a,b)=>a.name.localeCompare(b.name));if(k==='big'||k==='rising')return L.sort((a,b)=>(md21(b).uk||0)-(md21(a).uk||0));const nw=fmNewSet21();return L.sort((a,b)=>(nw.has(b.name)?1:0)-(nw.has(a.name)?1:0)||fs(b)-fs(a))}
+
+/* ── 2. Find More Prospects: the new chips, a clear way to the new ones, New on every new tile ── */
+FM_SORT20.length=0;FMF21.forEach(f=>FM_SORT20.push([f[0],f[1]]));
+VIEWS.find20=(function(f){return function(){const F=fm20();if(!fmF21(F.sort)||!FMF21.some(x=>x[0]===F.sort))F.sort='fit';let h=String(f.apply(this,arguments));
+  try{h=h.replace(/<div class="fm20-sort">[\s\S]*?<\/div>/,fmChips21(fmAll20(),F.sort,"fm20().sort=$;save();go('find20',null,true)"));
+    if(F.last&&F.last.n)h=h.replace('<button class="btn btn-primary btn-sm" onclick="addManyToCamp20(','<button class="btn btn-primary btn-sm" onclick="fmShowNew21()">'+ico('eye')+'Show Me The New Ones</button><button class="btn btn-line btn-sm" onclick="addManyToCamp20(').replace('Add them to a campaign</button>','Add Them To A Campaign</button>').replace(/<button class="btn btn-line btn-sm" onclick="fm20\(\).sort=\\?'pitch\\?'[^"]*">[\s\S]*?<\/button>/,'');
+    h=h.replace('<div class="fm20-msg ','<div id="fm21msg" class="fm20-msg ')}catch(e){console.error(e)}return h}})(VIEWS.find20);
+function fmShowNew21(){const F=fm20();F.sort='new';save();go('find20',null,true);setTimeout(()=>{const r=$('#fm20res');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+fmList20=(function(f){return function(){const F=fm20();const k=F.sort||'fit';if(k==='fit')return f.apply(this,arguments);const fl=fmF21(k);
+  let L=k==='new'?fmAll20(true).filter(isNew21):fmAll20();if(fl[3]&&k!=='new')L=L.filter(p=>{try{return fl[3](p)}catch(e){return false}});L=fmSortL21(k,L);
+  const head='<div class="fmh21"><b>'+esc(fl[1])+'</b><span>'+esc(fl[2])+'</span>'+(k!=='fit'?'<button class="btn btn-ghost btn-sm" onclick="fm20().sort=\'fit\';save();go(\'find20\',null,true)">'+ico('x')+'Clear</button>':'')+'</div>';
+  if(!L.length)return head+'<div class="fm20-empty sm"><p>'+(k==='know'&&!S.liX20?'Upload your LinkedIn connections in Engagement &amp; Intent and Plato shows you who you already know at each brand.':'None of the brands found so far fit this yet. Press <b>Find more prospects</b> and Plato will look again.')+'</p></div>';
+  return head+'<div class="pb-g fm20-grid">'+L.map(fmCard20).join('')+'</div>'}})(fmList20);
+fmCount20=(function(f){return function(){const F=fm20();const k=F.sort||'fit';if(k==='fit'||k==='az')return f.apply(this,arguments);return ''}})(fmCount20);
+/* a card with no fit score used to come back empty, so a batch could show its heading and nothing under it */
+fmCard20=(function(f){return function(p){let h='';try{h=f.apply(this,arguments)}catch(e){}if(!h)try{h=fmMini20(p,false)}catch(e){}return h}})(fmCard20);
+/* New on the tile itself, and the classes the toggles rely on (the old pattern never matched, which hid every card) */
+card18=(function(f){return function(x,on){let h=String(f.apply(this,arguments));try{const p=x.p;const n=isNew21(p),m=pfMedia20(p);
+  h=h.replace(/^(\s*<\w+[^>]*?class=")pb(["\s])/,'$1pb'+(m?' m20':'')+(n?' n20 nw21':'')+'$2').replace(/<span class="nw20">[\s\S]*?<\/span>/g,'');
+  if(n)h=h.replace(/(<div class="pb-cov[^"]*"[^>]*>)/,'$1<span class="nw21-b">'+ico('sparkle')+'New</span>')}catch(e){}return h}})(card18);
+
+/* ── 3. Find Your Prospects inside a campaign works the same way ── */
+let CF21='fit',CF21_SHOW=0,FM_STAY21=0;
+go=(function(f){return function(k){if(FM_STAY21&&k==='find20')arguments[0]='prospects';const r=f.apply(this,arguments);try{const v=$('#view');if(v&&VIEW!=='prospects')v.classList.remove('pft21-media','pft21-new')}catch(e){}return r}})(go);
+function campPool21(){return [...document.querySelectorAll('#view .pb-g .pb[data-n]')].map(el=>fmP20(el.dataset.n)||PROSPECTS.find(p=>p.name===el.dataset.n)).filter(Boolean)}
+pfBar20=function(){return '<div id="cf21">'+fmChips21([],CF21,'cfSet21($)')+'</div>'};
+function cfSet21(k){CF21=k;pfApply20()}
+pfApply20=function(){const v=$('#view');if(v)v.classList.remove('pft21-media','pft21-new');const g=$('#view .pb-g');if(!g)return;const els=[...g.querySelectorAll('.pb[data-n]')];
+  const P=els.map(el=>fmP20(el.dataset.n)||PROSPECTS.find(p=>p.name===el.dataset.n)||{name:el.dataset.n});const box=$('#cf21');if(box)box.innerHTML=fmChips21(P.filter(p=>p.sector),CF21,'cfSet21($)');
+  const fl=fmF21(CF21);let vis=0;els.forEach((el,i)=>{let ok=true;try{ok=!fl[3]||!!fl[3](P[i])}catch(e){ok=false}el.style.display=ok?'':'none';if(ok)vis++});
+  if(CF21==='az')els.slice().sort((a,b)=>a.dataset.n.localeCompare(b.dataset.n)).forEach(el=>g.appendChild(el));else if(CF21==='new')els.filter((el,i)=>isNew21(P[i])).reverse().forEach(el=>g.prepend(el));
+  let hd=$('#cf21h');if(CF21!=='fit'&&CF21!=='az'){if(!hd){g.insertAdjacentHTML('beforebegin','<div class="fmh21" id="cf21h"></div>');hd=$('#cf21h')}hd.innerHTML='<b>'+esc(fl[1])+'</b><span>'+esc(fl[2])+'</span><button class="btn btn-ghost btn-sm" onclick="cfSet21(\'fit\')">'+ico('x')+'Clear</button>'}else if(hd)hd.remove();
+  const e=$('#pf20e');if(e){e.hidden=vis>0;e.textContent=CF21==='know'&&!S.liX20?'Upload your LinkedIn connections in Engagement & Intent and Plato shows you who you already know at each brand.':'None of the brands on this list fit this yet. Press Find more prospects and Plato will look for more.'}};
+VIEWS.prospects=(function(f){return function(){let h=String(f.apply(this,arguments));h=h.replace(/onclick="findNow\(\)"/g,'onclick="campFind21()"');
+  const F=S.fm20;if(CF21_SHOW&&F&&F.last){const i=h.indexOf('<div id="cf21">');const m='<div class="fm20-msg '+(F.last.n?'ok':'none')+' cf21-msg"><span class="fm20-mi">'+ico(F.last.n?'sparkle':'bell')+'</span><div class="grow"><b>'+esc(F.last.t)+'</b><small>'+esc(F.last.n?'They are on your list now, marked New. Tick the ones you want in this campaign.':F.last.s||'')+'</small></div>'+(F.last.n?'<button class="btn btn-primary btn-sm" onclick="cfSet21(\'new\')">'+ico('eye')+'Show Me The New Ones</button>':'')+'<button class="icon-btn" onclick="CF21_SHOW=0;this.closest(\'.cf21-msg\').remove()" aria-label="Dismiss">'+ico('x')+'</button></div>';if(i>-1)h=h.slice(0,i)+m+h.slice(i)}
+  return h}})(VIEWS.prospects);
+async function campFind21(){const c=curCamp();const F=fm20();const secs=campSecs(c);if(secs.length)F.prefs.secs=secs.slice();F.prefs.geo=(typeof PK19!=='undefined'&&PK19.geo)||'uk';try{const t=types19();if(t.length)F.prefs.types=t.slice()}catch(e){}save();
+  FM_STAY21=1;try{await fmGo20()}finally{FM_STAY21=0}CF21_SHOW=1;CF21=F.last&&F.last.n?'new':'fit';go('prospects',null,true)}
+
+/* ═══════════ v21b: Nora keeps looking while you work.
+   A light sweep every 20 minutes spots organisations that fit, shows the user it is happening,
+   and tells them through a cleaner notifications panel and the digest. They choose what they hear about. ═══════════ */
+function ap21(k){const A=(S.setup&&S.setup.alerts)||{};return A['n_'+k]!==false}
+function apSet21(k,v){S.setup.alerts=S.setup.alerts||{};S.setup.alerts['n_'+k]=!!v;save();toast(v?'On':'Off');if(VIEW==='alerts20')go('alerts20',null,true)}
+function ago21(ts){if(!ts||isNaN(new Date(ts)))return '';const m=Math.round((Date.now()-new Date(ts))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':rel(String(ts).slice(0,10))}
+
+/* ── 1. the sweep ── */
+function spot21(){const F=fm20();F.spot=F.spot||[];return F.spot}
+function bg21(){try{if(!S||!S.setup||!S.setup.agency)return;const F=fm20();if(!F.prefs||!F.prefs.secs||!F.prefs.secs.length)return;const L0=spot21();const day=today();
+  const todayN=L0.filter(x=>String(x.at).slice(0,10)===day).reduce((t,x)=>t+x.names.length,0);if(todayN>=18)return;
+  const known=fmKnown20();(F.pending||[]).forEach(n=>known.add(norm(n)));const want=1+Math.floor(Math.random()*3);let L=[];
+  if(INT2&&INT2.on)L=fmIntel20(F.prefs,known,want);
+  else if(DEMO_MODE||!live20()){const sn=new Set(F.seen.concat(F.pending||[]).map(norm));L=PROSPECTS.filter(p=>F.prefs.secs.includes(p.sector)&&!sn.has(norm(p.name))).slice(0,want)}
+  if(!L.length)return;
+  L.forEach(p=>{if(!fmP20(p.name))PROSPECTS.push(p)});S.foundPros=(S.foundPros||[]).concat(L.map(p=>Object.assign({secL:secLabel(p.sector)},p))).slice(-600);
+  F.pending=(F.pending||[]).concat(L.map(p=>p.name));F.seen=[...new Set(F.seen.concat(L.map(p=>norm(p.name))))].slice(-3000);
+  L0.unshift({at:new Date().toISOString(),names:L.map(p=>p.name),secs:[...new Set(L.map(p=>p.sector))]});F.spot=L0.slice(0,200);
+  if(ap21('fm')){const ex=S.notifications.find(n=>n.cat==='fm'&&!n.read&&String(n.ts).slice(0,10)===day);const names=[...new Set((ex&&ex.names||[]).concat(L.map(p=>p.name)))];const secs=[...new Set(names.map(n=>(fmP20(n)||{}).sector).filter(Boolean))].map(secLabel);
+    const o={cat:'fm',title:'Nora spotted '+names.length+' organisation'+(names.length===1?'':'s')+' that could be a good fit',body:'In '+listJoin20(secs.slice(0,3))+'. Have a look before your competitors do.',names,go:'fmnew',ic:'🔭'};
+    if(ex){Object.assign(ex,o,{ts:new Date().toISOString()})}else notify(Object.assign({noToast:true},o))}
+  save();try{refreshNav();renderBell()}catch(e){}const s=$('#nora21');if(s)s.outerHTML=nora21();if(VIEW==='home'){const h=$('#nora21h');if(h)h.outerHTML=nora21('h')}}catch(e){console.error(e)}}
+setTimeout(()=>{bg21();setInterval(bg21,20*6e4)},9000);
+
+/* ── 2. showing it: Nora at work ── */
+function fmOpenNew21(){closeOverlays();fmOpen20();setTimeout(()=>{try{fmShowNew21()}catch(e){}},60)}
+function nora21(where){const F=S.fm20;if(!F||!F.prefs)return '';const L=spot21();const wk=L.filter(x=>Date.now()-new Date(x.at)<7*864e5);const n7=wk.reduce((t,x)=>t+x.names.length,0);
+  const hr=L.filter(x=>Date.now()-new Date(x.at)<36e5).reduce((t,x)=>t+x.names.length,0);const waiting=(F.pending||[]).length;
+  const secs=(F.prefs.secs||[]).map(secLabel);const last=L[0];const next=last?Math.max(1,20-Math.round((Date.now()-new Date(last.at))/6e4)%20):12;
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return L.filter(x=>String(x.at).slice(0,10)===d).reduce((t,x)=>t+x.names.length,0)});const mx=Math.max(1,...days);
+  const logos=[...new Set(L.flatMap(x=>x.names))].slice(0,7);
+  return '<div class="nr21'+(where==='h'?' h':'')+'" id="nora21'+(where==='h'?'h':'')+'"><div class="nr21-a">'+agentFace('prospects',where==='p'?36:44,{badge:false})+'<i></i><i></i></div>'+
+    '<div class="nr21-t"><b>Nora is watching '+esc(listJoin20(secs.slice(0,3))+(secs.length>3?' and '+(secs.length-3)+' more':''))+' for you</b>'+
+    '<small>'+(n7?'Spotted <b>'+n7+'</b> organisation'+(n7===1?'':'s')+' this week'+(hr?', '+hr+' in the last hour':'')+'. ':'Looking now. ')+'Next sweep in '+next+' min.</small></div>'+
+    (where==='p'?'':'<div class="nr21-sp" title="Organisations spotted each day this week">'+days.map((v,i)=>'<i style="--v:'+(v/mx)+';--i:'+i+'"></i>').join('')+'</div>')+
+    (logos.length?'<div class="nr21-lg">'+logos.map((n,i)=>'<span style="--i:'+i+'">'+logo(DOMAINS[n]?{name:n,domain:DOMAINS[n]}:n,where==='p'?26:30)+'</span>').join('')+'</div>':'')+
+    (waiting||where!=='f'?'<button class="btn '+(waiting?'btn-primary':'btn-line')+' btn-sm" onclick="fmOpenNew21()">'+ico('eye')+(waiting?'See The '+waiting+' New':'See Them')+'</button>':'')+'</div>'}
+VIEWS.find20=(function(f){return function(){let h=String(f.apply(this,arguments));const i=h.indexOf('<div class="fm20-bar">');if(i>-1)h=h.slice(0,i)+nora21('f')+h.slice(i);return h}})(VIEWS.find20);
+VIEWS.home=(function(f){return function(){let h=String(f.apply(this,arguments));const i=h.indexOf('<section class="hn21');if(i>-1){const j=h.indexOf('</section>',i);if(j>-1)h=h.slice(0,j+10)+nora21('h')+h.slice(j+10)}return h}})(VIEWS.home);
+
+/* ── 3. notifications: grouped, filtered, each with one clear next step ── */
+const NC21={fm:['New prospects','radar','#0ca678','See them'],msg:['Messages','chat','#4c6ef5','Review'],eng:['Engagement','bolt','#e03131','Open'],rev:['Reviews & moves','flag','#e8590c','Open'],other:['Other','bell','#868e96','']};
+function ncat21(n){return n.cat||(n.go==='find20'||n.go==='fmnew'?'fm':n.go==='launch'?'msg':n.accountId?'eng':/review|pitch|agency|appoint/i.test(n.title||'')?'rev':'other')}
+notify=(function(f){return function(o){o=o||{};const c=ncat21(o);if(c==='fm'&&!ap21('fm'))return;if(c==='msg'&&!ap21('msg'))return;if(c==='eng'&&!ap21('eng'))return;if(c==='rev'&&!ap21('rev'))return;if(!o.cat)o.cat=c;return f.call(this,o)}})(notify);
+let NF21='all';
+renderNotifs=function(){const p=$('#notifPanel');if(!p)return;const ns=S.notifications||[];const unread=k=>ns.filter(n=>!n.read&&(k==='all'||ncat21(n)===k)).length;
+  const L=ns.filter(n=>NF21==='all'||ncat21(n)===NF21).slice(0,50);const day=today();const grp=n=>{const d=String(n.ts).slice(0,10);return d===day?'Today':Date.now()-new Date(n.ts)<7*864e5?'This week':'Earlier'};
+  let lastG='';const rows=L.map(n=>{const c=ncat21(n);const C=NC21[c];const g=grp(n);const gh=g!==lastG?'<div class="nf21-g">'+g+'</div>':'';lastG=g;
+    return gh+'<div class="nf21-i'+(n.read?'':' un')+'" data-n="'+n.id+'" style="--c:'+C[2]+'"><span class="nf21-ic">'+ico(C[1])+'</span><div class="grow"><b>'+esc(n.title)+'</b>'+(n.body?'<p>'+esc(n.body)+'</p>':'')+
+      (n.names&&n.names.length?'<div class="nf21-lg">'+n.names.slice(0,6).map(x=>logo(DOMAINS[x]?{name:x,domain:DOMAINS[x]}:x,24)).join('')+(n.names.length>6?'<em>+'+(n.names.length-6)+'</em>':'')+'</div>':'')+
+      '<div class="nf21-m"><span>'+esc(ago21(n.ts))+'</span>'+(C[3]&&(n.go||n.accountId||n.insightId)?'<span class="nf21-go">'+C[3]+ico('arrow')+'</span>':'')+'</div></div></div>'}).join('');
+  p.innerHTML='<div class="nf21-h"><b>Notifications</b><div class="row"><button class="btn btn-xs btn-line" onclick="markAllRead()">Mark all read</button><button class="icon-btn" onclick="closeOverlays();go(\'alerts20\')" aria-label="Choose what you hear about" title="Choose what you hear about">'+ico('settings')+'</button></div></div>'+
+    (S.fm20&&S.fm20.prefs&&S.fm20.prefs.secs&&S.fm20.prefs.secs.length?nora21('p'):'')+
+    '<div class="nf21-f">'+[['all','All']].concat(Object.keys(NC21).filter(k=>k!=='other').map(k=>[k,NC21[k][0]])).map(([k,l])=>{const u=unread(k);return '<button class="'+(NF21===k?'on':'')+'" onclick="event.stopPropagation();NF21=\''+k+'\';renderNotifs()">'+esc(l)+(u?'<em>'+u+'</em>':'')+'</button>'}).join('')+'</div>'+
+    '<div class="nf21-b">'+(rows||'<div class="nf21-e">'+agentFace('prospects',44,{badge:false})+'<b>Nothing here yet</b><p>'+(NF21==='fm'?'Nora tells you here the moment she spots an organisation that fits.':'Quiet for now. You will hear the moment something moves.')+'</p></div>')+'</div>';
+  $$('.nf21-i',p).forEach(el=>el.onclick=()=>{const n=S.notifications.find(x=>x.id===el.dataset.n);if(!n)return;n.read=true;save();renderBell();
+    if(n.go==='fmnew'||ncat21(n)==='fm'){fmOpenNew21();return}if(n.accountId){openAccount(n.accountId);return}if(n.insightId){closeOverlays();openInsight(n.insightId);return}if(n.go){closeOverlays();go(n.go)}else renderNotifs()})};
+
+/* ── 4. choose what you hear about ── */
+VIEWS.alerts20=(function(f){return function(){let h=String(f.apply(this,arguments));const T=[['fm','radar','#0ca678','New prospects that fit','Nora spots organisations in your sectors every 20 minutes and tells you when she finds one.'],['msg','chat','#4c6ef5','Messages ready to approve','When Plato has drafted the next messages for you in Speak To Prospects.'],['eng','bolt','#e03131','Prospects engaging','Accepts, clicks, replies and visits, as they happen.'],['rev','flag','#e8590c','Agency reviews and moves','When a brand on your list puts its account up for review or appoints someone new.']];
+  const box='<div class="ap21"><h3>What Plato tells you about</h3><div class="ap21-g">'+T.map(([k,ic,c,t,d])=>{const on=ap21(k);return '<div class="ap21-t'+(on?' on':'')+'" style="--c:'+c+'"><span class="ap21-i">'+ico(ic)+'</span><div class="grow"><b>'+t+'</b><p>'+d+'</p></div><button class="toggle'+(on?' on':'')+'" role="switch" aria-checked="'+on+'" aria-label="'+esc(t)+'" onclick="apSet21(\''+k+'\','+(!on)+')"></button></div>'}).join('')+'</div></div>';
+  const i=h.indexOf('<div class="al20-top">');return i>-1?h.slice(0,i)+box+h.slice(i):h+box}})(VIEWS.alerts20);
+
+/* ═══════════ v21c: covers that always look designed, and a plan that reads like a B2B sales sequence.
+   Plan Your Touchpoints shows each touchpoint as a template with why it is sent and how it helps.
+   The real messages are drafted for each person in Speak To Prospects. ═══════════ */
+
+/* ── 1. covers: when there is no photo, a clean cover in the sector's colour, never clip art ── */
+const SC21={retail:'#e8590c',fashion:'#c2255c',fmcg:'#2f9e44',alcohol:'#a61e4d',restaurants:'#f76707',finance:'#1c7ed6',insurance:'#1864ab',travel:'#0ca678',leisure:'#f59f00',health:'#d6336c',wellbeing:'#12b886',tech:'#7048e8',telecom:'#3b5bdb',auto:'#495057',energy:'#e67700',property:'#5c940d',charity:'#f08c00',public:'#364fc7',b2b:'#1098ad',prof:'#5f3dc4',media:'#ae3ec9',gaming:'#9c36b5'};
+art19=function(p){p=p||{};const sk=p.sector||p.sk||'';const c=SC21[sk]||'hsl('+hue(p.name||'')+' 52% 42%)';const id='cv'+(hsh(String(p.name||'x'))%1e7);const ini=esc((initials(p.name||'')||'').slice(0,2));const lab=sk?esc(String(secLabel(sk)||'').toUpperCase()):'';
+  return '<svg class="pb-art cv21" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".78"/></linearGradient><pattern id="'+id+'p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="14" fill="#fff" opacity=".07"/></pattern></defs>'+
+    '<rect width="320" height="140" fill="#111"/><rect width="320" height="140" fill="url(#'+id+')"/><rect width="320" height="140" fill="url(#'+id+'p)"/><circle cx="262" cy="18" r="78" fill="#fff" opacity=".09"/><circle cx="300" cy="120" r="44" fill="#000" opacity=".07"/>'+
+    '<text x="306" y="128" text-anchor="end" font-family="inherit" font-size="92" font-weight="800" fill="#fff" opacity=".16" letter-spacing="-4">'+ini+'</text>'+(lab?'<text x="306" y="24" text-anchor="end" font-family="inherit" font-size="10" font-weight="800" fill="#fff" opacity=".8" letter-spacing="1.6">'+lab+'</text>':'')+'</svg>'};
+
+/* ── 2. client twins only when the case study is real and the result is a result ── */
+twin21=function(a){const cs=(()=>{try{return caseFor(a)}catch(e){return null}})();if(!cs||!cs.result)return null;const r=String(cs.result);
+  if(!/\d|%|grew|grow|doubl|tripl|cut|rais|lift|won|increas|reduc|sav|boost|drove|deliver/i.test(r))return null;
+  const csec=secLabel(cs.sector||'').toLowerCase();return {who:cs.client?W21(cs.client):'a '+(csec||'similar')+' brand',sector:csec,result:W21(r).replace(/\.$/,'').replace(/^./,x=>x.toLowerCase())}};
+
+/* ── 3. why each touchpoint is there ── */
+const TPX21={
+  connect:['Open the door','A plain hello. No pitch, no link, no ask.','People accept requests that look like a peer, not a seller. Once connected, everything after lands warmer.','Connect first. Sell never in the first message.'],
+  thanks:['Say thanks, offer one thing','Thank them for connecting and offer one useful thing: a result for a brand like theirs, or the asset you made.','Turns an accept into a reason to talk, without asking for anything in return.','Give before you ask.'],
+  give:['Give something useful','Something made for their brand: a teardown, an audit or an idea, free and theirs to keep.','Earns attention. They owe you nothing, but now they remember who helped.','Give before you ask. Make it about them.'],
+  ligive:['Give something useful','The same useful thing, sent on LinkedIn in a few lines.','Reaches people who live in LinkedIn and ignore cold email.','Give before you ask.'],
+  follow:['Make it easy to say yes','A short follow-up with two specific times for a call, or an invitation to your event.','Two named times get far more replies than “any time this week”.','Make the next step small and specific.'],
+  proof:['Show you have done it before','A short case study from a brand like theirs: what you did, the numbers, how long it took.','Proof from their world beats any claim about your agency.','Proof, not promises.'],
+  idea:['Bring an idea','One specific idea for their brand, and an offer to talk it through in 30 minutes.','Starts a conversation about their plans, not your services.','Lead with their problem, not your pitch.'],
+  checkin:['The last message','Short and friendly: this is the last one, no pressure, no biggie if now is not the time.','Often gets the most replies. It is easy to answer and leaves the door open for later.','Close the loop politely. Never chase three times.'],
+  invite:['Invite them in','An invitation to something you are hosting or going to: a private session, a webinar, a breakfast.','A room of peers builds trust faster than any email. One to few, then one to one.','Be the host.'],
+  call:['Pick up the phone','A warm call, once they have engaged.','They know your name by now, so the call is a conversation, not a cold call.','Call when it is warm.'],
+  print:['Land on their desk','Something physical: a printed report or a small, relevant gift.','Stands out because almost nobody sends post any more.','Be remembered.'],
+  post:['Show up in their feed','A post or piece of content they will see.','Keeps you visible between messages, without another ask.','Stay visible.'],
+  workshop:['Run a session for their team','A private workshop on their brand, for their team.','The fastest way to show how you think. Often the step before a brief.','Do the work in the room.'],
+  task:['Yours to do','A step only you can do. Plato reminds you on the day.','Keeps the plan human where it matters.','']};
+TPX21.engage=['Warm them up','Like or comment on something they have posted, with a real point of view.','They see your name before your message, so your message is not from a stranger.','Be useful in public first.'];
+function tpx21(s){let k=s&&(s.ev21?'invite':purposeOf(s));if(k==='task'||s.ch==='social'||s.ch==='content'){const t=String(s.t||'');k=/engage|comment|react|like/i.test(t)?'engage':/post|content|share|write/i.test(t)?'post':/call|phone/i.test(t)?'call':/event|invite/i.test(t)?'invite':k}return TPX21[k]||TPX21.follow}
+
+/* ── 4. the plan as a sequence, in stages that make sense ── */
+plStrip20=function(c){const R=c.reach;const wk=R.weeks||12;const L=(R.steps||[]).slice().sort((a,b)=>a.w-b.w);const ph=[[1,Math.max(1,Math.round(wk*.17)),'Open the door','Connect and say hello. No pitch.'],[0,Math.round(wk*.5),'Give before you ask','Useful things made for them, and proof from their world.'],[0,Math.round(wk*.84),'Bring them closer','Invitations, ideas and a short call.'],[0,wk,'Ask, then close the loop','A clear ask, then a polite last message.']];
+  for(let i=1;i<ph.length;i++)ph[i][0]=ph[i-1][1]+1;
+  return '<div class="sq21">'+ph.map(([a,b,t,d],i)=>{const S2=L.filter(s=>s.w>=a&&s.w<=b);if(!S2.length)return '';return '<div class="sq21-p" style="--i:'+i+'"><div class="sq21-ph"><span class="sq21-n">'+(i+1)+'</span><div class="grow"><b>'+t+'</b><small>Weeks '+a+(b>a?' to '+b:'')+' · '+d+'</small></div></div>'+
+    S2.map(s=>{const ch=REACH_CH.find(y=>y.k===s.ch)||{ic:'send',l:s.ch};const X=tpx21(s);const auto=RC_AUTO20.includes(s.ch)&&!s.task;
+      return '<button type="button" class="sq21-r" style="--c:'+((typeof CH_COL19!=='undefined'&&CH_COL19[s.ch])||'#868e96')+'" onclick="tpEdit21(\''+s.id+'\')"><span class="sq21-w">W'+s.w+'</span><span class="sq21-i">'+ico(ch.ic)+'</span><span class="grow"><b>'+esc(s.t)+'</b><small>'+esc(X[2])+'</small></span><span class="sq21-c">'+esc(ch.l)+(auto?'':' · you do it')+'</span><span class="sq21-v">'+(s.task&&!s.m?'':(s.m?'Your template':'View template'))+ico('arrow')+'</span></button>'}).join('')+'</div>'}).join('')+'</div><p class="tiny muted" style="margin:8px 0 0">Click any touchpoint to see its template, why it is sent and how it helps. Otis writes the real message for each person in the week it is due, in Speak To Prospects.</p>'};
+
+/* ── 5. a touchpoint, as a template ── */
+function tpTpl21(s,c,seed){const sec=campSecs(c)[0]||(S.setup.profile.sectors||[])[0]||'retail';const a={name:'BRANDX',sk:sec,sector:sec,people:[]};const p={name:'FIRSTX LASTX',role:'Head of Marketing'};
+  let m={subject:'',body:''};try{m=composeMsg(s,a,p,c,{seed:seed||0,fresh:seed?1:0})}catch(e){}
+  const T=t=>String(t||'').replace(/BRANDX/g,'{Brand}').replace(/FIRSTX LASTX/g,'{First name}').replace(/FIRSTX/g,'{First name}').replace(/LASTX/g,'');return {subject:T(m.subject),body:T(m.body)}}
+function tpMark21(t){return esc(t).replace(/\{([^}]+)\}/g,'<mark>$1</mark>').replace(/\n/g,'<br>')}
+tpEdit21=function(id){const c=curCamp();const s=(c.reach.steps||[]).find(x=>x.id===id);if(!s)return;TP21={seed:0,id};const ch=REACH_CH.find(x=>x.k===s.ch)||{l:s.ch,ic:'send'};const X=tpx21(s);const col=(typeof CH_COL19!=='undefined'&&CH_COL19[s.ch])||'#868e96';
+  const why='<div class="tq21-why" style="--c:'+col+'"><div><small>What it is</small><p>'+esc(X[1])+'</p></div><div><small>Why we send it</small><p>'+esc(X[2])+'</p></div>'+(X[3]?'<div><small>The principle</small><p>'+esc(X[3])+'</p></div>':'')+'</div>';
+  const head='<div class="tq21-h"><span class="tq21-i" style="--c:'+col+'">'+ico(ch.ic)+'</span><div class="grow"><small>Week '+s.w+' · '+esc(ch.l)+' · '+esc(X[0])+'</small><h2>'+esc(s.t)+'</h2></div></div>';
+  if(s.task&&!s.m){modal('<div class="tq21">'+head+why+'<p class="tq21-n">'+ico('info')+'There is no message to send. Plato reminds you on the day.</p><div class="modal-foot"><span class="grow"></span><button class="btn btn-primary" onclick="closeOverlays()">OK</button></div></div>');return}
+  const m=tpTpl21(s,c,0);
+  modal('<div class="tq21">'+head+why+'<div class="tq21-t"><div class="tq21-th"><b>The template</b><span>Words in <mark>colour</mark> are filled in for each person</span></div>'+
+    (s.ch==='email'?'<div class="tq21-sj"><small>Subject</small><div id="tqSjV">'+tpMark21(m.subject)+'</div></div>':'')+'<div class="tq21-b" id="tqV">'+tpMark21(m.body)+'</div>'+
+    '<div id="tqE" hidden>'+(s.ch==='email'?'<label class="tp21-l">Subject</label><input class="inp" id="tpSj" value="'+esc(m.subject)+'">':'')+'<label class="tp21-l">Message</label><textarea class="inp" id="tpMsg" rows="10">'+esc(m.body)+'</textarea><p class="tiny muted">Keep {First name} and {Brand} where you want Plato to put each person’s name and brand.</p></div></div>'+
+    '<p class="tq21-n">'+ico('chat')+'This is the starting point. Otis writes the real message for each person, with their name, brand and news, and you approve it in Speak To Prospects. If they reply, the conversation takes over.</p>'+
+    '<div class="modal-foot"><button class="btn btn-ghost" onclick="tqRe21()">'+ico('loop')+'Another version</button><button class="btn btn-ghost" id="tqEB" onclick="tqEdit21()">'+ico('edit')+'Edit</button>'+(s.m?'<button class="btn btn-ghost" onclick="tpReset21()">Back to Plato’s version</button>':'')+'<span class="grow"></span><button class="btn btn-ghost" onclick="closeOverlays()">Close</button><button class="btn btn-primary" id="tqSave" style="display:none" onclick="tqSave21()">'+ico('check')+'Use this for everyone</button></div></div>')};
+function tqEdit21(){const e=$('#tqE');if(!e)return;e.hidden=false;$('#tqV').hidden=true;const sj=$('#tqSjV');if(sj)sj.parentElement.hidden=true;$('#tqSave').style.display='';$('#tqEB').style.display='none';$('#tpMsg').focus()}
+function tqRe21(){const c=curCamp();const s=(c.reach.steps||[]).find(x=>x.id===TP21.id);if(!s)return;TP21.seed++;const m=tpTpl21(s,c,TP21.seed);const v=$('#tqV');if(v)v.innerHTML=tpMark21(m.body);const sv=$('#tqSjV');if(sv)sv.innerHTML=tpMark21(m.subject);const t=$('#tpMsg');if(t)t.value=m.body;const j=$('#tpSj');if(j)j.value=m.subject}
+function tqSave21(){const c=curCamp();const s=(c.reach.steps||[]).find(x=>x.id===TP21.id);if(!s)return;const me=(S.setup.you||'').split(' ')[0];
+  const T=t=>String(t||'').replace(/\{First name\}/gi,'{first}').replace(/\{Brand\}/gi,'{brand}').replace(me?new RegExp('\\n'+me+'$'):/$^/,'\n{me}');
+  s.m=T(($('#tpMsg')||{}).value);const j=$('#tpSj');if(j)s.subj=T(j.value);s.mine21=1;save();closeOverlays();toast('Saved. Otis starts every message at this touchpoint from your version.');go(VIEW,VIEW_ARG,true)}
+
+/* ═══════════ v21d: Speak To Prospects. You always know you are in it, and when someone replies the conversation lives here:
+   threads on the left, the chat in the middle with Otis suggesting replies, the prospect's intel on the right. ═══════════ */
+let SPV21='approve',CV21={pick:'',f:'all'};
+/* ── 1. you are here ── */
+refreshNav=(function(f){return function(){const r=f.apply(this,arguments);try{const on=VIEW==='launch';const b=$('#sdSpeak');if(b)b.classList.toggle('on',on);document.body.classList.toggle('in-speak21',on)}catch(e){}return r}})(refreshNav);
+
+/* ── 2. conversations, built from replies and what you sent ── */
+function convs21(){const out=[];(S.accounts||[]).forEach(a=>{const by={};(a.signals||[]).filter(g=>['reply','li_reply','meeting'].includes(g.type)).forEach(g=>{const k=g.person||'Someone';(by[k]=by[k]||[]).push(g)});
+  Object.entries(by).forEach(([pn,gs])=>{const p=(a.people||[]).find(x=>x.name===pn)||{name:pn,role:''};const key=a.id+'|'+pn;const T=thread21({key,a,p,gs});const last=T[T.length-1];out.push({key,a,p,gs,T,last,needs:!!(last&&!last.me),meet:gs.some(g=>g.type==='meeting')})})});
+  return out.sort((x,y)=>String((y.last||{}).at||'').localeCompare(String((x.last||{}).at||'')))}
+const DEMO_RE21={reply:['Thanks for this. Really useful timing, we are looking at exactly this for Q1. Could you send the full version over?','Appreciate you sending this. Interesting read. What did you do differently for the other brand?'],li_reply:['Hi, thanks for the note. Happy to have a look, send it over.','Thanks for connecting. Yes, keen to see it.'],meeting:['Thursday at 2pm works for me. Speak then.']};
+function thread21(t){const C=S.conv21=S.conv21||{};if(C[t.key])return C[t.key];const L=[];
+  (S.campaigns||[]).forEach(c=>(c.out18||[]).filter(o=>o.person===t.p.name&&norm(o.brand||'')===norm(t.a.name)&&o.text).forEach(o=>L.push({me:1,text:o.text,at:o.at,ch:o.ch,st:o.status==='sent'||o.status==='queued'?'Sent':o.status==='copied'?'Copied':'Sent'})));
+  t.gs.slice().sort((x,y)=>String(x.date).localeCompare(String(y.date))).forEach((g,i)=>{const txt=g.text||g.note&&g.note.length>20&&g.note||(!live20()?(DEMO_RE21[g.type]||DEMO_RE21.reply)[i%2]||'':'');
+    L.push(txt?{me:0,text:txt,at:(g.date||today())+'T10:00:00Z',ch:g.type==='li_reply'?'linkedin':'email'}:{sys:1,text:(g.type==='meeting'?'Meeting booked':'Replied on '+(g.type==='li_reply'?'LinkedIn':'email'))+'. The full text appears here once Easier Sales passes replies through.',at:(g.date||today())+'T10:00:00Z'})});
+  if(!live20()&&!L.some(m=>m.me)){try{const c=(S.campaigns||[]).find(c=>campTargets(c).some(a=>a.id===t.a.id))||curCamp();const st=(c.reach&&c.reach.steps||[]).find(s=>s.ch==='linkedin'&&!s.task&&purposeOf(s)!=='connect')||(c.reach.steps||[])[0];const m=composeMsg(st,t.a,t.p,c,{});const d0=t.gs.map(g=>g.date).sort()[0]||today();L.push({me:1,text:m.body,at:new Date(new Date(d0+'T09:00:00Z')-2*864e5).toISOString(),ch:st.ch,st:'Sent'})}catch(e){}}
+  L.sort((x,y)=>String(x.at).localeCompare(String(y.at)));if(L.length){C[t.key]=L}return L}
+/* replies that arrive with their words are kept, so the chat shows them */
+ampEvents=(function(f){return async function(){try{if(ampOn()){const j=await ampCall('events',{since:S.ampSince||isoDaysAgo(30)});let n=0;(j.events||[]).forEach(ev=>{const a=ensureAccount(ev.company,{});const t={accept:'li_accept',open:'email_open',click:'email_click',reply:'reply',li_reply:'li_reply',meeting:'meeting'}[ev.type];if(!t)return;
+  const txt=ev.text||ev.message||ev.body||'';addSignal(a,t,{person:ev.person||'',date:(ev.at||today()).slice(0,10),src:'amplify',note:txt.slice(0,2000)});n++;
+  if(txt&&(t==='reply'||t==='li_reply')){const C=S.conv21=S.conv21||{};const k=a.id+'|'+(ev.person||'Someone');if(C[k])C[k].push({me:0,text:txt,at:ev.at||new Date().toISOString(),ch:t==='li_reply'?'linkedin':'email'})}});S.ampSince=today();save();return n}}catch(e){}return f.apply(this,arguments)}})(ampEvents);
+
+/* ── 3. Otis suggests the reply ── */
+function sugg21(t){const last=[...t.T].reverse().find(m=>!m.me&&!m.sys);const q=String(last&&last.text||'').toLowerCase();const c=curCamp();const first=(t.p.name||'').split(' ')[0]||'there';const me=(S.setup.you||'').split(' ')[0];
+  let tool=null;try{tool=toolById(c.assets[0])||toolsFor()[0]}catch(e){}const asset=tool?tool.n.replace(/^The /,'the '):'it';const two=(()=>{try{return twoTimes21()}catch(e){return 'Are you free Tuesday at 10am or Thursday at 2pm?'}})();const sig=me?'\n\n'+me:'';
+  const S2=[];
+  if(/send|share|over|see it|keen|have a look/.test(q))S2.push(['Send it over','Great, here it is: '+asset+' for '+t.a.name+'. The first page is the one to look at.\n\nHappy to walk you through what it shows in 20 minutes. '+two+sig]);
+  if(/thursday|tuesday|monday|wednesday|friday|works|speak then|call/.test(q))S2.push(['Confirm the call','Perfect, I will send an invite now. I will come with a quick read on '+t.a.name+' so it is useful from the first minute.'+sig]);
+  if(/differently|how did|what did|other brand|case/.test(q))S2.push(['Share the proof','Good question. In short: we started with the problem, not the channel, and measured one thing. I can show you the numbers in 20 minutes. '+two+sig]);
+  if(/not now|not the right time|no budget|next year|not interested|busy/.test(q))S2.push(['Keep the door open','Totally understand, '+first+'. I will leave it with you. Mind if I check back in the new quarter with anything useful I see for '+t.a.name+'?'+sig]);
+  S2.push(['Suggest a call','Thanks '+first+'. Easier to show than write: '+two+sig]);
+  S2.push(['Ask a question','Thanks '+first+'. Before I send anything else, what is the one thing you would most like to fix at '+t.a.name+' this year?'+sig]);
+  return S2.slice(0,4)}
+
+/* ── 4. the view ── */
+VIEWS.launch=(function(f){return function(){let h=String(f.apply(this,arguments));const L=(()=>{try{return convs21()}catch(e){return []}})();const nr=L.filter(t=>t.needs).length;let due=0;try{due=spDue20()}catch(e){}
+  const tabs='<div class="spm21" role="tablist"><button class="'+(SPV21==='approve'?'on':'')+'" onclick="SPV21=\'approve\';go(\'launch\',null,true)">'+ico('check')+'<span><b>Approve Messages</b><small>Otis drafts, you approve, Easier Sales sends</small></span><em>'+due+'</em></button><button class="'+(SPV21==='chat'?'on':'')+'" onclick="SPV21=\'chat\';go(\'launch\',null,true)">'+ico('chat')+'<span><b>Conversations</b><small>Replies, with Otis suggesting what to say</small></span><em class="'+(nr?'hot':'')+'">'+(nr||L.length)+'</em></button></div>';
+  h=h.replace(/(<div class="sh plain"><div class="sh-l">)/,'$1<div class="spy21"><span class="dot"></span>You are in Speak To Prospects</div>');
+  const i=h.indexOf('<div class="sp20-cp');const j=h.indexOf('<div class="sp20-bar');const at=i>-1?i:j;if(at<0)return h;
+  if(SPV21!=='chat')return h.slice(0,at)+tabs+h.slice(at);
+  return h.slice(0,at)+tabs+chat21(L)}})(VIEWS.launch);
+function chat21(L){const F=CV21.f;const V=L.filter(t=>F==='all'||(F==='needs'&&t.needs)||(F==='meet'&&t.meet));let cur=V.find(t=>t.key===CV21.pick)||V[0];
+  if(!L.length)return '<div class="cv21-empty">'+agentFace('launch',64,{badge:false})+'<h3>No conversations yet</h3><p>When someone replies to a message you approved, the conversation opens here, with Otis suggesting what to say next and their intel alongside.</p><button class="btn btn-primary" onclick="SPV21=\'approve\';go(\'launch\',null,true)">'+ico('check')+'Approve today’s messages</button></div>';
+  const list='<div class="cv21-l"><div class="cv21-f">'+[['all','All',L.length],['needs','Needs a reply',L.filter(t=>t.needs).length],['meet','Meetings',L.filter(t=>t.meet).length]].map(([k,l,n])=>'<button class="'+(F===k?'on':'')+'" onclick="CV21.f=\''+k+'\';CV21.pick=\'\';go(\'launch\',null,true)">'+l+'<em>'+n+'</em></button>').join('')+'</div>'+
+    V.map(t=>{const m=t.last||{};return '<button class="cv21-i'+(cur&&t.key===cur.key?' on':'')+(t.needs?' un':'')+'" onclick="CV21.pick=\''+jsq(t.key)+'\';go(\'launch\',null,true)"><span class="cv21-av">'+(t.p.photo?'<img src="'+esc(t.p.photo)+'" alt="">':esc(initials(t.p.name)))+'<i>'+logo(DOMAINS[t.a.name]?{name:t.a.name,domain:DOMAINS[t.a.name]}:t.a.name,18)+'</i></span><span class="grow"><b>'+esc(t.p.name)+'</b><small>'+esc(t.a.name)+'</small><p>'+(m.me?'You: ':'')+esc(String(m.text||'').slice(0,70))+'</p></span><span class="cv21-t">'+esc(ago21(m.at))+(t.meet?'<em class="mt">Meeting</em>':t.needs?'<em>Reply</em>':'')+'</span></button>'}).join('')+'</div>';
+  if(!cur)return '<div class="cv21">'+list+'<div class="cv21-c"><div class="cv21-empty sm"><p>Nothing in this view.</p></div></div></div>';
+  const ch=(cur.T.slice().reverse().find(m=>m.ch)||{}).ch||'linkedin';const li=(cur.p.li||'');
+  const msgs=cur.T.map(m=>m.sys?'<div class="cv21-sys">'+esc(m.text)+'</div>':'<div class="cv21-m '+(m.me?'me':'them')+'"><div class="cv21-bb">'+esc(m.text).replace(/\n/g,'<br>')+'</div><small>'+(m.me?(m.st||'Sent')+' · ':'')+(m.ch==='email'?'Email':'LinkedIn')+' · '+esc(ago21(m.at))+'</small></div>').join('');
+  const sg=sugg21(cur);
+  const chat='<div class="cv21-c"><header><span class="cv21-av lg">'+(cur.p.photo?'<img src="'+esc(cur.p.photo)+'" alt="">':esc(initials(cur.p.name)))+'</span><div class="grow"><b>'+esc(cur.p.name)+'</b><small>'+esc([cur.p.role,cur.a.name].filter(Boolean).join(' · '))+'</small></div>'+
+      (li?'<a class="btn btn-ghost btn-sm" href="'+esc(li)+'" target="_blank" rel="noopener">'+ico('linkedin')+'LinkedIn</a>':'')+'<button class="btn btn-line btn-sm" onclick="cvMeet21()">'+ico('calendar')+'Meeting booked</button></header>'+
+    '<div class="cv21-ms" id="cvMs">'+msgs+'</div>'+
+    '<div class="cv21-sg"><span class="cv21-ot">'+agentFace('launch',22,{badge:false})+'Otis suggests</span>'+sg.map((s,i)=>'<button onclick="cvUse21('+i+')">'+esc(s[0])+'</button>').join('')+'</div>'+
+    '<div class="cv21-cp"><textarea class="inp" id="cvTx" rows="4" placeholder="Write a reply, or pick one of Otis’s suggestions">'+esc(CV21.draft&&CV21.draftKey===cur.key?CV21.draft:'')+'</textarea><div class="cv21-ca"><span class="cv21-chn">'+ico(ch==='email'?'mail':'linkedin')+'Replying on '+(ch==='email'?'email':'LinkedIn')+'</span><button class="btn btn-ghost btn-sm" onclick="cvTone21(\'short\')">Shorter</button><button class="btn btn-ghost btn-sm" onclick="cvTone21(\'warm\')">Warmer</button><span class="grow"></span><button class="btn btn-primary" onclick="cvSend21()">'+ico('send')+'Approve and send</button></div></div></div>';
+  return '<div class="cv21">'+list+chat+cvIntel21(cur)+'</div>'}
+function cvIntel21(t){const p=PROSPECTS.find(x=>norm(x.name)===norm(t.a.name))||{name:t.a.name,sector:t.a.sk};let x=null,pl=null,w=null,e=null,n=null;try{x=fitF20(p)}catch(z){}try{pl=pitch18(p)}catch(z){}try{w=whyNow20(p)}catch(z){}try{e=int2Of(p.name)}catch(z){}try{n=bestNews18(p)[0]}catch(z){}
+  return '<aside class="cv21-x"><div class="cv21-xh">'+logo(DOMAINS[p.name]?{name:p.name,domain:DOMAINS[p.name]}:p.name,40)+'<div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(secLabel(p.sector)||'')+'</small></div></div>'+
+    '<div class="cv21-k">'+(x&&x.s>=15?'<span><b>'+x.s+'</b>fit</span>':'')+(pl?'<span class="'+pl.lvl+'"><b>'+esc(pl.l)+'</b>pitch likelihood</span>':'')+'</div>'+
+    (w?'<div class="cv21-xs"><small>Why now</small><p>'+esc(w.b)+'</p></div>':'')+((e&&(e.ag||e.uk))?'<div class="cv21-xs"><small>Media</small><p>'+(e.ag?'With <b>'+esc(e.ag)+'</b>. ':'')+(e.uk?money20(e.uk)+' a year on UK media.':'')+'</p></div>':'')+
+    (n?'<div class="cv21-xs"><small>In the news</small><p>'+esc(n.text)+'</p></div>':'')+
+    '<button class="btn btn-line btn-sm" style="width:100%" onclick="openBrand(\''+jsq(p.name)+'\')">'+ico('eye')+'Open the prospect card</button></aside>'}
+function cvCur21(){const L=convs21();const V=L.filter(t=>CV21.f==='all'||(CV21.f==='needs'&&t.needs)||(CV21.f==='meet'&&t.meet));return V.find(t=>t.key===CV21.pick)||V[0]}
+function cvUse21(i){const t=cvCur21();if(!t)return;const s=sugg21(t)[i];const x=$('#cvTx');if(x&&s){x.value=s[1];x.focus();CV21.draft=s[1];CV21.draftKey=t.key}}
+function cvTone21(k){const x=$('#cvTx');if(!x||!x.value.trim())return;let v=x.value;if(k==='short'){const parts=v.split(/\n\n/);const sig=parts.length>1&&parts[parts.length-1].length<20?parts.pop():'';v=parts.map(p=>p.split(/(?<=[.!?])\s/)[0]).join('\n\n')+(sig?'\n\n'+sig:'')}else{v=v.replace(/^(Thanks|Great|Perfect|Good question)/,'$1, really appreciate it').replace(/^Hi /,'Hi again, ')}x.value=v}
+function cvSend21(){const t=cvCur21();const x=$('#cvTx');if(!t||!x||!x.value.trim())return;const ch=(t.T.slice().reverse().find(m=>m.ch)||{}).ch||'linkedin';const text=x.value.trim();
+  const m={me:1,text,at:new Date().toISOString(),ch,st:'Sending'};S.conv21[t.key]=S.conv21[t.key]||t.T;S.conv21[t.key].push(m);CV21.draft='';save();
+  const amp=typeof ampOn==='function'&&ampOn()&&S.launch&&S.launch.mode==='amplify';
+  if(amp)ampSend({id:uid(),type:'message',acc:t.a.id,pid:t.p.id,person:t.p.name,ch,text}).then(r=>{m.st=r?'Sent':'Not sent';save();if(VIEW==='launch'&&SPV21==='chat')go('launch',null,true)});else{m.st='Copied';try{navigator.clipboard.writeText(text)}catch(e){}toast('Copied. Paste it into '+(ch==='email'?'your email':'LinkedIn')+' to send')}
+  go('launch',null,true);setTimeout(()=>{const b=$('#cvMs');if(b)b.scrollTop=b.scrollHeight},40)}
+function cvMeet21(){const t=cvCur21();if(!t)return;addSignal(t.a,'meeting',{person:t.p.name});try{autoStage(t.a)}catch(e){}save();toast('Meeting booked with '+t.p.name+'. It is in your pipeline.');go('launch',null,true)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.spm21'))setTimeout(()=>{const b=$('#cvMs');if(b)b.scrollTop=b.scrollHeight},60)});
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;

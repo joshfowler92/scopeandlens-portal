@@ -140,7 +140,7 @@ export default async (req) => {
 
   /* 0. the brand's own share image, when we know its website */
   let P0 = null;
-  if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) && !dbg) {
+  if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) && url.searchParams.get('dbg') !== '1') {
     try { P0 = await sitePictures(d); const S0 = await Promise.all(P0.slice(0, 2).map(async u => ({ u, sz: await measure(u, 2500) })));
       const ok0 = S0.find(x => goodShape(x.sz)); if (ok0) return send(ok0.u); } catch {}
   }
