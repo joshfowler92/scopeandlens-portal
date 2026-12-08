@@ -43,7 +43,7 @@ function srcRow20(k,st,txt){const el=$('#src20-'+k);if(!el)return;el.className='
       S.foundPros=(S.foundPros||[]).concat(add.map(co=>Object.assign({},co,{found:today()}))).slice(-400);srcRow20('web','ok','+'+add.length+' brand'+(add.length===1?'':'s'))}).catch(()=>srcRow20('web','no','Could not search just now')),32000).then(v=>{if(v==='timeout')srcRow20('web','no','Still searching. New brands will be added when it finishes')}))}
   else setTimeout(()=>srcRow20('web','ok',DEMO_MODE?'Sample brands':'Works once Plato is live'),DEMO_MODE?1300:300);
   /* pitch intelligence is already here */
-  setTimeout(()=>srcRow20('pi',piN?'ok':'off',piN?piN.toLocaleString('en-GB')+' advertisers in your sectors':(typeof intelOn==='function'&&intelOn()?'None in your sectors yet':'Ask Scope & Lens to switch it on')),700);
+  setTimeout(()=>srcRow20('pi',piN?'ok':'off',piN?piN.toLocaleString('en-GB')+' advertisers in your sectors':(typeof intelOn==='function'&&intelOn()?'None in your sectors yet':int2Why21())),700);
   /* the news is read for the best of them straight after */
   setTimeout(()=>srcRow20('news','ok','Read for your top prospects next'),1600);
   await Promise.all(jobs);clearInterval(tick);await new Promise(r=>setTimeout(r,DEMO_MODE?1200:700));

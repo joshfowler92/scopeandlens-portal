@@ -105,7 +105,7 @@ async function fmGoIn20(){const F=fm20();const pr=F.prefs;if(!pr.secs.length){to
   const T=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('timeout'),ms))]);const jobs=[];
   /* 1. pitch intelligence, already on hand */
   jobs.push(new Promise(r=>setTimeout(()=>{if(DEMO_MODE||!live){const d=PROSPECTS.filter(p=>pr.secs.includes(p.sector)&&!known.has(norm(p.name))&&!(findAccountByName(p.name))).slice(0,8);add(d);pop(d);done('intel',1,d.length?'+'+d.length+' brands':'Nothing new')}
-    else if(!INT2.on)done('intel',0,'Ask Scope & Lens to switch it on');else{const d=fmIntel20(pr,known,10);add(d);pop(d);done('intel',1,d.length?'+'+d.length+' advertisers':pr.geo!=='uk'?'Covers the UK':'Nothing new in your sectors')}r()},700)));
+    else if(!INT2.on)done('intel',0,int2Why21());else{const d=fmIntel20(pr,known,10);add(d);pop(d);done('intel',1,d.length?'+'+d.length+' advertisers':pr.geo!=='uk'?'Covers the UK':'Nothing new in your sectors')}r()},700)));
   /* 2. the web */
   if(live)jobs.push(T(api('discover',{method:'POST',body:{sectors:pr.secs,size:pr.types,geo:pr.geo!=='uk'?pr.geo:'',region:(S.setup.profile||{}).region||'any',problems:((S.setup.profile||{}).problems||[]).map(k=>(L_PROBLEMS[k]||{label:k}).label),exclude:[...known].concat(PROSPECTS.map(p=>p.name)).slice(-400)}}).then(j=>{
       const L=(j.companies||[]).filter(c=>!PROSPECTS.some(p=>norm(p.name)===norm(c.name))).map(c=>({name:c.name,sector:c.sector,sub:c.sub,city:c.city?c.city+(c.country&&!/kingdom/i.test(c.country)?', '+c.country:''):c.country,region:c.region||'any',size:c.size,nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:c.domain,found:today(),geo:c.geo||'uk',country:c.country,via20:'web'}));

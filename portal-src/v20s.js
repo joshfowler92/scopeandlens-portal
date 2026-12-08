@@ -8,7 +8,7 @@ IC.leaf=IC.leaf||'<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19
 const INT2={idx:null,map:null,prof:{},on:false,meta:null};
 function k20(n){let s=String(n||'').toLowerCase().replace(/&/g,' and ').replace(/’/g,"'").replace(/\(.*?\)/g,' ').replace(/[^a-z0-9' ]+/g,' ').replace(/'/g,'');
   s=s.replace(/\b(ltd|limited|plc|llp|llc|inc|corp|corporation|co|company|uk|u k|gb|group|holdings?|international|intl|the|sa|ag|gmbh|nv|bv|se|spa|ab|as|oy)\b/g,' ');return s.replace(/\s+/g,' ').trim()}
-async function int2Load(){try{if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;const j=await api('intel?v2=index');if(j&&j.enabled){INT2.on=true;INT2.idx=j.index||[];INT2.meta=j.meta;INT2.map=new Map(INT2.idx.map(x=>[x.k,x]));try{fmRestore20()}catch(e){}
+async function int2Load(){try{if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;const j=await api('intel?v2=index');INT2.why=j&&j.why||'';if(j&&j.enabled){INT2.on=true;INT2.idx=j.index||[];INT2.meta=j.meta;INT2.map=new Map(INT2.idx.map(x=>[x.k,x]));try{fmRestore20()}catch(e){}
   try{if(VIEW==='prospects'||VIEW==='find20')go(VIEW,VIEW_ARG,true)}catch(e){}}}catch(e){}}
 setTimeout(int2Load,1800);
 function int2Of(name){if(!INT2.map||!name)return null;return INT2.map.get(k20(name))||null}

@@ -16165,7 +16165,7 @@ function srcRow20(k,st,txt){const el=$('#src20-'+k);if(!el)return;el.className='
       S.foundPros=(S.foundPros||[]).concat(add.map(co=>Object.assign({},co,{found:today()}))).slice(-400);srcRow20('web','ok','+'+add.length+' brand'+(add.length===1?'':'s'))}).catch(()=>srcRow20('web','no','Could not search just now')),32000).then(v=>{if(v==='timeout')srcRow20('web','no','Still searching. New brands will be added when it finishes')}))}
   else setTimeout(()=>srcRow20('web','ok',DEMO_MODE?'Sample brands':'Works once Plato is live'),DEMO_MODE?1300:300);
   /* pitch intelligence is already here */
-  setTimeout(()=>srcRow20('pi',piN?'ok':'off',piN?piN.toLocaleString('en-GB')+' advertisers in your sectors':(typeof intelOn==='function'&&intelOn()?'None in your sectors yet':'Ask Scope & Lens to switch it on')),700);
+  setTimeout(()=>srcRow20('pi',piN?'ok':'off',piN?piN.toLocaleString('en-GB')+' advertisers in your sectors':(typeof intelOn==='function'&&intelOn()?'None in your sectors yet':int2Why21())),700);
   /* the news is read for the best of them straight after */
   setTimeout(()=>srcRow20('news','ok','Read for your top prospects next'),1600);
   await Promise.all(jobs);clearInterval(tick);await new Promise(r=>setTimeout(r,DEMO_MODE?1200:700));
@@ -18550,7 +18550,7 @@ IC.leaf=IC.leaf||'<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19
 const INT2={idx:null,map:null,prof:{},on:false,meta:null};
 function k20(n){let s=String(n||'').toLowerCase().replace(/&/g,' and ').replace(/’/g,"'").replace(/\(.*?\)/g,' ').replace(/[^a-z0-9' ]+/g,' ').replace(/'/g,'');
   s=s.replace(/\b(ltd|limited|plc|llp|llc|inc|corp|corporation|co|company|uk|u k|gb|group|holdings?|international|intl|the|sa|ag|gmbh|nv|bv|se|spa|ab|as|oy)\b/g,' ');return s.replace(/\s+/g,' ').trim()}
-async function int2Load(){try{if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;const j=await api('intel?v2=index');if(j&&j.enabled){INT2.on=true;INT2.idx=j.index||[];INT2.meta=j.meta;INT2.map=new Map(INT2.idx.map(x=>[x.k,x]));try{fmRestore20()}catch(e){}
+async function int2Load(){try{if(DEMO_MODE||!(typeof isLive==='function'&&isLive()))return;const j=await api('intel?v2=index');INT2.why=j&&j.why||'';if(j&&j.enabled){INT2.on=true;INT2.idx=j.index||[];INT2.meta=j.meta;INT2.map=new Map(INT2.idx.map(x=>[x.k,x]));try{fmRestore20()}catch(e){}
   try{if(VIEW==='prospects'||VIEW==='find20')go(VIEW,VIEW_ARG,true)}catch(e){}}}catch(e){}}
 setTimeout(int2Load,1800);
 function int2Of(name){if(!INT2.map||!name)return null;return INT2.map.get(k20(name))||null}
@@ -18824,7 +18824,7 @@ async function fmGoIn20(){const F=fm20();const pr=F.prefs;if(!pr.secs.length){to
   const T=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('timeout'),ms))]);const jobs=[];
   /* 1. pitch intelligence, already on hand */
   jobs.push(new Promise(r=>setTimeout(()=>{if(DEMO_MODE||!live){const d=PROSPECTS.filter(p=>pr.secs.includes(p.sector)&&!known.has(norm(p.name))&&!(findAccountByName(p.name))).slice(0,8);add(d);pop(d);done('intel',1,d.length?'+'+d.length+' brands':'Nothing new')}
-    else if(!INT2.on)done('intel',0,'Ask Scope & Lens to switch it on');else{const d=fmIntel20(pr,known,10);add(d);pop(d);done('intel',1,d.length?'+'+d.length+' advertisers':pr.geo!=='uk'?'Covers the UK':'Nothing new in your sectors')}r()},700)));
+    else if(!INT2.on)done('intel',0,int2Why21());else{const d=fmIntel20(pr,known,10);add(d);pop(d);done('intel',1,d.length?'+'+d.length+' advertisers':pr.geo!=='uk'?'Covers the UK':'Nothing new in your sectors')}r()},700)));
   /* 2. the web */
   if(live)jobs.push(T(api('discover',{method:'POST',body:{sectors:pr.secs,size:pr.types,geo:pr.geo!=='uk'?pr.geo:'',region:(S.setup.profile||{}).region||'any',problems:((S.setup.profile||{}).problems||[]).map(k=>(L_PROBLEMS[k]||{label:k}).label),exclude:[...known].concat(PROSPECTS.map(p=>p.name)).slice(-400)}}).then(j=>{
       const L=(j.companies||[]).filter(c=>!PROSPECTS.some(p=>norm(p.name)===norm(c.name))).map(c=>({name:c.name,sector:c.sector,sub:c.sub,city:c.city?c.city+(c.country&&!/kingdom/i.test(c.country)?', '+c.country:''):c.country,region:c.region||'any',size:c.size,nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:c.domain,found:today(),geo:c.geo||'uk',country:c.country,via20:'web'}));
@@ -19636,6 +19636,11 @@ function cvSend21(){const t=cvCur21();const x=$('#cvTx');if(!t||!x||!x.value.tri
   go('launch',null,true);setTimeout(()=>{const b=$('#cvMs');if(b)b.scrollTop=b.scrollHeight},40)}
 function cvMeet21(){const t=cvCur21();if(!t)return;addSignal(t.a,'meeting',{person:t.p.name});try{autoStage(t.a)}catch(e){}save();toast('Meeting booked with '+t.p.name+'. It is in your pipeline.');go('launch',null,true)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.spm21'))setTimeout(()=>{const b=$('#cvMs');if(b)b.scrollTop=b.scrollHeight},60)});
+
+/* v21e: pitch intelligence is ready before a search starts, and when it is not on, the search says exactly why */
+function int2Why21(){if(typeof INT2!=='undefined'&&INT2.on)return 'Ready';const w=(typeof INT2!=='undefined'&&INT2.why)||'';const f=!!(SESSION&&SESSION.founder);
+  if(w==='nodata')return f?'No data uploaded yet: upload it in Manage Access':'Not set up yet';if(w==='access')return f?'Not ticked for this agency in Manage Access':'Not switched on for your agency yet';return 'Still loading. Try again in a moment'}
+fmGo20=(function(f){return async function(){try{if(typeof INT2!=='undefined'&&!INT2.on&&typeof isLive==='function'&&isLive())await int2Load()}catch(e){}return f.apply(this,arguments)}})(fmGo20);
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;

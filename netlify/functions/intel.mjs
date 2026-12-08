@@ -38,7 +38,8 @@ export default async (req) => {
   if (req.method === 'GET' && url.searchParams.get('v2')) {
     const org = (await getOrgs()).find(o => o.id === u.orgId); const access = isFounder(u) || !!(org && org.intel);
     const meta = (await s.get('intel2:meta')) || null;
-    if (!cfg.on || !access || !meta) return json({ enabled: false, available: !!meta });
+    /* ticking an agency in Manage Access is enough: the old master switch no longer hides it from agencies you have switched on */
+    if (!access || !meta) return json({ enabled: false, available: !!meta, why: !meta ? 'nodata' : 'access' });
     if (url.searchParams.get('v2') === 'index') { const nm = (await s.get('nl:meta')) || null; return json({ enabled: true, meta, nl: nm, index: (await s.get('intel2:index')) || [] }); }
     const keys = String(url.searchParams.get('k') || '').split('|').map(x => x.trim()).filter(Boolean).slice(0, 30); const out = {};
     const pitch = cleanRows((await s.get('intel:rows')) || []); const pk = (v) => String(v || '').toLowerCase().replace(/&/g, ' and ').replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(ltd|limited|plc|llp|llc|inc|corp|corporation|co|company|uk|u k|gb|group|holdings?|international|intl|the|sa|ag|gmbh|nv|bv|se|spa|ab|as|oy)\b/g, ' ').replace(/\s+/g, ' ').trim();
@@ -50,7 +51,7 @@ export default async (req) => {
   /* match brands to their Nielsen advertiser: POST ?v2=match { items: [{ name, domain, sub, city }] } -> { m: { name: profile|null } } */
   if (req.method === 'POST' && url.searchParams.get('v2') === 'match') {
     const org = (await getOrgs()).find(o => o.id === u.orgId); const access = isFounder(u) || !!(org && org.intel);
-    const nm = (await s.get('nl:meta')) || null; if (!cfg.on || !access || !nm) return json({ enabled: false, m: {} });
+    const nm = (await s.get('nl:meta')) || null; if (!access || !nm) return json({ enabled: false, m: {} });
     const b = await req.json().catch(() => null); const items = ((b && b.items) || []).filter(x => x && x.name).slice(0, 8);
     const ver = String(nm.at || '').replace(/\D/g, '').slice(0, 14); const out = {}; const todo = []; let keys = null; const blocks = {};
     const prof = async (i) => { const bi = Math.floor(i / BLOCK); if (!(bi in blocks)) blocks[bi] = (await s.get('nl:b:' + bi)) || []; return blocks[bi][i % BLOCK] || null; };
