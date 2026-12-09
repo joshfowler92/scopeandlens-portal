@@ -6,7 +6,7 @@
 
 /* ── brands, not agencies ── */
 const AGENCY_RE18=/\b(agency|agencies|consultancy|consultants|marketing services|media (buying|planning|agency)|ad agency|advertising agency|market research|research (and|&) insight|insight (agency|consultancy)|pr (firm|agency)|public relations|creative studio|design studio|branding studio|digital studio|production company|recruitment|staffing)\b/i;
-const AGENCY_NAMES18=/^(join the dots|wood for trees|wpp|omnicom|publicis|dentsu|havas|ipg|interpublic|s4 capital|accenture song|mediacom|wavemaker|mindshare|essencemediacom|zenith|starcom|carat|ogilvy|vccp|adam ?& ?eve|mother|saatchi|mccann|bbh|amv bbdo|edit|salocin)$/i;
+const AGENCY_NAMES18=/^(join the dots|wood for trees|wpp|omnicom|publicis|dentsu|havas|ipg|interpublic|s4 capital|accenture song|mediacom|wavemaker|mindshare|essencemediacom|zenith|starcom|carat|ogilvy|vccp|adam ?& ?eve|mother|saatchi|mccann|bbh|amv bbdo|edit)$/i;
 function isAgency18(p){const nm=String(p.name||'').trim();const txt=[p.sub,p.industry,p.sector18].join(' ');if(AGENCY_NAMES18.test(nm))return true;if(S&&S.setup&&S.setup.agency&&norm(nm)===norm(S.setup.agency))return true;return AGENCY_RE18.test(txt)||p.isAgency===true}
 (function(){const f=fitP;fitP=function(p){if(!p||isAgency18(p))return null;const x=f.apply(this,arguments);if(!x)return x;const r=notNow18(p);if(r){x.notNow=r;x.s=Math.max(5,x.s-20)}return x}})();
 
