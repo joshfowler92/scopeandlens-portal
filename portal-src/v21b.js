@@ -30,7 +30,7 @@ function nora21(where){const F=S.fm20;if(!F||!F.prefs)return '';const L=spot21()
   const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return L.filter(x=>String(x.at).slice(0,10)===d).reduce((t,x)=>t+x.names.length,0)});const mx=Math.max(1,...days);
   const logos=[...new Set(L.flatMap(x=>x.names))].slice(0,7);
   return '<div class="nr21'+(where==='h'?' h':'')+'" id="nora21'+(where==='h'?'h':'')+'"><div class="nr21-a">'+agentFace('prospects',where==='p'?36:44,{badge:false})+'<i></i><i></i></div>'+
-    '<div class="nr21-t"><b>Nora is watching '+esc(listJoin20(secs.slice(0,3))+(secs.length>3?' and '+(secs.length-3)+' more':''))+' for you</b>'+
+    '<div class="nr21-t"><b>Nora is watching '+esc(listJoin20(secs.slice(0,2))+(secs.length>2?' and '+(secs.length-2)+' more':''))+' for you</b>'+
     '<small>'+(n7?'Spotted <b>'+n7+'</b> organisation'+(n7===1?'':'s')+' this week'+(hr?', '+hr+' in the last hour':'')+'. ':'Looking now. ')+'Next sweep in '+next+' min.</small></div>'+
     (where==='p'?'':'<div class="nr21-sp" title="Organisations spotted each day this week">'+days.map((v,i)=>'<i style="--v:'+(v/mx)+';--i:'+i+'"></i>').join('')+'</div>')+
     (logos.length?'<div class="nr21-lg">'+logos.map((n,i)=>'<span style="--i:'+i+'">'+logo(DOMAINS[n]?{name:n,domain:DOMAINS[n]}:n,where==='p'?26:30)+'</span>').join('')+'</div>':'')+

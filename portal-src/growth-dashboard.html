@@ -6607,6 +6607,130 @@ body.in-speak21 .topbar,body.in-speak21 header.top{box-shadow:inset 0 -3px 0 #2c
 .cv21-empty{text-align:center;padding:50px 20px;display:grid;justify-items:center;gap:8px;border:1.5px dashed var(--rule-2);border-radius:20px}.cv21-empty p{max-width:460px;color:var(--ink-2);margin:0 0 8px}.cv21-empty.sm{border:0;padding:30px}
 @media (max-width:1200px){.cv21{grid-template-columns:260px minmax(0,1fr)}.cv21-x{display:none}}
 @media (max-width:800px){.cv21,.spm21{grid-template-columns:1fr}.cv21-l{position:static;max-height:300px}}
+/* ═══ v21f: the phone app ═══ */
+.mn21-me,.mn21-c,.mn21-g,.mn21-steps{display:none}
+@media (max-width:900px){
+  /* tab bar: five equal slots, Plato raised in the middle, counts that read at a glance */
+  .tabbar{grid-template-columns:repeat(5,1fr)!important;align-items:center!important;height:66px!important;border-radius:24px!important;box-shadow:0 14px 40px -14px rgba(20,16,46,.35),0 0 0 1px var(--rule)!important}
+  .tb-i{height:56px!important;justify-content:center!important;gap:4px!important}
+  .tb-i small{font-size:11px!important}
+  .tb-i .tb-b{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e03131;color:#fff;font:800 10.5px/18px var(--sans);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--paper)}
+  .tb-pl{transform:translateY(-16px)!important;justify-content:center}
+  .tb-pl small{display:none!important}
+  .tb-plr{width:60px!important;height:60px!important}
+  /* menu sheet */
+  .msheet.mn21 .ms-b{padding-bottom:calc(30px + var(--safeb))}
+  .msheet .ms-b>*{flex-shrink:0}
+  .mn21-me{display:flex;align-items:center;gap:12px;padding:4px 2px 14px}
+  .mn21-av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2c56ed,#7048e8);color:#fff;font-weight:800;font-size:16px;flex:none}
+  .mn21-me b{display:block;font-size:17px}.mn21-me small{color:var(--mute);font-size:13px}
+  .mn21-c{display:block;padding:14px;border-radius:20px;background:linear-gradient(135deg,#14102e,#2c3a8c);color:#fff;margin-bottom:6px}
+  .mn21-ch{display:flex;align-items:flex-start;gap:10px}.mn21-ch small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7}.mn21-ch b{font-size:17px;line-height:1.25}
+  .mn21-c .ms-st{background:rgba(255,255,255,.14);color:#fff}
+  .mn21-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 12px}
+  .mn21-steps button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 4px;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;border:0;font:inherit}
+  .mn21-steps button.on{background:rgba(255,255,255,.2)}.mn21-steps small{font-size:11px;font-weight:700;text-align:center;line-height:1.2}
+  .mn21-steps i{position:absolute;top:4px;right:6px;width:16px;height:16px;border-radius:50%;background:#2f9e44;display:grid;place-items:center}.mn21-steps i svg{width:10px;color:#fff}
+  .mn21-cb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mn21-cb .btn{justify-content:center}.mn21-cb .btn-line{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+  .mn21-g{display:block;border-radius:18px;background:var(--paper);border:1px solid var(--rule);overflow:hidden}
+  .mn21-r{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--rule);background:transparent;font:inherit;color:var(--ink);min-height:56px}
+  .mn21-r:last-child{border-bottom:0}.mn21-r:active{background:var(--paper-2)}.mn21-r.on{background:var(--brand-soft)}
+  .mn21-r b{display:block;font-size:15px}.mn21-r small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}
+  .mn21-r em{font-style:normal;font-weight:800;font-size:11.5px;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:#e03131;color:#fff;display:grid;place-items:center}
+  .mn21-r>svg.a,.mn21-r>svg:last-child{width:16px;color:var(--mute);flex:none}
+  .mn21-i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:none}.mn21-i svg{width:18px}
+  .msheet.mn21 .ms-lab{margin:18px 4px 8px}
+
+  /* anything that is a row of tabs or chips scrolls sideways rather than wrapping into a mess */
+  .seg,.seg18,.fmc21,.cv21-f,.nf21-f,.rsw{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+  .seg::-webkit-scrollbar,.fmc21::-webkit-scrollbar,.rsw::-webkit-scrollbar{display:none}
+  .seg button,.seg18 button,.fmc21 button{flex:none!important;white-space:nowrap}
+  #view .seg:has(>*),#view .seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;width:max-content;max-width:100%;grid-template-columns:none!important;mask-image:none;-webkit-mask-image:none}
+  #view .seg:has(>*)>button{flex:none!important;white-space:nowrap}
+  .fmc21{margin-inline:calc(var(--m-pad,14px) * -1);padding-inline:var(--m-pad,14px);border-radius:0;border-inline:0;background:transparent}
+  .fmc21 button{background:var(--paper);border:1px solid var(--rule)}
+  .rsw{display:flex!important;gap:4px}.rsw button{flex:1 0 auto}
+
+  /* Find More Prospects */
+  .fm20-msg{flex-direction:column!important;align-items:stretch!important;gap:10px!important;text-align:left}
+  .fm20-msg>.grow{width:100%}.fm20-msg .btn{width:100%;justify-content:center}
+  .fm20-msg>.icon-btn,.fm20-msg>button[aria-label="Dismiss"]{position:absolute;top:10px;right:10px;width:auto!important}
+  .fm20-msg{position:relative}.fm20-mi{display:none}
+  .nr21{gap:12px;padding:14px}.nr21-sp{display:none}.nr21-t{min-width:0;flex:1 1 calc(100% - 70px)}.nr21 .btn{width:100%;justify-content:center}
+  .fmh21{flex-direction:column;align-items:flex-start;gap:4px}.fmh21 .btn{align-self:flex-end;margin-top:-34px}
+  .fm20-bar{padding:14px!important}
+
+  /* Speak To Prospects: queue sideways, one card, the buttons under your thumb */
+  .sp21w{grid-template-columns:minmax(0,1fr)!important}
+  .sp21x{position:static!important}
+  .sp20{display:block!important}
+  .sp20-l{display:flex!important;gap:8px;overflow-x:auto;max-height:none!important;position:static!important;border:0!important;background:transparent!important;padding:2px 0 12px;margin-inline:calc(var(--m-pad,14px) * -1);padding-inline:var(--m-pad,14px);scrollbar-width:none}
+  .sp20-l::-webkit-scrollbar{display:none}
+  .sp20-lh{flex:none;display:flex;flex-direction:column;justify-content:center;padding:0 6px 0 0!important;border:0!important;background:transparent!important;position:static!important;min-width:84px}
+  .sp20-lh b{font-size:15px}.sp20-lh small{font-size:11px;line-height:1.25}
+  .sp20-i{flex:none!important;width:112px;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;padding:10px!important;border-radius:14px!important;border:1.5px solid var(--rule-2)!important;background:var(--paper)!important}
+  .sp20-i.on{border-color:var(--brand)!important;box-shadow:0 0 0 3px var(--brand-soft)}
+  .sp20-i .grow{width:100%}.sp20-i b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sp20-i small{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp20-i .sp20-ch{position:absolute;top:8px;right:8px}.sp20-i{position:relative}
+  .dk18{padding:0!important}.dk18-top .dk18-keys{display:none}
+  .dk18-stack .back{display:none}
+  .dk18-c.top{padding:16px!important}
+  .dk18-act{position:sticky;bottom:calc(var(--tabh) + var(--safeb) + 14px);z-index:20;margin:12px -4px 0!important;padding:10px;gap:10px!important;border-radius:22px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(20,16,46,.35);border:1px solid var(--rule)}
+  .dk18-act .dk18-b{flex:1}
+  .spm21{grid-template-columns:1fr 1fr!important;gap:8px!important}.spm21 button{padding:12px!important;flex-direction:column;align-items:flex-start!important;gap:6px!important;position:relative}.spm21 small{display:none}.spm21 b{font-size:14px!important}.spm21 em{position:absolute;top:10px;right:10px}
+  .spy21{margin-bottom:8px}
+  .sp20-bar{flex-direction:column;align-items:stretch!important;gap:10px}
+  /* Conversations */
+  .cv21{display:block!important}
+  .cv21.m-list .cv21-c,.cv21.m-list .cv21-x{display:none!important}
+  .cv21.m-thread .cv21-l{display:none!important}
+  .cv21.m-list .cv21-l{max-height:none;position:static;border-radius:18px}
+  .cv21.m-thread .cv21-c{min-height:calc(100dvh - 240px);max-height:none;border-radius:18px}
+  .cv21-back svg{transform:rotate(180deg)}
+  .cv21.m-thread .cv21-x{display:flex!important;position:static;margin-top:12px}
+  .cv21-c header{flex-wrap:wrap;padding:12px!important;gap:10px!important}.cv21-c header .grow{flex:1 1 140px}.cv21-c header .btn-line{padding:6px 10px;font-size:12.5px}.cv21-c header .btn-ghost:not(.cv21-back){display:none}
+  .lix20-nudge{flex-wrap:wrap!important}.lix20-nudge>*{min-width:0}
+  .cv21-back{flex:none}
+  .cv21-m{max-width:88%}
+  .cv21-sg{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.cv21-sg button{flex:none}
+  .cv21-ca .btn-primary{width:100%;justify-content:center;margin-top:4px}
+
+  /* Engagement & Intent: the numbers sit in one swipeable row */
+  .ei21-k{display:flex!important;overflow-x:auto;gap:10px!important;margin-inline:calc(var(--m-pad,14px) * -1)!important;padding:2px var(--m-pad,14px) 8px;scrollbar-width:none}
+  .ei21-k::-webkit-scrollbar{display:none}
+  .ei21-k>div{flex:none;width:136px;padding:14px!important}.ei21-k>div::after{display:none}.ei21-k b{font-size:28px!important}.ei21-k span{width:34px;height:34px}
+  .ei21-2{grid-template-columns:1fr!important}
+  /* cards and panels never push past the screen */
+
+  .view-inner input,.view-inner select,.view-inner textarea{max-width:100%}
+  .al20 .card,.al20-top,.card{max-width:100%}
+  .two,.three,.grid2,.grid3{grid-template-columns:minmax(0,1fr)!important}
+  .card-h{flex-wrap:wrap}
+  .sq21-r{padding:10px 6px}.sq21-w{width:28px}
+  .tq21-why{grid-template-columns:1fr!important}
+  .modal-foot{flex-wrap:wrap}.modal-foot .btn-primary{flex:1 1 100%;justify-content:center;order:9}
+  .pk20{width:100%!important;max-width:100%!important}
+  .sd-speak.on::after{display:none}
+  body.in-speak21 #view{background:none}
+  /* tables scroll inside their own box */
+  .view-inner table{display:block;overflow-x:auto;max-width:100%}
+}
+@media (max-width:900px){
+  /* notifications fill the screen above the tab bar, like a native inbox */
+  .notif-panel{top:calc(58px + env(safe-area-inset-top,0px))!important;left:8px!important;right:8px!important;width:auto!important;bottom:calc(var(--tabh) + var(--safeb) + 18px)!important;max-height:none!important;border-radius:22px!important;overflow:hidden}
+  .notif-panel .nf21-b{flex:1;min-height:0}
+  .nf21-f{padding-bottom:8px}
+  /* the topbar breathes, and long titles never collide with the icons */
+  .topb h1,.topb .tb-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  /* home: the main buttons fill the card */
+  .hn21 .btn,.home-hero .btn-lg{justify-content:center}
+}
+.nx21{display:none}
+@media (max-width:900px){.nx21{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:22px 0 4px;padding:16px;border-radius:20px;border:0;font:inherit;color:#fff;background:linear-gradient(135deg,#14102e,#2c3a8c 60%,#2c56ed);box-shadow:0 14px 30px -16px rgba(44,86,237,.7)}
+  .nx21:active{transform:scale(.98)}.nx21-i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);flex:none}.nx21-i svg{width:20px;color:#63e6be}
+  .nx21 small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#63e6be}.nx21 b{display:block;font-size:16px;margin:1px 0 2px}.nx21 em{display:block;font-style:normal;font-size:12.5px;opacity:.8;line-height:1.35}.nx21>svg{width:18px;flex:none}}
+@media (max-width:900px){.dd20-p{max-width:calc(100vw - 28px);left:0;right:auto}.gl20-t{max-width:100%;overflow-x:auto}.gl20-th{flex-wrap:wrap}}
+@media (max-width:900px){.mn21-steps small{color:#fff!important;opacity:.92}.fm20-msg>.grow>b{display:block;padding-right:30px}.mn21-ch b{color:#fff}}
 
 </style>
 </head>
@@ -12530,7 +12654,7 @@ VIEWS.home=function(){const first=(S.setup.you||'').split(' ')[0];const p=pipe()
   const hero='<section class="h13" data-tour="hero"><div class="h13-bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="h13-l"><div class="hh-k">'+greet()+(first?', '+esc(first):'')+' · '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</div>'+
       '<h1>'+(!ready?'First, your agency <span class="serif">profile.</span>':!C.length?'Let’s build your first <span class="serif">campaign.</span>':live.length?'Your pipeline, <span class="serif">today.</span>':esc(C[0].name)+' is <span class="serif">taking shape.</span>')+'</h1>'+
       '<div class="h13-brief">'+platoFace(34)+'<p><b>Plato:</b> '+esc(brief)+'</p></div>'+
-      '<div class="row wrap" style="gap:10px;margin-top:18px">'+(top?'<button class="btn btn-primary btn-lg" onclick="'+top.btn[1]+'">'+esc(top.btn[0]==='Open Launch'?'Today’s messages':top.t.length<34?top.t:top.btn[0])+ico('arrow','a')+'</button>':'')+(!ready?'<button class="btn btn-line btn-lg" onclick="enterDemo()">'+ico('play')+'See the demo</button>':'')+'<button class="btn btn-line btn-lg plq" onclick="askPlato(\'What should I focus on today?\')">'+platoFace(22)+'Ask Plato</button></div></div>'+
+      '<div class="row wrap" style="gap:10px;margin-top:18px">'+(top?'<button class="btn btn-primary btn-lg" onclick="'+top.btn[1]+'">'+esc(top.btn[0]==='Open Launch'?'Today’s messages':top.t.length<44?top.t:(top.btn[0]==='Open'?'Open the conversation':top.btn[0]))+ico('arrow','a')+'</button>':'')+(!ready?'<button class="btn btn-line btn-lg" onclick="enterDemo()">'+ico('play')+'See the demo</button>':'')+'<button class="btn btn-line btn-lg plq" onclick="askPlato(\'What should I focus on today?\')">'+platoFace(22)+'Ask Plato</button></div></div>'+
     (p.target||p.val?'<button class="h13-r" onclick="go(\'pipeline\')"><div class="hn-ring">'+ringSVG(pct,p.target?Math.min(1,(p.wonVal+p.weighted)/p.target):0)+'<div class="c"><b>'+Math.round(pct*100)+'%</b><span>of target</span></div></div><div class="hn-r"><small>Won this year</small><b>'+money(p.wonVal,true)+'</b><small>Live pipeline</small><b>'+money(p.val,true)+'</b></div></button>':'')+'</section>';
   const d=(a,b)=>{const x=a-b;return x>0?'<em class="up">+'+x+'</em>':x<0?'<em class="dn">'+x+'</em>':''};
   const kp=[['pulse','Brands engaging',rows.length,'',weekly(null,8),'signals'],['chat','Replies, 30 days',now.reply,d(now.reply,before.reply),weekly(['reply','li_reply'],8),'signals'],['calendar','Meetings, 30 days',now.meet,d(now.meet,before.meet),weekly(['meeting'],8),'pipeline'],['flag','Open opportunities',p.active.length,'',null,'pipeline'],['pound','Pipeline',money(p.val,true),'',null,'pipeline'],['trophy','Won',money(p.wonVal,true),'',null,'pipeline']];
@@ -19471,7 +19595,7 @@ function nora21(where){const F=S.fm20;if(!F||!F.prefs)return '';const L=spot21()
   const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return L.filter(x=>String(x.at).slice(0,10)===d).reduce((t,x)=>t+x.names.length,0)});const mx=Math.max(1,...days);
   const logos=[...new Set(L.flatMap(x=>x.names))].slice(0,7);
   return '<div class="nr21'+(where==='h'?' h':'')+'" id="nora21'+(where==='h'?'h':'')+'"><div class="nr21-a">'+agentFace('prospects',where==='p'?36:44,{badge:false})+'<i></i><i></i></div>'+
-    '<div class="nr21-t"><b>Nora is watching '+esc(listJoin20(secs.slice(0,3))+(secs.length>3?' and '+(secs.length-3)+' more':''))+' for you</b>'+
+    '<div class="nr21-t"><b>Nora is watching '+esc(listJoin20(secs.slice(0,2))+(secs.length>2?' and '+(secs.length-2)+' more':''))+' for you</b>'+
     '<small>'+(n7?'Spotted <b>'+n7+'</b> organisation'+(n7===1?'':'s')+' this week'+(hr?', '+hr+' in the last hour':'')+'. ':'Looking now. ')+'Next sweep in '+next+' min.</small></div>'+
     (where==='p'?'':'<div class="nr21-sp" title="Organisations spotted each day this week">'+days.map((v,i)=>'<i style="--v:'+(v/mx)+';--i:'+i+'"></i>').join('')+'</div>')+
     (logos.length?'<div class="nr21-lg">'+logos.map((n,i)=>'<span style="--i:'+i+'">'+logo(DOMAINS[n]?{name:n,domain:DOMAINS[n]}:n,where==='p'?26:30)+'</span>').join('')+'</div>':'')+
@@ -19641,6 +19765,65 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.sp
 function int2Why21(){if(typeof INT2!=='undefined'&&INT2.on)return 'Ready';const w=(typeof INT2!=='undefined'&&INT2.why)||'';const f=!!(SESSION&&SESSION.founder);
   if(w==='nodata')return f?'No data uploaded yet: upload it in Manage Access':'Not set up yet';if(w==='access')return f?'Not ticked for this agency in Manage Access':'Not switched on for your agency yet';return 'Still loading. Try again in a moment'}
 fmGo20=(function(f){return async function(){try{if(typeof INT2!=='undefined'&&!INT2.on&&typeof isLive==='function'&&isLive())await int2Load()}catch(e){}return f.apply(this,arguments)}})(fmGo20);
+
+/* ═══════════ v21f: the phone app, rebuilt around the two jobs people open it for.
+   Tab bar: Home, Find, Plato, Speak, Menu, with live counts. Menu is one sheet with you, your campaign and every page, grouped.
+   Speak To Prospects is one card at a time with the buttons under your thumb; Conversations open full screen like a messaging app. ═══════════ */
+function mBadge21(k){try{if(k==='find')return fmBadge20()||0;if(k==='speak'){let n=0;try{n+=spDue20()||0}catch(e){}try{n+=convs21().filter(t=>t.needs).length}catch(e){}return n}if(k==='menu'){const st=sysStats();return (st.signals&&st.signals.badge)||0}}catch(e){}return 0}
+const TABS21=[['home','Home','home'],['find','Find','radar'],['plato','Plato',''],['speak','Speak','chat'],['menu','Menu','grid']];
+const TAB_OF21={home:'home',find20:'find',prospects:'find',launch:'speak',dot:'plato'};
+tabbarHTML=function(){const cur=TAB_OF21[VIEW]||'menu';
+  return TABS21.map(([k,l,ic])=>{if(k==='plato')return '<button class="tb-pl'+((typeof platoOpen!=='undefined'&&platoOpen)?' on':'')+'" onclick="tabGo(\'plato\')" aria-label="Ask Plato"><span class="tb-plr">'+platoFace(46)+'</span></button>';
+    const b=mBadge21(k);const on=cur===k&&!(typeof platoOpen!=='undefined'&&platoOpen)&&!($('#msheet.on'));return '<button class="tb-i'+(on?' on':'')+'" onclick="tabGo(\''+k+'\')" aria-label="'+l+(b?', '+b+' waiting':'')+'"'+(on?' aria-current="page"':'')+'>'+ico(ic)+(b?'<i class="tb-b">'+(b>99?'99+':b)+'</i>':'')+'<small>'+l+'</small></button>'}).join('')};
+tabGo=function(k){buzz();if(k!=='menu')closeSheet();if(k==='plato'){if(platoOpen)closeDot();else openDot();mountTabbar();return}if(platoOpen)closeDot();
+  if(k==='home')go('home');else if(k==='find')go('find20');else if(k==='speak')go('launch');else if(k==='menu'){if($('#msheet.on'))closeSheet();else moreSheet()}window.scrollTo({top:0});const v=$('#view');if(v)v.scrollTop=0;mountTabbar()};
+/* the menu: you, your campaign, then every page, grouped the way you think about the work */
+moreSheet=function(){const adm=SESSION&&SESSION.role==='admin';const c=curCamp();const real=c&&!(isBlankCamp(c)&&!c.touched);const L=real?campStateLabel(c):null;
+  const me=(S.setup&&S.setup.you)||(SESSION&&SESSION.name)||'You';const ag=(S.setup&&S.setup.agency)||'';
+  const row=(k,ic,l,sub,b,fn)=>'<button class="mn21-r'+(VIEW===k?' on':'')+'" onclick="'+(fn||"closeSheet();go('"+k+"')")+'"><span class="mn21-i">'+ico(ic)+'</span><span class="grow"><b>'+l+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(b?'<em>'+b+'</em>':'')+ico('arrow','a')+'</button>';
+  const grp=(t,rows)=>'<div class="ms-lab">'+t+'</div><div class="mn21-g">'+rows.join('')+'</div>';
+  const fN=mBadge21('find'),sN=mBadge21('speak'),hN=mBadge21('menu');
+  const steps=real?'<div class="mn21-steps">'+OUT_K.map((k,i)=>{const s=campStepState(c,k);return '<button class="'+(s===2?'dn':'')+(VIEW===k?' on':'')+'" onclick="closeSheet();go(\''+k+'\')">'+agentFace(k,30,{badge:false})+'<small>'+esc(MODULES.find(x=>x.k===k).l.replace('Find Your ','').replace('Build Campaign ','').replace('Plan Your ','').replace(' Campaign',''))+'</small>'+(s===2?'<i>'+ico('check')+'</i>':'')+'</button>'}).join('')+'</div>':'';
+  sheet('<div class="mn21-me"><span class="mn21-av">'+esc(initials(me))+'</span><span class="grow"><b>'+esc(me)+'</b><small>'+esc(ag||'Your agency')+'</small></span><button class="icon-btn" onclick="closeSheet();go(\'settings\')" aria-label="Settings">'+ico('settings')+'</button></div>'+
+    '<div class="mn21-c"><div class="mn21-ch"><span class="grow"><small>'+(real?esc(L[0]):'Campaign')+'</small><b>'+(real?esc(c.name):'No campaign yet')+'</b></span>'+(real?'<span class="ms-st '+L[2]+'">'+(L[2]==='live'?'<i class="sd-live"></i>':'')+esc(L[1])+'</span>':'')+'</div>'+steps+
+      '<div class="mn21-cb"><button class="btn btn-line btn-sm" onclick="closeSheet();go(\'camps\')">'+ico('layers')+'All campaigns</button><button class="btn btn-primary btn-sm" onclick="closeSheet();newCampaignFlow()">'+ico('plus')+'New campaign</button></div></div>'+
+    grp('Prospecting',[row('find20','radar','Find More Prospects','Brands that fit, found by Nora',fN),row('launch','chat','Speak To Prospects','Approve messages and reply',sN),row('signals','bolt','Engagement & Intent','Who is leaning in right now',hN),row('insights','bulb','Your Insights','Pitch intelligence, agencies and news')])+
+    grp('Results',[row('perf','chart','Campaign Performance','What each campaign is doing'),row('pipeline','pound','Pipeline','Deals, from conversation to won'),row('reports','doc','Reports','A report in two taps')])+
+    grp('Your agency',[row('agency','star','Agency Profile','What Plato knows about you'),row('team','people','Team','Who is doing what'),row('alerts20','bell','Alerts & Notifications','Choose what you hear about')].concat(adm?[row('admin','lock','Manage Access','Who can sign in, data and features')]:[]).concat([row('settings','settings','Settings','Workspace, brand and data')]))+
+    grp('Help',[row('guides','guide','Guides','Short reads on every step'),row('','play','Replay The Walkthrough','','',"closeSheet();startWalk(true)"),row('','moon','Light Or Dark','','',"toggleMode();moreSheet()")]),'mn21');mountTabbar()};
+campSheet=moreSheet;
+closeSheet=(function(f){return function(){const r=f.apply(this,arguments);try{if(isApp()&&$('#tabbar'))mountTabbar()}catch(e){}return r}})(closeSheet);
+/* the results switcher also lists Insights, so the results pages feel like one place */
+resSwitch=function(){if(!isApp())return '';const R=[['signals','Intent'],['perf','Performance'],['pipeline','Pipeline'],['insights','Insights']];return '<div class="rsw" role="tablist">'+R.map(([k,l])=>'<button role="tab" aria-selected="'+(VIEW===k)+'" class="'+(VIEW===k?'on':'')+'" onclick="buzz();go(\''+k+'\')">'+l+'</button>').join('')+'</div>'};
+(function(){const v=VIEWS.insights;VIEWS.insights=function(){return resSwitch()+v.apply(this,arguments)}})();
+
+/* ── Conversations on a phone: the list, then the thread full screen with a back button ── */
+document.addEventListener('click',e=>{if(!isApp())return;const i=e.target.closest&&e.target.closest('.cv21-i');if(i)CV21.open=1},true);
+chat21=(function(f){return function(L){const h=f.apply(this,arguments);if(!isApp()||!L.length)return h;
+  return h.replace('<div class="cv21">','<div class="cv21 '+(CV21.open?'m-thread':'m-list')+'">').replace('<div class="cv21-c"><header>','<div class="cv21-c"><header><button class="icon-btn cv21-back" onclick="CV21.open=0;go(\'launch\',null,true)" aria-label="Back to conversations">'+ico('arrow')+'</button>')}})(chat21);
+go=(function(f){return function(k){if(k!=='launch'&&typeof CV21!=='undefined')CV21.open=0;return f.apply(this,arguments)}})(go);
+
+/* ── Speak To Prospects on a phone: the queue scrolls sideways above the card ── */
+VIEWS.launch=(function(f){return function(){let h=String(f.apply(this,arguments));if(!isApp())return h;return h.replace('<div class="sp20-lh">','<div class="sp20-lh m21">')}})(VIEWS.launch);
+
+/* keep the counts on the tab bar fresh */
+setInterval(()=>{try{if(isApp()&&$('#tabbar')&&!document.hidden)mountTabbar()}catch(e){}},30000);
+/* ── every page hands you on to the next useful thing, so nothing is a dead end ── */
+const NEXT21={find20:['launch','chat','Speak to the brands you added','Otis has drafted the first messages. Approve them in Speak To Prospects.'],
+  launch:['signals','bolt','See who is leaning in','The brands opening, clicking and replying, hottest first.'],
+  signals:['pipeline','pound','Turn conversations into deals','Every live conversation can become a deal in your pipeline.'],
+  pipeline:['perf','chart','See how each campaign is doing','What is working, so the next campaign is better.'],
+  perf:['find20','radar','Find more brands that fit','Nora is still looking. See what she has found since.'],
+  insights:['find20','radar','Find more brands like these','Brands that fit, with the pitch intelligence behind them.'],
+  alerts20:['home','home','Back to today','Your pipeline and the four things to do today.'],
+  team:['signals','bolt','See who is leaning in','The brands your team is talking to, hottest first.'],
+  agency:['find20','radar','Find brands that fit your profile','Nora uses your profile to find brands that fit.']};
+Object.keys(NEXT21).forEach(k=>{const v=VIEWS[k];if(!v)return;VIEWS[k]=function(){const h=v.apply(this,arguments);if(!isApp())return h;const [to,ic,t,d]=NEXT21[k];
+  return h+'<button class="nx21" onclick="buzz();go(\''+to+'\')"><span class="nx21-i">'+ico(ic)+'</span><span class="grow"><small>Next</small><b>'+t+'</b><em>'+d+'</em></span>'+ico('arrow')+'</button>'}});
+/* pages without a module entry still get a title in the top bar */
+crumb=(function(f){return function(){const r=f.apply(this,arguments);try{const el=$('#crumb');const T={find20:'Find More Prospects',reports:'Reports',library:'Library',golive20:'Go Live'};if(el&&T[VIEW]&&!el.textContent.trim())el.innerHTML='<b>'+T[VIEW]+'</b>'}catch(e){}return r}})(crumb);
+/* arriving on Find by any route shows what Nora found in the background */
+VIEWS.find20=(function(f){return function(){try{const F=fm20();if(F.pending&&F.pending.length){F.batches.unshift({at:new Date().toISOString(),names:F.pending.slice(),secs:[...new Set(F.pending.map(n=>(fmP20(n)||{}).sector).filter(Boolean))],away:1});F.last={n:F.pending.length,t:'Nora found '+F.pending.length+' new prospect'+(F.pending.length===1?'':'s')+' while you were away.',s:'They are at the top, marked New. Open any brand for its pitch intel, or add them to a campaign.'};F.pending=[];save();setTimeout(()=>{try{refreshNav()}catch(e){}},50)}}catch(e){}return f.apply(this,arguments)}})(VIEWS.find20);
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;
