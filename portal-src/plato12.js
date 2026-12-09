@@ -107,7 +107,7 @@ async function platoLocal(raw){const t=raw.toLowerCase().trim();const has=(...w)
   if(has('how does','how this works','explain','what is permissionless'))return '<b>Give before you ask.</b> Pick <b>who</b> to target, decide <b>what</b> useful thing to share, plan <b>how</b> to reach them over weeks, then <b>launch</b> and send a few steps a day. The guides have the detail.';
   let acc=null;S.accounts.forEach(a=>{if(!acc&&t.includes(a.name.toLowerCase().split(' ')[0])&&a.name.split(' ')[0].length>3)acc=a});
   if(acc){const s=scoreAccount(acc);return '<b>'+esc(acc.name)+'</b> '+heatDots(s.heat)+'<br>'+esc(whyLine(acc,s))+'<br>Next: '+esc(nextAction(acc,s).l)+'.'}
-  return platoAI()?'':'I can do a lot without the AI switched on, but not that one yet. Try: <i>what should I do today</i>, <i>who is warming up</i>, <i>find decision makers at a brand and add them to a campaign</i>, or <i>take me to the pipeline</i>.'}
+  return platoAI()?'':'I can do a lot already, but not that one yet. Try: <i>what should I do today</i>, <i>who is warming up</i>, <i>find decision makers at a brand and add them to a campaign</i>, or <i>take me to the pipeline</i>.'}
 function isBlankCamp(x){return x&&!x.targets.length&&!x.assets.length&&!campLive(x)&&!x.problem&&/^My first campaign$/.test(x.name)}
 
 /* ── Plato view: do everything by talking ── */

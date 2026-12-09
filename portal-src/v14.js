@@ -93,7 +93,7 @@ function dialHTML(id){const a=accountById(id);if(!a)return '<div class="empty"><
   '<div class="dl-g"><svg viewBox="0 0 220 132" aria-hidden="true">'+zones+ticks+
     '<g class="dl-ndl" style="--ang:'+dialAngle(s.score).toFixed(1)+'deg"><path d="M110 112 L104 104 L110 36 L116 104 Z" fill="var(--ink)"/><circle cx="110" cy="112" r="9" fill="var(--ink)"/><circle cx="110" cy="112" r="3.5" fill="var(--bg)"/></g></svg>'+
     '<div class="dl-read"><b class="dl-score" style="color:'+s.colour+'">'+s.score+'</b><span class="heat-e h'+s.heat+'" style="justify-content:center"><em>'+(s.heat===5?'🔥🔥':(HEAT.find(h=>h.n===s.heat)||{}).e||'⚪')+'</em>'+s.label+'</span></div></div>'+
-  '<div class="dl-grid"><div><b>'+touches+'</b><small>touchpoints<br>from you</small></div><div><b>'+a.signals.length+'</b><small>signals<br>back</small></div><div><b>'+ppl.length+'</b><small>'+(ppl.length===1?'person':'people')+'<br>engaging</small></div><div><b>'+(last?rel(last.date):'—')+'</b><small>last<br>signal</small></div></div>'+
+  '<div class="dl-grid"><div><b>'+touches+'</b><small>touchpoints<br>from you</small></div><div><b>'+a.signals.length+'</b><small>signals<br>back</small></div><div><b>'+ppl.length+'</b><small>'+(ppl.length===1?'person':'people')+'<br>engaging</small></div><div><b>'+(last?rel(last.date):'None yet')+'</b><small>last<br>signal</small></div></div>'+
   chBars(a)+
   '<div class="dl-f"><button class="btn btn-primary btn-sm grow" onclick="'+n.f+'">'+ico(n.ic)+esc(n.l)+'</button><button class="btn btn-line btn-sm" onclick="openAccount(\''+a.id+'\')">Open</button></div>'}
 function orbSel(id){ORB.sel=id;const d=$('#orbDial');if(d){d.innerHTML=dialHTML(id);

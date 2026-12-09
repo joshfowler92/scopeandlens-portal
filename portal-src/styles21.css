@@ -263,3 +263,8 @@ body.in-speak21 .topbar,body.in-speak21 header.top{box-shadow:inset 0 -3px 0 #2c
   .nx21 small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#63e6be}.nx21 b{display:block;font-size:16px;margin:1px 0 2px}.nx21 em{display:block;font-style:normal;font-size:12.5px;opacity:.8;line-height:1.35}.nx21>svg{width:18px;flex:none}}
 @media (max-width:900px){.dd20-p{max-width:calc(100vw - 28px);left:0;right:auto}.gl20-t{max-width:100%;overflow-x:auto}.gl20-th{flex-wrap:wrap}}
 @media (max-width:900px){.mn21-steps small{color:#fff!important;opacity:.92}.fm20-msg>.grow>b{display:block;padding-right:30px}.mn21-ch b{color:#fff}}
+/* v21g: no decorative status dots beside text. State is carried by the words and the pill colour. */
+.sd-live,.sd18-dot,.sgc .dot,.ms-camp .dot,.mn21-c .sd-live,.spy21 .dot,.hn21-live .dot,.sp20-live,.live-dot,.pulse,.save-pill i,.fresh i,.nav-ph i,.cr18-st i,.in18-up i,.hi18-live i,.pace18-dot,.rp20-st i,.fl-link i,.os-link i,.src3 .st i,.um-dot,.nf21-i.un::before,.ms-st .sd-live,i.dot{display:none!important}
+.sd-speak:not(.on)::after{display:none!important}
+.spy21{padding-left:14px}
+.cv2-idea::before,.ei21-k>div::after,.hn21-t::after{display:none!important}
