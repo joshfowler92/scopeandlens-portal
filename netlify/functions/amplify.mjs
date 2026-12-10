@@ -70,7 +70,7 @@ async function hook(req) {
   let b; try { b = JSON.parse(raw); } catch { return bad('Send JSON'); }
   const s = await store(); const evs = Array.isArray(b.events) ? b.events : [b];
   for (const e of evs.slice(0, 500)) { const org = String(e.orgId || ''); if (!org) continue; const k = 'ampev:' + org; const L = (await s.get(k)) || [];
-    L.push({ type: String(e.type || ''), company: String(e.company || '').slice(0, 120), person: String(e.person || '').slice(0, 120), at: String(e.at || new Date().toISOString()), user: String(e.user || ''), campaignId: String(e.campaignId || '') }); await s.set(k, L.slice(-2000)); }
+    L.push({ type: String(e.type || ''), company: String(e.company || '').slice(0, 120), person: String(e.person || '').slice(0, 120), at: String(e.at || new Date().toISOString()), user: String(e.user || ''), campaignId: String(e.campaignId || ''), text: String(e.text || e.message || e.body || '').slice(0, 4000), dir: String(e.direction || e.dir || ''), li: String(e.linkedin || e.profileUrl || '').slice(0, 300), scheduledFor: String(e.scheduledFor || '') }); await s.set(k, L.slice(-2000)); }
   return json({ ok: true });
 }
 async function linkStart(u, me, want, st) {

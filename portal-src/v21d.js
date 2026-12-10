@@ -12,7 +12,7 @@ const DEMO_RE21={reply:['Thanks for this. Really useful timing, we are looking a
 function thread21(t){const C=S.conv21=S.conv21||{};if(C[t.key])return C[t.key];const L=[];
   (S.campaigns||[]).forEach(c=>(c.out18||[]).filter(o=>o.person===t.p.name&&norm(o.brand||'')===norm(t.a.name)&&o.text).forEach(o=>L.push({me:1,text:o.text,at:o.at,ch:o.ch,st:o.status==='sent'||o.status==='queued'?'Sent':o.status==='copied'?'Copied':'Sent'})));
   t.gs.slice().sort((x,y)=>String(x.date).localeCompare(String(y.date))).forEach((g,i)=>{const txt=g.text||g.note&&g.note.length>20&&g.note||(!live20()?(DEMO_RE21[g.type]||DEMO_RE21.reply)[i%2]||'':'');
-    L.push(txt?{me:0,text:txt,at:(g.date||today())+'T10:00:00Z',ch:g.type==='li_reply'?'linkedin':'email'}:{sys:1,text:(g.type==='meeting'?'Meeting booked':'Replied on '+(g.type==='li_reply'?'LinkedIn':'email'))+'. The full text appears here once Easier Sales passes replies through.',at:(g.date||today())+'T10:00:00Z'})});
+    L.push(txt?{me:0,text:txt,at:(g.date||today())+'T10:00:00Z',ch:g.type==='li_reply'?'linkedin':'email'}:{sys:1,text:(g.type==='meeting'?'Meeting booked':'Replied on '+(g.type==='li_reply'?'LinkedIn':'email'))+'. Open LinkedIn to read it. New replies show here in full.',at:(g.date||today())+'T10:00:00Z'})});
   if(!live20()&&!L.some(m=>m.me)){try{const c=(S.campaigns||[]).find(c=>campTargets(c).some(a=>a.id===t.a.id))||curCamp();const st=(c.reach&&c.reach.steps||[]).find(s=>s.ch==='linkedin'&&!s.task&&purposeOf(s)!=='connect')||(c.reach.steps||[])[0];const m=composeMsg(st,t.a,t.p,c,{});const d0=t.gs.map(g=>g.date).sort()[0]||today();L.push({me:1,text:m.body,at:new Date(new Date(d0+'T09:00:00Z')-2*864e5).toISOString(),ch:st.ch,st:'Sent'})}catch(e){}}
   L.sort((x,y)=>String(x.at).localeCompare(String(y.at)));if(L.length){C[t.key]=L}return L}
 /* replies that arrive with their words are kept, so the chat shows them */
@@ -21,7 +21,7 @@ ampEvents=(function(f){return async function(){try{if(ampOn()){const j=await amp
   if(txt&&(t==='reply'||t==='li_reply')){const C=S.conv21=S.conv21||{};const k=a.id+'|'+(ev.person||'Someone');if(C[k])C[k].push({me:0,text:txt,at:ev.at||new Date().toISOString(),ch:t==='li_reply'?'linkedin':'email'})}});S.ampSince=today();save();return n}}catch(e){}return f.apply(this,arguments)}})(ampEvents);
 
 /* ── 3. Otis suggests the reply ── */
-function sugg21(t){const last=[...t.T].reverse().find(m=>!m.me&&!m.sys);const q=String(last&&last.text||'').toLowerCase();const c=curCamp();const first=(t.p.name||'').split(' ')[0]||'there';const me=(S.setup.you||'').split(' ')[0];
+function cvSugg21(t){const last=[...t.T].reverse().find(m=>!m.me&&!m.sys);const q=String(last&&last.text||'').toLowerCase();const c=curCamp();const first=(t.p.name||'').split(' ')[0]||'there';const me=(S.setup.you||'').split(' ')[0];
   let tool=null;try{tool=toolById(c.assets[0])||toolsFor()[0]}catch(e){}const asset=tool?tool.n.replace(/^The /,'the '):'it';const two=(()=>{try{return twoTimes21()}catch(e){return 'Are you free Tuesday at 10am or Thursday at 2pm?'}})();const sig=me?'\n\n'+me:'';
   const S2=[];
   if(/send|share|over|see it|keen|have a look/.test(q))S2.push(['Send it over','Great, here it is: '+asset+' for '+t.a.name+'. The first page is the one to look at.\n\nHappy to walk you through what it shows in 20 minutes. '+two+sig]);
@@ -34,7 +34,7 @@ function sugg21(t){const last=[...t.T].reverse().find(m=>!m.me&&!m.sys);const q=
 
 /* ── 4. the view ── */
 VIEWS.launch=(function(f){return function(){let h=String(f.apply(this,arguments));const L=(()=>{try{return convs21()}catch(e){return []}})();const nr=L.filter(t=>t.needs).length;let due=0;try{due=spDue20()}catch(e){}
-  const tabs='<div class="spm21" role="tablist"><button class="'+(SPV21==='approve'?'on':'')+'" onclick="SPV21=\'approve\';go(\'launch\',null,true)">'+ico('check')+'<span><b>Approve Messages</b><small>Otis drafts, you approve, Easier Sales sends</small></span><em>'+due+'</em></button><button class="'+(SPV21==='chat'?'on':'')+'" onclick="SPV21=\'chat\';go(\'launch\',null,true)">'+ico('chat')+'<span><b>Conversations</b><small>Replies, with Otis suggesting what to say</small></span><em class="'+(nr?'hot':'')+'">'+(nr||L.length)+'</em></button></div>';
+  const tabs='<div class="spm21" role="tablist"><button class="'+(SPV21==='approve'?'on':'')+'" onclick="SPV21=\'approve\';go(\'launch\',null,true)">'+ico('check')+'<span><b>Approve Messages &amp; Touchpoints</b><small>Otis drafts, you approve, it goes out at a human pace</small></span><em>'+due+'</em></button><button class="'+(SPV21==='chat'?'on':'')+'" onclick="SPV21=\'chat\';go(\'launch\',null,true)">'+ico('chat')+'<span><b>Conversations</b><small>Replies, with Otis suggesting what to say</small></span><em class="'+(nr?'hot':'')+'">'+(nr||L.length)+'</em></button></div>';
   h=h.replace(/(<div class="sh plain"><div class="sh-l">)/,'$1<div class="spy21"><span class="dot"></span>You are in Speak To Prospects</div>');
   const i=h.indexOf('<div class="sp20-cp');const j=h.indexOf('<div class="sp20-bar');const at=i>-1?i:j;if(at<0)return h;
   if(SPV21!=='chat')return h.slice(0,at)+tabs+h.slice(at);
@@ -46,7 +46,7 @@ function chat21(L){const F=CV21.f;const V=L.filter(t=>F==='all'||(F==='needs'&&t
   if(!cur)return '<div class="cv21">'+list+'<div class="cv21-c"><div class="cv21-empty sm"><p>Nothing in this view.</p></div></div></div>';
   const ch=(cur.T.slice().reverse().find(m=>m.ch)||{}).ch||'linkedin';const li=(cur.p.li||'');
   const msgs=cur.T.map(m=>m.sys?'<div class="cv21-sys">'+esc(m.text)+'</div>':'<div class="cv21-m '+(m.me?'me':'them')+'"><div class="cv21-bb">'+esc(m.text).replace(/\n/g,'<br>')+'</div><small>'+(m.me?(m.st||'Sent')+' · ':'')+(m.ch==='email'?'Email':'LinkedIn')+' · '+esc(ago21(m.at))+'</small></div>').join('');
-  const sg=sugg21(cur);
+  const sg=cvSugg21(cur);
   const chat='<div class="cv21-c"><header><span class="cv21-av lg">'+(cur.p.photo?'<img src="'+esc(cur.p.photo)+'" alt="">':esc(initials(cur.p.name)))+'</span><div class="grow"><b>'+esc(cur.p.name)+'</b><small>'+esc([cur.p.role,cur.a.name].filter(Boolean).join(' · '))+'</small></div>'+
       (li?'<a class="btn btn-ghost btn-sm" href="'+esc(li)+'" target="_blank" rel="noopener">'+ico('linkedin')+'LinkedIn</a>':'')+'<button class="btn btn-line btn-sm" onclick="cvMeet21()">'+ico('calendar')+'Meeting booked</button></header>'+
     '<div class="cv21-ms" id="cvMs">'+msgs+'</div>'+
@@ -60,7 +60,7 @@ function cvIntel21(t){const p=PROSPECTS.find(x=>norm(x.name)===norm(t.a.name))||
     (n?'<div class="cv21-xs"><small>In the news</small><p>'+esc(n.text)+'</p></div>':'')+
     '<button class="btn btn-line btn-sm" style="width:100%" onclick="openBrand(\''+jsq(p.name)+'\')">'+ico('eye')+'Open the prospect card</button></aside>'}
 function cvCur21(){const L=convs21();const V=L.filter(t=>CV21.f==='all'||(CV21.f==='needs'&&t.needs)||(CV21.f==='meet'&&t.meet));return V.find(t=>t.key===CV21.pick)||V[0]}
-function cvUse21(i){const t=cvCur21();if(!t)return;const s=sugg21(t)[i];const x=$('#cvTx');if(x&&s){x.value=s[1];x.focus();CV21.draft=s[1];CV21.draftKey=t.key}}
+function cvUse21(i){const t=cvCur21();if(!t)return;const s=cvSugg21(t)[i];const x=$('#cvTx');if(x&&s){x.value=s[1];x.focus();CV21.draft=s[1];CV21.draftKey=t.key}}
 function cvTone21(k){const x=$('#cvTx');if(!x||!x.value.trim())return;let v=x.value;if(k==='short'){const parts=v.split(/\n\n/);const sig=parts.length>1&&parts[parts.length-1].length<20?parts.pop():'';v=parts.map(p=>p.split(/(?<=[.!?])\s/)[0]).join('\n\n')+(sig?'\n\n'+sig:'')}else{v=v.replace(/^(Thanks|Great|Perfect|Good question)/,'$1, really appreciate it').replace(/^Hi /,'Hi again, ')}x.value=v}
 function cvSend21(){const t=cvCur21();const x=$('#cvTx');if(!t||!x||!x.value.trim())return;const ch=(t.T.slice().reverse().find(m=>m.ch)||{}).ch||'linkedin';const text=x.value.trim();
   const m={me:1,text,at:new Date().toISOString(),ch,st:'Sending'};S.conv21[t.key]=S.conv21[t.key]||t.T;S.conv21[t.key].push(m);CV21.draft='';save();

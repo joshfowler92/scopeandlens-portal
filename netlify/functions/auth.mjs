@@ -60,6 +60,9 @@ export default async (req) => {
     const name = String(b.name || '').slice(0, 80).trim(); const agency = String(by ? by.orgName : b.agency || '').slice(0, 80).trim();
     if (!name || !agency) return bad('Name and agency needed');
     const R = await requests(); if (R.filter(r => r.status === 'pending').length > 300) return bad('Too many requests right now. Email josh@scopeandlens.com', 429);
+    const fresh = !R.some(r => r.email === email && r.status === 'pending'); let active = false; try { active = (await getUsers()).some(x => String(x.email || '').toLowerCase() === email && x.status !== 'removed'); } catch {}
+    /* only tell the founder about a genuinely new request: not a repeat of one already waiting, and not someone who already has access */
+    if (!fresh || active) return json({ ok: true, already: true });
     if (!R.some(r => r.email === email && r.status === 'pending')) R.unshift({ id: uid(), name, email, agency, orgId: by ? by.orgId : '', role: String(b.role || '').slice(0, 80), team: String(b.team || '').slice(0, 40), message: String(b.message || '').slice(0, 600), from: by ? by.email : '', ts: now, status: 'pending' });
     await saveRequests(R);
     await note(founderEmail(), { kind: 'request', title: 'Access request: ' + name, body: agency + (by ? ' · added by ' + by.name : '') });

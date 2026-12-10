@@ -4,10 +4,10 @@
 
 /* ── 1. the drill-downs a new business director actually uses ── */
 function fmNewSet21(){try{const F=fm20();const b=F.batches[0];return b&&Date.now()-new Date(b.at)<14*864e5?new Set(b.names):new Set()}catch(e){return new Set()}}
-function news21(p){try{return newsOf18(p)||[]}catch(e){return []}}
+function newsL21(p){try{return newsOf18(p)||[]}catch(e){return []}}
 function dAgo21(d){const t=new Date(String(d||'').length<=7?String(d)+'-15':d);return isNaN(t)?999:(Date.now()-t)/864e5}
-function lead21(p){return news21(p).some(n=>(n.type==='leadership'||/appoint|joins as|named (new )?(cmo|chief marketing|marketing director)|new (cmo|chief marketing officer|marketing director)/i.test(n.text||''))&&dAgo21(n.date)<=365)}
-function inNews21(p){return news21(p).some(n=>dAgo21(n.date)<=45)}
+function lead21(p){return newsL21(p).some(n=>(n.type==='leadership'||/appoint|joins as|named (new )?(cmo|chief marketing|marketing director)|new (cmo|chief marketing officer|marketing director)/i.test(n.text||''))&&dAgo21(n.date)<=365)}
+function inNews21(p){return newsL21(p).some(n=>dAgo21(n.date)<=45)}
 function know21(p){const X=S.liX20;if(!X||!X.hits)return 0;const k=norm(p.name);return X.hits.filter(h=>norm(h.org||'')===k).length}
 function md21(p){try{return int2Of(p.name)||{}}catch(e){return {}}}
 function isNew21(p){return fmNewSet21().has(p.name)||(typeof pfNew20==='function'&&pfNew20(p))}
