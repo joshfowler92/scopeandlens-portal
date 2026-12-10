@@ -358,3 +358,48 @@ body.in-speak21 .topbar,body.in-speak21 header.top{box-shadow:inset 0 -3px 0 #2c
 #view small>svg,#view em>svg,#view .muted>svg{width:1em;height:1em;max-width:16px;max-height:16px;flex:none}
 .pb-inc21 b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
 .pb-inc21{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
+/* ═══ v21k: prospect cards, one design language ═══ */
+.pb.pb22{border:1.5px solid var(--rule-2);border-radius:22px;background:var(--paper);box-shadow:0 1px 0 rgba(20,16,46,.04);transition:transform .35s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s,border-color .25s}
+.pb.pb22:hover{transform:translateY(-5px);box-shadow:0 22px 40px -22px rgba(20,16,46,.45);border-color:color-mix(in srgb,#2c56ed 35%,var(--rule-2))}
+.pb.pb22:active{transform:translateY(-1px) scale(.985);transition-duration:.12s}
+.pb22 .pb-cov{border-radius:20px 20px 0 0;overflow:hidden}.pb22 .pb-cov img,.pb22 .pb-cov svg.pb-art{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pb22:hover .pb-cov img,.pb22:hover .pb-cov svg.pb-art{transform:scale(1.06)}
+.pb22 .pb-cov{overflow:visible}.pb22 .pb-cov>img,.pb22 .pb-cov>svg{border-radius:20px 20px 0 0}
+.pb22 .pb-lg{border-radius:14px;transition:transform .35s cubic-bezier(.2,.9,.25,1.3)}.pb22:hover .pb-lg{transform:translateY(-3px) rotate(-2deg)}
+.pb22 .pb-b{padding:30px 16px 6px;gap:12px}
+.pb22 h3{font-size:19px;line-height:1.2;margin:0}
+.pb22 .pb-m{margin-top:-6px;color:var(--ink-2)}
+/* the tiles: every block in the middle shares one shape, one label style, one weight */
+.pb-t22{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t22{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;min-width:0;padding:11px 12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--rule);text-align:left;font:inherit;color:inherit;position:relative;opacity:0;transform:translateY(6px);animation:t22in .5s cubic-bezier(.2,.8,.2,1) forwards}
+.pb-t22>.t22:nth-child(1){animation-delay:.04s}.pb-t22>.t22:nth-child(2){animation-delay:.09s}.pb-t22>.t22:nth-child(3){animation-delay:.14s}.pb-t22>.t22:nth-child(4){animation-delay:.19s}.pb-now22.t22{animation-delay:.24s}
+@keyframes t22in{to{opacity:1;transform:none}}
+.t22 small,.nw22-h small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);line-height:1.3}
+.t22>b{display:block;font-size:15px;line-height:1.25;color:var(--ink);word-break:break-word}
+.t22>span{display:block;font-size:12px;color:var(--mute);line-height:1.3}.t22>span.up{color:#2f9e44}.t22>span.dn{color:#e03131}
+/* fit and pitch become the same tile, with their visual sitting top right */
+.pb-t22 .pb-fit,.pb-t22 .pb-pl{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;padding:11px 12px!important;border-radius:14px!important;background:var(--card,#fff)!important;border:1px solid var(--rule)!important;cursor:pointer}
+.pb-t22 .pb-fit>span:last-child,.pb-t22 .pb-pl>span:last-child{display:flex;flex-direction:column;gap:2px}
+.pb-t22 .pb-fit>span:last-child small,.pb-t22 .pb-pl>span:last-child small{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.pb-t22 .pb-fit>span:last-child b,.pb-t22 .pb-pl>span:last-child b{font-size:15px}
+.pb-t22 .rg18{position:absolute!important;top:9px;right:9px;width:30px;height:30px}.pb-t22 .rg18 b{font-size:10.5px}
+.pb-t22 .rg18 .v{stroke-dasharray:100;animation:rg22 1.1s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes rg22{from{stroke-dashoffset:100}}
+.pb-t22 .pb-pl .bars{position:absolute;top:12px;right:12px}
+.pb-t22 .pb-pl .bars i{transform-origin:bottom;animation:br22 .6s cubic-bezier(.2,.9,.25,1.3) both}.pb-t22 .pb-pl .bars i:nth-child(2){animation-delay:.08s}.pb-t22 .pb-pl .bars i:nth-child(3){animation-delay:.16s}
+@keyframes br22{from{transform:scaleY(0)}}
+.pb-t22 .pb-fit:hover,.pb-t22 .pb-pl:hover{border-color:#2c56ed!important}
+/* why now: the same tile, full width, with timing as its tag */
+.pb-now22{border-left:0!important;padding:11px 12px!important;gap:5px}
+.nw22-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nw22-h em{font-style:normal;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);white-space:nowrap}
+.pb-now22 p{margin:0;font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pb-now22 a{font-size:12px;font-weight:700;color:var(--ink-2);display:inline-flex;gap:4px;align-items:center}.pb-now22 a svg{width:11px}
+.pb22 .pb-f{padding:12px 16px 16px;gap:8px}.pb22 .pb-f .btn{border-radius:99px;flex:1;justify-content:center}
+.pb22 .pb-f .btn-primary{transition:transform .2s cubic-bezier(.2,.9,.25,1.3)}.pb22 .pb-f .btn-primary:hover{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.t22,.pb-t22 .rg18 .v,.pb-t22 .pb-pl .bars i{animation:none;opacity:1;transform:none}.pb.pb22:hover{transform:none}}
+.pb-t22 .rg18{width:36px;height:36px;top:8px;right:8px}.pb-t22 .rg18 b{font-size:11px;line-height:1}
+.pb-t22 .pb-pl .bars{display:flex;align-items:flex-end;gap:2px;height:18px}.pb-t22 .pb-pl .bars i{display:block;width:4px;border-radius:2px}
+.nw22-h{flex-wrap:nowrap}.nw22-h small{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-t22 .pb-fit>span:last-child,.pb-t22 .pb-pl>span:last-child{padding-right:40px}
+.pb-t22 .rg18{display:grid!important;place-items:center;font-size:inherit}.pb-t22 .rg18 b{color:var(--ink);font-weight:800}
