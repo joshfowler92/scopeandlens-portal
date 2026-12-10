@@ -371,9 +371,9 @@ body.in-speak21 .topbar,body.in-speak21 header.top{box-shadow:inset 0 -3px 0 #2c
 .pb22 .pb-m{margin-top:-6px;color:var(--ink-2)}
 /* the tiles: every block in the middle shares one shape, one label style, one weight */
 .pb-t22{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.t22{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;min-width:0;padding:11px 12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--rule);text-align:left;font:inherit;color:inherit;position:relative;opacity:0;transform:translateY(6px);animation:t22in .5s cubic-bezier(.2,.8,.2,1) forwards}
+.t22{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;min-width:0;padding:11px 12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--rule);text-align:left;font:inherit;color:inherit;position:relative;animation:t22in .5s cubic-bezier(.2,.8,.2,1) backwards}
 .pb-t22>.t22:nth-child(1){animation-delay:.04s}.pb-t22>.t22:nth-child(2){animation-delay:.09s}.pb-t22>.t22:nth-child(3){animation-delay:.14s}.pb-t22>.t22:nth-child(4){animation-delay:.19s}.pb-now22.t22{animation-delay:.24s}
-@keyframes t22in{to{opacity:1;transform:none}}
+@keyframes t22in{from{opacity:0;transform:translateY(6px)}}
 .t22 small,.nw22-h small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);line-height:1.3}
 .t22>b{display:block;font-size:15px;line-height:1.25;color:var(--ink);word-break:break-word}
 .t22>span{display:block;font-size:12px;color:var(--mute);line-height:1.3}.t22>span.up{color:#2f9e44}.t22>span.dn{color:#e03131}
