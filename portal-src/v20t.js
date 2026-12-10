@@ -93,7 +93,7 @@ function fmKnown20(){const F=fm20();return new Set([...F.seen,...(S.accounts||[]
 function fmIntel20(pr,known,max){if(!INT2.on||!INT2.idx||pr.geo!=='uk')return [];const t=pr.types.length&&pr.types.length<3?pr.types:null;
   const sz=e=>(e.uk||0)>=5e6||(e.usd||0)>=50?'L':(e.uk||0)>=1e6||(e.usd||0)>=8?'M':'S';const lv={High:0,Moderate:1,Unlikely:2};
   return INT2.idx.filter(e=>e.sec&&(!pr.secs.length||pr.secs.includes(e.sec))&&!known.has(norm(e.n))&&!PROSPECTS.some(p=>norm(p.name)===norm(e.n))&&(!t||t.includes(sz(e)))&&!(typeof AGENCY_NAMES18!=='undefined'&&AGENCY_NAMES18.test(e.n)))
-    .sort((a,b)=>(lv[a.est]??3)-(lv[b.est]??3)||(b.uk||0)-(a.uk||0)).slice(0,max).map(e=>({name:e.n,sector:e.sec,sub:e.cat||'',city:'',region:'any',size:sz(e),nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:'',found:today(),geo:'uk',country:'United Kingdom',via20:'intel'}))}
+    .sort((a,b)=>(lv[a.est]??3)-(lv[b.est]??3)||(b.uk||0)-(a.uk||0)).slice(0,max).map(e=>({name:e.n,sector:e.sec,sub:e.sub||e.cat||'',city:'',region:'any',size:sz(e),nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:'',found:today(),geo:'uk',country:'United Kingdom',via20:'intel'}))}
 async function fmGo20(){if(document.querySelector('.fm20-scan'))return;try{await fmGoIn20()}catch(e){console.error(e);toast('Something went wrong searching. Try again.')}finally{document.querySelectorAll('.fm20-scan').forEach(x=>x.remove())}}
 async function fmGoIn20(){const F=fm20();const pr=F.prefs;if(!pr.secs.length){toast('Pick at least one sector');return}const live=live20();const known=fmKnown20();const got=[];const add=list=>list.forEach(p=>{if(!p||!p.name)return;const k=norm(p.name);if(known.has(k)||got.some(g=>norm(g.name)===k))return;got.push(p)});
   const amp=live&&typeof ampLiveSearch==='function'&&ampLiveSearch()&&typeof ampCompanies==='function';
@@ -126,7 +126,7 @@ async function fmGoIn20(){const F=fm20();const pr=F.prefs;if(!pr.secs.length){to
 function listJoin20(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 /* keep found brands across reloads (they live in S.foundPros or the intel index) */
 function fmRestore20(){const F=S&&S.fm20;if(!F)return;F.batches.forEach(b=>b.names.forEach(n=>{if(fmP20(n))return;const fp=(S.foundPros||[]).find(x=>norm(x.name)===norm(n));if(fp){PROSPECTS.push(Object.assign({nt:'none',nd:'',news:'',src:'',pub:'',all:[]},fp));if(fp.domain)DOMAINS[fp.name]=fp.domain;return}
-  const e=int2Of(n);if(e&&e.sec)PROSPECTS.push({name:e.n,sector:e.sec,sub:e.cat||'',city:'',region:'any',size:(e.uk||0)>=5e6?'L':(e.uk||0)>=1e6?'M':'S',nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:'',geo:'uk',via20:'intel'})}))}
+  const e=int2Of(n);if(e&&e.sec)PROSPECTS.push({name:e.n,sector:e.sec,sub:e.sub||e.cat||'',city:'',region:'any',size:(e.uk||0)>=5e6?'L':(e.uk||0)>=1e6?'M':'S',nt:'none',nd:'',news:'',src:'',pub:'',all:[],domain:'',geo:'uk',via20:'intel'})}))}
 setTimeout(()=>{try{fmRestore20()}catch(e){}},2600);
 /* add several brands to campaigns in one go */
 function addManyToCamp20(names){names=(names||[]).filter(Boolean);const C=S.campaigns||[];if(!C.length){toast('Start a campaign first');newCampaignFlow();return}const cur=curCamp();

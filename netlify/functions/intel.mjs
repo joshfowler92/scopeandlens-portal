@@ -5,6 +5,7 @@
 //   POST { on }       admin: switch the whole layer on or off for everyone
 //   DELETE            admin: remove the data
 // Each agency is given access in Manage access (org.intel). Admins always see it.
+import { CLS_V } from './_sectors.mjs';
 import { json, bad, needUser, store, getOrgs , isFounder } from './_lib.mjs';
 import { createHash } from 'node:crypto';
 import { BLOCK, nkey, candidates, clearCut, confirm } from './_nielsen.mjs';
@@ -40,7 +41,7 @@ export default async (req) => {
     const meta = (await s.get('intel2:meta')) || null;
     /* ticking an agency in Manage Access is enough: the old master switch no longer hides it from agencies you have switched on */
     if (!access || !meta) return json({ enabled: false, available: !!meta, why: !meta ? 'nodata' : 'access' });
-    if (url.searchParams.get('v2') === 'index') { const nm = (await s.get('nl:meta')) || null; return json({ enabled: true, meta, nl: nm, index: (await s.get('intel2:index')) || [] }); }
+    if (url.searchParams.get('v2') === 'index') { const nm = (await s.get('nl:meta')) || null; await clsKick(s); return json({ enabled: true, meta, nl: nm, index: (await s.get('intel2:index')) || [] }); }
     const keys = String(url.searchParams.get('k') || '').split('|').map(x => x.trim()).filter(Boolean).slice(0, 30); const out = {};
     const pitch = cleanRows((await s.get('intel:rows')) || []); const pk = (v) => String(v || '').toLowerCase().replace(/&/g, ' and ').replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(ltd|limited|plc|llp|llc|inc|corp|corporation|co|company|uk|u k|gb|group|holdings?|international|intl|the|sa|ag|gmbh|nv|bv|se|spa|ab|as|oy)\b/g, ' ').replace(/\s+/g, ' ').trim();
     const shards = {};
@@ -91,5 +92,8 @@ export default async (req) => {
   return bad('Method not allowed', 405);
 };
 export const shardOf = (k) => { const c = String(k || '_')[0]; return /[a-z0-9]/.test(c) ? c : '_'; };
+async function clsKick(s) { try { if ((await s.get('intel2:clsv')) === CLS_V) return; const j = (await s.get('intel2:clsjob')) || {}; if (j.at && Date.now() - j.at < 16 * 60e3) return;
+  await s.set('intel2:clsjob', { at: Date.now(), left: -1 }); const base = process.env.URL || 'https://scopeandlens.com';
+  fetch(base + '/.netlify/functions/intel-classify-background', { method: 'POST', headers: { 'x-plato-job': jobKey() } }).catch(() => {}); } catch {} }
 export const jobKey = () => createHash('sha256').update('intel-job:' + (process.env.SESSION_SECRET || 'x')).digest('hex').slice(0, 32);
 export const config = { path: '/api/intel' };

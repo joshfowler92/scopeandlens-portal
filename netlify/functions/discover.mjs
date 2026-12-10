@@ -4,7 +4,7 @@
 // Claude suggests real UK organisations that fit. Each one's website is then opened to confirm it exists,
 // and anything that cannot be confirmed is dropped. No news is invented: these arrive without a news story.
 import { json, bad, needUser, limited, claude, claudeText, safeUrl } from './_lib.mjs';
-import { SECTORS20 } from './_sectors.mjs';
+import { SECTORS20, SECTOR_GUIDE } from './_sectors.mjs';
 const SECTORS = Object.fromEntries(Object.entries(SECTORS20).map(([k, v]) => [k, v.toLowerCase()]));
 SECTORS.leisure += ' (zoos, theme parks, attractions, venues, hotels)'; SECTORS.wellbeing += ' (gyms, fitness, wellness)';
 const SIZE = { L: 'large household names (over 1,000 staff)', M: 'mid-sized brands (roughly 100 to 1,000 staff)', S: 'challenger and scale-up brands (under 100 staff)' };
@@ -36,6 +36,7 @@ ${L.map(c => '- ' + c.name + (c.domain ? ' (' + c.domain + ')' : '')).join('\n')
     if (!L.length) return json({ classified: [] });
     const q = `For each organisation below, say what it actually sells and which sector it belongs to. Use your knowledge of the real company, not just its name.
 Sectors: ${Object.entries(SECTORS).map(([k, v]) => k + ' (' + v + ')').join('; ')}.
+${SECTOR_GUIDE}
 Mark agency true if it is a marketing, advertising, media, PR, research, insight, design or digital agency or consultancy, or any business that sells marketing services to brands. Brands that advertise their own products are agency false.
 Any category shown after a colon comes from a third-party data feed and is often wrong or too broad; trust what you know about the real company over it.
 Examples: Abel & Cole sells organic food boxes delivered to the door, so fmcg with sub "Organic food box delivery", never travel, hospitality or restaurants. LV= is Liverpool Victoria, the UK insurer (lv.com), so finance, never Louis Vuitton. Join the Dots is a research agency, so agency true.
@@ -62,7 +63,7 @@ Size: ${sizes.length ? sizes.map(k => SIZE[k]).join('; ') : 'any size'}.
 ${geo ? 'Based in: ' + GEO[geo] + '.' : 'Based in: ' + (REGION[b.region] || REGION.any) + '.'}
 ${(b.problems || []).length ? 'The agency solves: ' + b.problems.slice(0, 6).join(', ') + '.' : ''}
 Do not include any of these: ${ex.slice(0, 250).join(', ') || 'none'}.
-Only include organisations you are confident exist and are ${geo ? 'based in ' + GEO[geo] : 'UK based'}. Prefer a mix of well-known and lesser-known names.\nOnly brands that advertise their own products or services. Never include agencies, consultancies, research or insight firms, media owners selling ad space, or anyone that sells marketing services.\nPut each one in the sector that matches what it actually sells (an organic food box company is fmcg, not travel), and make sub describe what it sells.
+Only include organisations you are confident exist and are ${geo ? 'based in ' + GEO[geo] : 'UK based'}. Prefer a mix of well-known and lesser-known names.\n${SECTOR_GUIDE}\nOnly brands that genuinely belong in the sectors asked for: if a brand's real business is in another sector, leave it out rather than stretch it to fit.\nOnly brands that advertise their own products or services. Never include agencies, consultancies, research or insight firms, media owners selling ad space, or anyone that sells marketing services.\nPut each one in the sector that matches what it actually sells (an organic food box company is fmcg, not travel), and make sub describe what it sells.
 Answer with JSON only: an array of objects with name, domain (official website), sector (one of ${Object.keys(SECTORS).join(', ')}), sub (what they do, under 6 words), ${geo ? 'city (HQ city), country (HQ country)' : 'city (UK HQ city), country (HQ country, United Kingdom if UK headquartered), region (one of ' + Object.keys(REGION).filter(k => k !== 'any').join(', ') + ')'}, size (L, M or S), rev (annual revenue band: r1 (under £10m), r2 (£10m to £50m), r3 (£50m to £250m), r4 (£250m to £1bn), r5 (over £1bn)).${Array.isArray(b.rev) && b.rev.length ? ' Only include organisations whose revenue band is one of: ' + b.rev.filter(x => /^r[1-5]$/.test(x)).join(', ') + '.' : ''}`;
   let list = [];
   try { const j = await claude({ model: process.env.DIGEST_MODEL || 'claude-haiku-5-5', max_tokens: 1400, messages: [{ role: 'user', content: ask }] }, 8500);
