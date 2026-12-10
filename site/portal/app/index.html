@@ -6871,6 +6871,69 @@ body.in-speak21 .topbar,body.in-speak21 header.top{box-shadow:inset 0 -3px 0 #2c
 .nw22-h{flex-wrap:nowrap}.nw22-h small{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb-t22 .pb-fit>span:last-child,.pb-t22 .pb-pl>span:last-child{padding-right:40px}
 .pb-t22 .rg18{display:grid!important;place-items:center;font-size:inherit}.pb-t22 .rg18 b{color:var(--ink);font-weight:800}
+/* v21l host something */
+.host22-h span.need{color:#e8590c!important;font-weight:700}.host22-h span.ok{color:#2f9e44!important;font-weight:700}
+.host22-p{margin:-4px 0 12px;color:var(--muted);font-size:13.5px;max-width:640px}
+.host22-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.host22{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:150px;padding:16px;border-radius:18px;text-align:left;font:inherit;color:inherit;cursor:pointer;border:2px dashed color-mix(in srgb,#e64980 40%,var(--line));background:color-mix(in srgb,#e64980 3%,transparent);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;animation:on19 .45s calc(var(--i,0)*.05s) both}
+.host22:hover{transform:translateY(-3px);border-color:#e64980;background:color-mix(in srgb,#e64980 8%,transparent)}
+.host22.on{border-style:solid;border-color:#e64980;background:linear-gradient(160deg,color-mix(in srgb,#e64980 12%,var(--card,#fff)),var(--card,#fff));box-shadow:0 10px 24px -14px #e64980}
+.host22-i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,#e64980 14%,transparent);color:#e64980;margin-bottom:4px}.host22-i svg{width:19px;height:19px}
+.host22 b{font-size:15px;line-height:1.25}.host22 small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.host22 em{margin-top:auto;font-style:normal;font-size:12.5px;font-weight:700;color:#e64980;display:inline-flex;align-items:center;gap:4px}.host22 em svg{width:13px;height:13px}
+.cv22-sec{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--c,#4c6ef5) 12%,transparent);color:var(--c,#4c6ef5);white-space:nowrap}
+@media (max-width:700px){.host22-g{grid-template-columns:1fr 1fr}.host22{min-height:132px;padding:12px}}
+.cv2-top em.cv22-sec{margin-left:0;font-style:normal;white-space:normal;line-height:1.2;max-width:100%}
+/* v21m template versions + asset picker */
+.tqa22{margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--brand,#4c6ef5) 4%,transparent)}
+.tqa22>b{display:block;font-size:14px}.tqa22>small{display:block;color:var(--muted);font-size:12.5px;margin:2px 0 10px}
+.tqa22-c{display:flex;flex-wrap:wrap;gap:8px}
+.tqa22-x{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card,#fff);font:inherit;font-size:13px;color:inherit;cursor:pointer;transition:all .18s}
+.tqa22-x svg{width:14px;height:14px;opacity:.7}.tqa22-x:hover{border-color:var(--brand,#4c6ef5)}
+.tqa22-x.on{background:var(--brand,#4c6ef5);border-color:var(--brand,#4c6ef5);color:#fff}.tqa22-x.on svg{opacity:1}
+.tqv22{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:var(--brand,#4c6ef5);background:color-mix(in srgb,var(--brand,#4c6ef5) 10%,transparent);padding:3px 9px;border-radius:99px}
+.fx22{animation:fx22 .45s ease}@keyframes fx22{from{opacity:0;transform:translateY(6px)}}
+/* v21n card flip */
+.flip22{position:fixed;z-index:150;perspective:1800px;pointer-events:none}
+.flip22-i{position:absolute;inset:0;transform-style:preserve-3d;border-radius:20px;background:var(--card,#fff)}
+.flip22-f,.flip22-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;margin:0!important;animation:none!important}
+.flip22-f{transform:translateZ(1px)}
+.flip22-b{transform:rotateY(180deg) translateZ(1px);background:var(--bg,#fff);border:1.5px solid var(--line);padding:40px 36px;display:flex;flex-direction:column;gap:14px}
+.flip22-b b{font-size:28px;letter-spacing:-.02em}
+.flip22-b i{display:block;height:14px;border-radius:8px;background:linear-gradient(90deg,var(--line) 0%,color-mix(in srgb,var(--line) 40%,transparent) 50%,var(--line) 100%);background-size:200% 100%;animation:sh22 1s linear infinite}
+@keyframes sh22{to{background-position:-200% 0}}
+/* v21o engagement split */
+.sd-ei22-c{margin-left:4px;display:inline-grid;place-items:center;opacity:.5;transition:transform .2s}.sd-ei22-c svg{width:13px;height:13px}
+.sd-i.on .sd-ei22-c{transform:rotate(180deg)}
+.sd-ei22{display:flex;flex-direction:column;gap:2px;margin:2px 0 6px 30px;padding-left:10px;border-left:2px solid color-mix(in srgb,#e03131 30%,var(--line))}
+.sd-ei22-s{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 8px;border-radius:9px;font:600 13px var(--sans);color:var(--muted);background:none;border:0;cursor:pointer;min-height:32px}
+.sd-ei22-s svg{width:15px;height:15px;flex:none}.sd-ei22-s span{flex:1;min-width:0;line-height:1.25}
+.sd-ei22-s:hover{background:color-mix(in srgb,#e03131 6%,transparent);color:var(--ink)}
+.sd-ei22-s.on{background:color-mix(in srgb,#e03131 10%,transparent);color:var(--ink)}
+.sd-ei22-s i{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,#e03131 14%,transparent);color:#c92a2a}
+.sd-ei22-s em{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:#0a66c2;color:#fff}
+body.sd-mini .sd-ei22{display:none}
+.ei22-sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 22px}
+.ei22-sw button{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card,#fff);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ei22-sw button:hover{transform:translateY(-2px);border-color:color-mix(in srgb,#e03131 40%,var(--line))}
+.ei22-sw button>svg{width:22px;height:22px;flex:none;padding:8px;box-sizing:content-box;border-radius:12px;background:color-mix(in srgb,#e03131 10%,transparent);color:#e03131}
+.ei22-sw button:nth-child(2)>svg{background:color-mix(in srgb,#0a66c2 12%,transparent);color:#0a66c2}
+.ei22-sw span{display:flex;flex-direction:column;min-width:0}.ei22-sw b{font-size:15px}.ei22-sw small{color:var(--muted);font-size:12.5px}
+.ei22-sw button.on{border-color:#e03131;box-shadow:0 10px 26px -16px #e03131}.ei22-sw button:nth-child(2).on{border-color:#0a66c2;box-shadow:0 10px 26px -16px #0a66c2}
+.ei21-2.one22{grid-template-columns:1fr!important}
+.ei22-nudge{display:flex;align-items:center;gap:14px;width:100%;margin:22px 0 0;padding:16px 18px;border-radius:16px;border:1.5px dashed color-mix(in srgb,#0a66c2 45%,var(--line));background:color-mix(in srgb,#0a66c2 4%,transparent);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.ei22-nudge:hover{border-style:solid}.ei22-nudge>svg{width:20px;height:20px;color:#0a66c2;flex:none}.ei22-nudge span{flex:1;display:flex;flex-direction:column}.ei22-nudge small{color:var(--muted)}
+.ei22-lede{font-size:15px;color:var(--muted);margin:-6px 0 16px;max-width:680px}
+@media (max-width:700px){.ei22-sw{grid-template-columns:1fr 1fr;gap:8px}.ei22-sw button{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.ei22-sw b{font-size:14px}}
+/* v21p comms tile */
+.cm22{grid-column:1/-1;gap:6px!important}
+.cm22-h{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.cm22-h svg{width:13px;height:13px;color:#7950f2}.cm22-h b{font-weight:700}
+.cm22-r{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.3}.cm22-r>svg{width:14px;height:14px;flex:none;margin-top:2px;color:#7950f2}
+.cm22-r span{min-width:0}.cm22-r em{font-style:normal;color:var(--muted);font-size:12px}.cm22-r small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.cm22.none small{color:var(--muted);font-size:12.5px}
+.cm22 .cm22-r small,.cm22.none small{text-transform:none!important;letter-spacing:0!important;font-weight:400!important}
+.cm22 .cm22-r span,.cm22 .cm22-r b{text-transform:none!important;letter-spacing:0!important}
+.cm22-h svg{display:block}
 
 </style>
 </head>
@@ -20185,6 +20248,205 @@ card18=(function(f){return function(x){let h=String(f.apply(this,arguments));try
   if(now){now.classList.add('t22','pb-now22');const hb=now.querySelector('b');if(hb){const sub=hb.querySelector('span');hb.outerHTML='<div class="nw22-h"><small>Why now'+(sub?' · '+sub.textContent:'')+'</small>'+(t?'<em style="--c:'+(t.c||'#7950f2')+'">'+esc(t.l)+'</em>':'')+'</div>'}}
   else if(t&&b){b.insertAdjacentHTML('beforeend','<div class="t22 pb-now22"><div class="nw22-h"><small>Timing</small><em style="--c:'+(t.c||'#7950f2')+'">'+esc(t.l)+'</em></div><p>'+esc(t.b||t.d||'')+'</p></div>')}
   c.classList.add('pb22');h=c.outerHTML}catch(e){}return h}})(card18);
+
+/* v21l: Build Campaign Assets. Be a host, not a salesperson.
+   Hosted formats become an essential (at least 1, 2 to 3 recommended).
+   Gus's ideas always match the campaign's sectors and lead with events. */
+const HOST22=[
+  {k:'lunch',l:'Leadership lunch',ic:'people',d:'8 to 20 senior marketers, one good table, one topic',kind:'host'},
+  {k:'round',l:'Roundtable',ic:'chat',d:'A closed-door hour where peers swap notes',kind:'host'},
+  {k:'work',l:'1-to-1 workshop',ic:'bulb',d:'Ninety minutes on their brand, with your team',kind:'host'},
+  {k:'web',l:'Webinar',ic:'play',d:'Thirty minutes, one sharp point of view, open to all',kind:'web'},
+  {k:'brk',l:'Breakfast briefing',ic:'calendar',d:'Coffee, data and 45 minutes before the day starts',kind:'host'}];
+function host22Of(c){return (c&&Array.isArray(c.host22)?c.host22:[]).filter(k=>HOST22.some(h=>h.k===k))}
+function host22Name(c,k){let n='marketing',sh='';try{CVSEC22=(cvSecs22(c)||[])[0]||null;const x=cvCtx(c);CVSEC22=null;n=(x.L&&x.L.n)||n;sh=x.short||''}catch(e){CVSEC22=null}
+  return {lunch:'A leadership lunch for '+n+' marketers',round:'A '+n+' marketing roundtable',work:'A 1-to-1 brand workshop',web:'A 30-minute webinar'+(sh?' on '+sh:''),brk:'A breakfast briefing for '+n+' CMOs'}[k]||k}
+function host22Sync(c){try{const W=wz20(c);const on=host22Of(c);['host','web'].forEach(L=>{W[L]=(W[L]||[]).filter(e=>!e.k22||on.includes(e.k22));(W[L]||[]).forEach(e=>{if(e.k22&&e.auto22)e.n=host22Name(c,e.k22)})});
+  on.forEach(k=>{const H=HOST22.find(h=>h.k===k);const L=H.kind;if(!(W[L]||[]).some(e=>e.k22===k))W[L]=(W[L]||[]).concat([{n:host22Name(c,k),d:'',k22:k,auto22:1}])})}catch(e){}}
+function hostT22(k){const c=curCamp();if(!c)return;const L=host22Of(c);const i=L.indexOf(k);if(i>=0)L.splice(i,1);else L.push(k);c.host22=L;host22Sync(c);save();
+  if(i<0)toast(L.length>=2&&L.length<=3?'Good mix. Invites go into your touchpoints.':L.length>3?'That is a busy calendar. Two or three is plenty.':'Added. Invites go into your touchpoints.');go('give',null,true)}
+
+/* five essentials: hero, three case studies, one hosted moment */
+(function(){const f=kitDone19;kitDone19=function(c){return f.apply(this,arguments)+(host22Of(c).length?1:0)}})();
+kitReady22=function(c){return kitDone19(c)>=5};
+bankReady=function(c){return kitReady22(c)};
+(function(){const f=campStepSub;campStepSub=function(c,k){if(k==='give'){const d=kitDone19(c);return kitReady22(c)?'Kit and hosted moments ready':d+' of 5 essentials'}return f.apply(this,arguments)}})();
+(function(){const f=preflight;preflight=function(c){const L=f.apply(this,arguments);const b=L.find(x=>x.k==='bank');if(b&&!bankReady(c))b.t='Campaign kit: '+kitDone19(c)+' of 5 essentials';return L}})();
+
+function host22Block(c){const on=host22Of(c);const n=on.length;
+  const st=n===0?'Choose at least 1':n<2?'1 chosen. We recommend 2 to 3':n<=3?ico('check')+n+' chosen. Good mix':n+' chosen. Two or three is plenty';
+  return '<div class="kit19-h host22-h"><h3>Host something</h3><span class="'+(n?'ok':'need')+'">'+st+'</span></div>'+
+    '<p class="host22-p">Be a host, not a salesperson. An invite to a room of peers gets a yes when a pitch gets ignored. Pick at least one. We recommend two or three.</p>'+
+    '<div class="host22-g">'+HOST22.map((h,i)=>{const o=on.includes(h.k);return '<button class="host22'+(o?' on':'')+'" style="--i:'+i+'" aria-pressed="'+o+'" onclick="hostT22(\''+h.k+'\')"><span class="host22-i">'+ico(h.ic)+'</span><b>'+h.l+'</b><small>'+h.d+'</small><em>'+(o?ico('check')+'In your plan':'Add')+'</em></button>'}).join('')+'</div>'}
+
+(function(){const f=VIEWS.give;VIEWS.give=function(){let h=f.apply(this,arguments);const c=curCamp();if(!c||typeof h!=='string'||!h.includes('kit19'))return h;
+  try{host22Sync(c);const done=kitDone19(c);const ready=done>=5;const pct=Math.round(done/5*100);const r=26,cc=2*Math.PI*r;
+    h=h.replace(/(<circle cx="32" cy="32" r="26" class="v" stroke-dasharray=")[^"]*"/,'$1'+(cc*pct/100).toFixed(1)+' '+cc.toFixed(1)+'"')
+     .replace(/<b>\d+\/4<\/b><small>essentials/,'<b>'+done+'/5</b><small>essentials')
+     .replace(/The minimum that works: <strong>one hero piece and three case studies<\/strong>\./,'The minimum that works: <strong>one hero piece, three case studies and one thing you host</strong>.')
+     .replace(/(<div class="kit19-h"><h3>Essentials<\/h3><span>)[\s\S]*?(<\/span><\/div>)/,'$1'+(ready?ico('check')+'All in. You are ready to Plan Your Touchpoints.':(5-done)+' to go')+'$2');
+    const at=h.indexOf('<div class="kit19-h"><h3>Nice to have');const blk=host22Block(c);
+    h=at>0?h.slice(0,at)+blk+h.slice(at):h.replace('<section class="gus19',blk+'<section class="gus19')}catch(e){}
+  return h}})();
+
+/* Gus: event-first, and only ever the campaign's own sectors */
+(function(){const i=CV_CATS.findIndex(k=>k.k==='event');if(i>0){const e=CV_CATS.splice(i,1)[0];CV_CATS.unshift(e)}const E=CV_CATS[0];if(E&&E.k==='event'){E.l='Events you host';E.d='A room of their peers'}})();
+CV_CAT='event';
+let CVSEC22=null;
+(function(){const f=cvCtx;cvCtx=function(c){const r=f.apply(this,arguments);try{if(CVSEC22&&CV_LEX[CVSEC22]){r.sec=CVSEC22;r.secL=secLabel(CVSEC22);r.L=CV_LEX[CVSEC22]}}catch(e){}return r}})();
+function cvSecs22(c){let s=[];try{s=campSecs(c).filter(k=>CV_LEX[k])}catch(e){}if(!s.length){try{s=[cvCtx(c).sec]}catch(e){}}return s.slice(0,3)}
+(function(){const f=cvIdeas;cvIdeas=function(cat,c){c=c||curCamp();const secs=cvSecs22(c);if(cat==='mine'||!secs.length)return f.apply(this,arguments);
+  const per=secs.map((s,j)=>{CVSEC22=s;let L=[];try{L=f.call(this,cat,c)}catch(e){}CVSEC22=null;
+    if(cat==='event'){let x=null;CVSEC22=s;try{x=cvCtx(c)}catch(e){}CVSEC22=null;if(x){const n=x.L.n,R=x.roleP||x.role||'marketing leaders';
+      L=L.concat([['A '+n+' leadership lunch','Twelve '+n+' marketing leaders, one long table, one question: '+x.short+'. You host, they talk.','Senior people say yes to lunch with peers far more often than to a meeting.','Two hours'],
+        ['A 30-minute webinar on '+x.short,'One sharp point of view for '+n+' brands, three examples, ten minutes of questions. Record it and it works for months.','Scales your point of view to everyone on the list at once.','A day to prep'],
+        ['A 1-to-1 workshop for one '+n+' brand','Ninety minutes with their team on '+x.short+', using their own work. Free, and worth paying for.','The fastest way from stranger to working together.','Half a day']]
+        .map((g,i)=>({id:'g22_ev'+i,n:g[0],t:g[1],why:g[2],e:g[3]})))}
+      L=L.slice(j*2%L.length).concat(L.slice(0,j*2%L.length))}
+    return L.filter(it=>{if(!it.tool)return true;const t=TOOLS.find(x=>x.id===it.id);return !t||!t.sec||t.sec.includes(s)})
+      .map(it=>Object.assign({},it,{sec22:s,id:j&&!it.tool?it.id+'_'+s:it.id}))});
+  const out=[],seen=new Set();for(let i=0;i<6;i++)per.forEach(L=>{const it=L[i];if(it&&!seen.has(it.id)&&!seen.has(it.n)){seen.add(it.id);seen.add(it.n);out.push(it)}});
+  return out.slice(0,secs.length>1?6:4)}})();
+(function(){const f=cvStudio;cvStudio=function(c){if(!c.cat22){CV_CAT='event';c.cat22=1}let h=f.apply(this,arguments);
+  try{const secs=cvSecs22(c).map(k=>secLabel(k));if(secs.length)h=h.replace(/For <b>[^<]*<\/b> brands/,'For <b>'+esc(secs.join(', ').replace(/, ([^,]*)$/,' and $1'))+'</b> brands');
+    const ids=cvIdeas(CV_CAT,c);ids.forEach((it,i)=>{if(!it.sec22)return;let n=-1;for(let k=0;k<=i;k++){n=h.indexOf('<div class="cv2-top">',n+1);if(n<0)break}
+      if(n>=0){const e=h.indexOf('</div>',n);const seg=h.slice(n,e).replace(/<em>[^<]*<\/em>/,'<em class="cv22-sec">'+esc(secLabel(it.sec22))+'</em>');h=h.slice(0,n)+seg+h.slice(e)}})}catch(e){}return h}})();
+/* the Gus button text leads with events */
+(function(){const f=VIEWS.give;VIEWS.give=function(){let h=f.apply(this,arguments);if(typeof h!=='string')return h;const c=curCamp();h=h.replace('<b>No hero piece yet? Ask Gus.</b>','<b>Ask Gus for ideas, events first.</b>');
+  try{const L=cvSecs22(c).map(k=>secLabel(k));if(L.length)h=h.replace(/Ideas built around [^<]*? and the problem you solve/,'Events and assets for '+esc(L.join(', ').replace(/, ([^,]*)$/,' and $1'))+' brands only, built around the problem you solve');
+    const d=kitDone19(c);h=h.replace(/<span class="muted small">\d+ essentials? to go\./,'<span class="muted small">'+(5-d)+' essential'+(5-d===1?'':'s')+' to go.');
+    if(d>=5&&!h.includes('btn btn-primary btn-lg" onclick="go(\'reach\')'))h=h.replace(/<span class="muted small">[^<]*<\/span><button class="btn btn-line" onclick="go\('reach'\)">/,'<button class="btn btn-primary btn-lg" onclick="go(\'reach\')">')}catch(e){}
+  return h}})();
+
+/* v21m: Plan Your Touchpoints template. "Another version" gives a genuinely different message,
+   and the user picks which campaign assets the message mentions. */
+function tpAssets22(c){const out=[];const seen=new Set();const add=(k,n,kind)=>{n=String(n||'').trim();if(!n||seen.has(n.toLowerCase()))return;seen.add(n.toLowerCase());out.push({k,n,kind})};
+  try{const t=toolById(c.assets&&c.assets[0]);if(t)add('tool:'+t.id,t.n,'hero')}catch(e){}
+  try{bankItems(c).filter(i=>i.ok18!==false&&i.t&&!/^\[|^How we fixed .*\[a client\]/.test(i.t)).forEach(i=>add('b:'+i.id,i.t,i.slot==='hero'?'hero':i.slot==='case'?'case':i.slot==='video'?'video':'piece'))}catch(e){}
+  try{const W=wz20(c);[].concat(W.host||[],W.web||[]).filter(e=>e&&e.n).forEach((e,i)=>add('ev:'+i+':'+e.n,e.n,'event'))}catch(e){}
+  return out.slice(0,10)}
+function tpKind22(s){const t=String(s.t||'');if(s.ch==='mail')return 'note';if(/connect/i.test(t)&&!/thank/i.test(t))return 'connect';if(/thank/i.test(t))return 'thanks';if(/invite|event/i.test(t))return 'invite';if(/check in|check-in/i.test(t))return 'checkin';return 'value'}
+const TPV22=['Short and direct','Lead with their world','Lead with proof','The invite','A question first','Value, then a P.S.'];
+function tpCompose22(s,c,v,sel){const A=tpAssets22(c).filter(a=>sel.includes(a.k));const x=(()=>{try{CVSEC22=(cvSecs22(c)||[])[0]||null;const r=cvCtx(c);CVSEC22=null;return r}catch(e){CVSEC22=null;return {short:'standing out',L:{n:'marketing'}}}})();
+  const sec=(x.L&&x.L.n)||'marketing',prob=x.short||'standing out';const me=(S.setup.you||'').split(' ')[0]||'{Your name}';
+  const md=n=>String(n).replace(/^(The|A|An) /,m=>m.toLowerCase());const hero=A.find(a=>a.kind==='hero')||A.find(a=>a.kind==='piece'||a.kind==='video');const cas=A.find(a=>a.kind==='case');const ev=A.find(a=>a.kind==='event');
+  const heroL=hero?(hero.kind==='video'?'I recorded a short video for {Brand}: '+hero.n+'.':'We made '+md(hero.n)+' for {Brand}. One page, yours to keep.'):'';
+  const caseL=cas?'We worked on the same thing with '+cas.n+'.':'';
+  const evL=ev?'We are hosting '+ev.n.replace(/^A /,'a ').replace(/^The /,'the ')+', a small room of '+sec+' marketers, no pitches.':'';
+  const kind=tpKind22(s);const V=v%TPV22.length;const L=[];let sj='';const sign='\n\n'+['Cheers','Best','Thanks','All the best','Speak soon','Cheers'][V]+',\n'+me;
+  if(kind==='connect'){const o=['Hi {First name}, I work with '+sec+' brands on '+prob+'. Would be good to connect.',
+      'Hi {First name}, I have been following what {Brand} is doing. I spend my days on '+prob+' in '+sec+'. Happy to connect?',
+      'Hi {First name}, '+(cas?'we have just finished work with '+cas.n+' on '+prob+'. ':'')+'Thought it worth connecting.',
+      'Hi {First name}, '+(ev?'we are hosting '+ev.n.replace(/^A /,'a ')+' for '+sec+' marketers. Thought you might like to hear about it. ':'')+'Good to connect.',
+      'Hi {First name}, quick one: how much of your week goes on '+prob+'? Would be good to connect.',
+      'Hi {First name}, '+(hero?'we made '+md(hero.n)+' for '+sec+' brands. ':'')+'Would be good to connect.'];return {subject:'',body:o[V].replace(/\s+/g,' ').trim()}}
+  if(kind==='thanks'){const o=[['Thanks for connecting, {First name}.',heroL||evL,hero?'Want me to send it over?':ev?'Fancy a seat?':'Good to be in touch.'],
+      ['Thanks for connecting, {First name}.','Most '+sec+' teams I speak to are wrestling with '+prob+' right now. Curious if {Brand} is too.',heroL?heroL+' Happy to share it.':''],
+      ['Good to connect, {First name}.',caseL||'We spend our days on '+prob+' for '+sec+' brands.',hero?'There is something we made for {Brand} off the back of it. Shall I send it?':'Happy to share what we learned.'],
+      ['Thanks for connecting, {First name}.',evL||'We run small sessions for '+sec+' marketers on '+prob+'.','Would you like an invite?'],
+      ['Thanks for connecting, {First name}. One question:','What is the one thing about '+prob+' that would make the biggest difference at {Brand} this year?',heroL?'Ask because '+heroL.charAt(0).toLowerCase()+heroL.slice(1):''],
+      ['Thanks for connecting, {First name}.','No pitch, just glad to be in touch.',(hero?'P.S. '+heroL+' Yours if useful.':ev?'P.S. '+evL:'')]][V];
+    return {subject:'',body:o.filter(Boolean).join('\n\n')+sign}}
+  if(kind==='note'){const o=['{First name}, '+(hero?'this is '+md(hero.n)+', made for {Brand}.':'a little something for the desk.')+' Hope it is useful.',
+      '{First name}, everyone in '+sec+' is talking about '+prob+'. '+(hero?'This is our take, made for {Brand}.':'This is our take.'),
+      '{First name}, '+(cas?'this is how we helped '+cas.n+'.':'a small thank you for your time.')+' Thought of {Brand}.',
+      '{First name}, '+(ev?'your seat at '+ev.n.replace(/^A /,'a ')+' is waiting.':'we would love to host you sometime.')+' Details inside.',
+      '{First name}, what would you change first about '+prob+' at {Brand}? '+(hero?'This might help.':''),
+      '{First name}, no pitch, just this. '+(hero?hero.n+'.':'')+(ev?' P.S. '+evL:'')];return {subject:'',body:o[V].replace(/\s+/g,' ').trim()+'\n\n'+me}}
+  /* email and LinkedIn messages: value, invite, check in */
+  const cta=kind==='invite'||(!hero&&ev)?'Would you like a seat?':kind==='checkin'?'Worth a quick chat?':hero?'Want me to send it over?':'Worth a quick chat?';
+  if(V===0){L.push('Hi {First name},',[kind==='invite'?evL:heroL||evL||'Quick one on '+prob+' at {Brand}.'].join(' '),cta);sj=hero&&kind!=='invite'?hero.n+' for {Brand}':ev?'An invite for {First name}':'Quick one, {First name}'}
+  else if(V===1){L.push('Hi {First name},','Most '+sec+' brands I speak to are stuck on the same thing right now: '+prob+'. It shows up in the work long before it shows up in the numbers.',
+      (kind==='invite'?evL:heroL||evL)||'I have a few thoughts on where {Brand} could get ahead of it.',cta);sj='A thought on '+prob}
+  else if(V===2){L.push('Hi {First name},',cas?cas.n+' had the same problem a lot of '+sec+' brands have: '+prob+'. We worked through it together.':'We spend our days fixing '+prob+' for '+sec+' brands.',
+      (kind==='invite'?evL:heroL||evL)?(kind==='invite'?evL:heroL||evL)+' It is built on what we learned.':'',cta);sj=cas?'What we learned with '+cas.n:'What we learned on '+prob}
+  else if(V===3){L.push('Hi {First name},',evL||'We run small, private sessions for '+sec+' marketing leaders on '+prob+'.','A handful of people in your seat, one good conversation, nothing to buy.',
+      heroL&&kind!=='invite'?'And if a date does not suit, '+heroL.charAt(0).toLowerCase()+heroL.slice(1)+' Happy to send it either way.':'','Would you like a seat?');sj=ev?'A seat for you, {First name}':'A small room of '+sec+' marketers'}
+  else if(V===4){L.push('Hi {First name},','Honest question: if you could fix one thing about '+prob+' at {Brand} this year, what would it be?',
+      'I ask because '+((kind==='invite'?evL:heroL||evL)||'it is the thing we work on every day.').replace(/^We /,'we ').replace(/^I /,'I '),kind==='checkin'?'No rush, and no pitch.':'Happy to share it, no strings.');sj='One question, {First name}'}
+  else{L.push('Hi {First name},',(kind==='invite'?evL:heroL)||'A short one, as promised: '+prob+' is where most '+sec+' brands are losing ground right now.',cta);
+    const ps=[cas&&'P.S. We did the same for '+cas.n+'.',ev&&kind!=='invite'&&'P.S. '+evL,hero&&kind==='invite'&&'P.S. '+heroL].filter(Boolean)[0];if(ps)L.push(ps);sj=hero?hero.n:'For {Brand}'}
+  let body=L.filter(Boolean).join('\n\n');const un=A.filter(a=>!body.includes(md(a.n))&&!body.includes(a.n));
+  if(un.length){const ps=un.map(a=>a.kind==='case'?'we did the same for '+a.n:a.kind==='event'?'we are hosting '+md(a.n):a.kind==='video'?'there is a short video for you too, '+md(a.n):'there is also '+md(a.n)+' if useful');body+='\n\nP.S. '+ps.join(', and ').replace(/^./,m=>m.toUpperCase())+'.'}
+  return {subject:s.ch==='email'?sj:'',body:body+sign}}
+
+(function(){const f=tpEdit21;tpEdit21=function(id){f.apply(this,arguments);const c=curCamp();const s=c&&(c.reach.steps||[]).find(x=>x.id===id);const box=document.querySelector('.tq21-t');if(!s||!box)return;
+  const A=tpAssets22(c);TP21.v=0;TP21.as=(s.as22&&s.as22.length?s.as22:[A.find(a=>a.kind==='hero'),A.find(a=>a.kind==='event')].filter(Boolean).map(a=>a.k)).filter(k=>A.some(a=>a.k===k));
+  const th=box.querySelector('.tq21-th');if(th&&!th.querySelector('.tqv22'))th.insertAdjacentHTML('beforeend','<em class="tqv22" id="tqVer">Plato’s version</em>');
+  if(A.length)box.insertAdjacentHTML('beforebegin','<div class="tqa22"><b>Mention in this message</b><small>Pick the campaign assets this touchpoint should bring up.</small><div class="tqa22-c">'+A.map(a=>'<button type="button" class="tqa22-x'+(TP21.as.includes(a.k)?' on':'')+'" data-k="'+esc(a.k)+'" onclick="tqAs22(this)">'+ico({hero:'gift',case:'trophy',event:'people',video:'play',piece:'doc'}[a.kind]||'doc')+esc(a.n)+'</button>').join('')+'</div></div>');
+  const b=[...document.querySelectorAll('.tq21 .modal-foot button')].find(x=>/Another version/.test(x.textContent));if(b)b.innerHTML=ico('loop')+'Another version'}})();
+function tqShow22(m,label){const v=$('#tqV');if(v){v.innerHTML=tpMark21(m.body);v.classList.remove('fx22');void v.offsetWidth;v.classList.add('fx22')}const sv=$('#tqSjV');if(sv)sv.innerHTML=tpMark21(m.subject);const t=$('#tpMsg');if(t)t.value=m.body;const j=$('#tpSj');if(j)j.value=m.subject;const e=$('#tqVer');if(e)e.textContent=label}
+tqRe21=function(){const c=curCamp();const s=c&&(c.reach.steps||[]).find(x=>x.id===TP21.id);if(!s)return;TP21.v=(TP21.v||0)+1;const V=(TP21.v-1)%TPV22.length;
+  tqShow22(tpCompose22(s,c,V,TP21.as||[]),'Version '+(TP21.v+1)+': '+TPV22[V]);$('#tqSave')&&($('#tqSave').style.display='')};
+function tqAs22(b){const k=b.dataset.k;const L=TP21.as||(TP21.as=[]);const i=L.indexOf(k);if(i>=0)L.splice(i,1);else L.push(k);b.classList.toggle('on',i<0);
+  const c=curCamp();const s=c&&(c.reach.steps||[]).find(x=>x.id===TP21.id);if(!s)return;if(!TP21.v)TP21.v=1;const V=(TP21.v-1)%TPV22.length;tqShow22(tpCompose22(s,c,V,L),'Version '+(TP21.v+1)+': '+TPV22[V]);$('#tqSave')&&($('#tqSave').style.display='')}
+(function(){const f=tqSave21;tqSave21=function(){const c=curCamp();const s=c&&(c.reach.steps||[]).find(x=>x.id===TP21.id);if(s)s.as22=(TP21.as||[]).slice();return f.apply(this,arguments)}})();
+
+/* v21n: prospect cards lift, float and flip open like a real card */
+let FLIP22=null;
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#view .pb[data-n]');FLIP22=c?{el:c,t:Date.now()}:null},true);
+(function(){const f=openBrand;openBrand=function(name){const F=FLIP22;FLIP22=null;const args=arguments,self=this;
+  const ok=F&&Date.now()-F.t<800&&F.el.isConnected&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof Element.prototype.animate==='function';
+  if(!ok)return f.apply(self,args);try{flip22(F.el,()=>f.apply(self,args))}catch(e){f.apply(self,args)}}})();
+function flip22(el,open){const r=el.getBoundingClientRect();open();const d=$('#drawer');if(!d){return}
+  const tr=d.style.transition;d.style.transition='none';d.style.opacity='0';d.classList.add('on');void d.offsetWidth;const t=d.getBoundingClientRect();
+  const bg=getComputedStyle(el).backgroundColor;const name=el.dataset.n||'';
+  const w=document.createElement('div');w.className='flip22';w.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+  const fr=el.cloneNode(true);fr.classList.add('flip22-f');fr.style.width=r.width+'px';fr.style.height=r.height+'px';fr.removeAttribute('data-n');
+  const bk=document.createElement('div');bk.className='flip22-b';bk.innerHTML='<b>'+esc(name)+'</b><i></i><i></i><i style="width:60%"></i><i style="width:80%"></i>';
+  const inner=document.createElement('div');inner.className='flip22-i';inner.style.background=bg&&bg!=='rgba(0, 0, 0, 0)'?bg:'';inner.append(fr,bk);w.append(inner);document.body.append(w);
+  el.style.visibility='hidden';
+  const T=Math.min(window.innerHeight,Math.max(t.height,200));const tgt=innerWidth<=700?{l:0,t:Math.max(0,innerHeight-d.offsetHeight),w:innerWidth,h:Math.min(innerHeight,d.offsetHeight)}:{l:t.left,t:t.top,w:t.width,h:T};
+  const mid={l:r.left+(tgt.l-r.left)*.25,t:r.top+(tgt.t-r.top)*.25-24,w:r.width*1.06,h:r.height*1.06};
+  const A=w.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'},{left:mid.l+'px',top:mid.t+'px',width:mid.w+'px',height:mid.h+'px',offset:.3},{left:tgt.l+'px',top:tgt.t+'px',width:tgt.w+'px',height:tgt.h+'px'}],{duration:720,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'});
+  inner.animate([{transform:'rotateY(0deg) rotateX(0deg) translateZ(0)',boxShadow:'0 4px 14px rgba(20,20,40,.12)'},{transform:'rotateY(-14deg) rotateX(6deg) translateZ(60px)',boxShadow:'0 30px 60px rgba(20,20,40,.28)',offset:.3},{transform:'rotateY(-180deg) rotateX(0deg) translateZ(0)',boxShadow:'0 20px 50px rgba(20,20,40,.2)'}],{duration:720,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'});
+  const end=()=>{d.style.transition='opacity .22s';d.style.opacity='';w.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).onfinish=()=>{w.remove();el.style.visibility='';setTimeout(()=>{d.style.transition=tr},240)}};
+  A.onfinish=end;setTimeout(()=>{if(w.isConnected&&w.style.opacity!=='0'&&d.style.opacity==='0')end()},1400)}
+/* closing the drawer: the card returns in place */
+(function(){const f=closeOverlays;closeOverlays=function(){$$('.flip22').forEach(x=>x.remove());$$('#view .pb[data-n]').forEach(x=>{if(x.style.visibility==='hidden')x.style.visibility=''});const d=$('#drawer');if(d&&d.style.opacity==='0')d.style.opacity='';return f.apply(this,arguments)}})();
+
+/* v21o: Engagement & Intent splits in two. "Who is leaning in" and "Who do you already know",
+   as a drop-down in the sidebar and a switch at the top of the page. The LinkedIn upload gets its own page. */
+function eiMode22(){return VIEW==='signals'&&VIEW_ARG==='know'?'know':'lean'}
+function eiCounts22(){let lean=0,know=0;try{const R=intentRows();lean=R.length}catch(e){}try{const X=S.liX20;if(X){const O=liGroups20();know=O.reduce((s,o)=>s+o.P.length,0)}}catch(e){}return {lean,know}}
+function eiSubs22(){const on=VIEW==='signals';const m=eiMode22();const n=eiCounts22();
+  return '<div class="sd-ei22'+(on?' open':'')+'"><button class="sd-ei22-s'+(on&&m==='lean'?' on':'')+'" onclick="go(\'signals\',\'lean\')">'+ico('radar')+'<span>Who is leaning in</span>'+(n.lean?'<i>'+n.lean+'</i>':'')+'</button>'+
+    '<button class="sd-ei22-s'+(on&&m==='know'?' on':'')+'" onclick="go(\'signals\',\'know\')">'+ico('people')+'<span>Who do you already know</span>'+(S.liX20?(n.know?'<i>'+n.know+'</i>':''):'<em>Upload</em>')+'</button></div>'}
+(function(){const f=navHTML;navHTML=function(){let h=String(f.apply(this,arguments));if(h.includes('sd-ei22'))return h;
+  const m=h.match(/<button class="sd-i[^"]*"[^>]*data-nav="signals"[\s\S]*?<\/button>/);if(m){let b=m[0].replace('</button>','<span class="sd-ei22-c">'+ico('chev')+'</span></button>');h=h.replace(m[0],b+eiSubs22())}return h}})();
+function eiSwitch22(){const m=eiMode22();const n=eiCounts22();
+  return '<div class="ei22-sw" role="tablist"><button role="tab" aria-selected="'+(m==='lean')+'" class="'+(m==='lean'?'on':'')+'" onclick="go(\'signals\',\'lean\')">'+ico('radar')+'<span><b>Who is leaning in</b><small>'+(n.lean?n.lean+' brands showing intent':'Engagement and buying signals')+'</small></span></button>'+
+    '<button role="tab" aria-selected="'+(m==='know')+'" class="'+(m==='know'?'on':'')+'" onclick="go(\'signals\',\'know\')">'+ico('people')+'<span><b>Who do you already know</b><small>'+(S.liX20?(n.know?n.know+' people at your prospects':'Your LinkedIn network'):'Upload your LinkedIn export')+'</small></span></button></div>'}
+VIEWS.signals=(function(f){return function(){let h=String(f.apply(this,arguments));const m=eiMode22();
+  try{const T=document.createElement('template');T.innerHTML=h;const root=T.content.querySelector('.view-inner')||T.content;const head=root.querySelector('.sh');
+    const sw=document.createElement('div');sw.innerHTML=eiSwitch22();if(head)head.after(sw.firstChild);else root.prepend(sw.firstChild);
+    if(m==='know'){[...root.children].forEach(c=>{if(c.classList&&(c.classList.contains('sh')||c.classList.contains('ei22-sw')))return;c.remove()});
+      const k=document.createElement('div');k.className='ei22-know';let p='';try{p=liPanel20()}catch(e){p=''}
+      k.innerHTML=(S.liX20?'':'<p class="ei22-lede">Warm beats cold. Before anyone engages, find the people you already know at the brands you want to win.</p>')+p;root.append(k)}
+    else{root.querySelectorAll('aside.ls21').forEach(a=>a.remove());const two=root.querySelector('.ei21-2');if(two)two.classList.add('one22');
+      const nudge=document.createElement('button');nudge.className='ei22-nudge';nudge.setAttribute('onclick',"go('signals','know')");
+      nudge.innerHTML=ico('people')+'<span><b>'+(S.liX20?'See who you already know at these brands':'Start warm: who do you already know?')+'</b><small>'+(S.liX20?'Your LinkedIn network, matched to your prospects':'Upload your LinkedIn export and Plato finds your connections at every prospect')+'</small></span>'+ico('arrow');
+      root.append(nudge)}
+    h=T.innerHTML}catch(e){}
+  setTimeout(()=>{const e=document.querySelector('.sd-ei22');const n=e&&e.closest('.sd-nav');if(n){const er=e.getBoundingClientRect(),nr=n.getBoundingClientRect();if(er.bottom>nr.bottom)n.scrollTop+=er.bottom-nr.bottom+10}},60);
+  return h}})(VIEWS.signals);
+
+/* v21p: Insights & Signals uses the same prospect cards as the rest of Plato,
+   with an extra tile of what has happened in your recent comms with that brand. */
+function ago22(d){const n=Math.round((Date.now()-new Date(d))/864e5);return isNaN(n)?'':n<=0?'today':n===1?'yesterday':n<7?n+' days ago':n<14?'last week':Math.round(n/7)+' weeks ago'}
+function comms22(a){if(!a)return [];const out=[];
+  try{const T=convs21().find(t=>t.a&&t.a.id===a.id);if(T){const last=[...T.T].reverse().find(m=>!m.me);if(last&&last.text)out.push({ic:'chat',b:(T.p.name||'They').split(' ')[0]+' replied',s:'“'+String(last.text).slice(0,90)+(String(last.text).length>90?'…':'')+'”',d:last.at});if(T.meet)out.push({ic:'calendar',b:'Meeting booked with '+T.p.name,s:'',d:(T.gs.find(g=>g.type==='meeting')||{}).date})}}catch(e){}
+  try{const S2=(a.signals||[]).filter(g=>!['reply','li_reply','meeting'].includes(g.type)).sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+    const g=S2[0];if(g)out.push({ic:'radar',b:(g.person?g.person.split(' ')[0]+' ':'Someone ')+((typeof DG_L!=='undefined'&&DG_L[g.type])||'engaged'),s:'',d:g.date});
+    const m30=S2.filter(x=>Date.now()-new Date(x.date)<30*864e5).length;if(m30>1)out.push({ic:'chart',b:m30+' signals in the last 30 days',s:[...new Set(S2.slice(0,6).map(x=>x.person).filter(Boolean))].slice(0,3).join(', '),d:''})}catch(e){}
+  return out.slice(0,3)}
+function commsTile22(a){const L=comms22(a);if(!L.length)return '<div class="t22 cm22 none"><div class="cm22-h">'+ico('chat')+'<b>Recent comms</b></div><small>Nothing back from them yet. Plato flags the first open, click or reply here.</small></div>';
+  return '<div class="t22 cm22"><div class="cm22-h">'+ico('chat')+'<b>Recent comms</b></div>'+L.map(x=>'<div class="cm22-r">'+ico(x.ic)+'<span><b>'+esc(x.b)+'</b>'+(x.d?' <em>'+esc(ago22(x.d))+'</em>':'')+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span></div>').join('')+'</div>'}
+prospectsIns18=function(){const c=curCamp();const tg=campTargets(c||{targets:[]});if(!tg.length)return '';
+  const cards=tg.slice(0,12).map(a=>{const P0=PROSPECTS.find(q=>norm(q.name)===norm(a.name));const p=P0||{name:a.name,sector:a.sk||'',sub:a.sub||a.sector||'',city:a.city||'',size:'',domain:a.domain||''};let h='';try{h=P0?fmCard20(p):card18(fitFB20(p),true)}catch(e){h=''}if(!h)return '';
+    try{const box=document.createElement('div');box.innerHTML=h;const card=box.firstElementChild;const g=card&&card.querySelector('.pb-t22');const t=document.createElement('div');t.innerHTML=commsTile22(a);
+      if(g)g.append(t.firstElementChild);else if(card)card.append(t.firstElementChild);h=box.innerHTML}catch(e){}return h}).join('');
+  return '<section class="ipr19 ipr22"><div class="cv2-sh"><h2>Your <span class="serif">prospects.</span></h2><span>The brands on '+esc((c&&c.name)||'your campaign')+', what is true about them right now, and what has happened in your comms</span></div><div class="pb-g">'+cards+'</div></section>'};
 
 /* ═══════════ BOOT ═══════════ */
 let SEEN=null;
