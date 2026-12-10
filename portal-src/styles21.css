@@ -353,3 +353,8 @@ body.in-speak21 .topbar,body.in-speak21 header.top{box-shadow:inset 0 -3px 0 #2c
 #view .pb[data-n]:nth-child(3n+2)::after{animation-delay:-2.3s}#view .pb[data-n]:nth-child(3n)::after{animation-delay:-4.6s}
 @keyframes sh21{to{--sh21:360deg}}
 @media (prefers-reduced-motion:reduce){#view .pb[data-n]::after{animation:none;opacity:0}}
+/* v21j */
+.dm22-left svg{display:none!important}
+#view small>svg,#view em>svg,#view .muted>svg{width:1em;height:1em;max-width:16px;max-height:16px;flex:none}
+.pb-inc21 b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+.pb-inc21{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
