@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://scopeandlens.com/plato">
 <meta property="og:title" content="Plato | All your prospecting in 10 minutes a day">
 <meta property="og:description" content="Built only for marketing agencies. Plato finds the brands worth winning, tells you why now and drafts what to send. You just approve.">
-<meta property="og:image" content="https://scopeandlens.com/media/plato-lp/plato-og-v5.png">
-<meta property="og:image:secure_url" content="https://scopeandlens.com/media/plato-lp/plato-og-v5.png">
+<meta property="og:image" content="https://scopeandlens.com/media/plato-lp/plato-og-v6.png">
+<meta property="og:image:secure_url" content="https://scopeandlens.com/media/plato-lp/plato-og-v6.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="Plato | All your prospecting in 10 minutes a day">
 <meta name="twitter:description" content="Built only for marketing agencies. Plato finds the brands worth winning, tells you why now and drafts what to send. You just approve.">
 <meta name="twitter:image:alt" content="Plato by Scope and Lens. All your prospecting in 10 minutes a day.">
-<meta name="twitter:image" content="https://scopeandlens.com/media/plato-lp/plato-og-v5.png">
+<meta name="twitter:image" content="https://scopeandlens.com/media/plato-lp/plato-og-v6.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap">
@@ -1313,16 +1313,68 @@ form.f{padding:30px 28px 26px}
   .px-cta .btn{flex:1;justify-content:center}
 }
 
+/* nav, matched to the homepage */
+.nav5,.menu5{--cream:#f0ede8;--ease:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+.nav5{position:sticky;top:0;z-index:50;background:var(--blue);color:var(--cream);border-bottom:1px solid rgba(240,237,232,.18)}
+.nav5 .wrap{display:flex;align-items:center;gap:18px;height:72px;width:100%}
+.logo5{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.04em;text-decoration:none;color:var(--cream)}
+.logo5 small{font-size:14px;font-weight:600;letter-spacing:0;opacity:.75;margin-left:8px}
+.mkt5{width:36px;height:36px;padding:5px 0;border-radius:10px;background:var(--cream);color:var(--blue);box-shadow:0 2px 0 rgba(0,0,0,.22);transition:transform .35s var(--pop)}
+.logo5:hover .mkt5{transform:rotate(-8deg)}
+.nl5{display:flex;gap:2px;margin-left:auto}
+.nl5 a{font-size:15px;font-weight:600;text-decoration:none;color:var(--cream);padding:8px 12px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.nl5 a:hover{border-color:rgba(240,237,232,.35);background:rgba(240,237,232,.08)}
+.nav5 .btn{min-height:44px;font-size:15px;padding:0 16px;box-shadow:3px 3px 0 var(--ink)}
+.orb5{width:46px;height:46px;border-radius:50%;padding:0;border:2px solid var(--cream);cursor:pointer;overflow:hidden;background:var(--blue);flex:none;transition:transform .35s var(--pop)}
+.orb5:hover{transform:rotate(-10deg) scale(1.08)}
+.orb5 img{width:100%;height:100%;object-fit:cover}
+.menu5{position:fixed;inset:0;z-index:120;background:var(--blue);color:var(--cream);display:flex;flex-direction:column;padding:22px max(5vw,20px);transform:translateY(-102%);transition:transform .45s var(--ease);visibility:hidden;overflow-y:auto}
+.menu5.open{transform:none;visibility:visible}
+.mx5{align-self:flex-end;background:none;border:2px solid var(--cream);color:var(--cream);font:700 15px var(--sans);padding:10px 14px;cursor:pointer}
+.menu5 ol{list-style:none;margin:auto 0;padding:0;display:grid;gap:4px}
+.menu5 a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:clamp(28px,min(4.6vw,6.4vh),54px);font-weight:800;letter-spacing:-.04em;text-decoration:none;color:var(--cream);padding:4px 0;border-bottom:1px solid rgba(240,237,232,.2);transition:padding .25s,color .2s}
+.menu5 a:hover{padding-left:14px;color:var(--teal)}
+.menu5 a small{font-size:15px;font-weight:600;letter-spacing:0;opacity:.7}
+@media (max-width:1100px){.nl5 a:last-child{display:none}}
+@media (max-width:980px){.nl5,.top5{display:none}.orb5{margin-left:auto}}
+@media (max-width:420px){.logo5 small{display:none}}
+
+/* comparison: capabilities only */
+.sig2 li{justify-content:flex-start;gap:12px}
+.sig2 li:before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%23080808' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.sig2 li span{opacity:1;font-size:16.5px;font-weight:700}
+@media (max-width:640px){.sig2 li{flex-direction:row;align-items:center}}
+
+/* rhythm: data on blue, the day on cream */
+.dt5{background:var(--blue);color:var(--cream)}
+.dt5 .hl{color:var(--teal)}
+.dt5 .lede{color:var(--cream);opacity:.9}
+.dt5 .bm-line{stroke:rgba(240,237,232,.28)}
+.dt5 .bm-hub b,.dt5 .illus{color:var(--cream)}
+.dt5 .illus{opacity:.75}
+.dt5 .hub-r{border-color:var(--teal)}
+.dt5 .bm-src li{color:var(--ink)}
+.tm5{background:transparent;color:var(--ink)}
+.tm5 .hl{color:var(--blue)}
+.tm5 .lede{color:var(--ink2);opacity:1}
+.st-s p{font-size:19px}
+
 </style>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"></div>
 
-<header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="https://scopeandlens.com" aria-label="Scope &amp; Lens home"><span class="tile"><svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><circle cx="10" cy="4.5" r="3.6" fill="#fff"/><circle cx="10" cy="13.5" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M6.2 25.8a3.8 3.8 0 0 1 7.6 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Plato</b><small>by Scope &amp; Lens</small></span></a>
-  <ul><li><a href="#story">How it works</a></li><li><a href="#results">Results</a></li><li><a href="#compare">Why Plato</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <div class="act"><a class="si" href="https://scopeandlens.com/portal/">Sign in</a><a class="btn btn-p btn-sm" href="#demo">Book a free demo</a></div>
+<header class="nav5" id="nav"><div class="wrap">
+  <a class="logo5" href="https://scopeandlens.com" aria-label="Scope &amp; Lens home"><svg class="mkt5" viewBox="0 0 60 130" aria-hidden="true"><circle cx="30" cy="16" r="14" fill="currentColor"/><circle cx="30" cy="62" r="14" fill="none" stroke="currentColor" stroke-width="7"/><path d="M16 122a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="7"/></svg><span>Plato<small>by Scope &amp; Lens</small></span></a>
+  <nav class="nl5" aria-label="Plato"><a href="#story">How it works</a><a href="#results">Results</a><a href="#compare">Why Plato</a><a href="#pricing">Pricing</a><a href="/portal/">Client login</a></nav>
+  <a class="btn btn-p top5" href="#demo" data-pick="demo">Book a free demo <span class="ar">→</span></a>
+  <button class="orb5" id="orb5" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu5" aria-label="Open menu"><img src="/assets/nav-orb-img.png" alt="" width="132" height="132"></button>
 </div></header>
+<div class="menu5" id="menu5" role="dialog" aria-label="Menu" aria-modal="true">
+  <button class="mx5" id="mx5" type="button">Close ✕</button>
+  <ol><li><a href="#story">How it works <small>Find, know, approve, repeat</small></a></li><li><a href="#results">Results <small>Agencies already winning</small></a></li><li><a href="#compare">Why Plato <small>Built for agencies only</small></a></li><li><a href="#how">Your team <small>Meet the crew on Plato</small></a></li><li><a href="#pricing">Pricing <small>Free for clients, or on its own</small></a></li><li><a href="#demo" data-pick="demo">Book a free demo</a></li><li><a href="https://scopeandlens.com">Scope &amp; Lens <small>Back to the homepage</small></a></li><li><a href="/portal/">Client login</a></li></ol>
+</div>
+
 
 <main id="top">
 
@@ -1341,8 +1393,40 @@ form.f{padding:30px 28px 26px}
   
 </section>
 
+<section class="pb p5" id="problems">
+  <div class="wrap">
+    <div class="pb-head rv"><h2>Three things stop agency new business. <span class="hl">Plato fixes all three.</span></h2></div>
+    <div class="zz">
+      <div class="z rv">
+        <div class="z-v rad" aria-hidden="true"><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5 hit" style="--d:0"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5 hit" style="--d:1"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5 hit" style="--d:2"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><span class="tag t1">Review due</span><span class="tag t2">New CMO</span><span class="tag t3">Spend up 18%</span></div>
+        <div class="z-t"><span class="z-n">1</span><p class="z-q">“I don't know who to target, or why now.”</p><p>Plato finds brands that fit what you do and shows the reason to reach out today: pitch likelihood, agency moves, media spend and fresh news.</p></div>
+      </div>
+      <div class="z rv rev">
+        <div class="z-v sndv" aria-hidden="true">
+          <div class="ap"><b>You approve</b><span>3 messages</span></div>
+          <svg class="pth" viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M70 80 C140 80 160 30 240 30"/><path d="M70 80 C140 80 160 130 240 130"/></svg>
+          <span class="env e1"></span><span class="env e2"></span><span class="env e3"></span>
+          <div class="dst li"><b>in</b><span>Your LinkedIn</span><small>9:42 &middot; 14:03</small></div>
+          <div class="dst em"><b>@</b><span>Your inbox</span><small>11:15</small></div>
+        </div>
+        <div class="z-t"><span class="z-n">2</span><p class="z-q">“I don't have time for outreach.”</p><p>Plato queues every message for you to approve, then it goes out from your own LinkedIn and inbox at a human pace. Ten minutes a day keeps it moving.</p></div>
+      </div>
+      <div class="z rv">
+        <div class="z-v rw" aria-hidden="true">
+          <div class="mcard"><span class="to">To the Head of Brand, Gymshark</span>
+            <p class="oldm">Hi {first_name}, I hope this finds you well. We're a full-service agency with a passion for results...</p>
+            <p class="newm" id="tw" data-t="Saw the spring campaign. We put Gymshark's ads side by side with four competitors, and a couple of things stood out. Worth a look?"></p>
+            <span class="gift">Visual ad audit.pdf</span>
+          </div>
+        </div>
+        <div class="z-t"><span class="z-n">3</span><p class="z-q">“I don't know what to send or how to say it.”</p><p>Each message starts with something useful about that brand, written in your voice. No templates, no spray and pray.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="st p5" id="story">
-  <div class="wrap st-head rv"><h2>From a long list to <span class="hl">a real conversation.</span></h2><p class="lede">The four things every agency struggles with in new business, and how Plato handles each one. Keep scrolling.</p></div>
+  <div class="wrap st-head rv"><h2>From a long list to <span class="hl">a real conversation.</span></h2><p class="lede">Four steps, ten minutes a day. Keep scrolling.</p></div>
   <div class="st-track" id="stTrack">
     <div class="st-stick">
       <div class="wrap st-g" id="stG" data-i="0">
@@ -1354,10 +1438,10 @@ form.f{padding:30px 28px 26px}
             <button type="button" data-s="3"><i><b></b></i>Repeat</button>
           </div>
           <div class="st-steps">
-            <article class="st-s on"><span class="st-n">01</span><h3>Find the brands worth winning.</h3><p>Plato scores every brand against what your agency does, so your list starts with the ones that actually fit.</p><ul><li>Scored out of 100 for fit</li><li>Filtered to your sectors</li><li>The people who decide, named</li></ul></article>
-            <article class="st-s"><span class="st-n">02</span><h3>Know them better than anyone.</h3><p>Who holds the account, what they spend, who is new in the marketing team and how likely they are to pitch.</p><ul><li>Agency relationships and tenure</li><li>UK media spend and its direction</li><li>Pitch likelihood, with the why</li></ul></article>
-            <article class="st-s"><span class="st-n">03</span><h3>Make the time, in ten minutes.</h3><p>Every message is drafted in your voice with something useful attached. Read it, tweak it, approve it.</p><ul><li>Nothing goes out without you</li><li>Sent from your own LinkedIn and inbox</li><li>Paced like a person, never blasted</li></ul></article>
-            <article class="st-s"><span class="st-n">04</span><h3>Run the same play, every time.</h3><p>A twelve-week plan per campaign, shared across the team, so new business never depends on one person.</p><ul><li>Four campaigns a year</li><li>Every channel planned week by week</li><li>Leadership sees what is working</li></ul></article>
+            <article class="st-s on"><span class="st-n">01</span><h3>Find the brands worth winning.</h3><p>Plato scores every brand against what your agency does, so your list starts with the ones that actually fit.</p></article>
+            <article class="st-s"><span class="st-n">02</span><h3>Know them better than anyone.</h3><p>Who holds the account, what they spend, who is new in the marketing team and how likely they are to pitch.</p></article>
+            <article class="st-s"><span class="st-n">03</span><h3>Make the time, in ten minutes.</h3><p>Every message is drafted in your voice with something useful attached. Read it, tweak it, approve it.</p></article>
+            <article class="st-s"><span class="st-n">04</span><h3>Run the same play, every time.</h3><p>A twelve-week plan per campaign, shared across the team, so new business never depends on one person.</p></article>
           </div>
         </div>
         <div class="st-art" aria-hidden="true">
@@ -1368,19 +1452,19 @@ form.f{padding:30px 28px 26px}
               <div class="st-v v1 on">
                 <div class="v-h"><b>Your best-fit brands</b><span class="chip">Retail, Food and drink, Travel</span></div>
                 <ul class="fit">
-                  <li style="--d:0;--w:86%"><span class="bl" style="--bc:#0b9f8a">KO</span><span class="nm"><b>Kestrel Outdoor</b><small>Outdoor clothing</small></span><span class="fb"><i></i></span><em>86</em></li>
-                  <li style="--d:1;--w:84%"><span class="bl" style="--bc:#7048e8">HF</span><span class="nm"><b>Harrow &amp; Finch</b><small>Menswear</small></span><span class="fb"><i></i></span><em>84</em></li>
-                  <li style="--d:2;--w:79%"><span class="bl" style="--bc:#e8890c">LO</span><span class="nm"><b>Lumen Oat Co</b><small>Food and drink</small></span><span class="fb"><i></i></span><em>79</em></li>
-                  <li style="--d:3;--w:77%"><span class="bl" style="--bc:#e03131">BT</span><span class="nm"><b>Brightwater Travel</b><small>Holidays</small></span><span class="fb"><i></i></span><em>77</em></li>
-                  <li style="--d:4;--w:72%"><span class="bl" style="--bc:#2c56ed">NC</span><span class="nm"><b>Northgate Cycles</b><small>Bikes and kit</small></span><span class="fb"><i></i></span><em>72</em></li>
+                  <li style="--d:0;--w:86%"><span class="bl" style="--bc:#0b9f8a">GS</span><span class="nm"><b>Gymshark</b><small>Activewear</small></span><span class="fb"><i></i></span><em>86</em></li>
+                  <li style="--d:1;--w:84%"><span class="bl" style="--bc:#7048e8">RA</span><span class="nm"><b>Rapha</b><small>Cycling apparel</small></span><span class="fb"><i></i></span><em>84</em></li>
+                  <li style="--d:2;--w:79%"><span class="bl" style="--bc:#e8890c">OA</span><span class="nm"><b>Oatly</b><small>Food and drink</small></span><span class="fb"><i></i></span><em>79</em></li>
+                  <li style="--d:3;--w:77%"><span class="bl" style="--bc:#e03131">J2</span><span class="nm"><b>Jet2holidays</b><small>Holidays</small></span><span class="fb"><i></i></span><em>77</em></li>
+                  <li style="--d:4;--w:72%"><span class="bl" style="--bc:#2c56ed">BR</span><span class="nm"><b>Brompton</b><small>Folding bikes</small></span><span class="fb"><i></i></span><em>72</em></li>
                 </ul>
                 <div class="v-note"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></span>Nora found 14 new brands that fit this week.</div>
               </div>
               <!-- 2 know -->
               <div class="st-v v2">
-                <div class="v-brand"><span class="bl" style="--bc:#7048e8">HF</span><span><b>Harrow &amp; Finch</b><small>Menswear, London, mid-size</small></span><span class="fitb">Fit 84</span></div>
+                <div class="v-brand"><span class="bl" style="--bc:#7048e8">RA</span><span><b>Rapha</b><small>Cycling apparel, London</small></span><span class="fitb">Fit 84</span></div>
                 <div class="tiles">
-                  <div class="tile5"><small>Agency</small><b>Fathom Media</b><span>Since 2017</span></div>
+                  <div class="tile5"><small>Agency</small><b>the7stars</b><span>Since 2017</span></div>
                   <div class="tile5"><small>UK media spend</small><b>£2.1m</b><svg viewBox="0 0 120 34"><path class="spk" d="M2 6 C20 8 30 4 46 10 S74 18 88 22 S108 30 118 31" /></svg><span class="dn">Down 36%</span></div>
                   <div class="tile5 gauge"><small>Pitch likelihood</small><svg viewBox="0 0 100 56"><path d="M8 50a42 42 0 0 1 84 0" class="g0"/><path d="M8 50a42 42 0 0 1 84 0" class="g1"/><line x1="50" y1="50" x2="50" y2="16" class="nd"/></svg><b class="hot">High</b></div>
                   <div class="tile5"><small>Marketing team</small><b>New Head of Brand</b><span>Joined in August</span></div>
@@ -1392,9 +1476,9 @@ form.f{padding:30px 28px 26px}
               <div class="st-v v3">
                 <div class="v-h"><b>Today's approvals</b><span class="tmr"><span class="tmr-n">06:04</span> of 10:00</span></div>
                 <div class="q">
-                  <div class="amsg m3"><span class="to">To Priyanka, Head of Marketing, Lumen Oat Co</span><p>We mapped every oat brand's ads this quarter. Yours were the only ones talking to parents. Thought you'd like the full picture.</p><span class="gift">Category ad map.pdf</span></div>
-                  <div class="amsg m2"><span class="to">To Owen, Head of Brand, Kestrel Outdoor</span><p>Congrats on the new role. We put Kestrel's ads side by side with four competitors. A couple of things stood out.</p><span class="gift">Visual ad audit.pdf</span></div>
-                  <div class="amsg m1"><span class="to">To Sam, Marketing Director, Harrow &amp; Finch</span><p>Saw the spring range launch. We'd love to have you at our menswear marketing breakfast in March, no pitch involved.</p><span class="gift">Event invite</span><span class="stamp">Approved</span></div>
+                  <div class="amsg m3"><span class="to">To the Head of Marketing, Oatly</span><p>We mapped every plant-based milk brand's ads this quarter. Thought you'd like the full picture.</p><span class="gift">Category ad map.pdf</span></div>
+                  <div class="amsg m2"><span class="to">To the Head of Brand, Gymshark</span><p>Congrats on the new role. We put Gymshark's ads side by side with four competitors. A couple of things stood out.</p><span class="gift">Visual ad audit.pdf</span></div>
+                  <div class="amsg m1"><span class="to">To the Marketing Director, Rapha</span><p>Saw the spring range launch. We'd love to have you at our cycling marketing breakfast in March, no pitch involved.</p><span class="gift">Event invite</span><span class="stamp">Approved</span></div>
                 </div>
                 <div class="apb"><span class="qn">5 more waiting, all drafted</span><span class="sk">Skip</span><span class="ed">Edit</span><span class="apok">Approve</span></div>
               </div>
@@ -1408,12 +1492,101 @@ form.f{padding:30px 28px 26px}
                   <span class="gl">Events</span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#7048e8;--d:9"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#7048e8;--d:14"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span>
                   <span class="gl">Post</span><span class="gc"></span><span class="gc f" style="--c:#0b9f8a;--d:9"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#0b9f8a;--d:15"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span>
                 </div>
-                <div class="wk"><span class="wk-n">This week</span><span class="wk-i" style="--c:#0a66c2">Share the ad audit on LinkedIn</span><span class="wk-i" style="--c:#e8890c">Send the outdoor marketing report</span><span class="wk-i" style="--c:#7048e8">Invite 12 brands to the March breakfast</span></div>
+                <div class="wk"><span class="wk-n">This week</span><span class="wk-i" style="--c:#0a66c2">Share the ad audit on LinkedIn</span><span class="wk-i" style="--c:#e8890c">Send the activewear marketing report</span><span class="wk-i" style="--c:#7048e8">Invite 12 brands to the March breakfast</span></div>
                 <div class="team"><span class="tm" style="--c:#0b9f8a">JF</span><span class="tm" style="--c:#e8890c">AM</span><span class="tm" style="--c:#7048e8">RK</span><span class="tm" style="--c:#e03131">LT</span><b>Whole team on one plan</b><span class="qtr"><i class="on"></i><i class="on"></i><i></i><i></i> Campaign 2 of 4</span></div>
               </div>
             </div>
           </div>
-          <p class="illus">Illustrative brands. Your Plato shows real brands that fit your agency.</p>
+          <p class="illus">Real brands, illustrative data. Your Plato is built around the brands that fit your agency.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dt5 p5" id="data">
+  <div class="wrap">
+    <div class="dt-head rv"><h2>Packed with real <span class="hl">marketing world data.</span></h2><p class="lede">Plato brings together sources most agencies never have in one place, then turns them into one clear reason to reach out.</p></div>
+    <div class="bm rv" id="bm">
+      <svg class="bm-svg" id="bmSvg" aria-hidden="true"></svg>
+      <ul class="bm-src">
+        <li style="--c:#ffb703" data-k="0"><span class="sl sp">£</span><span><b>UK advertising spend</b><small>What every brand spends, by channel, and which way it's moving</small></span></li>
+        <li style="--c:#e8590c" data-k="1"><span class="sl cv">COM<i>vergence</i></span><span><b>COMvergence</b><small>Agency relationships, account moves and pitch activity</small></span></li>
+        <li style="--c:#0a66c2" data-k="2"><span class="sl ln">in</span><span><b>LinkedIn Sales Navigator</b><small>The people who decide, and when they change roles</small></span></li>
+        <li style="--c:#e03131" data-k="3"><span class="sl nw"><i></i><i></i><i></i></span><span><b>Trade press and news</b><small>Reviews, launches, agency wins and new leaders as they happen</small></span></li>
+        <li style="--c:#0b9f8a" data-k="4"><span class="sl wb"></span><span><b>Brand websites and social</b><small>Campaigns and launches to build gifts around</small></span></li>
+        <li style="--c:#7048e8" data-k="5"><span class="sl yr">↺</span><span><b>Your replies and pipeline</b><small>What's working, so every list gets sharper</small></span></li>
+      </ul>
+      <div class="bm-hub" id="bmHub"><span class="hub-r"></span><img src="/assets/nav-orb-img.png" alt="" width="132" height="132"><b>Plato</b></div>
+      <div class="bm-out" id="bmOut">
+        <div class="bo-h"><span class="bl" style="--bc:#7048e8">RA</span><span><b>Rapha</b><small>What Plato knows</small></span></div>
+        <ul>
+          <li style="--c:#e8590c"><span>Agency</span><b>the7stars, since 2017</b></li>
+          <li style="--c:#ffb703"><span>UK spend</span><b>£2.1m, down 36%</b></li>
+          <li style="--c:#0a66c2"><span>Decision maker</span><b>New Head of Brand, joined August</b></li>
+          <li style="--c:#e03131"><span>In the news</span><b>Reviewing agencies ahead of a 2027 refresh</b></li>
+          <li style="--c:#0b9f8a"><span>On their site</span><b>Spring range launched</b></li>
+        </ul>
+        <div class="bo-v"><span>Pitch likelihood</span><b>High. Reach out now.</b></div>
+      </div>
+    </div>
+    <p class="illus rv">Real brand, illustrative data and pairings.</p>
+  </div>
+</section>
+
+<section class="cmp5 p5" id="compare">
+  <div class="wrap">
+    <div class="cp-head rv"><h2>Sales tools see a company. <span class="hl">Plato sees a relationship.</span></h2><p class="lede">Most prospecting tools were built to sell anything to anyone. Plato is built from real marketing world data, for marketing agencies only, so it can tell you when a brand is likely to pitch and what to give them first.</p></div>
+    <div class="arena rv">
+      <div class="gen">
+        <div class="cloud" aria-label="Generic sales tools such as Cognism, Clay, Instantly, Apollo, ZoomInfo, Lusha, HubSpot, lemlist and LinkedIn Sales Navigator">
+          <span class="tool" style="--x:6%;--y:10%;--d:0s;--c:#1b1b3a">Cognism</span>
+          <span class="tool" style="--x:52%;--y:4%;--d:-1.2s;--c:#000">Clay</span>
+          <span class="tool" style="--x:24%;--y:30%;--d:-2.4s;--c:#2563eb">Instantly</span>
+          <span class="tool" style="--x:62%;--y:30%;--d:-.6s;--c:#e8590c">Apollo</span>
+          <span class="tool" style="--x:4%;--y:52%;--d:-3.1s;--c:#c92a2a">ZoomInfo</span>
+          <span class="tool" style="--x:42%;--y:56%;--d:-1.8s;--c:#5f3dc4">Lusha</span>
+          <span class="tool" style="--x:70%;--y:60%;--d:-2.7s;--c:#ff7a59">HubSpot</span>
+          <span class="tool" style="--x:14%;--y:78%;--d:-.9s;--c:#316bff">lemlist</span>
+          <span class="tool" style="--x:50%;--y:82%;--d:-3.6s;--c:#0a66c2">Sales Navigator</span>
+        </div>
+        <p class="gen-c"><b>Built to sell anything.</b> Headcount, job titles, email sequences. Who to email, not why they'd listen.</p>
+      </div>
+      <div class="vs" aria-hidden="true">vs</div>
+      <div class="plt">
+        <div class="plt-h"><img src="/assets/nav-orb-img.png" alt="" width="64" height="64"><span><b>Plato</b><small>Built for marketing agencies only</small></span></div>
+        <ul class="sig sig2">
+          <li style="--d:0"><span>Who holds the account, and for how long</span></li>
+          <li style="--d:1"><span>What they spend, and which way it's moving</span></li>
+          <li style="--d:2"><span>Who's new in the marketing team</span></li>
+          <li style="--d:3"><span>When they're likely to pitch</span></li>
+          <li style="--d:4"><span>What to give them first</span></li>
+        </ul>
+        <p class="plt-c">Who to speak to, why now, and what to give them first.</p>
+      </div>
+    </div>
+
+    <div class="pi rv" id="pi">
+      <div class="pi-t">
+        <h3>Predict the pitch. <span>Plan the value.</span></h3>
+        <p>Plato reads agency tenure, spend shifts, new leaders and category reviews to predict when a brand will review its agencies. So you can be useful long before the brief.</p>
+      </div>
+      <div class="tlx" aria-hidden="true">
+        <div class="tl-m"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+        <div class="tl-sig"><span class="mlab">Signals Plato spots</span>
+          <span class="ev" style="--x:1%;--d:0"><b>Spend down 36%</b></span>
+          <span class="ev up" style="--x:18%;--d:1"><b>New Head of Brand</b></span>
+          <span class="ev" style="--x:32%;--d:2"><b>Category reviews pick up</b></span>
+        </div>
+        <div class="tl-bar"><span class="today">Today</span><span class="win"><b>Likely review</b></span></div>
+        <div class="tl-you"><span class="mlab">Your plan, before the brief</span>
+          <span class="tp" style="--x:6%;--d:0">Gift</span>
+          <span class="tp up" style="--x:15%;--d:1">LinkedIn</span>
+          <span class="tp" style="--x:25%;--d:2">Event</span>
+          <span class="tp up" style="--x:35%;--d:3">Email</span>
+          <span class="tp" style="--x:45%;--d:4">Insight</span>
+          <span class="tp up" style="--x:54%;--d:5">Coffee</span>
+          <em>Your permissionless plan</em>
         </div>
       </div>
     </div>
@@ -1460,138 +1633,6 @@ form.f{padding:30px 28px 26px}
   </div>
 </section>
 
-<section class="dt5 p5" id="data">
-  <div class="wrap">
-    <div class="dt-head rv"><h2>Packed with real <span class="hl">marketing world data.</span></h2><p class="lede">Plato brings together sources most agencies never have in one place, then turns them into one clear reason to reach out.</p></div>
-    <div class="bm rv" id="bm">
-      <svg class="bm-svg" id="bmSvg" aria-hidden="true"></svg>
-      <ul class="bm-src">
-        <li style="--c:#2c56ed" data-k="0"><span class="sl sp">£</span><span><b>UK advertising spend</b><small>What every brand spends, by channel, and which way it's moving</small></span></li>
-        <li style="--c:#e8590c" data-k="1"><span class="sl cv">COM<i>vergence</i></span><span><b>COMvergence</b><small>Agency relationships, account moves and pitch activity</small></span></li>
-        <li style="--c:#0a66c2" data-k="2"><span class="sl ln">in</span><span><b>LinkedIn Sales Navigator</b><small>The people who decide, and when they change roles</small></span></li>
-        <li style="--c:#e03131" data-k="3"><span class="sl nw"><i></i><i></i><i></i></span><span><b>Trade press and news</b><small>Reviews, launches, agency wins and new leaders as they happen</small></span></li>
-        <li style="--c:#0b9f8a" data-k="4"><span class="sl wb"></span><span><b>Brand websites and social</b><small>Campaigns and launches to build gifts around</small></span></li>
-        <li style="--c:#7048e8" data-k="5"><span class="sl yr">↺</span><span><b>Your replies and pipeline</b><small>What's working, so every list gets sharper</small></span></li>
-      </ul>
-      <div class="bm-hub" id="bmHub"><span class="hub-r"></span><img src="/assets/nav-orb-img.png" alt="" width="132" height="132"><b>Plato</b></div>
-      <div class="bm-out" id="bmOut">
-        <div class="bo-h"><span class="bl" style="--bc:#7048e8">HF</span><span><b>Harrow &amp; Finch</b><small>What Plato knows</small></span></div>
-        <ul>
-          <li style="--c:#e8590c"><span>Agency</span><b>Fathom Media, since 2017</b></li>
-          <li style="--c:#2c56ed"><span>UK spend</span><b>£2.1m, down 36%</b></li>
-          <li style="--c:#0a66c2"><span>Decision maker</span><b>Owen, new Head of Brand</b></li>
-          <li style="--c:#e03131"><span>In the news</span><b>Reviewing agencies ahead of a 2027 refresh</b></li>
-          <li style="--c:#0b9f8a"><span>On their site</span><b>Spring range launched</b></li>
-        </ul>
-        <div class="bo-v"><span>Pitch likelihood</span><b>High. Reach out now.</b></div>
-      </div>
-    </div>
-    <p class="illus rv">Illustrative brand. Sources vary by brand and sector.</p>
-  </div>
-</section>
-
-<section class="cmp5 p5" id="compare">
-  <div class="wrap">
-    <div class="cp-head rv"><h2>Sales tools see a company. <span class="hl">Plato sees a relationship.</span></h2><p class="lede">Most prospecting tools were built to sell anything to anyone. Plato is built from real marketing world data, for marketing agencies and only marketing agencies. It doesn't just tell you who to email. It tells you when a brand is likely to pitch, and what to give them first.</p></div>
-    <div class="arena rv">
-      <div class="gen">
-        <div class="cloud" aria-label="Generic sales tools such as Cognism, Clay, Instantly, Apollo, ZoomInfo, Lusha, HubSpot, lemlist and LinkedIn Sales Navigator">
-          <span class="tool" style="--x:6%;--y:10%;--d:0s;--c:#1b1b3a">Cognism</span>
-          <span class="tool" style="--x:52%;--y:4%;--d:-1.2s;--c:#000">Clay</span>
-          <span class="tool" style="--x:24%;--y:30%;--d:-2.4s;--c:#2563eb">Instantly</span>
-          <span class="tool" style="--x:62%;--y:30%;--d:-.6s;--c:#e8590c">Apollo</span>
-          <span class="tool" style="--x:4%;--y:52%;--d:-3.1s;--c:#c92a2a">ZoomInfo</span>
-          <span class="tool" style="--x:42%;--y:56%;--d:-1.8s;--c:#5f3dc4">Lusha</span>
-          <span class="tool" style="--x:70%;--y:60%;--d:-2.7s;--c:#ff7a59">HubSpot</span>
-          <span class="tool" style="--x:14%;--y:78%;--d:-.9s;--c:#316bff">lemlist</span>
-          <span class="tool" style="--x:50%;--y:82%;--d:-3.6s;--c:#0a66c2">Sales Navigator</span>
-        </div>
-        <p class="gen-c"><b>Built to sell anything.</b> Headcount, job titles, email sequences. Who to email, not why they'd listen.</p>
-      </div>
-      <div class="vs" aria-hidden="true">vs</div>
-      <div class="plt">
-        <div class="plt-h"><img src="/assets/nav-orb-img.png" alt="" width="64" height="64"><span><b>Plato</b><small>Built for marketing agencies only</small></span></div>
-        <ul class="sig">
-          <li style="--d:0"><span>Who holds the account</span><b>Fathom Media, since 2017</b></li>
-          <li style="--d:1"><span>UK media spend</span><b>£2.1m, down 36%</b></li>
-          <li style="--d:2"><span>Marketing team</span><b>New Head of Brand</b></li>
-          <li style="--d:3"><span>Pitch likelihood</span><b class="hot">High, likely mid 2027</b></li>
-          <li style="--d:4"><span>Give them first</span><b>A visual audit of their ads vs four competitors</b></li>
-        </ul>
-        <p class="plt-c">Who to speak to, why now, and what to give them first.</p>
-      </div>
-    </div>
-
-    <div class="ct5 rv" role="table" aria-label="Plato compared with generic sales tools">
-      <div class="ct-r ct-h" role="row"><span role="columnheader"></span><span role="columnheader"><b class="lgt">Generic sales tools</b><b class="smt">Sales tools</b></span><span role="columnheader" class="pl">Plato</span></div>
-      <div class="ct-r" role="row" style="--d:0"><span role="cell">Contacts and email addresses</span><span role="cell" class="y">Yes</span><span role="cell" class="y pl">Yes</span></div>
-      <div class="ct-r" role="row" style="--d:1"><span role="cell">Which agencies hold each brand, and for how long</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
-      <div class="ct-r" role="row" style="--d:2"><span role="cell">UK media spend, and which way it's moving</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
-      <div class="ct-r" role="row" style="--d:3"><span role="cell">Pitch likelihood and likely review timing</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
-      <div class="ct-r" role="row" style="--d:4"><span role="cell">New marketing leaders as they land</span><span role="cell" class="p">Partly</span><span role="cell" class="y pl">Yes</span></div>
-      <div class="ct-r" role="row" style="--d:5"><span role="cell">What to give each brand, built around them</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
-      <div class="ct-r" role="row" style="--d:6"><span role="cell">Built only for marketing agencies</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
-    </div>
-
-    <div class="pi rv" id="pi">
-      <div class="pi-t">
-        <h3>Predict the pitch. <span>Plan the value.</span></h3>
-        <p>Pitch intelligence reads agency tenure, spend shifts, leadership changes and category reviews to estimate when a brand is likely to review its agencies. You get a window, and a plan to be genuinely useful in it, long before the brief goes out.</p>
-      </div>
-      <div class="tlx" aria-hidden="true">
-        <div class="tl-m"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
-        <div class="tl-sig"><span class="mlab">Signals Plato spots</span>
-          <span class="ev" style="--x:1%;--d:0"><b>Spend down 36%</b></span>
-          <span class="ev up" style="--x:18%;--d:1"><b>New Head of Brand</b></span>
-          <span class="ev" style="--x:32%;--d:2"><b>Category reviews pick up</b></span>
-        </div>
-        <div class="tl-bar"><span class="today">Today</span><span class="win"><b>Likely review</b></span></div>
-        <div class="tl-you"><span class="mlab">Your plan, before the brief</span>
-          <span class="tp" style="--x:6%;--d:0">Gift</span>
-          <span class="tp up" style="--x:15%;--d:1">LinkedIn</span>
-          <span class="tp" style="--x:25%;--d:2">Event</span>
-          <span class="tp up" style="--x:35%;--d:3">Email</span>
-          <span class="tp" style="--x:45%;--d:4">Insight</span>
-          <span class="tp up" style="--x:54%;--d:5">Coffee</span>
-          <em>Your permissionless plan</em>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="pb p5" id="problems">
-  <div class="wrap">
-    <div class="pb-head rv"><h2>Three things stop agency new business. <span class="hl">Plato fixes all three.</span></h2></div>
-    <div class="zz">
-      <div class="z rv">
-        <div class="z-v rad" aria-hidden="true"><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5 hit" style="--d:0"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5 hit" style="--d:1"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5 hit" style="--d:2"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><span class="tag t1">Review due</span><span class="tag t2">New CMO</span><span class="tag t3">Spend up 18%</span></div>
-        <div class="z-t"><span class="z-n">1</span><p class="z-q">“I don't know who to target, or why now.”</p><p>Plato finds brands that fit what you do and shows the reason to reach out today: pitch likelihood, agency moves, media spend and fresh news.</p></div>
-      </div>
-      <div class="z rv rev">
-        <div class="z-v sndv" aria-hidden="true">
-          <div class="ap"><b>You approve</b><span>3 messages</span></div>
-          <svg class="pth" viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M70 80 C140 80 160 30 240 30"/><path d="M70 80 C140 80 160 130 240 130"/></svg>
-          <span class="env e1"></span><span class="env e2"></span><span class="env e3"></span>
-          <div class="dst li"><b>in</b><span>Your LinkedIn</span><small>9:42 &middot; 14:03</small></div>
-          <div class="dst em"><b>@</b><span>Your inbox</span><small>11:15</small></div>
-        </div>
-        <div class="z-t"><span class="z-n">2</span><p class="z-q">“I don't have time for outreach.”</p><p>Plato queues every message for you to approve, then it goes out from your own LinkedIn and inbox at a human pace. Ten minutes a day keeps it moving.</p></div>
-      </div>
-      <div class="z rv">
-        <div class="z-v rw" aria-hidden="true">
-          <div class="mcard"><span class="to">To Owen, Head of Brand</span>
-            <p class="oldm">Hi {first_name}, I hope this finds you well. We're a full-service agency with a passion for results...</p>
-            <p class="newm" id="tw" data-t="Saw the spring campaign. We put Kestrel's ads side by side with four competitors, and a couple of things stood out. Worth a look?"></p>
-            <span class="gift">Visual ad audit.pdf</span>
-          </div>
-        </div>
-        <div class="z-t"><span class="z-n">3</span><p class="z-q">“I don't know what to send or how to say it.”</p><p>Each message starts with something useful about that brand, written in your voice. No templates, no spray and pray.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="tm5 p5" id="off">
   <div class="wrap">
     <div class="tm-head rv"><h2>You do 10 minutes. <span class="hl">Plato does the rest.</span></h2><p class="lede">Log in, approve what Plato suggests, get on with your day. The thinking and the doing carry on quietly in the background.</p></div>
@@ -1610,11 +1651,11 @@ form.f{padding:30px 28px 26px}
         <div class="lane yl"><span class="lb">You</span><div class="tr"><i class="ych"><em>10 min</em></i></div></div>
         <div class="lane pl"><span class="lb">Plato</span><div class="tr"><i class="pfill" id="pfill"></i><span class="now" id="dnow"></span></div></div>
         <div class="evs" id="evs">
-          <div class="evc" data-t="0.06" style="--x:6%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></span><span><b>9:30</b>Spotted a review at Harrow &amp; Finch</span></div>
-          <div class="evc r1" data-t="0.17" style="--x:17%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e8890c"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#14102e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 112q30 6 60 0M26 120q34 6 68 0" stroke="#f6f1e7" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M53 82v12h14V82" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.5 62c1 21 10 31 22.5 31s21.5-10 22.5-31c-4 7-11 10-22.5 10S41.5 69 37.5 62z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 72q5-5 10-1.6q5-3.4 10 1.6q-5 3-10 .8q-5 2.2-10-.8z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path class="b-m" d="M53 77q7 7 14 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 54c0-17 11-26 26-26s26 9 26 26z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="47" width="58" height="11" rx="5.5" fill="#1d3fc4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 50v5M46 50v5M52 50v5M58 50v5M64 50v5M70 50v5M76 50v5M82 50v5" stroke="#fff" stroke-opacity=".3" stroke-width="1.6"/><circle cx="60" cy="24" r="7" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><path d="M47 63.5q4-5.4 8 0M65 63.5q4-5.4 8 0" stroke="#15151c" stroke-width="3.2" stroke-linecap="round" fill="none"/></g></g><ellipse cx="44" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><ellipse cx="76" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><g transform="rotate(-8 82 108)"><rect x="70" y="97" width="25" height="21" rx="3" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.5 97v21M70 106h25" stroke="#2c56ed" stroke-width="4"/><path d="M82.5 97q-7-8-9-2 0 3 9 2zM82.5 97q7-8 9-2 0 3-9 2z" fill="#2c56ed" stroke="#15151c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg></span><span><b>10:30</b>Built a visual audit for Kestrel</span></div>
+          <div class="evc" data-t="0.06" style="--x:6%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></span><span><b>9:30</b>Spotted a review at Rapha</span></div>
+          <div class="evc r1" data-t="0.17" style="--x:17%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e8890c"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#14102e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 112q30 6 60 0M26 120q34 6 68 0" stroke="#f6f1e7" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M53 82v12h14V82" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.5 62c1 21 10 31 22.5 31s21.5-10 22.5-31c-4 7-11 10-22.5 10S41.5 69 37.5 62z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 72q5-5 10-1.6q5-3.4 10 1.6q-5 3-10 .8q-5 2.2-10-.8z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path class="b-m" d="M53 77q7 7 14 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 54c0-17 11-26 26-26s26 9 26 26z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="47" width="58" height="11" rx="5.5" fill="#1d3fc4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 50v5M46 50v5M52 50v5M58 50v5M64 50v5M70 50v5M76 50v5M82 50v5" stroke="#fff" stroke-opacity=".3" stroke-width="1.6"/><circle cx="60" cy="24" r="7" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><path d="M47 63.5q4-5.4 8 0M65 63.5q4-5.4 8 0" stroke="#15151c" stroke-width="3.2" stroke-linecap="round" fill="none"/></g></g><ellipse cx="44" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><ellipse cx="76" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><g transform="rotate(-8 82 108)"><rect x="70" y="97" width="25" height="21" rx="3" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.5 97v21M70 106h25" stroke="#2c56ed" stroke-width="4"/><path d="M82.5 97q-7-8-9-2 0 3 9 2zM82.5 97q7-8 9-2 0 3-9 2z" fill="#2c56ed" stroke="#15151c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg></span><span><b>10:30</b>Built a visual audit for Gymshark</span></div>
           <div class="evc r2" data-t="0.31" style="--x:31%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#7048e8"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M33 62c-4-22 10-32 27-32s31 10 27 32c3 12 4 24-1 34H35c-5-10-4-22-2-34z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#5eead4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 94q10 9 20 0" stroke="#15151c" stroke-width="2.4" fill="none"/><path d="M53 82v12h14V82" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 58c0-15 10-24 24-24 13 0 23 9 22 24-6-8-14-12-22-11-4 4-13 9-24 11z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86" cy="74" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86.6" cy="83" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.2" cy="92" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.8" cy="101" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="82" y="105" width="9" height="4" rx="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 60c0-30 54-30 54 0" stroke="#15151c" stroke-width="6" fill="none"/><path d="M33 60c0-30 54-30 54 0" stroke="#f6f1e7" stroke-width="2.6" fill="none"/><rect x="28" y="54" width="10" height="16" rx="4.5" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4"/><path d="M33 68c0 9 7 14 15 12" stroke="#15151c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="49" cy="79.6" r="2.8" fill="#ff8fa3" stroke="#15151c" stroke-width="1.6"/><circle cx="83.5" cy="70.5" r="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.2"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 52.5q5-3 10-.6M65 51.9q5-2.4 10 .6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M54 73q6 6.5 12 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="74" r="0" /></g></svg></span><span><b>11:45</b>Planned week three touchpoints</span></div>
           <div class="evc" data-t="0.47" style="--x:47%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e03131"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 97l20 10 20-10" fill="none" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 92c10 6 24 6 34 0l3 8c-12 7-28 7-40 0z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 96c7 2 13 8 16 15-6-1-11-4-14-8z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 58v14c0 4 6 4 6 0V60z M85 58v14c0 4-6 4-6 0V60z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 62c-1-6 0-10 3-13M79 62c1-6 0-10-3-13" stroke="#e8590c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M35 60c-2-20 9-31 25-31s27 11 25 31c-6-9-14-13-25-13s-19 4-25 13z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 47q24-10 48 0" stroke="#15151c" stroke-width="5" fill="none"/><g fill="#5eead4" stroke="#15151c" stroke-width="2.4"><circle cx="49.5" cy="44" r="7"/><circle cx="70.5" cy="44" r="7"/></g><path d="M47 41.5l3-2.5M68 41.5l3-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M56.5 44h7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 54q5-2 10 0M65 54q5-2 10 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g fill="#c2592a" opacity=".55"><circle cx="44" cy="67" r=".9"/><circle cx="46.5" cy="69.5" r=".9"/><circle cx="42.5" cy="70" r=".9"/><circle cx="76" cy="67" r=".9"/><circle cx="73.5" cy="69.5" r=".9"/><circle cx="77.5" cy="70" r=".9"/></g><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M52.5 72.5q7.5 8 15 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></svg></span><span><b>1:15</b>Sent your approved messages, at a human pace</span></div>
-          <div class="evc hot r1" data-t="0.63" style="--x:63%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e03131"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 97l20 10 20-10" fill="none" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 92c10 6 24 6 34 0l3 8c-12 7-28 7-40 0z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 96c7 2 13 8 16 15-6-1-11-4-14-8z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 58v14c0 4 6 4 6 0V60z M85 58v14c0 4-6 4-6 0V60z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 62c-1-6 0-10 3-13M79 62c1-6 0-10-3-13" stroke="#e8590c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M35 60c-2-20 9-31 25-31s27 11 25 31c-6-9-14-13-25-13s-19 4-25 13z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 47q24-10 48 0" stroke="#15151c" stroke-width="5" fill="none"/><g fill="#5eead4" stroke="#15151c" stroke-width="2.4"><circle cx="49.5" cy="44" r="7"/><circle cx="70.5" cy="44" r="7"/></g><path d="M47 41.5l3-2.5M68 41.5l3-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M56.5 44h7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 54q5-2 10 0M65 54q5-2 10 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g fill="#c2592a" opacity=".55"><circle cx="44" cy="67" r=".9"/><circle cx="46.5" cy="69.5" r=".9"/><circle cx="42.5" cy="70" r=".9"/><circle cx="76" cy="67" r=".9"/><circle cx="73.5" cy="69.5" r=".9"/><circle cx="77.5" cy="70" r=".9"/></g><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M52.5 72.5q7.5 8 15 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></svg></span><span><b>2:40</b>Reply from Owen at Kestrel</span></div>
+          <div class="evc hot r1" data-t="0.63" style="--x:63%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e03131"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 97l20 10 20-10" fill="none" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 92c10 6 24 6 34 0l3 8c-12 7-28 7-40 0z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 96c7 2 13 8 16 15-6-1-11-4-14-8z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 58v14c0 4 6 4 6 0V60z M85 58v14c0 4-6 4-6 0V60z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 62c-1-6 0-10 3-13M79 62c1-6 0-10-3-13" stroke="#e8590c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M35 60c-2-20 9-31 25-31s27 11 25 31c-6-9-14-13-25-13s-19 4-25 13z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 47q24-10 48 0" stroke="#15151c" stroke-width="5" fill="none"/><g fill="#5eead4" stroke="#15151c" stroke-width="2.4"><circle cx="49.5" cy="44" r="7"/><circle cx="70.5" cy="44" r="7"/></g><path d="M47 41.5l3-2.5M68 41.5l3-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M56.5 44h7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 54q5-2 10 0M65 54q5-2 10 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g fill="#c2592a" opacity=".55"><circle cx="44" cy="67" r=".9"/><circle cx="46.5" cy="69.5" r=".9"/><circle cx="42.5" cy="70" r=".9"/><circle cx="76" cy="67" r=".9"/><circle cx="73.5" cy="69.5" r=".9"/><circle cx="77.5" cy="70" r=".9"/></g><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M52.5 72.5q7.5 8 15 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></svg></span><span><b>2:40</b>Reply from Gymshark's Head of Brand</span></div>
           <div class="evc r2" data-t="0.79" style="--x:79%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></span><span><b>4:05</b>Found six new best-fit brands</span></div>
           <div class="evc" data-t="0.93" style="--x:93%"><span class="pav"><img src="/media/plato-lp/plato-face.webp" alt=""></span><span><b>5:30</b>Tomorrow's note is ready</span></div>
         </div>
@@ -1629,7 +1670,7 @@ form.f{padding:30px 28px 26px}
     <div class="brain rv">
       <div class="br-l"><span class="br-img"><img src="/media/plato-lp/plato-bust.webp" alt="" width="200" height="200"></span><div><b>Plato</b><span>The platform, and the intelligence above it all</span></div></div>
       <ul class="br-do"><li>Reads the market data</li><li>Sets today's priority</li><li>Briefs the team</li></ul>
-      <div class="br-note"><small>Today's note</small><p>Harrow &amp; Finch is reviewing its agencies. Nora has the decision makers and Gus has the gift ready. Approve three messages and you're done.</p></div>
+      <div class="br-note"><small>Today's note</small><p>Rapha is reviewing its agencies. Nora has the decision makers and Gus has the gift ready. Approve three messages and you're done.</p></div>
     </div>
     <div class="br-lines" aria-hidden="true"><i style="--c:var(--nora)"></i><i style="--c:var(--gus)"></i><i style="--c:var(--priya)"></i><i style="--c:var(--otis)"></i></div>
     <div class="tg rv" id="tg">
@@ -1645,9 +1686,9 @@ form.f{padding:30px 28px 26px}
           <p class="tg-what">Nora scores every brand against what your agency does, spots the reason to talk now and names the people who decide.</p>
           <ul class="tg-help"><li>A shortlist of brands that actually fit</li><li>A clear why now for each one</li><li>The decision makers, by name and role</li></ul>
           <div class="tg-see"><small>What you'll see</small>
-            <div class="sn"><span class="bl" style="--bc:#7048e8">HF</span><b>Harrow &amp; Finch</b><em>84</em><span class="tg-tag">Reviewing agencies</span></div>
-            <div class="sn"><span class="bl" style="--bc:#0b9f8a">KO</span><b>Kestrel Outdoor</b><em>86</em><span class="tg-tag">New Head of Brand</span></div>
-            <div class="sn"><span class="bl" style="--bc:#e8890c">LO</span><b>Lumen Oat Co</b><em>79</em><span class="tg-tag">Spend up 18%</span></div>
+            <div class="sn"><span class="bl" style="--bc:#7048e8">RA</span><b>Rapha</b><em>84</em><span class="tg-tag">Reviewing agencies</span></div>
+            <div class="sn"><span class="bl" style="--bc:#0b9f8a">GS</span><b>Gymshark</b><em>86</em><span class="tg-tag">New Head of Brand</span></div>
+            <div class="sn"><span class="bl" style="--bc:#e8890c">OA</span><b>Oatly</b><em>79</em><span class="tg-tag">Spend up 18%</span></div>
           </div>
         </div>
         <div class="tg-p" role="tabpanel" id="tgp1" aria-labelledby="tgt1" style="--c:var(--gus)" hidden>
@@ -1655,8 +1696,8 @@ form.f{padding:30px 28px 26px}
           <p class="tg-what">Gus turns your agency's thinking into something genuinely useful for each brand, so every first message opens with value rather than a pitch.</p>
           <ul class="tg-help"><li>Audits, reports and ideas built around one brand</li><li>Event and workshop invites they'll want</li><li>Your expertise, shown rather than claimed</li></ul>
           <div class="tg-see"><small>What you'll see</small>
-            <div class="gf"><span class="gf-d"><i></i><i></i><i></i></span><div><b>Visual ad audit</b><span>Kestrel Outdoor vs four competitors</span></div><span class="gf-r">Ready</span></div>
-            <div class="gf"><span class="gf-d o"><i></i><i></i><i></i></span><div><b>Menswear marketing breakfast</b><span>Invite for Harrow &amp; Finch</span></div><span class="gf-r">Ready</span></div>
+            <div class="gf"><span class="gf-d"><i></i><i></i><i></i></span><div><b>Visual ad audit</b><span>Gymshark vs four competitors</span></div><span class="gf-r">Ready</span></div>
+            <div class="gf"><span class="gf-d o"><i></i><i></i><i></i></span><div><b>Cycling marketing breakfast</b><span>Invite for Rapha</span></div><span class="gf-r">Ready</span></div>
           </div>
         </div>
         <div class="tg-p" role="tabpanel" id="tgp2" aria-labelledby="tgt2" style="--c:var(--priya)" hidden>
@@ -1673,16 +1714,15 @@ form.f{padding:30px 28px 26px}
           <p class="tg-what">Otis drafts every message in your voice and queues it for you to approve. Once you say yes, it goes out from your own LinkedIn and inbox at a human pace, and every reply comes back into Plato.</p>
           <ul class="tg-help"><li>Messages ready when you log in</li><li>Nothing sent without your approval</li><li>Follow-ups and replies tracked for you</li></ul>
           <div class="tg-see"><small>What you'll see</small>
-            <div class="oq"><span>To Owen, Kestrel Outdoor</span><b class="ok5">Approved</b></div>
-            <div class="oq"><span>To Sam, Harrow &amp; Finch</span><b class="ok5">Approved</b></div>
-            <div class="oq"><span>To Priyanka, Lumen Oat Co</span><b class="wt5">Waiting for you</b></div>
+            <div class="oq"><span>To Head of Brand, Gymshark</span><b class="ok5">Approved</b></div>
+            <div class="oq"><span>To Marketing Director, Rapha</span><b class="ok5">Approved</b></div>
+            <div class="oq"><span>To Head of Marketing, Oatly</span><b class="wt5">Waiting for you</b></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
 
 <section class="px5 p5" id="pricing">
   <div class="wrap">
@@ -1730,14 +1770,14 @@ form.f{padding:30px 28px 26px}
 
 <section class="sec faq22" id="faq"><div class="wrap fq22">
   <div class="head rv"><h2>Questions agency leaders <span class="hl">ask first.</span></h2></div>
-  <div class="fqs rv"><details><summary>Is it safe for my LinkedIn account?</summary><p>Yes. Nothing goes out until you approve it, and approved messages are paced like a person would send them, not blasted in bulk.</p></details><details><summary>Does Plato send messages on its own?</summary><p>Never. Plato finds the brands, makes the gift and drafts every message. You read it, change it if you like, and approve it. That is the ten minutes.</p></details><details><summary>Where does the brand data come from?</summary><p>Plato combines marketing world data on agencies, media spend and pitch activity with the web, LinkedIn and the news, refreshed as things change.</p></details><details><summary>How long does it take to set up?</summary><p>One call. We set Plato up with you around your sectors and the brands you want to win, so day one starts with real targets, not a blank screen.</p></details><details><summary>Is Plato free for Scope &amp; Lens clients?</summary><p>Yes. Every consulting client gets the full platform for their whole team, at no extra cost. Plato is also available on its own, priced per person.</p></details><details><summary>Who is it for?</summary><p>Media, creative, comms, PR, digital and integrated agencies that want more pitches from the right brands, without hiring a new business team.</p></details><details><summary>What happens after the free week?</summary><p>If Plato has found brands you would genuinely want to win, choose how many people need it and carry on. If it has not, you walk away. No card is taken for the trial.</p></details></div>
+  <div class="fqs rv"><details><summary>Is it safe for my LinkedIn account?</summary><p>Yes. Nothing goes out until you approve it, and approved messages are paced like a person would send them, not blasted in bulk.</p></details><details><summary>Does Plato send messages on its own?</summary><p>Never. Plato finds the brands, makes the gift and drafts every message. You read it, change it if you like, and approve it. That is the ten minutes.</p></details><details><summary>Is Plato free for Scope &amp; Lens clients?</summary><p>Yes. Every consulting client gets the full platform for their whole team, at no extra cost. Plato is also available on its own, priced per person.</p></details><details><summary>Who is it for?</summary><p>Media, creative, comms, PR, digital and integrated agencies that want more pitches from the right brands, without hiring a new business team.</p></details><details><summary>What happens after the free week?</summary><p>If Plato has found brands you would genuinely want to win, choose how many people need it and carry on. If it has not, you walk away. No card is taken for the trial.</p></details></div>
 </div></section>
 <section class="sec" id="demo"><div class="wrap dg">
   <div class="rv">
     <h2>Your first week <span class="hl">is on us.</span></h2>
     <p class="lede" style="margin-top:20px">A free 20-minute demo on the brands you want to win, or a free week on the full platform. If it hasn't earned its place, walk away.</p>
     <div class="josh"><span class="tile"><svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><circle cx="10" cy="4.5" r="3.6" fill="#fff"/><circle cx="10" cy="13.5" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M6.2 25.8a3.8 3.8 0 0 1 7.6 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Goes straight to Josh, who replies within 48 hours.</span></div>
-    <ul class="dq22"><li>Twenty minutes on the brands you want to win, not a generic tour</li><li>No card needed for the free week</li><li>Nothing is sent without your approval, ever</li></ul>
+    
   </div>
   <form id="df" class="f card rv" action="https://formspree.io/f/mbdzjdaw" method="POST">
     <input type="hidden" name="_subject" id="subj" value="Plato: free demo request">
@@ -1755,7 +1795,7 @@ form.f{padding:30px 28px 26px}
 </div></section>
 </main>
 
-<footer class="end"><div class="wrap"><div class="foot"><span>Plato by Scope &amp; Lens. Help them choose you.</span><nav><a href="https://scopeandlens.com">Scope &amp; Lens</a><a href="https://scopeandlens.com/portal/">Sign in</a><a href="https://scopeandlens.com/privacy">Privacy</a><a href="https://www.linkedin.com/company/111906013">LinkedIn</a></nav></div></div></footer>
+<footer class="end"><div class="wrap"><div class="foot"><span>Plato by Scope &amp; Lens. Help them choose you.<br><small style="opacity:.7">Brands and agencies on this page are real but shown as examples only. Pairings, figures and signals are illustrative.</small></span><nav><a href="https://scopeandlens.com">Scope &amp; Lens</a><a href="https://scopeandlens.com/portal/">Sign in</a><a href="https://scopeandlens.com/privacy">Privacy</a><a href="https://www.linkedin.com/company/111906013">LinkedIn</a></nav></div></div></footer>
 
 <a class="btn btn-p mcta" id="mcta" href="#demo">Book a free demo <span class="ar">→</span></a>
 <div class="mod" id="mod" role="dialog" aria-label="Plato film"><div class="in2"><button class="x" id="mx">Close ✕</button>
@@ -1932,6 +1972,15 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var from=shown,to=tot,t0=performance.now();shown=tot;a.classList.remove('bump');void a.offsetWidth;a.classList.add('bump');
     (function f(t){var q=reduce?1:Math.min(1,(t-t0)/350);a.firstChild.nodeValue='£'+Math.round(from+(to-from)*q).toLocaleString('en-GB');if(q<1)requestAnimationFrame(f)})(t0)}
   r.addEventListener('input',upd);document.getElementById('pxM').onclick=function(){if(r.value>1){r.value--;upd()}};document.getElementById('pxP').onclick=function(){if(r.value<15){r.value++;upd()}};upd();
+})();
+/* menu, as on the homepage */
+(function(){
+  var orb=document.getElementById('orb5'),menu=document.getElementById('menu5');if(!orb)return;
+  function closeM(){menu.classList.remove('open');orb.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+  orb.addEventListener('click',function(){var o=menu.classList.toggle('open');orb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)document.getElementById('mx5').focus()});
+  document.getElementById('mx5').addEventListener('click',function(){closeM();orb.focus()});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))closeM()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){closeM();orb.focus()}});
 })();
 
 </script>
