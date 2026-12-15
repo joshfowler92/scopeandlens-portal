@@ -804,7 +804,7 @@ form.f{padding:30px 28px 26px}
 .tool:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
 @keyframes p5float{0%,100%{transform:translate(0,0)}33%{transform:translate(6px,-10px)}66%{transform:translate(-6px,6px)}}
 .arena.in .tool{animation-name:p5float,p5dim;animation-duration:6s,1s;animation-iteration-count:infinite,1;animation-delay:var(--d),2.4s;animation-fill-mode:none,forwards}
-@keyframes p5dim{to{opacity:.8;filter:grayscale(.7)}}
+@keyframes p5dim{to{opacity:.85;filter:grayscale(.35)}}
 .gen-c{font-size:16px;color:var(--ink2);margin-top:14px}
 .gen-c b{color:var(--ink)}
 .vs{align-self:center;width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
@@ -1359,6 +1359,43 @@ form.f{padding:30px 28px 26px}
 .tm5 .lede{color:var(--ink2);opacity:1}
 .st-s p{font-size:19px}
 
+/* real logos */
+.sl.lgx{width:120px;height:50px;background:#fff;padding:7px 10px;border-radius:0}
+.sl.lgx img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.tool{padding:10px 16px;line-height:0}
+.tool:before{display:none}
+.tool img{height:24px;width:auto;max-width:150px;display:block}
+@media (max-width:980px){.sl.lgx{width:96px;height:42px;padding:6px 8px}.tool img{height:20px}}
+
+/* fixes: output card text, mobile polish */
+.bm-out{color:var(--ink)}
+@media (max-width:900px){
+  .px-cta{flex-direction:column}
+  .px-cta .btn{width:100%;flex:none;justify-content:center;white-space:normal}
+}
+@media (max-width:640px){
+  .st-track{height:360vh}
+  .frm-c{height:min(300px,40vh);height:min(300px,40svh)}
+  .bm-out li{opacity:.4}
+  .bm-out li.on{opacity:1}
+  .bo-v{opacity:.4}
+  .pi.in .win{transition-delay:.3s}
+  .pi.in .tp{animation-delay:calc(var(--d)*.12s + .6s)}
+  .pi.in .ev{animation-delay:calc(var(--d)*.15s)}
+  .stk{height:150px;padding-top:26px}
+  .pc5{gap:0}
+  .pc-c{padding-top:14px}
+  .pr-g{gap:18px}
+  .z-v{height:240px}
+  .zz{gap:56px}
+  .tg-see>small{font-size:12px}
+  .px-sw button{line-height:1.25}
+  .day .lane-w{padding-bottom:18px}
+  .pb,.st,.cmp5,.pr,.tm5,.tp5,.px5,.dt5{padding-top:64px;padding-bottom:64px}
+  .st{padding-bottom:0}
+  .pb-head,.cp-head,.pr-head,.tm-head,.tp-head,.px-head,.dt-head{margin-bottom:28px}
+}
+
 </style>
 </head>
 <body>
@@ -1510,9 +1547,9 @@ form.f{padding:30px 28px 26px}
     <div class="bm rv" id="bm">
       <svg class="bm-svg" id="bmSvg" aria-hidden="true"></svg>
       <ul class="bm-src">
-        <li style="--c:#ffb703" data-k="0"><span class="sl sp">£</span><span><b>UK advertising spend</b><small>What every brand spends, by channel, and which way it's moving</small></span></li>
-        <li style="--c:#e8590c" data-k="1"><span class="sl cv">COM<i>vergence</i></span><span><b>COMvergence</b><small>Agency relationships, account moves and pitch activity</small></span></li>
-        <li style="--c:#0a66c2" data-k="2"><span class="sl ln">in</span><span><b>LinkedIn Sales Navigator</b><small>The people who decide, and when they change roles</small></span></li>
+        <li style="--c:#ffb703" data-k="0"><span class="sl lgx"><img src="/assets/tools/nielsen.svg" alt="Nielsen" width="251" height="40"></span><span><b>UK advertising spend</b><small>What every brand spends, by channel, and which way it's moving</small></span></li>
+        <li style="--c:#e8590c" data-k="1"><span class="sl lgx"><img src="/assets/tools/comvergence.png" alt="COMvergence" width="684" height="119"></span><span><b>Agency relationships</b><small>Who holds each account, agency moves and pitch activity</small></span></li>
+        <li style="--c:#0a66c2" data-k="2"><span class="sl lgx"><img src="/assets/tools/linkedin-sales-navigator.svg" alt="LinkedIn Sales Navigator" width="300" height="60"></span><span><b>Decision makers</b><small>The people who decide, and when they change roles</small></span></li>
         <li style="--c:#e03131" data-k="3"><span class="sl nw"><i></i><i></i><i></i></span><span><b>Trade press and news</b><small>Reviews, launches, agency wins and new leaders as they happen</small></span></li>
         <li style="--c:#0b9f8a" data-k="4"><span class="sl wb"></span><span><b>Brand websites and social</b><small>Campaigns and launches to build gifts around</small></span></li>
         <li style="--c:#7048e8" data-k="5"><span class="sl yr">↺</span><span><b>Your replies and pipeline</b><small>What's working, so every list gets sharper</small></span></li>
@@ -1540,15 +1577,15 @@ form.f{padding:30px 28px 26px}
     <div class="arena rv">
       <div class="gen">
         <div class="cloud" aria-label="Generic sales tools such as Cognism, Clay, Instantly, Apollo, ZoomInfo, Lusha, HubSpot, lemlist and LinkedIn Sales Navigator">
-          <span class="tool" style="--x:6%;--y:10%;--d:0s;--c:#1b1b3a">Cognism</span>
-          <span class="tool" style="--x:52%;--y:4%;--d:-1.2s;--c:#000">Clay</span>
-          <span class="tool" style="--x:24%;--y:30%;--d:-2.4s;--c:#2563eb">Instantly</span>
-          <span class="tool" style="--x:62%;--y:30%;--d:-.6s;--c:#e8590c">Apollo</span>
-          <span class="tool" style="--x:4%;--y:52%;--d:-3.1s;--c:#c92a2a">ZoomInfo</span>
-          <span class="tool" style="--x:42%;--y:56%;--d:-1.8s;--c:#5f3dc4">Lusha</span>
-          <span class="tool" style="--x:70%;--y:60%;--d:-2.7s;--c:#ff7a59">HubSpot</span>
-          <span class="tool" style="--x:14%;--y:78%;--d:-.9s;--c:#316bff">lemlist</span>
-          <span class="tool" style="--x:50%;--y:82%;--d:-3.6s;--c:#0a66c2">Sales Navigator</span>
+          <span class="tool" style="--x:6%;--y:10%;--d:0s;--c:#1b1b3a"><img src="/assets/tools/cognism.png" alt="Cognism"></span>
+          <span class="tool" style="--x:52%;--y:4%;--d:-1.2s;--c:#000"><img src="/assets/tools/clay.png" alt="Clay"></span>
+          <span class="tool" style="--x:24%;--y:30%;--d:-2.4s;--c:#2563eb"><img src="/assets/tools/instantly.png" alt="Instantly"></span>
+          <span class="tool" style="--x:62%;--y:30%;--d:-.6s;--c:#e8590c"><img src="/assets/tools/apollo.png" alt="Apollo"></span>
+          <span class="tool" style="--x:4%;--y:52%;--d:-3.1s;--c:#c92a2a"><img src="/assets/tools/zoominfo.png" alt="ZoomInfo"></span>
+          <span class="tool" style="--x:42%;--y:56%;--d:-1.8s;--c:#5f3dc4"><img src="/assets/tools/lusha.png" alt="Lusha"></span>
+          <span class="tool" style="--x:70%;--y:60%;--d:-2.7s;--c:#ff7a59"><img src="/assets/tools/hubspot.svg" alt="HubSpot"></span>
+          <span class="tool" style="--x:14%;--y:78%;--d:-.9s;--c:#316bff"><img src="/assets/tools/lemlist.png" alt="lemlist"></span>
+          <span class="tool" style="--x:50%;--y:82%;--d:-3.6s;--c:#0a66c2"><img src="/assets/tools/linkedin-sales-navigator.svg" alt="LinkedIn Sales Navigator"></span>
         </div>
         <p class="gen-c"><b>Built to sell anything.</b> Headcount, job titles, email sequences. Who to email, not why they'd listen.</p>
       </div>
