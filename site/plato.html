@@ -571,174 +571,710 @@ form.f{padding:30px 28px 26px}
 @media (prefers-reduced-motion:reduce){.prail-t{animation:none!important}}
 .csx{margin:8px 0 0;font-weight:700;font-size:15px;opacity:.85}
 </style>
+<style id="p5css">
+/* Plato landing page v5: hero, scroll story, proof, comparison, problems, day, crew */
+.p5{--ease:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.34,1.56,.64,1);--cream:#f0ede8;position:relative}
+.p5 h2{font-size:clamp(38px,5.4vw,72px)}
+.p5 .lede{margin-top:18px}
+
+/* hero, matched to the homepage */
+.ph{background:var(--blue);color:var(--cream);overflow:hidden;padding:clamp(56px,8vw,104px) 0 0}
+.ph .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;animation:p5drift 18s ease-in-out infinite alternate}
+.ph .blob.a{width:420px;height:420px;background:var(--teal);right:-120px;top:40px}
+.ph .blob.b{width:320px;height:320px;background:#7b9bff;left:40%;bottom:-160px;animation-duration:24s}
+@keyframes p5drift{to{transform:translate(-60px,40px) scale(1.1)}}
+.ph-in{position:relative}
+.ph-h{font-size:clamp(46px,8.6vw,124px);letter-spacing:-.05em;line-height:.98;margin:0}
+.ph-l{display:block}
+.swl{white-space:nowrap}
+.swp{display:inline-block;background:var(--cream);color:var(--blue);padding:0 .12em .02em;margin:.05em 0;box-shadow:.06em .06em 0 var(--ink);overflow:hidden;vertical-align:bottom;white-space:nowrap;box-sizing:content-box;transition:width .45s var(--ease);clip-path:inset(0 -.2em -.2em -.2em)}
+.swp span{display:inline-block;transition:transform .45s var(--ease),opacity .18s}
+.swp span.out{transform:translateY(-100%);opacity:0}
+.swp span.in0{transform:translateY(100%);opacity:0;transition:none}
+.ph-lede{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:36em;margin:26px 0 0;opacity:.94}
+.ph-lede b{background:var(--cream);color:var(--blue);padding:0 .2em}
+.ph-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.ph .btn img{width:30px;height:30px;border-radius:50%;margin-left:-8px;border:2px solid var(--ink);transition:transform .3s var(--pop)}
+.ph .btn:hover img{transform:rotate(-12deg) scale(1.08)}
+.ph .btn-l .play{background:var(--blue)}
+.ph .btn-l:hover .play{background:var(--cream)}
+.ph .btn-l:hover .play:after{border-left-color:var(--blue)}
+.ph-ghost{background:transparent!important;color:var(--cream)!important;border-color:var(--cream)!important;box-shadow:none!important}
+.ph-ghost:hover{background:var(--cream)!important;color:var(--blue)!important}
+.ph .lgs{margin-top:clamp(48px,6vw,80px);border-top:1px solid rgba(240,237,232,.22);padding:22px 0 30px}
+.ph .lgk{font-size:15px;font-weight:700;opacity:.9;margin:0 auto 16px;max-width:1200px;padding:0 28px}
+
+/* scroll story */
+.st{padding:clamp(80px,10vw,120px) 0 0}
+.st-head{max-width:820px}
+.st-track{height:420vh;position:relative}
+.st-stick{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;align-items:center}
+.st-g{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(28px,4vw,64px);align-items:center;width:100%}
+.st-rail{display:flex;gap:8px;margin-bottom:30px}
+.st-rail button{flex:1;border:0;background:none;text-align:left;font-weight:700;font-size:15px;color:var(--mute);padding:0;transition:color .3s}
+.st-rail button i{display:block;height:5px;background:var(--rule);margin-bottom:10px;overflow:hidden}
+.st-rail button b{display:block;height:100%;width:0;background:var(--blue)}
+.st-rail button.on{color:var(--ink)}
+.st-steps{display:grid}
+.st-s{grid-area:1/1;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .6s var(--ease);pointer-events:none}
+.st-s.on{opacity:1;transform:none;pointer-events:auto}
+.st-n{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 10px;background:var(--blue);color:#fff;font-weight:800;font-size:17px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin-bottom:22px}
+.st-s h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.045em;line-height:1;margin-bottom:16px}
+.st-s p{font-size:18px;color:var(--ink2);max-width:30em}
+.st-s ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.st-s li{display:flex;gap:10px;align-items:center;font-weight:600}
+.st-s li:before{content:"";width:20px;height:20px;flex:none;border-radius:50%;background:var(--nora) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.st-s.on li{animation:p5up .5s var(--ease) both}
+.st-s.on li:nth-child(2){animation-delay:.08s}.st-s.on li:nth-child(3){animation-delay:.16s}
+@keyframes p5up{from{opacity:0;transform:translateY(10px)}}
+.frm{background:var(--paper);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.frm-b{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--rule);background:#fbfaf7}
+.frm-b i{width:10px;height:10px;border-radius:50%;background:#d8d3ca}
+.frm-b span{margin-left:10px;font-size:12px;color:var(--mute);background:var(--bg);padding:3px 12px;border-radius:20px}
+.frm-c{position:relative;height:min(500px,60vh);overflow:hidden}
+.st-v{position:absolute;inset:0;padding:22px 24px;opacity:0;transform:scale(.97) translateY(14px);transition:opacity .45s,transform .6s var(--ease);pointer-events:none}
+.st-v.on{opacity:1;transform:none}
+.v-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.v-h b{font-size:18px;letter-spacing:-.02em}
+.chip{font-size:12px;font-weight:600;background:var(--bg);border:1px solid var(--rule);padding:4px 10px;border-radius:20px;white-space:nowrap}
+.bl{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;background:var(--bc);color:#fff;font-weight:800;font-size:13px;border:2px solid var(--ink)}
+.fit{list-style:none;display:grid;gap:8px}
+.fit li{display:grid;grid-template-columns:38px 1fr 30% 34px;align-items:center;gap:12px;padding:8px 10px;background:#fff;border:1px solid var(--rule);opacity:0;transform:translateX(30px)}
+.v1.on .fit li{animation:p5in .55s var(--ease) both;animation-delay:calc(var(--d)*.09s + .1s)}
+@keyframes p5in{to{opacity:1;transform:none}}
+.fit .nm b{display:block;font-size:15px;line-height:1.2}.fit .nm small{font-size:12px;color:var(--mute)}
+.fb{height:8px;background:var(--bg);border-radius:8px;overflow:hidden}
+.fb i{display:block;height:100%;width:0;background:var(--nora);border-radius:8px;transition:width 1s var(--ease)}
+.v1.on .fb i{width:var(--w);transition-delay:calc(var(--d)*.09s + .4s)}
+.fit em{font-style:normal;font-weight:800;font-size:18px;text-align:right}
+.v-note{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;font-weight:600;background:#e6faf6;border:1px solid var(--nora);padding:8px 12px;opacity:0}
+.v1.on .v-note{animation:p5in .5s var(--ease) 1s both}
+.v-note .pav{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;border:1.5px solid var(--ink)}
+.v-note .pav svg{width:100%;height:100%}
+.v-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.v-brand b{display:block;font-size:19px}.v-brand small{font-size:13px;color:var(--mute)}
+.fitb{margin-left:auto;font-weight:800;font-size:14px;background:var(--teal);border:2px solid var(--ink);padding:4px 10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile5{background:#fff;border:1px solid var(--rule);padding:10px;display:flex;flex-direction:column;gap:3px;min-height:112px;opacity:0;transform:translateY(12px)}
+.v2.on .tile5{animation:p5in .5s var(--ease) both}.v2.on .tile5:nth-child(2){animation-delay:.1s}.v2.on .tile5:nth-child(3){animation-delay:.2s}.v2.on .tile5:nth-child(4){animation-delay:.3s}
+.tile5 small{font-size:11px;color:var(--mute);font-weight:600}
+.tile5 b{font-size:15px;line-height:1.15}
+.tile5 span{font-size:12px;color:var(--mute)}
+.tile5 .dn{color:var(--otis);font-weight:700}
+.tile5 svg{width:100%;height:30px}
+.spk{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200}
+.v2.on .spk{transition:stroke-dashoffset 1.4s var(--ease) .4s;stroke-dashoffset:0}
+.gauge svg{height:46px}
+.g0{fill:none;stroke:var(--bg);stroke-width:10}
+.g1{fill:none;stroke:var(--otis);stroke-width:10;stroke-dasharray:132;stroke-dashoffset:132}
+.v2.on .g1{transition:stroke-dashoffset 1.2s var(--ease) .5s;stroke-dashoffset:24}
+.nd{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;transform-origin:50px 50px;transform:rotate(-80deg)}
+.v2.on .nd{transition:transform 1.2s var(--pop) .5s;transform:rotate(58deg)}
+.hot{color:var(--otis)}
+.why{margin-top:12px;background:#fff;border:1px solid var(--otis);padding:12px 14px;opacity:0}
+.v2.on .why{animation:p5in .5s var(--ease) .7s both}
+.why b{font-size:14px}
+.why ul{list-style:none;display:grid;gap:5px;margin-top:6px}
+.why li{font-size:13.5px;display:flex;gap:8px}
+.why li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--otis);margin-top:7px;flex:none}
+.tmr{font-size:13px;color:var(--mute);font-weight:600}.tmr-n{font-size:18px;color:var(--ink);font-weight:800}
+.q{position:relative;height:190px}
+.amsg{position:absolute;left:0;right:0;top:0;background:#fff;border:1px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px}
+.amsg .to{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.amsg p{font-size:15px;line-height:1.45}
+.gift{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:700;background:#fff4e0;border:1px solid var(--gus);padding:3px 9px}
+.gift:before{content:"";width:10px;height:10px;background:var(--gus);border-radius:2px}
+.m2{transform:translateY(16px) scale(.97);z-index:1}.m3{transform:translateY(32px) scale(.94);z-index:0}.m1{z-index:2}
+.stamp{position:absolute;right:14px;top:12px;font-weight:800;font-size:13px;color:#fff;background:var(--nora);padding:4px 10px;border:2px solid var(--ink);transform:rotate(-6deg) scale(0);opacity:0}
+.v3.on .m1{animation:p5fly 4.8s var(--ease) infinite}
+.v3.on .m1 .stamp{animation:p5stamp 4.8s infinite}
+.v3.on .m2{animation:p5rise 4.8s var(--ease) infinite}
+@keyframes p5stamp{0%,22%{opacity:0;transform:rotate(-6deg) scale(0)}28%,52%{opacity:1;transform:rotate(-6deg) scale(1)}60%,100%{opacity:0}}
+@keyframes p5fly{0%,48%{transform:none;opacity:1}62%{transform:translateX(120%) rotate(8deg);opacity:0}63%,85%{transform:translateY(32px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+@keyframes p5rise{0%,55%{transform:translateY(16px) scale(.97)}70%,100%{transform:translateY(0) scale(1)}}
+.apb{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:22px}
+.apb .qn{margin-right:auto;border:0!important;background:none!important;padding:0!important;font-weight:600!important;color:var(--mute)}
+.apb span{font-weight:700;font-size:14px;padding:9px 16px;border:2px solid var(--ink);background:var(--paper)}
+.apb .apok{background:var(--teal);box-shadow:3px 3px 0 var(--ink)}
+.v3.on .apb .apok{animation:p5press 4.8s infinite}
+@keyframes p5press{0%,18%,30%,100%{transform:none;box-shadow:3px 3px 0 var(--ink)}22%{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}}
+.grid12{display:grid;grid-template-columns:70px repeat(12,1fr);gap:5px;align-items:center}
+.gl{font-size:12px;font-weight:700;color:var(--mute)}
+.gc{height:28px;background:var(--bg);border:1px solid var(--rule)}
+.gc.f{background:var(--c);border-color:var(--ink);transform:scale(0);transition:transform .35s var(--pop)}
+.v4.on .gc.f{transform:none;transition-delay:calc(var(--d)*.045s + .2s)}
+.team{display:flex;align-items:center;gap:6px;margin-top:20px;flex-wrap:wrap}
+.tm{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;border:2px solid var(--paper);margin-left:-10px;box-shadow:0 0 0 1px var(--ink)}
+.tm:first-child{margin-left:0}
+.team b{margin-left:8px;font-size:14px}
+.qtr{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--mute)}
+.qtr i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+.qtr i.on{background:var(--blue)}
+.hap{margin-top:10px;display:grid;gap:2px;background:#fff;border:1px solid var(--rule);padding:10px 14px;opacity:0}
+.v2.on .hap{animation:p5in .5s var(--ease) .9s both}
+.hap b{font-size:13px}.hap span{font-size:14px}.hap small{font-size:12px;color:var(--mute)}
+.wk{display:grid;gap:6px;margin-top:16px}
+.wk-n{font-size:13px;font-weight:800}
+.wk-i{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--rule);padding:8px 12px;opacity:0;transform:translateX(20px)}
+.wk-i:before{content:"";width:10px;height:10px;background:var(--c);flex:none}
+.v4.on .wk-i{animation:p5in .45s var(--ease) both}.v4.on .wk-i:nth-child(2){animation-delay:.9s}.v4.on .wk-i:nth-child(3){animation-delay:1.05s}.v4.on .wk-i:nth-child(4){animation-delay:1.2s}
+.illus{font-size:13px;color:var(--mute);margin-top:22px}
+@media (max-width:900px){
+  .st-track{height:440vh}
+  .st-stick{top:64px;height:calc(100vh - 64px);align-items:flex-start;padding-top:14px}
+  .st-g{grid-template-columns:1fr;gap:16px}
+  .st-art{order:-1}
+  .frm-c{height:min(340px,42vh)}
+  .st-v{padding:14px;transform-origin:top center}
+  .frm{box-shadow:6px 6px 0 var(--ink)}
+  .st-rail{margin-bottom:14px}
+  .st-s h3{font-size:26px;margin-bottom:8px}.st-s p{font-size:16px}.st-s ul{display:none}
+  .st-n{min-width:36px;height:36px;font-size:14px;margin-bottom:10px}
+  .tiles{grid-template-columns:1fr 1fr}.tile5{min-height:0}.why,.hap,.wk{display:none}
+  .fit li{grid-template-columns:32px 1fr 22% 28px;padding:6px 8px;gap:8px}.bl{width:32px;height:32px;font-size:11px}
+  .v-note{display:none}.illus{display:none}.v1 .chip,.apb .qn{display:none}
+  .grid12{grid-template-columns:52px repeat(12,1fr);gap:3px}.gc{height:20px}
+  .amsg p{font-size:13.5px}.q{height:200px}.apb{margin-top:10px}
+}
+@media (max-width:900px) and (max-height:700px){.st-s p{display:none}}
+
+/* proof */
+.pr{background:var(--blue);color:var(--cream);padding:clamp(80px,10vw,120px) 0}
+.pr .hl{color:var(--teal)}
+.pr .lede{color:var(--cream);opacity:.9}
+.pr-head{max-width:800px;margin-bottom:48px}
+.pr-g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pc5{background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px 26px;display:flex;flex-direction:column;min-height:520px;transition:transform .25s var(--ease)}
+.pc5:hover{transform:translate(-3px,-3px)}
+.pc5.rv{opacity:0;transform:translateY(40px)}
+.pc5.rv.in{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--ease)}
+.pc5:nth-child(2).in{transition-delay:.12s}.pc5:nth-child(3).in{transition-delay:.24s}
+.pc5.blu{background:var(--ink);color:var(--cream)}
+.pc5.pur{background:#6c4cf0;color:#fff}
+.pc-lg{height:34px;display:flex;align-items:center}
+.pc-lg img{height:100%;width:auto;max-width:220px;object-fit:contain}
+.pc-lg.wh img{filter:brightness(0) invert(1)}
+.ezw{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.pc-n{font-size:clamp(72px,7.2vw,112px);font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:28px;font-variant-numeric:tabular-nums}
+.pc5:not(.blu):not(.pur) .pc-n{color:var(--blue)}
+.pc-l{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
+.pc-c{margin-top:auto;padding-top:18px;font-size:15px;opacity:.85}
+.stk{position:relative;display:flex;align-items:flex-end;gap:22px;margin-top:auto;padding-top:26px;height:230px}
+.sc{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.sc>span{font-size:13px;font-weight:700;color:var(--mute)}
+.blk-w{display:flex;flex-direction:column-reverse;gap:4px}
+.blk-w i{height:38px;background:#d8d3ca;border:2px solid var(--ink);transform:translateY(-140px);opacity:0}
+.aft .blk-w i{background:var(--blue)}
+.in .blk-w i{animation:p5drop .6s var(--pop) both;animation-delay:calc(var(--d)*.22s + .3s)}
+@keyframes p5drop{to{transform:none;opacity:1}}
+.x4{position:absolute;right:-6px;top:0;font-weight:800;font-size:18px;background:var(--teal);border:2px solid var(--ink);padding:4px 10px;transform:scale(0) rotate(-8deg)}
+.in .x4{animation:p5pop .5s var(--pop) 1.5s both}
+@keyframes p5pop{to{transform:scale(1) rotate(-8deg)}}
+.lc{position:relative;margin-top:auto;padding-top:30px}
+.lc svg{width:100%;height:170px;overflow:visible}
+.ln5{fill:none;stroke:var(--teal);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.in .ln5{transition:stroke-dashoffset 1.8s var(--ease) .3s;stroke-dashoffset:0}
+.ar5{opacity:0}.in .ar5{transition:opacity 1s 1s;opacity:1}
+.fl{position:absolute;font-weight:800;font-size:13px;padding:5px 10px;border:2px solid var(--cream);background:var(--ink);color:var(--cream);opacity:0;transform:translateY(8px)}
+.fl.f1{left:30%;top:52%}.fl.f2{right:0;top:0;background:var(--teal);color:var(--ink);border-color:var(--ink)}
+.in .fl{transition:opacity .4s,transform .5s var(--pop);opacity:1;transform:none}
+.in .fl.f1{transition-delay:1.3s}.in .fl.f2{transition-delay:1.8s}
+.mo{display:flex;justify-content:space-between;font-size:12px;font-weight:700;opacity:.7;margin-top:8px}
+.tenx{margin-top:auto;padding-top:26px;display:grid;gap:12px}
+.txr{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:10px}
+.txr span{font-size:13px;font-weight:700;opacity:.85}
+.txr i{display:block;height:30px;border:2px solid var(--ink);background:repeating-linear-gradient(90deg,var(--teal) 0 calc(10% - 3px),#6c4cf0 calc(10% - 3px) 10%);width:10%}
+.txr .b0{width:10%;background:var(--teal)}
+.txr .b1{width:10%;transition:width 1.6s var(--ease) .4s}
+.in .txr .b1{width:100%}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:22px}
+.six span{display:grid;place-items:center;height:44px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);font-size:12px;font-weight:800;transform:scale(0)}
+.in .six span{animation:p5pop2 .45s var(--pop) both;animation-delay:calc(var(--d)*.14s + 1.2s)}
+@keyframes p5pop2{to{transform:none}}
+@media (max-width:980px){.pr-g{grid-template-columns:1fr}.pc5{min-height:0}.stk{height:200px}}
+
+/* comparison */
+.cmp5{padding:clamp(80px,10vw,120px) 0}
+.cp-head{max-width:1000px;margin-bottom:46px}
+.arena{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:stretch}
+.gen{border:2px dashed rgba(8,8,8,.3);padding:22px;display:flex;flex-direction:column;background:rgba(255,255,255,.35)}
+.cloud{position:relative;height:300px}
+.tool{position:absolute;left:var(--x);top:var(--y);font-weight:800;font-size:clamp(15px,1.4vw,19px);letter-spacing:-.02em;color:var(--c);background:#fff;border:1px solid var(--rule);padding:9px 14px;border-radius:40px;box-shadow:0 6px 18px rgba(8,8,8,.07);animation:p5float 6s ease-in-out infinite;animation-delay:var(--d);white-space:nowrap;filter:saturate(.75);transition:filter .3s,opacity .3s}
+.tool:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+@keyframes p5float{0%,100%{transform:translate(0,0)}33%{transform:translate(6px,-10px)}66%{transform:translate(-6px,6px)}}
+.arena.in .tool{animation-name:p5float,p5dim;animation-duration:6s,1s;animation-iteration-count:infinite,1;animation-delay:var(--d),2.4s;animation-fill-mode:none,forwards}
+@keyframes p5dim{to{opacity:.8;filter:grayscale(.7)}}
+.gen-c{font-size:16px;color:var(--ink2);margin-top:14px}
+.gen-c b{color:var(--ink)}
+.vs{align-self:center;width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.plt{background:var(--blue);color:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:24px;display:flex;flex-direction:column}
+.plt-h{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.plt-h img{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);animation:p5bob 3s ease-in-out infinite}
+.plt-h b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1}
+.plt-h small{font-size:14px;opacity:.85}
+.sig{list-style:none;display:grid}
+.sig li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-top:1px solid rgba(255,255,255,.22);opacity:0;transform:translateX(24px)}
+.arena.in .sig li{animation:p5in .5s var(--ease) both;animation-delay:calc(var(--d)*.16s + .5s)}
+.sig span{font-size:15px;opacity:.85}
+.sig b{text-align:right;font-size:15px}
+.sig .hot{background:var(--teal);color:var(--ink);padding:1px 8px}
+.plt-c{margin-top:auto;padding-top:14px;font-weight:700;font-size:17px}
+.ct5{margin-top:56px;border:2px solid var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
+.ct-r{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;border-top:1px solid var(--rule)}
+.ct-r>span{padding:14px 20px;font-size:16px}
+.ct-h{border-top:0}.ct-h>span{font-weight:800;font-size:15px;padding-top:16px;padding-bottom:16px}
+.ct-r .pl{background:rgba(44,86,237,.07);font-weight:700}
+.ct-h .pl{background:var(--blue);color:#fff}
+.ct-r .y,.ct-r .n,.ct-r .p{display:flex;align-items:center;gap:9px;font-weight:700}
+.ct-r .y:before,.ct-r .n:before,.ct-r .p:before{content:"";width:22px;height:22px;border-radius:50%;flex:none}
+.ct-r .y:before{background:var(--nora) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.ct-r .n{color:var(--mute);font-weight:600}
+.ct-r .n:before{background:#e3dfd8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 7l6 6M13 7l-6 6' fill='none' stroke='%23807b73' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100%}
+.ct-r .p{color:var(--mute);font-weight:600}
+.ct-r .p:before{background:linear-gradient(90deg,#b8b2a8 50%,#e3dfd8 50%)}
+.ct5.rv .ct-r:not(.ct-h) .pl:before{transform:scale(0)}
+.ct5.in .ct-r:not(.ct-h) .pl:before{animation:p5pop2 .4s var(--pop) both;animation-delay:calc(var(--d)*.12s + .3s)}
+.pi{margin-top:70px;display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.pi h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.045em;line-height:1}
+.pi h3 span{color:var(--blue);display:block}
+.pi p{font-size:18px;color:var(--ink2);margin-top:16px}
+.tlx{position:relative;background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:22px 22px 26px}
+.tl-m{display:grid;grid-template-columns:repeat(10,1fr);font-size:12px;font-weight:700;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:6px}
+.tl-sig,.tl-you{position:relative;height:78px}
+.ev{position:absolute;left:var(--x);top:10px;font-size:12.5px;background:#fff;border:1px solid var(--ink);padding:5px 9px;white-space:nowrap;opacity:0;transform:translateY(-8px)}
+.ev:after{content:"";position:absolute;left:12px;bottom:-12px;width:2px;height:11px;background:var(--ink)}
+.pi.in .ev{animation:p5in .45s var(--ease) both;animation-delay:calc(var(--d)*.3s + .4s)}
+.tl-bar{position:relative;height:28px;background:var(--bg);border:1px solid var(--rule)}
+.today{position:absolute;left:0;top:-6px;bottom:-6px;width:3px;background:var(--ink);font-size:0}
+.today:after{content:"Today";position:absolute;left:7px;bottom:-22px;font-size:11px;font-weight:800}
+.win{position:absolute;left:52%;width:34%;top:-6px;bottom:-6px;background:repeating-linear-gradient(-45deg,var(--otis) 0 6px,#f25c5c 6px 12px);border:2px solid var(--ink);transform:scaleX(0);transform-origin:left}
+.pi.in .win{transition:transform .9s var(--ease) 1.4s;transform:none}
+.win b{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;font-size:13px;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.tl-you{height:86px;margin-top:10px}
+.tp{position:absolute;left:var(--x);top:10px;font-size:11.5px;font-weight:800;background:var(--teal);border:2px solid var(--ink);padding:4px 8px;transform:scale(0)}
+.pi.in .tp{animation:p5pop2 .4s var(--pop) both;animation-delay:calc(var(--d)*.18s + 2.1s)}
+.tl-you em{position:absolute;right:0;bottom:4px;font-style:normal;font-size:13px;font-weight:700;color:var(--nora)}
+@media (max-width:980px){
+  .arena{grid-template-columns:1fr}.vs{justify-self:center;margin:-8px 0}
+  .cloud{height:250px}
+  .ct-r{grid-template-columns:1.3fr .8fr .8fr}.ct-r>span{padding:12px 12px;font-size:14px}
+  .ct-r .y:before,.ct-r .n:before,.ct-r .p:before{width:18px;height:18px}
+  .pi{grid-template-columns:1fr}
+  .tlx{overflow-x:auto}.tlx>*{min-width:620px}
+}
+
+/* problems, zig zag */
+.pb{padding:clamp(70px,9vw,110px) 0}
+.pb-head{max-width:820px;margin-bottom:40px}
+.zz{display:grid;gap:clamp(50px,7vw,90px)}
+.z{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.z.rv{opacity:0;transform:translateX(-60px)}.z.rv.rev{transform:translateX(60px)}
+.z.rv.in{opacity:1;transform:none;transition:opacity .7s,transform .9s var(--ease)}
+.z.rev .z-v{order:2}
+.z-n{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:19px;margin-bottom:16px}
+.z-q{font-size:clamp(26px,2.8vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:14px}
+.z-t p:last-child{font-size:18px;color:var(--ink2);max-width:30em}
+.z-v{position:relative;height:320px;background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.rad{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(4,1fr);gap:16px;padding:30px}
+.rad .d5{width:22px;height:22px;border-radius:50%;background:#dcd7cf;align-self:center;justify-self:center;transition:background .4s,transform .4s var(--pop)}
+.in .rad .d5.hit{background:var(--nora);transform:scale(1.5);box-shadow:0 0 0 6px rgba(11,159,138,.2);animation:p5ping 2s 1.4s infinite}
+.in .rad .d5.hit{transition-delay:calc(var(--d)*.25s + .4s)}
+@keyframes p5ping{0%{box-shadow:0 0 0 0 rgba(11,159,138,.5)}70%,100%{box-shadow:0 0 0 14px rgba(11,159,138,0)}}
+.tag{position:absolute;font-size:13px;font-weight:800;background:var(--ink);color:var(--bg);padding:5px 10px;opacity:0;transform:translateY(8px);white-space:nowrap}
+.t1{left:50%;top:11%}.t2{left:72%;top:36%}.t3{left:41%;top:83%}
+.in .tag{transition:opacity .4s,transform .5s var(--pop);opacity:1;transform:none}
+.in .t1{transition-delay:.9s}.in .t2{transition-delay:1.15s}.in .t3{transition-delay:1.4s}
+.sndv .ap{position:absolute;left:18px;top:50%;transform:translateY(-50%);background:var(--teal);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 14px;z-index:2}
+.sndv .ap b{display:block;font-size:16px}.sndv .ap span{font-size:13px}
+.pth{position:absolute;inset:0;width:100%;height:100%}
+.pth path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 6;opacity:.35}
+.dst{position:absolute;right:18px;background:#fff;border:2px solid var(--ink);padding:10px 12px;display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-items:center;z-index:2}
+.dst b{grid-row:span 2;width:36px;height:36px;display:grid;place-items:center;color:#fff;font-size:17px;border-radius:6px}
+.dst.li{top:13%}.dst.li b{background:#0a66c2}
+.dst.em{bottom:13%}.dst.em b{background:var(--blue)}
+.dst span{font-weight:700;font-size:14px}.dst small{font-size:12px;color:var(--mute)}
+.env{position:absolute;left:22%;top:50%;width:26px;height:18px;background:var(--paper);border:2px solid var(--ink);opacity:0;z-index:1}
+.env:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49%,var(--ink) 50%,transparent 54%),linear-gradient(to bottom left,transparent 49%,var(--ink) 50%,transparent 54%);background-size:100% 100%;opacity:.6}
+.in .env.e1{animation:p5envU 5.4s ease-in-out .4s infinite}
+.in .env.e2{animation:p5envD 5.4s ease-in-out 2.2s infinite}
+.in .env.e3{animation:p5envU 5.4s ease-in-out 4s infinite}
+@keyframes p5envU{0%{opacity:0;transform:none}8%{opacity:1}45%{opacity:1;left:68%;top:22%}52%,100%{opacity:0;left:68%;top:22%}}
+@keyframes p5envD{0%{opacity:0;transform:none}8%{opacity:1}45%{opacity:1;left:68%;top:76%}52%,100%{opacity:0;left:68%;top:76%}}
+.rw{display:grid;place-items:center;padding:24px}
+.mcard{background:#fff;border:1px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:18px 20px;width:100%;max-width:440px}
+.mcard .to{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:10px}
+.mcard .oldm{font-size:15px;color:var(--mute);position:relative;transition:opacity .5s,max-height .6s;max-height:120px;overflow:hidden}
+.mcard .oldm:after{content:"";position:absolute;left:0;top:50%;height:2px;width:0;background:var(--otis);transition:width .7s var(--ease) .5s}
+.in .mcard .oldm:after{width:100%}
+.mcard.sw2 .oldm{opacity:0;max-height:0}
+.mcard .newm{font-size:16px;line-height:1.45;min-height:0}
+.mcard .newm:after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--blue);vertical-align:-3px;margin-left:2px;animation:p5blink 1s steps(1) infinite}
+@keyframes p5blink{50%{opacity:0}}
+.mcard .gift{opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s var(--pop)}
+.mcard.fin .gift{opacity:1;transform:none}
+@media (max-width:900px){.z{grid-template-columns:1fr}.z.rev .z-v{order:0}.z-v{height:280px}.rad{gap:10px;padding:20px}.rad .d5{width:16px;height:16px}}
+
+/* the day */
+.tm5{background:var(--blue);color:var(--cream);padding:clamp(80px,10vw,120px) 0}
+.tm5 .hl{color:var(--teal)}
+.tm5 .lede{color:var(--cream);opacity:.9}
+.tm-head{max-width:820px;margin-bottom:44px}
+.day{background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);display:grid;grid-template-columns:340px 1fr}
+.you3{padding:28px 26px;border-right:2px solid var(--ink);position:relative;display:flex;flex-direction:column}
+.clk{display:flex;align-items:baseline;gap:6px;font-weight:800}
+.clk span{font-size:64px;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.clk small{font-size:20px}
+.you3 ol{list-style:none;display:grid;gap:10px;margin-top:22px}
+.you3 li{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--rule);background:#fff;transition:background .3s,border-color .3s,transform .3s var(--pop)}
+.you3 li .kn{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid var(--ink);font-weight:800;font-size:14px;transition:background .3s}
+.you3 li b{display:block;font-size:16px;line-height:1.2}
+.you3 li small{font-size:13px;color:var(--mute)}
+.you3 li.on{border-color:var(--ink);transform:translateX(6px);box-shadow:4px 4px 0 var(--ink)}
+.you3 li.apok .kn{background:var(--teal);font-size:0}
+.you3 li.apok .kn:after{content:"";width:12px;height:7px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px)}
+.dn5{margin-top:18px;align-self:flex-start;font-weight:800;font-size:15px;background:var(--teal);border:2px solid var(--ink);padding:6px 12px;transform:scale(0) rotate(-4deg);transition:transform .45s var(--pop)}
+.dn5.on{transform:scale(1) rotate(-4deg)}
+.lane-w{padding:28px 26px 30px;position:relative;display:flex;flex-direction:column}
+.hrs{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mute);margin-left:64px}
+.lane{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-top:12px}
+.lane .lb{font-weight:800;font-size:14px}
+.lane .tr{position:relative;height:34px;background:var(--bg);border:1px solid var(--rule)}
+.ych{position:absolute;left:0;top:-1px;bottom:-1px;width:2.2%;min-width:14px;background:var(--blue);border:2px solid var(--ink)}
+.ych em{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;font-weight:800;white-space:nowrap;color:var(--blue)}
+.pfill{position:absolute;left:0;top:-1px;bottom:-1px;width:0;background:repeating-linear-gradient(-45deg,var(--teal) 0 10px,#7ef0de 10px 20px);border:2px solid var(--ink);border-left:0}
+.now{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--ink);left:0}
+.evs{position:relative;flex:1;min-height:230px;margin:16px 0 0 64px}
+.evc{position:absolute;left:var(--x);top:6px;transform:translate(-50%,10px) scale(.9);opacity:0;display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:7px 10px 7px 7px;width:178px;font-size:12.5px;line-height:1.25;transition:opacity .35s,transform .45s var(--pop)}
+.evc.r1{top:78px}.evc.r2{top:150px}
+.evc:before{content:"";position:absolute;left:50%;top:-12px;width:2px;height:10px;background:var(--ink)}
+.evc.r1:before,.evc.r2:before{display:none}
+.evc b{display:block;font-size:11.5px;color:var(--mute)}
+.evc .pav{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;border:1.5px solid var(--ink)}
+.evc .pav svg,.evc .pav img{width:100%;height:100%;object-fit:cover}
+.evc.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.evc.hot{background:#fff1f1;border-color:var(--otis)}
+.evc:first-child{transform:translate(-20%,10px) scale(.9)}.evc:first-child.on{transform:translate(-20%,0)}
+.evc:last-child{transform:translate(-82%,10px) scale(.9)}.evc:last-child.on{transform:translate(-82%,0)}
+@media (max-width:1100px){.evc{width:150px;font-size:12px}}
+@media (max-width:900px){
+  .day{grid-template-columns:1fr}.you3{border-right:0;border-bottom:2px solid var(--ink)}
+  .hrs{margin-left:64px}
+  .evs{margin:16px 0 0;min-height:0;display:grid;gap:8px}
+  .evc,.evc.r1,.evc.r2,.evc:first-child,.evc:last-child{position:relative;left:auto;top:auto;width:auto;transform:translateY(8px)}
+  .evc.on,.evc:first-child.on,.evc:last-child.on{transform:none}
+  .evc:before{display:none}
+}
+
+/* crew, moving left to right on its own */
+.cw{padding:clamp(80px,10vw,120px) 0;overflow:hidden}
+.cw-head{margin-bottom:36px}
+.cw-m{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);outline:none}
+.cw-t{display:flex;width:max-content;animation:p5crew 46s linear infinite;padding:6px 0 20px}
+.cw-m:hover .cw-t,.cw-m:focus-within .cw-t{animation-play-state:paused}
+@keyframes p5crew{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.cw-t .cc{flex:0 0 300px;margin-right:24px}
+.cw-t .cc:hover{transform:translateY(-6px) rotate(-1deg)}
+.cw-t .cf svg>g{animation:p5bob 3.2s ease-in-out infinite;transform-origin:60px 120px;animation-delay:var(--bd,0s)}
+.cw-t .cf img{animation:p5bob 3.4s ease-in-out infinite}
+.cw-t .eyes{animation:p5blink2 4.6s infinite;transform-box:fill-box;transform-origin:center;animation-delay:var(--bd,0s)}
+@keyframes p5bob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-1.5deg)}65%{transform:translateY(2px) rotate(1.2deg)}}
+@keyframes p5blink2{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.cw-t .cc:hover .cf svg>g{animation-duration:.9s}
+
+@media (prefers-reduced-motion:reduce){
+  .p5 *,.p5 *:before,.p5 *:after{animation:none!important;transition:none!important}
+  .st-s,.st-v{transition:none}
+  .fit li,.tile5,.why,.v-note,.sig li,.ev,.tp,.six span,.blk-w i,.x4,.fl,.tag,.evc,.z.rv,.pc5.rv{opacity:1!important;transform:none!important}
+  .fb i{width:var(--w)!important}.txr .b1{width:100%!important}.win{transform:none!important}.ln5{stroke-dashoffset:0!important}.ar5{opacity:1!important}
+}
+
+.ev.up{top:40px}.tp.up{top:44px}
+
+</style>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"></div>
 
 <header class="nav" id="nav"><div class="wrap">
   <a class="brand" href="https://scopeandlens.com" aria-label="Scope &amp; Lens home"><span class="tile"><svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><circle cx="10" cy="4.5" r="3.6" fill="#fff"/><circle cx="10" cy="13.5" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M6.2 25.8a3.8 3.8 0 0 1 7.6 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Plato</b><small>by Scope &amp; Lens</small></span></a>
-  <ul><li><a href="#results">Results</a></li><li><a href="#off">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <ul><li><a href="#story">How it works</a></li><li><a href="#results">Results</a></li><li><a href="#compare">Why Plato</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
   <div class="act"><a class="si" href="https://scopeandlens.com/portal/">Sign in</a><a class="btn btn-p btn-sm" href="#demo">Book a free demo</a></div>
 </div></header>
 
 <main id="top">
 
-<section class="hero hx"><div class="wrap">
-  <div class="hc22">
-    <div class="prail" aria-label="Results from agencies using this approach">
-      <div class="prail-t">
-        <span class="pc ez"><b>10X</b> pipeline value <em>Easier</em></span>
-        <span class="pc"><b>£0 to £2.5m</b> pipeline in 9 months <em>Media and comms agency</em></span>
-        <span class="pc"><b>300%</b> more new business <em>Upbeat</em></span>
-        <span class="pc ez dup" aria-hidden="true"><b>10X</b> pipeline value <em>Easier</em></span>
-        <span class="pc dup" aria-hidden="true"><b>£0 to £2.5m</b> pipeline in 9 months <em>Media and comms agency</em></span>
-        <span class="pc dup" aria-hidden="true"><b>300%</b> more new business <em>Upbeat</em></span>
-      </div>
+<section class="ph p5" id="hero">
+  <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span>
+  <div class="wrap ph-in">
+    <h1 class="ph-h"><span class="ph-l">All your agency</span><span class="ph-l swl"><span class="swp" id="sw"><span>prospecting</span></span></span><span class="ph-l">in 10 minutes a day.</span></h1>
+    <p class="ph-lede">Built only for marketing agencies, on marketing world data. Plato finds the brands worth winning and drafts what to send. <b>You just approve.</b></p>
+    <div class="ph-btns">
+      <a class="btn btn-p" href="#demo" data-pick="demo"><img src="/assets/nav-orb-img.png" alt="" width="64" height="64">Book a free demo <span class="ar">→</span></a>
+      <button class="btn btn-l" type="button" data-film><span class="play" aria-hidden="true"></span>Meet Plato</button>
+      <a class="btn ph-ghost" href="#demo" data-pick="trial">Start a free week <span class="ar">→</span></a>
     </div>
-    <h1>All your agency prospecting, <span class="hl">10 minutes a day.</span></h1>
-    <p class="lede">Built only for agencies, on marketing world data. Plato finds the brands worth winning and drafts what to send. You just approve.</p>
-    <div class="ctas">
-      <a class="btn btn-p" href="#demo" data-pick="demo">Book a free demo <span class="ar">→</span></a>
-      <a class="btn btn-l" href="#demo" data-pick="trial">Start a free week</a>
-    </div>
-    <div class="perks"><span>No card needed</span><span>Set up with you on one call</span><span>You approve every message</span></div>
   </div>
-  <div class="story" id="story">
-    <div class="sbars" aria-hidden="true"><i data-a="0"><b></b></i><i data-a="4.8"><b></b></i><i data-a="28"><b></b></i><i data-a="53.8"><b></b></i><i data-a="74.2"><b></b></i></div>
-    <video id="hv" muted playsinline autoplay loop preload="metadata" poster="/media/plato-lp/film4/poster-16x9.jpg" data-h="/media/plato-lp/film4/plato-guide-16x9.mp4" data-v="/media/plato-lp/film4/plato-guide-4x5.mp4" data-ph="/media/plato-lp/film4/poster-16x9.jpg" data-pv="/media/plato-lp/film4/poster-4x5.jpg" aria-label="Plato walks you through finding, warming and winning brands in ten minutes a day"></video>
-    <button class="snd" id="snd" type="button" aria-pressed="false"><span class="ic"></span><span class="lb">Sound on</span></button>
-  </div>
-  <div class="sch" role="tablist" aria-label="Jump to a part of the film"><button data-a="0" class="on">Meet Plato</button><button data-a="4.8">Find</button><button data-a="28">Why now</button><button data-a="53.8">Write and approve</button><button data-a="74.2">Results</button></div>
-</div></section>
-<section class="res" id="results">
-  <div class="lgs" aria-label="Brands we have pitched to"><p class="lgk">Brands we've pitched to</p><div class="lgm"><div class="lgt"><ul class="lgset"><li><img src="/assets/logos/bbc.png" alt="BBC" style="--h:24px"></li><li><img src="/assets/logos/netflix.png" alt="Netflix" style="--h:26px"></li><li><img src="/assets/logos/disney.png" alt="Disney" style="--h:23px"></li><li><img src="/assets/logos/kellogg-s.png" alt="Kellogg's" style="--h:30px"></li><li><img src="/assets/logos/nestl.png" alt="Nestlé" style="--h:26px"></li><li><img src="/assets/logos/mands.png" alt="M&amp;S" style="--h:26px"></li><li><img src="/assets/logos/ebay.png" alt="eBay" style="--h:28px"></li><li><img src="/assets/logos/natwest.png" alt="NatWest" style="--h:44px"></li><li><img src="/assets/logos/santander.png" alt="Santander" style="--h:26px"></li><li><img src="/assets/logos/philips.png" alt="Philips" style="--h:22px"></li><li><img src="/assets/logos/jcb.png" alt="JCB" style="--h:22px"></li><li><img src="/assets/logos/shell.png" alt="Shell" style="--h:36px"></li><li><img src="/assets/logos/ferrero.png" alt="Ferrero" style="--h:20px"></li><li><img src="/assets/logos/mulberry.png" alt="Mulberry" style="--h:22px"></li><li><img src="/assets/logos/new-look.png" alt="New Look" style="--h:30px"></li><li><img src="/assets/logos/ovo-energy.png" alt="OVO Energy" style="--h:28px"></li><li><img src="/assets/logos/tk-maxx.png" alt="TK Maxx" style="--h:24px"></li><li><img src="/assets/logos/merlin.png" alt="Merlin" style="--h:26px"></li><li><img src="/assets/logos/utilita.png" alt="Utilita" style="--h:24px"></li></ul><ul class="lgset" aria-hidden="true"><li><img src="/assets/logos/bbc.png" alt="BBC" style="--h:24px"></li><li><img src="/assets/logos/netflix.png" alt="Netflix" style="--h:26px"></li><li><img src="/assets/logos/disney.png" alt="Disney" style="--h:23px"></li><li><img src="/assets/logos/kellogg-s.png" alt="Kellogg's" style="--h:30px"></li><li><img src="/assets/logos/nestl.png" alt="Nestlé" style="--h:26px"></li><li><img src="/assets/logos/mands.png" alt="M&amp;S" style="--h:26px"></li><li><img src="/assets/logos/ebay.png" alt="eBay" style="--h:28px"></li><li><img src="/assets/logos/natwest.png" alt="NatWest" style="--h:44px"></li><li><img src="/assets/logos/santander.png" alt="Santander" style="--h:26px"></li><li><img src="/assets/logos/philips.png" alt="Philips" style="--h:22px"></li><li><img src="/assets/logos/jcb.png" alt="JCB" style="--h:22px"></li><li><img src="/assets/logos/shell.png" alt="Shell" style="--h:36px"></li><li><img src="/assets/logos/ferrero.png" alt="Ferrero" style="--h:20px"></li><li><img src="/assets/logos/mulberry.png" alt="Mulberry" style="--h:22px"></li><li><img src="/assets/logos/new-look.png" alt="New Look" style="--h:30px"></li><li><img src="/assets/logos/ovo-energy.png" alt="OVO Energy" style="--h:28px"></li><li><img src="/assets/logos/tk-maxx.png" alt="TK Maxx" style="--h:24px"></li><li><img src="/assets/logos/merlin.png" alt="Merlin" style="--h:26px"></li><li><img src="/assets/logos/utilita.png" alt="Utilita" style="--h:24px"></li></ul></div></div></div>
-  <div class="wrap" style="padding-top:clamp(40px,5vw,60px)">
-    <div class="head rv rh22"><h2>Agencies already winning <span class="hl">with this.</span></h2><p class="lede">The same approach Plato runs every day, tested on real agencies first.</p></div>
-    <div class="cases c3">
-      <div class="cs card rv" id="cs1">
-        <span class="lg ub"><img src="/media/plato-lp/upbeat-black.png" alt="Upbeat Agency"></span>
-        <div class="fig" data-count="300" data-suf="%">300%</div>
-        <h3>more new business</h3>
-        <div class="bars" aria-hidden="true">
-          <div class="b0"><i></i><span>Before</span></div>
-          <div class="b1"><i><em>+300%</em></i><span>After</span></div>
-          <svg class="up" viewBox="0 0 60 60"><path d="M8 50L50 8M22 8h28v28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="lgs" aria-label="Brands we have pitched to"><p class="lgk">Some of the brands we’ve pitched to</p><div class="lgm"><div class="lgt"><ul class="lgset"><li><img src="/assets/logos/bbc.png" alt="BBC" style="--h:24px"></li><li><img src="/assets/logos/netflix.png" alt="Netflix" style="--h:26px"></li><li><img src="/assets/logos/disney.png" alt="Disney" style="--h:23px"></li><li><img src="/assets/logos/kellogg-s.png" alt="Kellogg's" style="--h:30px"></li><li><img src="/assets/logos/nestl.png" alt="Nestlé" style="--h:26px"></li><li><img src="/assets/logos/mands.png" alt="M&amp;S" style="--h:26px"></li><li><img src="/assets/logos/ebay.png" alt="eBay" style="--h:28px"></li><li><img src="/assets/logos/natwest.png" alt="NatWest" style="--h:44px"></li><li><img src="/assets/logos/santander.png" alt="Santander" style="--h:26px"></li><li><img src="/assets/logos/philips.png" alt="Philips" style="--h:22px"></li><li><img src="/assets/logos/jcb.png" alt="JCB" style="--h:22px"></li><li><img src="/assets/logos/shell.png" alt="Shell" style="--h:36px"></li><li><img src="/assets/logos/ferrero.png" alt="Ferrero" style="--h:20px"></li><li><img src="/assets/logos/mulberry.png" alt="Mulberry" style="--h:22px"></li><li><img src="/assets/logos/new-look.png" alt="New Look" style="--h:30px"></li><li><img src="/assets/logos/ovo-energy.png" alt="OVO Energy" style="--h:28px"></li><li><img src="/assets/logos/tk-maxx.png" alt="TK Maxx" style="--h:24px"></li><li><img src="/assets/logos/merlin.png" alt="Merlin" style="--h:26px"></li><li><img src="/assets/logos/utilita.png" alt="Utilita" style="--h:24px"></li></ul><ul class="lgset" aria-hidden="true"><li><img src="/assets/logos/bbc.png" alt="BBC" style="--h:24px"></li><li><img src="/assets/logos/netflix.png" alt="Netflix" style="--h:26px"></li><li><img src="/assets/logos/disney.png" alt="Disney" style="--h:23px"></li><li><img src="/assets/logos/kellogg-s.png" alt="Kellogg's" style="--h:30px"></li><li><img src="/assets/logos/nestl.png" alt="Nestlé" style="--h:26px"></li><li><img src="/assets/logos/mands.png" alt="M&amp;S" style="--h:26px"></li><li><img src="/assets/logos/ebay.png" alt="eBay" style="--h:28px"></li><li><img src="/assets/logos/natwest.png" alt="NatWest" style="--h:44px"></li><li><img src="/assets/logos/santander.png" alt="Santander" style="--h:26px"></li><li><img src="/assets/logos/philips.png" alt="Philips" style="--h:22px"></li><li><img src="/assets/logos/jcb.png" alt="JCB" style="--h:22px"></li><li><img src="/assets/logos/shell.png" alt="Shell" style="--h:36px"></li><li><img src="/assets/logos/ferrero.png" alt="Ferrero" style="--h:20px"></li><li><img src="/assets/logos/mulberry.png" alt="Mulberry" style="--h:22px"></li><li><img src="/assets/logos/new-look.png" alt="New Look" style="--h:30px"></li><li><img src="/assets/logos/ovo-energy.png" alt="OVO Energy" style="--h:28px"></li><li><img src="/assets/logos/tk-maxx.png" alt="TK Maxx" style="--h:24px"></li><li><img src="/assets/logos/merlin.png" alt="Merlin" style="--h:26px"></li><li><img src="/assets/logos/utilita.png" alt="Utilita" style="--h:24px"></li></ul></div></div></div>
+  
+</section>
+
+<section class="st p5" id="story">
+  <div class="wrap st-head rv"><h2>From a long list to <span class="hl">a real conversation.</span></h2><p class="lede">The four things every agency struggles with in new business, and how Plato handles each one. Keep scrolling.</p></div>
+  <div class="st-track" id="stTrack">
+    <div class="st-stick">
+      <div class="wrap st-g" id="stG" data-i="0">
+        <div class="st-copy">
+          <div class="st-rail" role="tablist" aria-label="How Plato works">
+            <button type="button" data-s="0" class="on"><i><b></b></i>Find</button>
+            <button type="button" data-s="1"><i><b></b></i>Know</button>
+            <button type="button" data-s="2"><i><b></b></i>Approve</button>
+            <button type="button" data-s="3"><i><b></b></i>Repeat</button>
+          </div>
+          <div class="st-steps">
+            <article class="st-s on"><span class="st-n">01</span><h3>Find the brands worth winning.</h3><p>Plato scores every brand against what your agency does, so your list starts with the ones that actually fit.</p><ul><li>Scored out of 100 for fit</li><li>Filtered to your sectors</li><li>The people who decide, named</li></ul></article>
+            <article class="st-s"><span class="st-n">02</span><h3>Know them better than anyone.</h3><p>Who holds the account, what they spend, who is new in the marketing team and how likely they are to pitch.</p><ul><li>Agency relationships and tenure</li><li>UK media spend and its direction</li><li>Pitch likelihood, with the why</li></ul></article>
+            <article class="st-s"><span class="st-n">03</span><h3>Make the time, in ten minutes.</h3><p>Every message is drafted in your voice with something useful attached. Read it, tweak it, approve it.</p><ul><li>Nothing goes out without you</li><li>Sent from your own LinkedIn and inbox</li><li>Paced like a person, never blasted</li></ul></article>
+            <article class="st-s"><span class="st-n">04</span><h3>Run the same play, every time.</h3><p>A twelve-week plan per campaign, shared across the team, so new business never depends on one person.</p><ul><li>Four campaigns a year</li><li>Every channel planned week by week</li><li>Leadership sees what is working</li></ul></article>
+          </div>
         </div>
-        <dl class="csd"><div><dt>The brief</dt><dd>Win more D2C and ecommerce brands.</dd></div><div><dt>What we did</dt><dd>A proposition with three ways in and three solutions for D2C and ecommerce growth: traffic, conversion and retention. Taken to a hit list through targeted outreach and social ads, led by an ecommerce growth calculator that worked as both lead magnet and discovery call tool.</dd></div><div><dt>What changed</dt><dd>300% more new business.</dd></div></dl>
-      </div>
-      <div class="cs card rv" id="cs2">
-        <span class="anon">Independent media and comms agency</span>
-        <div class="fig" data-count="2.5" data-pre="£" data-suf="m" data-dec="1">£2.5m</div>
-        <h3>pipeline from £0 in nine months</h3><p class="csx">£350k won. £1m more in live pitches.</p>
-        <div class="chart" aria-hidden="true">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c56ed" stop-opacity=".35"/><stop offset="1" stop-color="#2c56ed" stop-opacity="0"/></linearGradient></defs>
-            <path class="area" d="M0 165 C60 160 90 150 130 132 S200 105 240 80 S330 30 400 8 L400 170 L0 170Z" fill="url(#ga)"/>
-            <path class="line" d="M0 165 C60 160 90 150 130 132 S200 105 240 80 S330 30 400 8" fill="none" stroke="#2c56ed" stroke-width="5" stroke-linecap="round"/></svg>
-          <span class="flag">£2.5m</span>
-          <div class="mths"><span>Month 1</span><span>Month 9</span></div>
+        <div class="st-art" aria-hidden="true">
+          <div class="frm">
+            <div class="frm-b"><i></i><i></i><i></i><span>scopeandlens.com/portal</span></div>
+            <div class="frm-c">
+              <!-- 1 find -->
+              <div class="st-v v1 on">
+                <div class="v-h"><b>Your best-fit brands</b><span class="chip">Retail, Food and drink, Travel</span></div>
+                <ul class="fit">
+                  <li style="--d:0;--w:86%"><span class="bl" style="--bc:#0b9f8a">KO</span><span class="nm"><b>Kestrel Outdoor</b><small>Outdoor clothing</small></span><span class="fb"><i></i></span><em>86</em></li>
+                  <li style="--d:1;--w:84%"><span class="bl" style="--bc:#7048e8">HF</span><span class="nm"><b>Harrow &amp; Finch</b><small>Menswear</small></span><span class="fb"><i></i></span><em>84</em></li>
+                  <li style="--d:2;--w:79%"><span class="bl" style="--bc:#e8890c">LO</span><span class="nm"><b>Lumen Oat Co</b><small>Food and drink</small></span><span class="fb"><i></i></span><em>79</em></li>
+                  <li style="--d:3;--w:77%"><span class="bl" style="--bc:#e03131">BT</span><span class="nm"><b>Brightwater Travel</b><small>Holidays</small></span><span class="fb"><i></i></span><em>77</em></li>
+                  <li style="--d:4;--w:72%"><span class="bl" style="--bc:#2c56ed">NC</span><span class="nm"><b>Northgate Cycles</b><small>Bikes and kit</small></span><span class="fb"><i></i></span><em>72</em></li>
+                </ul>
+                <div class="v-note"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></span>Nora found 14 new brands that fit this week.</div>
+              </div>
+              <!-- 2 know -->
+              <div class="st-v v2">
+                <div class="v-brand"><span class="bl" style="--bc:#7048e8">HF</span><span><b>Harrow &amp; Finch</b><small>Menswear, London, mid-size</small></span><span class="fitb">Fit 84</span></div>
+                <div class="tiles">
+                  <div class="tile5"><small>Agency</small><b>Fathom Media</b><span>Since 2017</span></div>
+                  <div class="tile5"><small>UK media spend</small><b>£2.1m</b><svg viewBox="0 0 120 34"><path class="spk" d="M2 6 C20 8 30 4 46 10 S74 18 88 22 S108 30 118 31" /></svg><span class="dn">Down 36%</span></div>
+                  <div class="tile5 gauge"><small>Pitch likelihood</small><svg viewBox="0 0 100 56"><path d="M8 50a42 42 0 0 1 84 0" class="g0"/><path d="M8 50a42 42 0 0 1 84 0" class="g1"/><line x1="50" y1="50" x2="50" y2="16" class="nd"/></svg><b class="hot">High</b></div>
+                  <div class="tile5"><small>Marketing team</small><b>New Head of Brand</b><span>Joined in August</span></div>
+                </div>
+                <div class="why"><b>Why now</b><ul><li>Seven years with one agency, a long time in this category</li><li>Spend fell sharply last year, which often prompts a rethink</li><li>A new marketing leader usually brings a fresh look</li></ul></div>
+                <div class="hap"><b>What's happening</b><span>Reviewing its creative and media agencies ahead of a 2027 brand refresh.</span><small>Trade press, September</small></div>
+              </div>
+              <!-- 3 approve -->
+              <div class="st-v v3">
+                <div class="v-h"><b>Today's approvals</b><span class="tmr"><span class="tmr-n">06:04</span> of 10:00</span></div>
+                <div class="q">
+                  <div class="amsg m3"><span class="to">To Priyanka, Head of Marketing, Lumen Oat Co</span><p>We mapped every oat brand's ads this quarter. Yours were the only ones talking to parents. Thought you'd like the full picture.</p><span class="gift">Category ad map.pdf</span></div>
+                  <div class="amsg m2"><span class="to">To Owen, Head of Brand, Kestrel Outdoor</span><p>Congrats on the new role. We put Kestrel's ads side by side with four competitors. A couple of things stood out.</p><span class="gift">Visual ad audit.pdf</span></div>
+                  <div class="amsg m1"><span class="to">To Sam, Marketing Director, Harrow &amp; Finch</span><p>Saw the spring range launch. We'd love to have you at our menswear marketing breakfast in March, no pitch involved.</p><span class="gift">Event invite</span><span class="stamp">Approved</span></div>
+                </div>
+                <div class="apb"><span class="qn">5 more waiting, all drafted</span><span class="sk">Skip</span><span class="ed">Edit</span><span class="apok">Approve</span></div>
+              </div>
+              <!-- 4 repeat -->
+              <div class="st-v v4">
+                <div class="v-h"><b>Campaign 2: Outdoor and travel</b><span class="chip">Week 1 to 12</span></div>
+                <div class="grid12">
+                  <span class="gl">LinkedIn</span><span class="gc f" style="--c:#0a66c2;--d:0"></span><span class="gc"></span><span class="gc f" style="--c:#0a66c2;--d:2"></span><span class="gc"></span><span class="gc f" style="--c:#0a66c2;--d:4"></span><span class="gc"></span><span class="gc f" style="--c:#0a66c2;--d:6"></span><span class="gc"></span><span class="gc f" style="--c:#0a66c2;--d:8"></span><span class="gc"></span><span class="gc f" style="--c:#0a66c2;--d:10"></span><span class="gc f" style="--c:#0a66c2;--d:11"></span>
+                  <span class="gl">Email</span><span class="gc"></span><span class="gc f" style="--c:#2c56ed;--d:3"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#2c56ed;--d:6"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#2c56ed;--d:9"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#2c56ed;--d:12"></span><span class="gc"></span>
+                  <span class="gl">Content</span><span class="gc f" style="--c:#e8890c;--d:4"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#e8890c;--d:7"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#e8890c;--d:10"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#e8890c;--d:13"></span><span class="gc"></span><span class="gc"></span>
+                  <span class="gl">Events</span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#7048e8;--d:9"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#7048e8;--d:14"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span>
+                  <span class="gl">Post</span><span class="gc"></span><span class="gc f" style="--c:#0b9f8a;--d:9"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc f" style="--c:#0b9f8a;--d:15"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span><span class="gc"></span>
+                </div>
+                <div class="wk"><span class="wk-n">This week</span><span class="wk-i" style="--c:#0a66c2">Share the ad audit on LinkedIn</span><span class="wk-i" style="--c:#e8890c">Send the outdoor marketing report</span><span class="wk-i" style="--c:#7048e8">Invite 12 brands to the March breakfast</span></div>
+                <div class="team"><span class="tm" style="--c:#0b9f8a">JF</span><span class="tm" style="--c:#e8890c">AM</span><span class="tm" style="--c:#7048e8">RK</span><span class="tm" style="--c:#e03131">LT</span><b>Whole team on one plan</b><span class="qtr"><i class="on"></i><i class="on"></i><i></i><i></i> Campaign 2 of 4</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="illus">Illustrative brands. Your Plato shows real brands that fit your agency.</p>
         </div>
-        <dl class="csd"><div><dt>The brief</dt><dd>An independent media and comms agency with no new business function, process, framework, platform or tool.</dd></div><div><dt>What we did</dt><dd>Permissionless Prospecting with an early version of Plato. Campaign-led growth, aimed at specific sectors with tools, reports, insights, webinars and events made for them.</dd></div><div><dt>What changed</dt><dd>Pipeline from £0 to £2.5m in nine months, with £350k won and a further £1m in live pitches. The group made it best practice and rolled it out to two more of its agencies.</dd></div></dl>
-      </div>
-      <div class="cs card rv ez" id="cs3">
-        <span class="lg ezl"><img src="https://www.easieragency.com/assets/brand/easier-mark-white.png" alt="Easier" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Easier'}))"></span>
-        <div class="fig">10X</div>
-        <h3>pipeline value</h3><p class="csx">Six new clients in six months.</p>
-        <div class="dt22" aria-hidden="true"><div><span>Before</span><p><i class="on" style="--d:1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p></div><div><span>After</span><p><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i><i class="on" style="--d:5"></i><i class="on" style="--d:6"></i><i class="on" style="--d:7"></i><i class="on" style="--d:8"></i><i class="on" style="--d:9"></i><i class="on" style="--d:10"></i><i class="on" style="--d:11"></i></p></div></div>
-        <dl class="csd"><div><dt>The brief</dt><dd>Deep expertise in media buying and performance marketing, but no experience of selling.</dd></div><div><dt>What we did</dt><dd>Permissionless Prospecting with an early version of Plato.</dd></div><div><dt>What changed</dt><dd>Pipeline value up 10X and six new clients in six months. Plato and the approach are now how they sell, as standard.</dd></div></dl>
       </div>
     </div>
   </div>
 </section>
-<section class="sec bfa" id="built-for-agencies"><div class="wrap">
-  <div class="head rv"><span class="eyb">Why agencies, and only agencies</span><h2>Sales tools see a company. <span class="hl">Plato sees a relationship.</span></h2><p class="sub">Generic tools were built to sell software. They know a brand’s headcount. Plato knows who holds its account, what it spends, when it might move and who you already know there. Same brand, two very different starting points:</p></div>
-  <div class="bfa-g rv">
-    <div class="bfa-c gen"><div class="bfa-t">A typical sales tool</div>
-      <div class="bfa-b"><span class="bfa-lg">KO</span><div><b>Kestrel Outdoor</b><small>Retail · 200 to 500 employees</small></div></div>
-      <ul><li><span>Industry</span><b>Retail</b></li><li><span>Headcount</span><b>200 to 500</b></li><li><span>Contact</span><b>Head of Marketing</b></li><li><span>Next step</span><b>Add to a sequence</b></li></ul>
-      <p class="bfa-v">Who to email. Not why they would listen.</p></div>
-    <div class="bfa-x" aria-hidden="true">vs</div>
-    <div class="bfa-c plt"><div class="bfa-t">Plato</div>
-      <div class="bfa-b"><span class="bfa-lg on">KO</span><div><b>Kestrel Outdoor</b><small>Outdoor clothing · Fit 86 out of 100</small></div></div>
-      <ul><li><span>Media agency</span><b>Same agency since 2021</b></li><li><span>UK media spend</span><b>£2.4m, up 18%</b></li><li><span>Marketing team</span><b>New Head of Brand in August</b></li><li><span>Pitch likelihood</span><b class="hi">High</b></li><li><span>Give them</span><b>A visual audit of their ads vs competitors, and an invite to a free workshop with outdoor marketing leaders</b></li><li><span>Speak to</span><b>Owen, Head of Brand</b></li></ul>
-      <p class="bfa-v">Who to speak to, why now, and what to give them first.</p></div>
+
+<section class="pr p5" id="results">
+  <div class="wrap">
+    <div class="pr-head rv"><h2>Agencies already winning <span class="hl">with this.</span></h2><p class="lede">Three agencies, three very different starting points. Here's what changed.</p></div>
+    <div class="pr-g">
+      <article class="pc5 rv" id="pc1">
+        <div class="pc-lg"><img src="/assets/proof/upbeat-black.png" alt="Upbeat Agency" width="700" height="158"></div>
+        <div class="pc-n" data-count="300" data-suf="%">300%</div>
+        <p class="pc-l">more new business</p>
+        <div class="stk" aria-hidden="true">
+          <div class="sc"><div class="blk-w"><i style="--d:0"></i></div><span>Before</span></div>
+          <div class="sc aft"><div class="blk-w"><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i></div><span>After</span></div>
+          <span class="x4">4x</span>
+        </div>
+      </article>
+      <article class="pc5 rv blu" id="pc2">
+        <div class="pc-lg wh"><img src="/assets/proof/salocin-group.png" alt="Salocin Group" width="1294" height="204"></div>
+        <div class="pc-n" data-count="2.5" data-pre="£" data-suf="m" data-dec="1">£2.5m</div>
+        <p class="pc-l">pipeline from £0 in nine months</p>
+        <div class="lc" aria-hidden="true">
+          <svg viewBox="0 0 300 150" preserveAspectRatio="none"><defs><linearGradient id="p5ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity=".45"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></linearGradient></defs><path class="ar5" d="M0 148 C40 146 70 140 100 126 S160 96 190 70 S250 22 300 6 L300 150 L0 150Z" fill="url(#p5ga)"/><path class="ln5" pathLength="1" d="M0 148 C40 146 70 140 100 126 S160 96 190 70 S250 22 300 6"/></svg>
+          <span class="fl f1">£350k won</span><span class="fl f2">£1m in live pitches</span>
+          <div class="mo"><span>Month 1</span><span>Month 9</span></div>
+        </div>
+        <p class="pc-c">Rolled out across two more agencies in the group.</p>
+      </article>
+      <article class="pc5 rv pur" id="pc3">
+        <div class="pc-lg"><img src="/assets/proof/easier-white.png" alt="Easier Agency" width="756" height="119"></div>
+        <div class="pc-n" data-count="10" data-suf="X">10X</div>
+        <p class="pc-l">pipeline value</p>
+        <div class="tenx" aria-hidden="true">
+          <div class="txr"><span>Before</span><i class="b0"></i></div>
+          <div class="txr"><span>After</span><i class="b1"></i></div>
+        </div>
+        <div class="six" aria-hidden="true"><span style="--d:0">M1</span><span style="--d:1">M2</span><span style="--d:2">M3</span><span style="--d:3">M4</span><span style="--d:4">M5</span><span style="--d:5">M6</span></div>
+        <p class="pc-c"><b>6 new clients</b> in six months.</p>
+      </article>
+    </div>
   </div>
-  <p class="bfa-n rv">An illustration with a made-up brand. Your own Plato shows real brands that fit what your agency does.</p>
-  <div class="bfa-d rv">
-    <div><span class="bfa-i">01</span><b>Who holds the account</b><p>The media and creative agencies behind each brand, and how long they’ve been there.</p></div>
-    <div><span class="bfa-i">02</span><b>What they spend</b><p>UK media spend by brand, and whether it’s rising or falling.</p></div>
-    <div><span class="bfa-i">03</span><b>Who might pitch</b><p>Reviews, agency moves and new marketing leaders, as they happen.</p></div>
-    <div><span class="bfa-i">04</span><b>What to give them</b><p>Ideas for something genuinely useful to send, built around that brand.</p></div>
-  </div>
-  <div class="bfa-w rv"><span>Built for</span><b>Media agencies</b><b>Creative agencies</b><b>PR and comms</b><b>Digital and performance</b><b>Brand and design</b><b>Integrated agencies</b></div>
-</div></section>
-<section class="sec p3" id="problems"><div class="wrap">
-  <div class="head rv"><h2>Three things stop agency new business. <span class="hl">Plato fixes all three.</span></h2></div>
-  <div class="p3g">
-    <div class="card rv p3c"><span class="p3n">1</span><p class="p3q">“I don’t know who to target, or why now.”</p><p>Plato finds brands that fit what you do and shows the reason to reach out today: pitch likelihood, agency moves, media spend and fresh news.</p></div>
-    <div class="card rv p3c"><span class="p3n">2</span><p class="p3q">“I don’t have time for outreach.”</p><p>Plato queues every message for you to approve, then it goes out from your own LinkedIn and inbox at a human pace. Ten minutes a day keeps it moving.</p></div>
-    <div class="card rv p3c"><span class="p3n">3</span><p class="p3q">“I don’t know what to send or how to say it.”</p><p>Each message starts with something useful about that brand, written in your voice. No templates, no spray and pray.</p></div>
-  </div>
-</div></section>
-<style>.p3g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}.p3c{position:relative;padding:26px 24px}.p3n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue,#2c56ed);color:#fff;font-weight:800;margin-bottom:14px}.p3q{font-size:20px;font-weight:800;line-height:1.25;margin:0 0 10px}.p3c p:last-child{margin:0;opacity:.85}@media(max-width:900px){.p3g{grid-template-columns:1fr}}</style>
+</section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<section class="sec off" id="off"><div class="wrap">
-  <div class="head rv"><h2>You do 10 minutes. <span class="hl">Plato does the rest.</span></h2></div>
-  <div class="og">
-    <div class="pp card rv">
-      <div class="pp-h"><b>Plato's part</b><span class="live"><i></i>Working all day</span></div>
-      <div class="pp-c">
-        <div><h3>The thinking</h3><ul class="tk">
-          <li><span class="av"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></span>Who's worth targeting, and why now</li>
-          <li><span class="av"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e8890c"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#14102e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 112q30 6 60 0M26 120q34 6 68 0" stroke="#f6f1e7" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M53 82v12h14V82" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.5 62c1 21 10 31 22.5 31s21.5-10 22.5-31c-4 7-11 10-22.5 10S41.5 69 37.5 62z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 72q5-5 10-1.6q5-3.4 10 1.6q-5 3-10 .8q-5 2.2-10-.8z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path class="b-m" d="M53 77q7 7 14 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 54c0-17 11-26 26-26s26 9 26 26z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="47" width="58" height="11" rx="5.5" fill="#1d3fc4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 50v5M46 50v5M52 50v5M58 50v5M64 50v5M70 50v5M76 50v5M82 50v5" stroke="#fff" stroke-opacity=".3" stroke-width="1.6"/><circle cx="60" cy="24" r="7" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><path d="M47 63.5q4-5.4 8 0M65 63.5q4-5.4 8 0" stroke="#15151c" stroke-width="3.2" stroke-linecap="round" fill="none"/></g></g><ellipse cx="44" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><ellipse cx="76" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><g transform="rotate(-8 82 108)"><rect x="70" y="97" width="25" height="21" rx="3" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.5 97v21M70 106h25" stroke="#2c56ed" stroke-width="4"/><path d="M82.5 97q-7-8-9-2 0 3 9 2zM82.5 97q7-8 9-2 0 3-9 2z" fill="#2c56ed" stroke="#15151c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg></span>What to give them that they'll value</li>
-          <li><span class="av"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#7048e8"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M33 62c-4-22 10-32 27-32s31 10 27 32c3 12 4 24-1 34H35c-5-10-4-22-2-34z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#5eead4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 94q10 9 20 0" stroke="#15151c" stroke-width="2.4" fill="none"/><path d="M53 82v12h14V82" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 58c0-15 10-24 24-24 13 0 23 9 22 24-6-8-14-12-22-11-4 4-13 9-24 11z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86" cy="74" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86.6" cy="83" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.2" cy="92" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.8" cy="101" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="82" y="105" width="9" height="4" rx="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 60c0-30 54-30 54 0" stroke="#15151c" stroke-width="6" fill="none"/><path d="M33 60c0-30 54-30 54 0" stroke="#f6f1e7" stroke-width="2.6" fill="none"/><rect x="28" y="54" width="10" height="16" rx="4.5" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4"/><path d="M33 68c0 9 7 14 15 12" stroke="#15151c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="49" cy="79.6" r="2.8" fill="#ff8fa3" stroke="#15151c" stroke-width="1.6"/><circle cx="83.5" cy="70.5" r="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.2"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 52.5q5-3 10-.6M65 51.9q5-2.4 10 .6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M54 73q6 6.5 12 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="74" r="0" /></g></svg></span>When to show up, and when not to</li>
-          <li><span class="av"><img src="/media/plato-lp/plato-face.webp" alt=""></span>What matters most today</li></ul></div>
-        <div><h3>The doing</h3><ul class="tk">
-          <li><span class="av"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></span>Research brands, find who decides</li>
-          <li><span class="av"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e8890c"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#14102e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 112q30 6 60 0M26 120q34 6 68 0" stroke="#f6f1e7" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M53 82v12h14V82" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.5 62c1 21 10 31 22.5 31s21.5-10 22.5-31c-4 7-11 10-22.5 10S41.5 69 37.5 62z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 72q5-5 10-1.6q5-3.4 10 1.6q-5 3-10 .8q-5 2.2-10-.8z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path class="b-m" d="M53 77q7 7 14 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 54c0-17 11-26 26-26s26 9 26 26z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="47" width="58" height="11" rx="5.5" fill="#1d3fc4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 50v5M46 50v5M52 50v5M58 50v5M64 50v5M70 50v5M76 50v5M82 50v5" stroke="#fff" stroke-opacity=".3" stroke-width="1.6"/><circle cx="60" cy="24" r="7" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><path d="M47 63.5q4-5.4 8 0M65 63.5q4-5.4 8 0" stroke="#15151c" stroke-width="3.2" stroke-linecap="round" fill="none"/></g></g><ellipse cx="44" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><ellipse cx="76" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><g transform="rotate(-8 82 108)"><rect x="70" y="97" width="25" height="21" rx="3" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.5 97v21M70 106h25" stroke="#2c56ed" stroke-width="4"/><path d="M82.5 97q-7-8-9-2 0 3 9 2zM82.5 97q7-8 9-2 0 3-9 2z" fill="#2c56ed" stroke="#15151c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg></span>Make gifts worth opening</li>
-          <li><span class="av"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e03131"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 97l20 10 20-10" fill="none" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 92c10 6 24 6 34 0l3 8c-12 7-28 7-40 0z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 96c7 2 13 8 16 15-6-1-11-4-14-8z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 58v14c0 4 6 4 6 0V60z M85 58v14c0 4-6 4-6 0V60z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 62c-1-6 0-10 3-13M79 62c1-6 0-10-3-13" stroke="#e8590c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M35 60c-2-20 9-31 25-31s27 11 25 31c-6-9-14-13-25-13s-19 4-25 13z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 47q24-10 48 0" stroke="#15151c" stroke-width="5" fill="none"/><g fill="#5eead4" stroke="#15151c" stroke-width="2.4"><circle cx="49.5" cy="44" r="7"/><circle cx="70.5" cy="44" r="7"/></g><path d="M47 41.5l3-2.5M68 41.5l3-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M56.5 44h7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 54q5-2 10 0M65 54q5-2 10 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g fill="#c2592a" opacity=".55"><circle cx="44" cy="67" r=".9"/><circle cx="46.5" cy="69.5" r=".9"/><circle cx="42.5" cy="70" r=".9"/><circle cx="76" cy="67" r=".9"/><circle cx="73.5" cy="69.5" r=".9"/><circle cx="77.5" cy="70" r=".9"/></g><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M52.5 72.5q7.5 8 15 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></svg></span>Write every message in your voice</li>
-          <li><span class="av"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e03131"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 97l20 10 20-10" fill="none" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 92c10 6 24 6 34 0l3 8c-12 7-28 7-40 0z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 96c7 2 13 8 16 15-6-1-11-4-14-8z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 58v14c0 4 6 4 6 0V60z M85 58v14c0 4-6 4-6 0V60z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 62c-1-6 0-10 3-13M79 62c1-6 0-10-3-13" stroke="#e8590c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M35 60c-2-20 9-31 25-31s27 11 25 31c-6-9-14-13-25-13s-19 4-25 13z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 47q24-10 48 0" stroke="#15151c" stroke-width="5" fill="none"/><g fill="#5eead4" stroke="#15151c" stroke-width="2.4"><circle cx="49.5" cy="44" r="7"/><circle cx="70.5" cy="44" r="7"/></g><path d="M47 41.5l3-2.5M68 41.5l3-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M56.5 44h7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 54q5-2 10 0M65 54q5-2 10 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g fill="#c2592a" opacity=".55"><circle cx="44" cy="67" r=".9"/><circle cx="46.5" cy="69.5" r=".9"/><circle cx="42.5" cy="70" r=".9"/><circle cx="76" cy="67" r=".9"/><circle cx="73.5" cy="69.5" r=".9"/><circle cx="77.5" cy="70" r=".9"/></g><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M52.5 72.5q7.5 8 15 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></svg></span>Line up follow-ups, track replies</li></ul></div>
+<section class="cmp5 p5" id="compare">
+  <div class="wrap">
+    <div class="cp-head rv"><h2>Sales tools see a company. <span class="hl">Plato sees a relationship.</span></h2><p class="lede">Most prospecting tools were built to sell anything to anyone. Plato is built from real marketing world data, for marketing agencies and only marketing agencies. It doesn't just tell you who to email. It tells you when a brand is likely to pitch, and what to give them first.</p></div>
+    <div class="arena rv">
+      <div class="gen">
+        <div class="cloud" aria-label="Generic sales tools such as Cognism, Clay, Instantly, Apollo, ZoomInfo, Lusha, HubSpot, lemlist and LinkedIn Sales Navigator">
+          <span class="tool" style="--x:6%;--y:10%;--d:0s;--c:#1b1b3a">Cognism</span>
+          <span class="tool" style="--x:52%;--y:4%;--d:-1.2s;--c:#000">Clay</span>
+          <span class="tool" style="--x:24%;--y:30%;--d:-2.4s;--c:#2563eb">Instantly</span>
+          <span class="tool" style="--x:62%;--y:30%;--d:-.6s;--c:#e8590c">Apollo</span>
+          <span class="tool" style="--x:4%;--y:52%;--d:-3.1s;--c:#c92a2a">ZoomInfo</span>
+          <span class="tool" style="--x:42%;--y:56%;--d:-1.8s;--c:#5f3dc4">Lusha</span>
+          <span class="tool" style="--x:70%;--y:60%;--d:-2.7s;--c:#ff7a59">HubSpot</span>
+          <span class="tool" style="--x:14%;--y:78%;--d:-.9s;--c:#316bff">lemlist</span>
+          <span class="tool" style="--x:50%;--y:82%;--d:-3.6s;--c:#0a66c2">Sales Navigator</span>
+        </div>
+        <p class="gen-c"><b>Built to sell anything.</b> Headcount, job titles, email sequences. Who to email, not why they'd listen.</p>
       </div>
-      
+      <div class="vs" aria-hidden="true">vs</div>
+      <div class="plt">
+        <div class="plt-h"><img src="/assets/nav-orb-img.png" alt="" width="64" height="64"><span><b>Plato</b><small>Built for marketing agencies only</small></span></div>
+        <ul class="sig">
+          <li style="--d:0"><span>Who holds the account</span><b>Fathom Media, since 2017</b></li>
+          <li style="--d:1"><span>UK media spend</span><b>£2.1m, down 36%</b></li>
+          <li style="--d:2"><span>Marketing team</span><b>New Head of Brand</b></li>
+          <li style="--d:3"><span>Pitch likelihood</span><b class="hot">High, likely mid 2027</b></li>
+          <li style="--d:4"><span>Give them first</span><b>A visual audit of their ads vs four competitors</b></li>
+        </ul>
+        <p class="plt-c">Who to speak to, why now, and what to give them first.</p>
+      </div>
     </div>
-    <div class="yp rv" id="yp">
-      <div class="yp-h"><b>Your part</b><span>All you do, each day</span></div>
-      <div class="watch"><span id="clock">00:00</span><small>of 10:00</small></div>
-      <div class="bar"><i id="bar"></i></div>
-      <ol class="todo">
-        <li data-at="0"><span class="n">1</span><span><b>Read Plato's morning note</b><small>The one thing that matters today</small></span><em>1 min</em></li>
-        <li data-at="1"><span class="n">2</span><span><b>Swipe to approve today's messages</b><small>Already written, in your voice</small></span><em>6 min</em></li>
-        <li data-at="7"><span class="n">3</span><span><b>Reply to whoever's warm</b><small>The conversations only you can have</small></span><em>3 min</em></li>
-      </ol>
-      <div class="donep" id="donep">Done. Back to your agency.</div>
+
+    <div class="ct5 rv" role="table" aria-label="Plato compared with generic sales tools">
+      <div class="ct-r ct-h" role="row"><span role="columnheader"></span><span role="columnheader">Generic sales tools</span><span role="columnheader" class="pl">Plato</span></div>
+      <div class="ct-r" role="row" style="--d:0"><span role="cell">Contacts and email addresses</span><span role="cell" class="y">Yes</span><span role="cell" class="y pl">Yes</span></div>
+      <div class="ct-r" role="row" style="--d:1"><span role="cell">Which agencies hold each brand, and for how long</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
+      <div class="ct-r" role="row" style="--d:2"><span role="cell">UK media spend, and which way it's moving</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
+      <div class="ct-r" role="row" style="--d:3"><span role="cell">Pitch likelihood and likely review timing</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
+      <div class="ct-r" role="row" style="--d:4"><span role="cell">New marketing leaders as they land</span><span role="cell" class="p">Partly</span><span role="cell" class="y pl">Yes</span></div>
+      <div class="ct-r" role="row" style="--d:5"><span role="cell">What to give each brand, built around them</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
+      <div class="ct-r" role="row" style="--d:6"><span role="cell">Built only for marketing agencies</span><span role="cell" class="n">No</span><span role="cell" class="y pl">Yes</span></div>
+    </div>
+
+    <div class="pi rv" id="pi">
+      <div class="pi-t">
+        <h3>Predict the pitch. <span>Plan the value.</span></h3>
+        <p>Pitch intelligence reads agency tenure, spend shifts, leadership changes and category reviews to estimate when a brand is likely to review its agencies. You get a window, and a plan to be genuinely useful in it, long before the brief goes out.</p>
+      </div>
+      <div class="tlx" aria-hidden="true">
+        <div class="tl-m"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+        <div class="tl-sig">
+          <span class="ev" style="--x:1%;--d:0"><b>Spend down 36%</b></span>
+          <span class="ev up" style="--x:18%;--d:1"><b>New Head of Brand</b></span>
+          <span class="ev" style="--x:32%;--d:2"><b>Category reviews pick up</b></span>
+        </div>
+        <div class="tl-bar"><span class="today">Today</span><span class="win"><b>Likely review</b></span></div>
+        <div class="tl-you">
+          <span class="tp" style="--x:6%;--d:0">Gift</span>
+          <span class="tp up" style="--x:15%;--d:1">LinkedIn</span>
+          <span class="tp" style="--x:25%;--d:2">Event</span>
+          <span class="tp up" style="--x:35%;--d:3">Email</span>
+          <span class="tp" style="--x:45%;--d:4">Insight</span>
+          <span class="tp up" style="--x:54%;--d:5">Coffee</span>
+          <em>Your permissionless plan</em>
+        </div>
+      </div>
     </div>
   </div>
-</div></section>
-<section class="sec" id="how"><div class="wrap">
-  <div class="chead rv"><h2>Meet <span class="hl">your crew.</span></h2><div class="cnav"><button type="button" id="cp" aria-label="Previous">←</button><button type="button" id="cn" aria-label="Next">→</button></div></div>
-  <div class="crow rv" id="crow" tabindex="0" aria-label="Your crew"><article class="cc" style="--c:var(--nora)"><div class="cf"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></div><div class="ct"><b>Nora</b><span class="cr">Finds who to target</span><p>Brands scored out of 100, with a reason to talk now and the people who decide.</p><small>Has never once said “just circling back”.</small></div></article><article class="cc" style="--c:var(--gus)"><div class="cf"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e8890c"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#14102e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 112q30 6 60 0M26 120q34 6 68 0" stroke="#f6f1e7" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M53 82v12h14V82" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.5 62c1 21 10 31 22.5 31s21.5-10 22.5-31c-4 7-11 10-22.5 10S41.5 69 37.5 62z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 72q5-5 10-1.6q5-3.4 10 1.6q-5 3-10 .8q-5 2.2-10-.8z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path class="b-m" d="M53 77q7 7 14 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 54c0-17 11-26 26-26s26 9 26 26z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="47" width="58" height="11" rx="5.5" fill="#1d3fc4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 50v5M46 50v5M52 50v5M58 50v5M64 50v5M70 50v5M76 50v5M82 50v5" stroke="#fff" stroke-opacity=".3" stroke-width="1.6"/><circle cx="60" cy="24" r="7" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><path d="M47 63.5q4-5.4 8 0M65 63.5q4-5.4 8 0" stroke="#15151c" stroke-width="3.2" stroke-linecap="round" fill="none"/></g></g><ellipse cx="44" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><ellipse cx="76" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><g transform="rotate(-8 82 108)"><rect x="70" y="97" width="25" height="21" rx="3" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.5 97v21M70 106h25" stroke="#2c56ed" stroke-width="4"/><path d="M82.5 97q-7-8-9-2 0 3 9 2zM82.5 97q7-8 9-2 0 3-9 2z" fill="#2c56ed" stroke="#15151c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg></div><div class="ct"><b>Gus</b><span class="cr">Makes what to share</span><p>Your best work, turned into a gift so useful they’d pay for it.</p><small>Wraps everything. Even PDFs.</small></div></article><article class="cc" style="--c:var(--priya)"><div class="cf"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#7048e8"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M33 62c-4-22 10-32 27-32s31 10 27 32c3 12 4 24-1 34H35c-5-10-4-22-2-34z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#5eead4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 94q10 9 20 0" stroke="#15151c" stroke-width="2.4" fill="none"/><path d="M53 82v12h14V82" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 58c0-15 10-24 24-24 13 0 23 9 22 24-6-8-14-12-22-11-4 4-13 9-24 11z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86" cy="74" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86.6" cy="83" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.2" cy="92" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.8" cy="101" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="82" y="105" width="9" height="4" rx="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 60c0-30 54-30 54 0" stroke="#15151c" stroke-width="6" fill="none"/><path d="M33 60c0-30 54-30 54 0" stroke="#f6f1e7" stroke-width="2.6" fill="none"/><rect x="28" y="54" width="10" height="16" rx="4.5" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4"/><path d="M33 68c0 9 7 14 15 12" stroke="#15151c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="49" cy="79.6" r="2.8" fill="#ff8fa3" stroke="#15151c" stroke-width="1.6"/><circle cx="83.5" cy="70.5" r="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.2"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 52.5q5-3 10-.6M65 51.9q5-2.4 10 .6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M54 73q6 6.5 12 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="74" r="0" /></g></svg></div><div class="ct"><b>Priya</b><span class="cr">Plans how to reach them</span><p>Twelve weeks across LinkedIn, email, content, events and the post.</p><small>Would rather vanish than double-text.</small></div></article><article class="cc" style="--c:var(--otis)"><div class="cf"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e03131"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 97l20 10 20-10" fill="none" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 92c10 6 24 6 34 0l3 8c-12 7-28 7-40 0z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 96c7 2 13 8 16 15-6-1-11-4-14-8z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 58v14c0 4 6 4 6 0V60z M85 58v14c0 4-6 4-6 0V60z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 62c-1-6 0-10 3-13M79 62c1-6 0-10-3-13" stroke="#e8590c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M35 60c-2-20 9-31 25-31s27 11 25 31c-6-9-14-13-25-13s-19 4-25 13z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 47q24-10 48 0" stroke="#15151c" stroke-width="5" fill="none"/><g fill="#5eead4" stroke="#15151c" stroke-width="2.4"><circle cx="49.5" cy="44" r="7"/><circle cx="70.5" cy="44" r="7"/></g><path d="M47 41.5l3-2.5M68 41.5l3-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M56.5 44h7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 54q5-2 10 0M65 54q5-2 10 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g fill="#c2592a" opacity=".55"><circle cx="44" cy="67" r=".9"/><circle cx="46.5" cy="69.5" r=".9"/><circle cx="42.5" cy="70" r=".9"/><circle cx="76" cy="67" r=".9"/><circle cx="73.5" cy="69.5" r=".9"/><circle cx="77.5" cy="70" r=".9"/></g><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M52.5 72.5q7.5 8 15 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></svg></div><div class="ct"><b>Otis</b><span class="cr">Lines up your day</span><p>Every message written in your voice, ready for you to approve.</p><small>Says “wheels up” far too often.</small></div></article><article class="cc" style="--c:var(--blue)"><div class="cf"><img src="/media/plato-lp/plato-bust.webp" alt=""></div><div class="ct"><b>Plato</b><span class="cr">Your guide</span><p>Sees your whole workspace and tells you the one thing that matters today.</p><small>2,400 years in. Your pipeline doesn’t scare him.</small></div></article></div>
-</div></section>
+</section>
+
+<section class="pb p5" id="problems">
+  <div class="wrap">
+    <div class="pb-head rv"><h2>Three things stop agency new business. <span class="hl">Plato fixes all three.</span></h2></div>
+    <div class="zz">
+      <div class="z rv">
+        <div class="z-v rad" aria-hidden="true"><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5 hit" style="--d:0"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5 hit" style="--d:1"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5 hit" style="--d:2"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><i class="d5"></i><span class="tag t1">Review due</span><span class="tag t2">New CMO</span><span class="tag t3">Spend up 18%</span></div>
+        <div class="z-t"><span class="z-n">1</span><p class="z-q">“I don't know who to target, or why now.”</p><p>Plato finds brands that fit what you do and shows the reason to reach out today: pitch likelihood, agency moves, media spend and fresh news.</p></div>
+      </div>
+      <div class="z rv rev">
+        <div class="z-v sndv" aria-hidden="true">
+          <div class="ap"><b>You approve</b><span>3 messages</span></div>
+          <svg class="pth" viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M70 80 C140 80 160 30 240 30"/><path d="M70 80 C140 80 160 130 240 130"/></svg>
+          <span class="env e1"></span><span class="env e2"></span><span class="env e3"></span>
+          <div class="dst li"><b>in</b><span>Your LinkedIn</span><small>9:42 &middot; 14:03</small></div>
+          <div class="dst em"><b>@</b><span>Your inbox</span><small>11:15</small></div>
+        </div>
+        <div class="z-t"><span class="z-n">2</span><p class="z-q">“I don't have time for outreach.”</p><p>Plato queues every message for you to approve, then it goes out from your own LinkedIn and inbox at a human pace. Ten minutes a day keeps it moving.</p></div>
+      </div>
+      <div class="z rv">
+        <div class="z-v rw" aria-hidden="true">
+          <div class="mcard"><span class="to">To Owen, Head of Brand</span>
+            <p class="oldm">Hi {first_name}, I hope this finds you well. We're a full-service agency with a passion for results...</p>
+            <p class="newm" id="tw" data-t="Saw the spring campaign. We put Kestrel's ads side by side with four competitors, and a couple of things stood out. Worth a look?"></p>
+            <span class="gift">Visual ad audit.pdf</span>
+          </div>
+        </div>
+        <div class="z-t"><span class="z-n">3</span><p class="z-q">“I don't know what to send or how to say it.”</p><p>Each message starts with something useful about that brand, written in your voice. No templates, no spray and pray.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tm5 p5" id="off">
+  <div class="wrap">
+    <div class="tm-head rv"><h2>You do 10 minutes. <span class="hl">Plato does the rest.</span></h2><p class="lede">Log in, approve what Plato suggests, get on with your day. The thinking and the doing carry on quietly in the background.</p></div>
+    <div class="day rv" id="day">
+      <div class="you3">
+        <div class="clk"><span id="dclk">9:00</span><small id="dap">am</small></div>
+        <ol>
+          <li data-k="0"><span class="kn">1</span><span><b>Log in</b><small>Plato's note: the one thing that matters today</small></span></li>
+          <li data-k="1"><span class="kn">2</span><span><b>Approve prospects and messages</b><small>Already found, already written, in your voice</small></span></li>
+          <li data-k="2"><span class="kn">3</span><span><b>Get on with your day</b><small>That's your part done</small></span></li>
+        </ol>
+        <span class="dn5" id="dn5">Done by 9:10</span>
+      </div>
+      <div class="lane-w">
+        <div class="hrs"><span>9am</span><span>11am</span><span>1pm</span><span>3pm</span><span>5pm</span></div>
+        <div class="lane yl"><span class="lb">You</span><div class="tr"><i class="ych"><em>10 min</em></i></div></div>
+        <div class="lane pl"><span class="lb">Plato</span><div class="tr"><i class="pfill" id="pfill"></i><span class="now" id="dnow"></span></div></div>
+        <div class="evs" id="evs">
+          <div class="evc" data-t="0.06" style="--x:6%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></span><span><b>9:30</b>Spotted a review at Harrow &amp; Finch</span></div>
+          <div class="evc r1" data-t="0.17" style="--x:17%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e8890c"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#14102e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 112q30 6 60 0M26 120q34 6 68 0" stroke="#f6f1e7" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M53 82v12h14V82" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.5 62c1 21 10 31 22.5 31s21.5-10 22.5-31c-4 7-11 10-22.5 10S41.5 69 37.5 62z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 72q5-5 10-1.6q5-3.4 10 1.6q-5 3-10 .8q-5 2.2-10-.8z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path class="b-m" d="M53 77q7 7 14 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 54c0-17 11-26 26-26s26 9 26 26z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="47" width="58" height="11" rx="5.5" fill="#1d3fc4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 50v5M46 50v5M52 50v5M58 50v5M64 50v5M70 50v5M76 50v5M82 50v5" stroke="#fff" stroke-opacity=".3" stroke-width="1.6"/><circle cx="60" cy="24" r="7" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><path d="M47 63.5q4-5.4 8 0M65 63.5q4-5.4 8 0" stroke="#15151c" stroke-width="3.2" stroke-linecap="round" fill="none"/></g></g><ellipse cx="44" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><ellipse cx="76" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><g transform="rotate(-8 82 108)"><rect x="70" y="97" width="25" height="21" rx="3" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.5 97v21M70 106h25" stroke="#2c56ed" stroke-width="4"/><path d="M82.5 97q-7-8-9-2 0 3 9 2zM82.5 97q7-8 9-2 0 3-9 2z" fill="#2c56ed" stroke="#15151c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg></span><span><b>10:30</b>Built a visual audit for Kestrel</span></div>
+          <div class="evc r2" data-t="0.31" style="--x:31%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#7048e8"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M33 62c-4-22 10-32 27-32s31 10 27 32c3 12 4 24-1 34H35c-5-10-4-22-2-34z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#5eead4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 94q10 9 20 0" stroke="#15151c" stroke-width="2.4" fill="none"/><path d="M53 82v12h14V82" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 58c0-15 10-24 24-24 13 0 23 9 22 24-6-8-14-12-22-11-4 4-13 9-24 11z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86" cy="74" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86.6" cy="83" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.2" cy="92" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.8" cy="101" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="82" y="105" width="9" height="4" rx="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 60c0-30 54-30 54 0" stroke="#15151c" stroke-width="6" fill="none"/><path d="M33 60c0-30 54-30 54 0" stroke="#f6f1e7" stroke-width="2.6" fill="none"/><rect x="28" y="54" width="10" height="16" rx="4.5" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4"/><path d="M33 68c0 9 7 14 15 12" stroke="#15151c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="49" cy="79.6" r="2.8" fill="#ff8fa3" stroke="#15151c" stroke-width="1.6"/><circle cx="83.5" cy="70.5" r="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.2"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 52.5q5-3 10-.6M65 51.9q5-2.4 10 .6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M54 73q6 6.5 12 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="74" r="0" /></g></svg></span><span><b>11:45</b>Planned week three touchpoints</span></div>
+          <div class="evc" data-t="0.47" style="--x:47%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e03131"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 97l20 10 20-10" fill="none" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 92c10 6 24 6 34 0l3 8c-12 7-28 7-40 0z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 96c7 2 13 8 16 15-6-1-11-4-14-8z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 58v14c0 4 6 4 6 0V60z M85 58v14c0 4-6 4-6 0V60z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 62c-1-6 0-10 3-13M79 62c1-6 0-10-3-13" stroke="#e8590c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M35 60c-2-20 9-31 25-31s27 11 25 31c-6-9-14-13-25-13s-19 4-25 13z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 47q24-10 48 0" stroke="#15151c" stroke-width="5" fill="none"/><g fill="#5eead4" stroke="#15151c" stroke-width="2.4"><circle cx="49.5" cy="44" r="7"/><circle cx="70.5" cy="44" r="7"/></g><path d="M47 41.5l3-2.5M68 41.5l3-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M56.5 44h7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 54q5-2 10 0M65 54q5-2 10 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g fill="#c2592a" opacity=".55"><circle cx="44" cy="67" r=".9"/><circle cx="46.5" cy="69.5" r=".9"/><circle cx="42.5" cy="70" r=".9"/><circle cx="76" cy="67" r=".9"/><circle cx="73.5" cy="69.5" r=".9"/><circle cx="77.5" cy="70" r=".9"/></g><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M52.5 72.5q7.5 8 15 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></svg></span><span><b>1:15</b>Sent your approved messages, at a human pace</span></div>
+          <div class="evc hot r1" data-t="0.63" style="--x:63%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e03131"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 97l20 10 20-10" fill="none" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 92c10 6 24 6 34 0l3 8c-12 7-28 7-40 0z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 96c7 2 13 8 16 15-6-1-11-4-14-8z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 58v14c0 4 6 4 6 0V60z M85 58v14c0 4-6 4-6 0V60z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 62c-1-6 0-10 3-13M79 62c1-6 0-10-3-13" stroke="#e8590c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M35 60c-2-20 9-31 25-31s27 11 25 31c-6-9-14-13-25-13s-19 4-25 13z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 47q24-10 48 0" stroke="#15151c" stroke-width="5" fill="none"/><g fill="#5eead4" stroke="#15151c" stroke-width="2.4"><circle cx="49.5" cy="44" r="7"/><circle cx="70.5" cy="44" r="7"/></g><path d="M47 41.5l3-2.5M68 41.5l3-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M56.5 44h7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 54q5-2 10 0M65 54q5-2 10 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g fill="#c2592a" opacity=".55"><circle cx="44" cy="67" r=".9"/><circle cx="46.5" cy="69.5" r=".9"/><circle cx="42.5" cy="70" r=".9"/><circle cx="76" cy="67" r=".9"/><circle cx="73.5" cy="69.5" r=".9"/><circle cx="77.5" cy="70" r=".9"/></g><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M52.5 72.5q7.5 8 15 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></svg></span><span><b>2:40</b>Reply from Owen at Kestrel</span></div>
+          <div class="evc r2" data-t="0.79" style="--x:79%"><span class="pav"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></span><span><b>4:05</b>Found six new best-fit brands</span></div>
+          <div class="evc" data-t="0.93" style="--x:93%"><span class="pav"><img src="/media/plato-lp/plato-face.webp" alt=""></span><span><b>5:30</b>Tomorrow's note is ready</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cw p5" id="how">
+  <div class="wrap"><div class="cw-head rv"><h2>Meet <span class="hl">your crew.</span></h2><p class="lede">Four specialists and a guide, working on your new business all day.</p></div></div>
+  <div class="cw-m" tabindex="0" aria-label="Your crew"><div class="cw-t"><article class="cc" style="--c:var(--nora)"><div class="cf"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#0b9f8a"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 94l12 13 12-13" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 107v17" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="27" r="10.5" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 20l27 12" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path d="M74 32l4 1.8" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path d="M45.5 19.3l-2-.9" stroke="#15151c" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f6caa6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62c-2-18 9-29 24-29s27 10 24 29c-4-9-9-13-14-14-3 5-11 7-20 6-6 1-11 3-14 8z" fill="#7b3a1e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><g fill="#fff" fill-opacity=".28" stroke="#15151c" stroke-width="2.6"><circle cx="51" cy="61" r="8.2"/><circle cx="69" cy="61" r="8.2"/></g><path d="M59.2 60.5q.8-1.4 1.6 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M43 49.5q5-3.4 11-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 47.6q6-3.6 12 .4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M55 74.5q5 3 10-1.2" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></svg></div><div class="ct"><b>Nora</b><span class="cr">Finds who to target</span><p>Brands scored out of 100, with a reason to talk now and the people who decide.</p><small>Has never once said “just circling back”.</small></div></article><article class="cc" style="--c:var(--gus)"><div class="cf"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e8890c"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#14102e" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 112q30 6 60 0M26 120q34 6 68 0" stroke="#f6f1e7" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M53 82v12h14V82" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#b47448" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.5 62c1 21 10 31 22.5 31s21.5-10 22.5-31c-4 7-11 10-22.5 10S41.5 69 37.5 62z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 72q5-5 10-1.6q5-3.4 10 1.6q-5 3-10 .8q-5 2.2-10-.8z" fill="#3a2417" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path class="b-m" d="M53 77q7 7 14 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 54c0-17 11-26 26-26s26 9 26 26z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="47" width="58" height="11" rx="5.5" fill="#1d3fc4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 50v5M46 50v5M52 50v5M58 50v5M64 50v5M70 50v5M76 50v5M82 50v5" stroke="#fff" stroke-opacity=".3" stroke-width="1.6"/><circle cx="60" cy="24" r="7" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><path d="M47 63.5q4-5.4 8 0M65 63.5q4-5.4 8 0" stroke="#15151c" stroke-width="3.2" stroke-linecap="round" fill="none"/></g></g><ellipse cx="44" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><ellipse cx="76" cy="68" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".38"/><g transform="rotate(-8 82 108)"><rect x="70" y="97" width="25" height="21" rx="3" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.5 97v21M70 106h25" stroke="#2c56ed" stroke-width="4"/><path d="M82.5 97q-7-8-9-2 0 3 9 2zM82.5 97q7-8 9-2 0 3-9 2z" fill="#2c56ed" stroke="#15151c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg></div><div class="ct"><b>Gus</b><span class="cr">Makes what to share</span><p>Your best work, turned into a gift so useful they’d pay for it.</p><small>Wraps everything. Even PDFs.</small></div></article><article class="cc" style="--c:var(--priya)"><div class="cf"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#7048e8"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M33 62c-4-22 10-32 27-32s31 10 27 32c3 12 4 24-1 34H35c-5-10-4-22-2-34z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#5eead4" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 94q10 9 20 0" stroke="#15151c" stroke-width="2.4" fill="none"/><path d="M53 82v12h14V82" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="37" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="83" cy="63" rx="5" ry="6.5" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#c58660" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 58c0-15 10-24 24-24 13 0 23 9 22 24-6-8-14-12-22-11-4 4-13 9-24 11z" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86" cy="74" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="86.6" cy="83" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.2" cy="92" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="87.8" cy="101" rx="5.6" ry="5.2" fill="#1d1520" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="82" y="105" width="9" height="4" rx="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 60c0-30 54-30 54 0" stroke="#15151c" stroke-width="6" fill="none"/><path d="M33 60c0-30 54-30 54 0" stroke="#f6f1e7" stroke-width="2.6" fill="none"/><rect x="28" y="54" width="10" height="16" rx="4.5" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4"/><path d="M33 68c0 9 7 14 15 12" stroke="#15151c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="49" cy="79.6" r="2.8" fill="#ff8fa3" stroke="#15151c" stroke-width="1.6"/><circle cx="83.5" cy="70.5" r="2" fill="#ffd43b" stroke="#15151c" stroke-width="1.2"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 52.5q5-3 10-.6M65 51.9q5-2.4 10 .6" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M54 73q6 6.5 12 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="74" r="0" /></g></svg></div><div class="ct"><b>Priya</b><span class="cr">Plans how to reach them</span><p>Twelve weeks across LinkedIn, email, content, events and the post.</p><small>Would rather vanish than double-text.</small></div></article><article class="cc" style="--c:var(--otis)"><div class="cf"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g><rect width="120" height="120" fill="#e03131"/><circle cx="96" cy="24" r="30" fill="#fff" opacity=".1"/><circle cx="16" cy="104" r="22" fill="#000" opacity=".07"/><path d="M18 124c2-20 18-31 42-31s40 11 42 31z" fill="#2c56ed" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 97l20 10 20-10" fill="none" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 82v12h14V82" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 92c10 6 24 6 34 0l3 8c-12 7-28 7-40 0z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 96c7 2 13 8 16 15-6-1-11-4-14-8z" fill="#f6f1e7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 58v14c0 4 6 4 6 0V60z M85 58v14c0 4-6 4-6 0V60z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 60c0-15 10-26 23-26s23 11 23 26c0 15-9 27-23 27S37 75 37 60z" fill="#f8d7bd" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 62c-1-6 0-10 3-13M79 62c1-6 0-10-3-13" stroke="#e8590c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M35 60c-2-20 9-31 25-31s27 11 25 31c-6-9-14-13-25-13s-19 4-25 13z" fill="#6b3f22" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 47q24-10 48 0" stroke="#15151c" stroke-width="5" fill="none"/><g fill="#5eead4" stroke="#15151c" stroke-width="2.4"><circle cx="49.5" cy="44" r="7"/><circle cx="70.5" cy="44" r="7"/></g><path d="M47 41.5l3-2.5M68 41.5l3-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M56.5 44h7" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g class="pupils"><g class="eyes"><ellipse cx="51" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><ellipse cx="69" cy="61" rx="3.1" ry="3.9" fill="#15151c"/><circle cx="52.2" cy="59.4" r="1.15" fill="#fff"/><circle cx="70.2" cy="59.4" r="1.15" fill="#fff"/></g></g><path d="M45 54q5-2 10 0M65 54q5-2 10 0" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g fill="#c2592a" opacity=".55"><circle cx="44" cy="67" r=".9"/><circle cx="46.5" cy="69.5" r=".9"/><circle cx="42.5" cy="70" r=".9"/><circle cx="76" cy="67" r=".9"/><circle cx="73.5" cy="69.5" r=".9"/><circle cx="77.5" cy="70" r=".9"/></g><ellipse cx="45" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><ellipse cx="75" cy="70" rx="4.4" ry="2.6" fill="#ff7a7a" opacity=".42"/><path class="b-m" d="M52.5 72.5q7.5 8 15 0z" fill="#fff" stroke="#15151c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></svg></div><div class="ct"><b>Otis</b><span class="cr">Lines up your day</span><p>Every message written in your voice, ready for you to approve.</p><small>Says “wheels up” far too often.</small></div></article><article class="cc" style="--c:var(--blue)"><div class="cf"><img src="/media/plato-lp/plato-bust.webp" alt=""></div><div class="ct"><b>Plato</b><span class="cr">Your guide</span><p>Sees your whole workspace and tells you the one thing that matters today.</p><small>2,400 years in. Your pipeline doesn’t scare him.</small></div></article></div></div>
+</section>
+
 <section class="sec price" id="pricing"><div class="wrap">
   <div class="head center rv"><h2>Two plans. <span class="hl">Free first week.</span></h2></div>
   <div class="pg">
@@ -816,21 +1352,6 @@ function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.data
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
-const off=$('#off');
-new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();$$('#off .tk li').forEach((l,i)=>setTimeout(()=>l.classList.add('d'),reduce?0:250+(i%4)*380+(i>3?180:0)));runDay()},{threshold:.25}).observe(off);
-
-function runDay(){const clock=$('#clock'),bar=$('#bar'),items=$$('.todo li'),donep=$('#donep');
-  if(reduce){clock.textContent='10:00';bar.style.width='100%';items.forEach(l=>l.classList.add('ok'));donep.classList.add('on');return}
-  const D=7000;let t0=null;
-  const f=t=>{if(!t0)t0=t;const q=Math.min(1,(t-t0)/D),mins=q*10,m=Math.floor(mins),sec=Math.floor((mins-m)*60);
-    clock.textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');bar.style.width=(q*100)+'%';
-    items.forEach((l,i)=>{const a=+l.dataset.at,nx=i<items.length-1?+items[i+1].dataset.at:10;l.classList.toggle('on',mins>=a&&mins<nx&&q<1);l.classList.toggle('ok',mins>=nx||q>=1)});
-    if(q<1)requestAnimationFrame(f);else{donep.classList.add('on');setTimeout(()=>{donep.classList.remove('on');items.forEach(l=>l.classList.remove('ok','on'));t0=null;requestAnimationFrame(f)},3500)}};
-  requestAnimationFrame(f)}
-
-
-
-
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.25});
 $$('video.lv').forEach(v=>vo.observe(v));
 
@@ -851,9 +1372,6 @@ f.addEventListener('submit',e=>{e.preventDefault();db.disabled=true;
   fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw 0;$('#ok').style.display='block';f.querySelectorAll('label,.r2,.choice,#db').forEach(x=>x.style.display='none')})
   .catch(()=>{$('#bad').style.display='block';db.disabled=false})});
 
-const crow=$('#crow'),step=()=>crow.querySelector('.cc').offsetWidth+20;
-$('#cp').onclick=()=>crow.scrollBy({left:-step(),behavior:'smooth'});$('#cn').onclick=()=>crow.scrollBy({left:step(),behavior:'smooth'});
-crow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#cn').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#cp').click()}});
 const mod=$('#mod'),mv=$('#mv');
 $$('[data-film]').forEach(b=>b.addEventListener('click',()=>{
   mod.classList.add('on');mv.currentTime=0;mv.play().catch(()=>{})}));
@@ -861,12 +1379,87 @@ const close=()=>{mod.classList.remove('on');mv.pause()};
 $('#mx').onclick=close;mod.onclick=e=>{if(e.target===mod)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 }
 </script>
-<script id="hx23js">(function(){var v=document.getElementById('hv');if(!v)return;var m=matchMedia('(max-width:640px)').matches;
-v.poster=m?v.dataset.pv:v.dataset.ph;v.src=m?v.dataset.v:v.dataset.h;
-var bars=[].slice.call(document.querySelectorAll('.sbars i')),ch=[].slice.call(document.querySelectorAll('.sch button')),A=bars.map(function(b){return +b.dataset.a});
-function tick(){var t=v.currentTime,d=v.duration||89;for(var i=0;i<A.length;i++){var a=A[i],b=i+1<A.length?A[i+1]:d,p=t>=b?1:t<=a?0:(t-a)/(b-a);bars[i].firstChild.style.width=(p*100)+'%';ch[i]&&ch[i].classList.toggle('on',t>=a&&t<b)}requestAnimationFrame(tick)}requestAnimationFrame(tick);
-ch.forEach(function(c){c.addEventListener('click',function(){v.currentTime=+c.dataset.a+0.05;v.play();if(navigator.vibrate)navigator.vibrate(8)})});
-var s=document.getElementById('snd');s.addEventListener('click',function(){var on=v.muted;v.muted=!on;s.setAttribute('aria-pressed',on);s.querySelector('.lb').textContent=on?'Sound off':'Sound on';if(on&&v.currentTime>80)v.currentTime=0;v.play();if(navigator.vibrate)navigator.vibrate(8)});
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)v.play().catch(function(){});else v.pause()})},{threshold:.25}).observe(v);})();</script>
+<script id="p5js">
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero: the word that changes */
+(function(){
+  var sw=$('#sw');if(!sw)return;var inner=sw.querySelector('span');
+  var W=['prospecting','outreach','research','follow ups','chasing'],wi=0,ww={};
+  function meas(){var cur=inner.textContent;W.forEach(function(w){inner.textContent=w;ww[w]=Math.ceil(inner.getBoundingClientRect().width)});inner.textContent=cur;sw.style.height=Math.ceil(inner.getBoundingClientRect().height)+'px';sw.style.width=ww[cur]+'px'}
+  meas();addEventListener('resize',meas);document.fonts&&document.fonts.ready.then(meas);
+  if(reduce)return;
+  setInterval(function(){
+    inner.classList.add('out');
+    setTimeout(function(){
+      wi=(wi+1)%W.length;var w=W[wi];sw.style.width=ww[w]+'px';
+      inner.classList.remove('out');inner.classList.add('in0');inner.textContent=w;
+      void inner.offsetWidth;inner.classList.remove('in0');
+    },300);
+  },2400);
+})();
+
+/* scroll story */
+(function(){
+  var tr=$('#stTrack'),g=$('#stG');if(!tr)return;
+  var steps=$$('.st-s',g),vis=$$('.st-v',g),rail=$$('.st-rail button',g),N=steps.length,cur=-1;
+  function set(i){if(i===cur)return;cur=i;g.dataset.i=i;
+    steps.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    vis.forEach(function(v,k){v.classList.toggle('on',k===i)});
+    rail.forEach(function(b,k){b.classList.toggle('on',k===i)})}
+  function upd(){var r=tr.getBoundingClientRect(),h=r.height-innerHeight,p=Math.max(0,Math.min(.9999,-r.top/h));
+    var i=Math.floor(p*N);set(i);
+    rail.forEach(function(b,k){var f=Math.max(0,Math.min(1,p*N-k));b.firstChild.firstChild.style.width=(f*100)+'%'})}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  rail.forEach(function(b,k){b.addEventListener('click',function(){var h=tr.offsetHeight-innerHeight;
+    var y=tr.getBoundingClientRect().top+scrollY+h*(k+.5)/N;scrollTo({top:y,behavior:reduce?'auto':'smooth'})})});
+})();
+
+/* start section animations as they arrive */
+var go=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');go.unobserve(e.target);if(e.target.id==='pi'||e.target.classList.contains('arena'))return})},{threshold:.3});
+$$('.p5 .rv').forEach(function(el){go.observe(el)});
+
+/* problem 3: rewrite the message */
+(function(){
+  var tw=$('#tw');if(!tw)return;var card=tw.closest('.mcard'),z=tw.closest('.z'),t=tw.dataset.t,started=false;
+  function run(){if(started)return;started=true;
+    if(reduce){card.classList.add('sw2','fin');tw.textContent=t;return}
+    setTimeout(function(){card.classList.add('sw2');var i=0;
+      (function ty(){tw.textContent=t.slice(0,i);i+=2;if(i<=t.length+1)setTimeout(ty,28);else card.classList.add('fin')})()},1500)}
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();run()}},{threshold:.4}).observe(z);
+})();
+
+/* the day: your 10 minutes, then Plato all day */
+(function(){
+  var day=$('#day');if(!day)return;
+  var clk=$('#dclk'),li=$$('.you3 li',day),dn=$('#dn5'),fill=$('#pfill'),now=$('#dnow'),ev=$$('.evc',day);
+  var ap=$('#dap');function fmt(m){var h=9+Math.floor(m/60),mm=Math.floor(m%60),hh=h>12?h-12:h;ap.textContent=h>=12?'pm':'am';return hh+':'+(mm<10?'0':'')+mm}
+  function reset(){li.forEach(function(l){l.classList.remove('on','ok')});dn.classList.remove('on');ev.forEach(function(e){e.classList.remove('on')});fill.style.width='0';now.style.left='0';clk.textContent='9:00';ap.textContent='am'}
+  if(reduce){li.forEach(function(l){l.classList.add('ok')});dn.classList.add('on');ev.forEach(function(e){e.classList.add('on')});fill.style.width='100%';now.style.left='100%';clk.textContent='5:30';$('#dap').textContent='pm';return}
+  var running=false,vis=false;
+  function cycle(){reset();var t0=null,A=3200,B=7000;
+    function f(t){if(!t0)t0=t;var e=t-t0;
+      if(e<A){var m=e/A*10;clk.textContent=fmt(m);var k=m<1?0:m<8?1:2;li.forEach(function(l,i){l.classList.toggle('on',i===k);l.classList.toggle('ok',i<k)})}
+      else{li.forEach(function(l){l.classList.remove('on');l.classList.add('ok')});dn.classList.add('on');
+        var q=Math.min(1,(e-A)/B),m2=10+q*(510-10);clk.textContent=fmt(m2);
+        fill.style.width=(q*100)+'%';now.style.left=(q*100)+'%';
+        ev.forEach(function(c){if(q>=+c.dataset.t)c.classList.add('on')});
+        if(q>=1){setTimeout(function(){if(vis)cycle();else running=false},3600);return}}
+      requestAnimationFrame(f)}
+    requestAnimationFrame(f)}
+  new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis&&!running){running=true;cycle()}})},{threshold:.3}).observe(day);
+})();
+
+/* crew: duplicate the row so it loops without a gap, and stagger the bobbing */
+(function(){
+  var t=$('.cw-t');if(!t)return;$$('.cc',t).forEach(function(c,i){c.style.setProperty('--bd',(-i*.7)+'s')});
+  var clone=t.innerHTML;t.insertAdjacentHTML('beforeend',clone);
+  $$('.cc',t).slice(t.children.length/2).forEach(function(c){c.setAttribute('aria-hidden','true')});
+})();
+})();
+
+</script>
 </body>
 </html>
