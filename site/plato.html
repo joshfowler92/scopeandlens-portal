@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2c56ed">
 <title>Plato | All your prospecting in 10 minutes a day</title>
-<meta name="description" content="The prospecting platform built only for marketing agencies. Plato spots the brands about to review their agencies and prepares something valuable to send them first. You just approve.">
+<meta name="description" content="Ten years of agency new business in one platform. Plato predicts who&#39;ll pitch next and does the prospecting for you.">
 <link rel="canonical" href="https://scopeandlens.com/plato">
 <link rel="icon" type="image/png" href="/media/plato-lp/favicon.png">
 <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://scopeandlens.com/plato">
 <meta property="og:title" content="Plato | All your prospecting in 10 minutes a day">
-<meta property="og:description" content="The prospecting platform built only for marketing agencies. Plato spots the brands about to review their agencies and prepares something valuable to send them first. You just approve.">
+<meta property="og:description" content="Ten years of agency new business in one platform. Plato predicts who&#39;ll pitch next and does the prospecting for you.">
 <meta property="og:image" content="https://scopeandlens.com/media/plato-lp/plato-og-v6.png">
 <meta property="og:image:secure_url" content="https://scopeandlens.com/media/plato-lp/plato-og-v6.png">
 <meta property="og:image:type" content="image/png">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Plato by Scope and Lens. All your prospecting in 10 minutes a day. Built only for marketing agencies.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Plato | All your prospecting in 10 minutes a day">
-<meta name="twitter:description" content="The prospecting platform built only for marketing agencies. Plato spots the brands about to review their agencies and prepares something valuable to send them first. You just approve.">
+<meta name="twitter:description" content="Ten years of agency new business in one platform. Plato predicts who&#39;ll pitch next and does the prospecting for you.">
 <meta name="twitter:image:alt" content="Plato by Scope and Lens. All your prospecting in 10 minutes a day.">
 <meta name="twitter:image" content="https://scopeandlens.com/media/plato-lp/plato-og-v6.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1609,6 +1609,54 @@ form.f{padding:30px 28px 26px}
 .rt i{font-style:normal}
 @media (min-width:901px){.sk-v{height:440px}}
 
+/* pitch prediction: its own section */
+.pp5{background:var(--ink);color:var(--cream);padding:clamp(80px,10vw,130px) 0;overflow-x:clip}
+.pp-head{max-width:880px;margin-bottom:clamp(36px,5vw,56px)}
+.pp5 .hl{color:var(--teal)}
+.pp5 .lede{color:var(--cream);opacity:.88;max-width:40em}
+.pp5 .pf{margin-top:0;grid-template-columns:.75fr 1.25fr;align-items:start}
+.pp5 .pf-c{color:var(--ink);box-shadow:10px 10px 0 var(--teal)}
+.pp-s{list-style:none;display:grid;gap:14px;counter-reset:none}
+.pp-s li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;padding:18px 18px 18px 16px;border:1.5px solid rgba(240,237,232,.22);background:rgba(240,237,232,.04)}
+.pp-n{display:grid;place-items:center;width:48px;height:48px;background:var(--teal);color:var(--ink);font-weight:800;font-size:20px;border:2px solid var(--cream)}
+.pp-s b{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:4px;color:#fff}
+.pp-s p{font-size:15.5px;line-height:1.45;opacity:.85}
+.pp-s li:last-child{border-color:var(--teal);background:rgba(94,234,212,.08)}
+.pp5 .pf-k{margin-bottom:18px}
+@media (max-width:900px){.pp5 .pf{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){
+  .pp5{padding:64px 0}
+  .pp-s li{grid-template-columns:40px 1fr;gap:12px;padding:14px}
+  .pp-n{width:40px;height:40px;font-size:17px}
+  .pp-s b{font-size:17.5px}.pp-s p{font-size:14.5px}
+  .pp5 .pf-c{box-shadow:6px 6px 0 var(--teal)}
+  .rc-g{font-size:13px;justify-self:stretch;text-align:center}
+}
+@media (max-width:1240px){.nl5 a[href="#compare"]{display:none}}
+
+/* step panels on phones: nothing clipped, no stacked overlap */
+@media (max-width:900px){
+  .sk-v{height:auto!important}
+  .sk-v .st-v{position:relative;inset:auto}
+  .sk-v .v3 .q{height:auto}
+  .sk-v .v3 .amsg{position:relative;height:auto;box-shadow:4px 4px 0 var(--ink)}
+  .sk-v .v3 .m2,.sk-v .v3 .m3{display:none}
+  .sk-v .v3.on .m1{animation:none}
+  .sk-v .v3.on .m1 .stamp{animation:p5stamp 4.8s infinite}
+  .sk-v .v3 .apb{margin-top:16px;flex-wrap:wrap;gap:8px}
+  .sk-v .v3 .apb .qn{width:100%}
+  .sk-v .v4 .wk{display:none}
+  .sk-v .v4 .team{margin-top:14px}
+  .sk-v .v2 .hap{display:none}
+}
+/* panels size to their content so nothing clips; stamp sits on the card edge, not the text */
+.sk-v{height:auto!important;min-height:400px}
+.sk-v .st-v{position:relative;inset:auto}
+.sk-v .stamp{top:-14px;right:12px}
+.sk-v .amsg{overflow:visible}
+@media (max-width:900px){.sk-v{min-height:0}.sk-v .stamp{top:-12px;right:8px}.sk-v .amsg{margin-top:12px}}
+.sk-v .amsg .to{padding-right:86px}
+
 </style>
 </head>
 <body>
@@ -1616,13 +1664,13 @@ form.f{padding:30px 28px 26px}
 
 <header class="nav5" id="nav"><div class="wrap">
   <a class="logo5" href="https://scopeandlens.com" aria-label="Scope &amp; Lens home"><svg class="mkt5" viewBox="0 0 60 130" aria-hidden="true"><circle cx="30" cy="16" r="14" fill="currentColor"/><circle cx="30" cy="62" r="14" fill="none" stroke="currentColor" stroke-width="7"/><path d="M16 122a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="7"/></svg><span>Plato<small>by Scope &amp; Lens</small></span></a>
-  <nav class="nl5" aria-label="Plato"><a href="#story">How it works</a><a href="#results">Results</a><a href="#compare">Why Plato</a><a href="#pricing">Pricing</a><a href="/portal/">Client login</a></nav>
+  <nav class="nl5" aria-label="Plato"><a href="#predict">Pitch prediction</a><a href="#story">How it works</a><a href="#results">Results</a><a href="#compare">Why Plato</a><a href="#pricing">Pricing</a><a href="/portal/">Client login</a></nav>
   <a class="btn btn-p top5" href="#demo" data-pick="demo">Book a free demo <span class="ar">→</span></a>
   <button class="orb5" id="orb5" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu5" aria-label="Open menu"><img src="/assets/nav-orb-img.png" alt="" width="132" height="132"></button>
 </div></header>
 <div class="menu5" id="menu5" role="dialog" aria-label="Menu" aria-modal="true">
   <button class="mx5" id="mx5" type="button">Close ✕</button>
-  <ol><li><a href="#story">How it works <small>Find, know, approve, repeat</small></a></li><li><a href="#results">Results <small>Agencies already winning</small></a></li><li><a href="#compare">Why Plato <small>Built for agencies only</small></a></li><li><a href="#how">Your team <small>Meet the crew on Plato</small></a></li><li><a href="#pricing">Pricing <small>Free for clients, or on its own</small></a></li><li><a href="#demo" data-pick="demo">Book a free demo</a></li><li><a href="https://scopeandlens.com">Scope &amp; Lens <small>Back to the homepage</small></a></li><li><a href="/portal/">Client login</a></li></ol>
+  <ol><li><a href="#predict">Pitch prediction <small>Know who's about to pitch</small></a></li><li><a href="#story">How it works <small>Find, know, approve, repeat</small></a></li><li><a href="#results">Results <small>Agencies already winning</small></a></li><li><a href="#compare">Why Plato <small>Built for agencies only</small></a></li><li><a href="#how">Your team <small>Meet your four agents</small></a></li><li><a href="#pricing">Pricing <small>Free for clients, or on its own</small></a></li><li><a href="#demo" data-pick="demo">Book a free demo</a></li><li><a href="https://scopeandlens.com">Scope &amp; Lens <small>Back to the homepage</small></a></li><li><a href="/portal/">Client login</a></li></ol>
 </div>
 
 
@@ -1632,7 +1680,7 @@ form.f{padding:30px 28px 26px}
   <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span>
   <div class="wrap ph-in">
     <h1 class="ph-h"><span class="ph-l">All your agency</span><span class="ph-l swl"><span class="swp" id="sw"><span>prospecting</span></span></span><span class="ph-l">in 10 minutes a day.</span></h1>
-    <p class="ph-lede">The prospecting platform built only for marketing agencies. Plato spots the brands about to review their agencies and prepares something valuable to send them first. <b>You just approve.</b></p>
+    <p class="ph-lede">Ten years of agency new business in one platform. Plato predicts who'll pitch next and <b>does the prospecting for you.</b></p>
     <div class="ph-btns">
       <a class="btn btn-p" href="#demo" data-pick="demo"><img src="/assets/nav-orb-img.png" alt="" width="64" height="64">Book a free demo <span class="ar">→</span></a>
       <button class="btn btn-l" type="button" data-film><span class="play" aria-hidden="true"></span>Meet Plato</button>
@@ -1676,7 +1724,7 @@ form.f{padding:30px 28px 26px}
 </section>
 
 <section class="st p5" id="story">
-  <div class="wrap st-head rv"><h2>Here's how Plato <span class="hl">solves them.</span></h2><p class="lede">Four steps, all inside Plato.</p></div>
+  <div class="wrap"><div class="st-head rv"><h2>Here's how Plato <span class="hl">solves them.</span></h2><p class="lede">Four steps, all inside Plato.</p></div></div>
   <div class="wrap sk" id="sk">
     <article class="sk-c" style="--i:0;--cc:#c9efe7;--ca:var(--nora)">
       <div class="sk-t"><span class="sk-n"><b>01</b>Find</span><h3>Find brands that fit your agency.</h3><p>Every brand scored against what your agency does. Your list starts with the ones that fit.</p><span class="sk-fix">Solves: who to target</span></div>
@@ -1745,6 +1793,39 @@ form.f{padding:30px 28px 26px}
   </div>
 </section>
 
+<section class="pp5 p5" id="predict">
+  <div class="wrap">
+    <div class="pp-head rv"><span class="pf-k">Pitch prediction</span><h2>Know who's about to pitch. <span class="hl">Be top of their list when they do.</span></h2><p class="lede">Plato reads the signals that come before an agency review, months before the brief. So you show up with value early and you're the agency they already know when the pitch list is drawn up.</p></div>
+    <div class="pf rv" id="pf">
+      <ol class="pp-s">
+        <li><span class="pp-n">1</span><div><b>Predict</b><p>See which brands are likely to review their agencies in the next six months, and why.</p></div></li>
+        <li><span class="pp-n">2</span><div><b>Show up with value</b><p>Audits, ideas and invites built around each brand. No ask, no pitch.</p></div></li>
+        <li><span class="pp-n">3</span><div><b>Top of the roster</b><p>When the brief lands, you're the agency they already know, not a cold name on a list.</p></div></li>
+      </ol>
+      <div class="pf-c">
+        <div class="pf-h"><span class="bl" style="--bc:#7048e8">RA</span><span class="pf-b"><b>Rapha</b><small>Pitch forecast, updated weekly</small></span><span class="pf-p"><b id="pfP">12</b><i>%</i><small>chance of a review</small></span></div>
+        <div class="pf-ch">
+          <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="pf-win" x="420" y="0" width="180" height="220"/>
+            <line class="pf-th" x1="0" y1="52" x2="600" y2="52"/>
+            <path class="pf-fc" d="M270 44 C360 40 450 32 600 24"/>
+            <path class="pf-ln" pathLength="1" d="M0 188 L30 188 L30 156 L150 156 L150 120 L210 120 L210 76 L270 76 L270 44"/>
+          </svg>
+          <span class="pf-thl">Move now</span><span class="pf-wl">Likely review</span>
+          <span class="pf-d" data-k="0" style="--x:5%;--y:70.9%"><b>+16</b></span><span class="pf-d" data-k="1" style="--x:25%;--y:54.5%"><b>+18</b></span><span class="pf-d" data-k="2" style="--x:35%;--y:34.5%"><b>+22</b></span><span class="pf-d" data-k="3" style="--x:45%;--y:20.0%"><b>+16</b></span>
+          <div class="pf-al"><b>Plato alert</b>Rapha just passed 80%. Reach out this week.</div>
+        </div>
+        <div class="pf-m"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+        <ul class="pf-l"><li data-k="0"><span>Jan</span><b>Seven years with the same agency</b><em>+16%</em></li><li data-k="1"><span>Mar</span><b>UK spend down 36%</b><em>+18%</em></li><li data-k="2"><span>Apr</span><b>New Head of Brand joins</b><em>+22%</em></li><li data-k="3"><span>May</span><b>Category reviews picking up</b><em>+16%</em></li></ul>
+        <div class="pf-r">
+          <div class="rc you"><span class="rl">You, with Plato</span><div class="rt"><i style="--s:45%"><b>First conversation, May</b></i></div></div>
+          <div class="rc them"><span class="rl">Your competitors</span><div class="rt"><i style="--s:85%"><b>See the brief, Sep</b></i></div></div>
+          <span class="rc-g">4 months of value before the brief</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="dt5 p5" id="data">
   <div class="wrap">
     <div class="dt-head rv"><h2>Packed with real <span class="hl">marketing world data.</span></h2><p class="lede">Sources most agencies never have in one place, turned into one clear reason to reach out.</p></div>
@@ -1806,35 +1887,6 @@ form.f{padding:30px 28px 26px}
               </div>
     </div>
 
-    <div class="pf rv" id="pf">
-      <div class="pf-t">
-        <span class="pf-k">Pitch prediction</span>
-        <h3>Know who's about to pitch. <span>Before your competitors do.</span></h3>
-        <p>Plato tracks the signals that come before an agency review, scores every brand's odds each week and tells you the moment to move.</p>
-        <ul class="pf-why"><li>Agency tenure</li><li>Spend shifts</li><li>New marketing leaders</li><li>Category reviews</li></ul>
-      </div>
-      <div class="pf-c">
-        <div class="pf-h"><span class="bl" style="--bc:#7048e8">RA</span><span class="pf-b"><b>Rapha</b><small>Pitch forecast, updated weekly</small></span><span class="pf-p"><b id="pfP">12</b><i>%</i><small>chance of a review</small></span></div>
-        <div class="pf-ch">
-          <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
-            <rect class="pf-win" x="420" y="0" width="180" height="220"/>
-            <line class="pf-th" x1="0" y1="52" x2="600" y2="52"/>
-            <path class="pf-fc" d="M270 44 C360 40 450 32 600 24"/>
-            <path class="pf-ln" pathLength="1" d="M0 188 L30 188 L30 156 L150 156 L150 120 L210 120 L210 76 L270 76 L270 44"/>
-          </svg>
-          <span class="pf-thl">Move now</span><span class="pf-wl">Likely review</span>
-          <span class="pf-d" data-k="0" style="--x:5%;--y:70.9%"><b>+16</b></span><span class="pf-d" data-k="1" style="--x:25%;--y:54.5%"><b>+18</b></span><span class="pf-d" data-k="2" style="--x:35%;--y:34.5%"><b>+22</b></span><span class="pf-d" data-k="3" style="--x:45%;--y:20.0%"><b>+16</b></span>
-          <div class="pf-al"><b>Plato alert</b>Rapha just passed 80%. Reach out this week.</div>
-        </div>
-        <div class="pf-m"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
-        <ul class="pf-l"><li data-k="0"><span>Jan</span><b>Seven years with the same agency</b><em>+16%</em></li><li data-k="1"><span>Mar</span><b>UK spend down 36%</b><em>+18%</em></li><li data-k="2"><span>Apr</span><b>New Head of Brand joins</b><em>+22%</em></li><li data-k="3"><span>May</span><b>Category reviews picking up</b><em>+16%</em></li></ul>
-        <div class="pf-r">
-          <div class="rc you"><span class="rl">You, with Plato</span><div class="rt"><i style="--s:45%"><b>First conversation, May</b></i></div></div>
-          <div class="rc them"><span class="rl">Your competitors</span><div class="rt"><i style="--s:85%"><b>See the brief, Sep</b></i></div></div>
-          <span class="rc-g">4 months ahead</span>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -2083,13 +2135,16 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* steps: cards pin and stack as you scroll */
 (function(){
   var sk=$('#sk');if(!sk)return;var cs=$$('.sk-c',sk),n=cs.length;
+  function fit(){var mob=innerWidth<=900,base=mob?76:96,gap=mob?10:18,room=innerHeight-(mob?16:24);
+    cs.forEach(function(c,i){var t=base+i*gap,h=c.offsetHeight;c.style.top=(t+h>room?Math.round(room-h):t)+'px'})}
+  var skio=new IntersectionObserver(function(es){document.body.classList.toggle('in-story',es[0].isIntersecting)},{rootMargin:'-20% 0px -20% 0px'});skio.observe(sk);
   function upd(){var act=-1,tops=cs.map(function(c){return parseFloat(getComputedStyle(c).top)||0});
     cs.forEach(function(c,i){if(c.getBoundingClientRect().top<innerHeight*.7)act=i});
     if(!reduce)cs.forEach(function(c,i){var f=0,h=c.offsetHeight;
       for(var j=i+1;j<n;j++){var rj=cs[j].getBoundingClientRect();f+=Math.max(0,Math.min(1,1-(rj.top-tops[j])/h))}
       c.style.transform=f>0.001?'scale('+(1-f*.05).toFixed(4)+')':'';c.style.filter=f>0.001?'brightness('+(1-f*.07).toFixed(3)+')':''});
     for(var k=0;k<=act;k++){var v=cs[k].querySelector('.st-v');if(v&&!v.classList.contains('on'))v.classList.add('on')}}
-  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',function(){fit();upd()});addEventListener('load',function(){fit();upd()});fit();upd();
 })();
 
 /* start section animations as they arrive */
