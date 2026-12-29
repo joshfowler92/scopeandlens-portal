@@ -286,8 +286,8 @@ html,body{overflow-x:clip}.swl{white-space:nowrap}@media (max-width:700px){.lt{g
 /* 8 free */
 .fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
 .fc{display:flex;flex-direction:column;text-decoration:none}
-.fc .im{aspect-ratio:12/5;border-bottom:2px solid var(--ink);overflow:hidden;background:var(--lilac);display:grid;place-items:center}
-.fc .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.fc .im{position:relative;aspect-ratio:12/5;border-bottom:2px solid var(--ink);overflow:hidden;background:var(--lilac);display:grid;place-items:center}
+.fc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .fc:hover .im img{transform:scale(1.06)}
 .fc .t{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1;transition:background .25s,color .25s}
 .fc em{font-style:normal;font-size:13px;font-weight:700;color:var(--teal-i)}
