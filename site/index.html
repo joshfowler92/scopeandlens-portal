@@ -111,7 +111,7 @@ h1,h2{position:relative;z-index:0}
 html,body{overflow-x:clip}.swl{white-space:nowrap}@media (max-width:700px){.lt{gap:44px}.lt img{height:calc(var(--h,26px) * 1.25)}}.pv95{font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:34em;margin:18px 0 14px;opacity:.92}.fwk{margin-top:26px}.sw{white-space:nowrap;text-align:left;box-sizing:content-box;transition:width .45s var(--ease);clip-path:inset(0 -.2em -.2em -.2em)}
 .sw span{display:inline-block;transition:transform .45s var(--ease),opacity .18s}
 .sw span.out{transform:translateY(-100%);opacity:0}
-.hero .lede b{background:var(--cream);color:var(--blue);padding:0 .2em;white-space:nowrap}
+.hero .lede{max-width:38em;text-wrap:pretty}.hero .lede b{background:var(--cream);color:var(--blue);padding:0 .2em;white-space:nowrap}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
 .blob.a{width:420px;height:420px;background:var(--teal);right:-120px;top:40px}
 .blob.b{width:320px;height:320px;background:#7b9bff;left:40%;bottom:-160px;animation-duration:24s}
@@ -124,16 +124,16 @@ html,body{overflow-x:clip}.swl{white-space:nowrap}@media (max-width:700px){.lt{g
 .lt img:hover{opacity:1;transform:scale(1.12)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* 2 results, sitting under the three roles they answer */
+/* 2 results, sitting under the loop they answer */
 .won{margin-top:clamp(52px,6vw,84px)}
 .won h2{font-size:clamp(34px,4vw,54px)}
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
 .case{padding:18px 22px 22px;display:flex;flex-direction:column;overflow:hidden;transition:background .35s,transform .35s var(--ease),box-shadow .35s var(--ease)}
-.case.on{background:var(--teal);transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.case:hover{background:var(--teal);transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
 .who{height:36px;display:flex;align-items:center;margin-bottom:22px;font-weight:800;font-size:18px;letter-spacing:-.025em}.who img{width:auto}
 .case .n,.total .n{font-weight:800;letter-spacing:-.055em;line-height:.85;font-variant-numeric:tabular-nums}
 .case .n{font-size:clamp(48px,5vw,68px);margin-top:auto}
-.case p{min-height:2.7em;margin:12px 0 0;font-size:15.5px;line-height:1.35;color:var(--mute)}.case p b,.case.on p{color:var(--ink)}
+.case p{min-height:2.7em;margin:12px 0 0;font-size:15.5px;line-height:1.35;color:var(--mute)}.case p b,.case:hover p{color:var(--ink)}
 .ln7{display:block;width:100%;height:86px;margin-bottom:22px}
 .total{position:relative;overflow:hidden;margin-top:18px;padding:26px 28px;background:var(--blue);color:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:24px}
 .total .tt{display:flex;align-items:flex-end;gap:18px;position:relative;z-index:1}
@@ -153,7 +153,7 @@ html,body{overflow-x:clip}.swl{white-space:nowrap}@media (max-width:700px){.lt{g
 .ba svg{position:absolute;left:30px;top:8px;width:56px;opacity:0;transition:opacity .4s 1.6s}
 .go .ba svg{opacity:1}
 @media (max-width:980px){.total{flex-direction:column;align-items:flex-start}}
-@media (max-width:860px){.cases{grid-template-columns:1fr;gap:14px}.case .bars,.case .ba,.case .ln7{display:none}.who{margin-bottom:18px}.case.on{transform:none;box-shadow:var(--sh)}}
+@media (max-width:860px){.cases{grid-template-columns:1fr;gap:14px}.case .bars,.case .ba,.case .ln7{display:none}.who{margin-bottom:18px}.case:hover{transform:none;box-shadow:var(--sh)}}
 @media (max-width:560px){.won h2{font-size:clamp(26px,8.2vw,34px)}.case p{min-height:0}.total{padding:22px 18px}.total .tt{flex-direction:column;align-items:flex-start;gap:12px}.total p{max-width:none}}
 
 /* 3 the 95-5 rule */
@@ -169,29 +169,32 @@ html,body{overflow-x:clip}.swl{white-space:nowrap}@media (max-width:700px){.lt{g
 @keyframes pu{0%{box-shadow:0 0 0 0 rgba(94,234,212,.6)}70%{box-shadow:0 0 0 12px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
 @media (max-width:860px){.ins{grid-template-columns:1fr}.dots{max-width:340px}}
 
-/* 4 sound familiar */
-.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:36px 0 18px}
-.role{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 16px 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 18px/1.15 var(--sans);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease)}
-.role:hover{transform:translateY(-2px);background:var(--paper)}
-.role .ic{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);transition:transform .4s var(--pop),background .25s}
-.role .ic svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.role small{display:block;font-size:13.5px;font-weight:600;letter-spacing:0;opacity:.75;margin-top:3px}
-.role[aria-selected=true]{background:var(--ink);color:var(--cream)}
-.role[aria-selected=true] .ic{background:var(--teal);transform:rotate(-8deg) scale(1.05)}
-.role .pg{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--teal)}
-.role[aria-selected=true] .pg{animation:prog 7s linear forwards}
-.roles.held .pg{animation-play-state:paused!important}
-@keyframes prog{to{width:100%}}
-.pane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.pane[hidden]{display:none}
-.pp{padding:22px;display:flex;flex-direction:column;gap:14px;animation:pin .55s var(--ease) both}
-.pp:nth-child(2){animation-delay:.09s}.pp:nth-child(3){animation-delay:.18s}
+/* 4 sound familiar: one loop, read clockwise */
+.fam{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,72px);align-items:center}
+.fam h2{font-size:clamp(44px,6vw,84px)}
+.loop{--cw:204px;--ch:84px;--dx:360px;--dy:360px;position:relative;width:calc(var(--dx) + var(--cw));height:calc(var(--dy) + var(--ch));margin:0 6px 6px 0}
+.ring{position:absolute;left:calc(var(--cw)/2);top:calc(var(--ch)/2);width:var(--dx);height:var(--dy);overflow:visible}
+.ring ellipse{fill:none;stroke:var(--blue);stroke-width:4;vector-effect:non-scaling-stroke;stroke-dasharray:14 10;animation:lp 1.2s linear infinite}
+@keyframes lp{to{stroke-dashoffset:-24}}
+.ch{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.ch svg{width:20px;height:20px;fill:none;stroke:var(--cream);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.c1,.c2{left:calc(50% + var(--dx)*.35)}.c3,.c4{left:calc(50% - var(--dx)*.35)}
+.c1,.c4{top:calc(50% - var(--dy)*.35)}.c2,.c3{top:calc(50% + var(--dy)*.35)}
+.c1{transform:rotate(45deg)}.c2{transform:rotate(135deg)}.c3{transform:rotate(225deg)}.c4{transform:rotate(315deg)}
+.loop .mid{position:absolute;inset:0;display:grid;place-content:center;margin:0;text-align:center;font-size:32px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.loop ol{list-style:none;margin:0;padding:0}
+.loop li{position:absolute;width:var(--cw);height:var(--ch);padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:center;box-shadow:4px 4px 0 var(--ink);animation:lit 8s linear infinite}
+.loop li b,.loop li span{text-wrap:balance}.loop li b{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.loop li span{font-size:14.5px;line-height:1.25;color:var(--mute)}
+.loop li:nth-child(1){left:calc(50% - var(--cw)/2);top:0}
+.loop li:nth-child(2){right:0;top:calc(50% - var(--ch)/2);animation-delay:2s}
+.loop li:nth-child(3){left:calc(50% - var(--cw)/2);bottom:0;animation-delay:4s}
+.loop li:nth-child(4){left:0;top:calc(50% - var(--ch)/2);animation-delay:6s}
+@keyframes lit{0%,22%{background:var(--teal)}27%,96%{background:var(--paper)}100%{background:var(--teal)}}
+@media (max-width:1040px){.fam{grid-template-columns:1fr}.loop{margin-inline:auto}}
+@media (max-width:640px){.loop{--cw:120px;--ch:96px;--dx:calc(min(100vw - 40px,90vw) - var(--cw) - 6px);--dy:330px;margin-left:0}.loop li{padding:0 6px}.loop li b{font-size:15.5px}.loop li span{font-size:13.5px}.loop .mid{font-size:21px}.ch{width:32px;height:32px;margin:-16px 0 0 -16px}.ch svg{width:18px;height:18px}}
+@media (max-width:359px){.loop{--cw:114px}.loop .mid,.ch{display:none}}
+
 @keyframes pin{from{opacity:0;transform:translateY(16px) rotate(-1deg)}}
-.pp q{display:block;quotes:none;font-size:clamp(20px,1.8vw,24px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
-.pp p{margin:auto 0 0;display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--blue);line-height:1.35;padding-top:14px;border-top:2px solid var(--ink)}
-.pp p svg{flex:none;width:24px;height:24px;padding:4px;background:var(--teal);stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
-.pp:hover p svg{transform:translateX(4px)}
-@media (max-width:860px){.roles{grid-template-columns:1fr}.pane{grid-template-columns:1fr;margin:2px 0 10px}.role .pg{display:none}}
 
 /* the insight, and how we act on it */
 .tag{display:inline-block;margin:0 0 26px;padding:8px 16px;background:var(--teal);color:var(--ink);border:2px solid var(--ink);font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
@@ -417,7 +420,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
   <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span>
   <div class="wrap" style="position:relative">
     <h1>We help them<br><span class="swl"><span class="sw"><span>choose</span></span> you.</span></h1>
-    <p class="lede">Our focused niche is helping <b>marketing agencies</b> make new business easier and repeatable through permissionless value, to build <b>predictable revenue</b>.</p>
+    <p class="lede">Most <b>marketing agencies</b> say new business is hard. We make it easier and repeatable through permissionless value, to build <b>predictable revenue</b>.</p>
     <div class="btns">
       <a class="btn pri" href="/plato#top"><img src="assets/nav-orb-img.png" alt="" width="64" height="64">Find prospects with Plato <span class="a">→</span></a>
       <a class="btn pap" href="free-audit.html"><img src="assets/btn-josh-img.jpg?v=20261201" alt="" width="64" height="64">Losing pitches? Find out why <span class="a">→</span></a>
@@ -432,18 +435,27 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
 <!-- 2. your problem, then what fixing it did for agencies like yours -->
 <section class="cr band" aria-label="Who we help"><span id="familiar" class="anc" aria-hidden="true"></span>
   <div class="wrap">
-    <h2 class="rv">Sound <span class="hl">familiar?</span></h2>
-    <p class="sub rv">For creative, brand, media, digital, performance, PR and data agencies.</p>
-    <div class="roles" role="tablist" aria-label="Who are you?" id="roles">
-      <button class="role" role="tab" aria-selected="true" aria-controls="p1" id="t1"><span class="ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="12" r="5"/><path d="M6 28c0-6 4.5-9 10-9s10 3 10 9"/><path d="M10 5l2.5 2.5L16 4l3.5 3.5L22 5"/></svg></span><span>Agency founders<small>“It all runs through me.”</small></span><i class="pg"></i></button>
-      <button class="role" role="tab" aria-selected="false" aria-controls="p2" id="t2"><span class="ic"><svg viewBox="0 0 32 32"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="6"/><circle cx="15" cy="17" r="1.5"/><path d="M28 4l-11 11M23 4h5v5"/></svg></span><span>New business leads<small>“I own the number.”</small></span><i class="pg"></i></button>
-      <button class="role" role="tab" aria-selected="false" aria-controls="p3" id="t3"><span class="ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="4"/><circle cx="7" cy="14" r="3"/><circle cx="25" cy="14" r="3"/><path d="M9 27c0-5 3-8 7-8s7 3 7 8M2 25c0-4 2-6 5-6M30 25c0-4-2-6-5-6"/></svg></span><span>Growth teams<small>“We all do it differently.”</small></span><i class="pg"></i></button>
+    <div class="fam">
+      <div class="rv">
+        <h2>Sound <span class="hl">familiar?</span></h2>
+        <p class="sub">Founders, new business leads and growth teams all get caught in the same loop.</p>
+      </div>
+      <div class="loop rv d1">
+        <svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="49" ry="49"/></svg>
+        <span class="ch c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="ch c2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="ch c3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="ch c4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        <p class="mid" aria-hidden="true">Feast,<br>famine,<br>repeat.</p>
+        <ol>
+          <li class="card"><b>You win work</b><span>Everyone’s flat out.</span></li>
+          <li class="card"><b>Outreach stops</b><span>Nobody has the time.</span></li>
+          <li class="card"><b>Pipeline dries up</b><span>Referrals go quiet too.</span></li>
+          <li class="card"><b>Panic pitching</b><span>Decks redone at midnight.</span></li>
+        </ol>
+      </div>
     </div>
-    <div id="panes"><div class="pane" id="p1" role="tabpanel" aria-labelledby="t1"><div class="card pp lift"><q>New business only happens when you find the time.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>A plan your team runs every week, without you.</p></div><div class="card pp lift"><q>The pipeline dries up the moment delivery gets busy.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Outreach that keeps going while you’re in the work.</p></div><div class="card pp lift"><q>Pitches get rewritten at midnight. By you.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>A story and structure, ready before the brief lands.</p></div></div><div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><div class="card pp lift"><q>Your number depends on referrals you can’t control.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Opportunities you create on purpose, with your best-fit brands.</p></div><div class="card pp lift"><q>Three cold emails, then silence.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Months of useful touchpoints that earn the reply.</p></div><div class="card pp lift"><q>You can’t show what’s turning into pipeline.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Plato shows who’s warming up and what’s working.</p></div></div><div class="pane" id="p3" role="tabpanel" aria-labelledby="t3" hidden><div class="card pp lift"><q>Everyone prospects and pitches their own way.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>One shared method, from first touch to final pitch.</p></div><div class="card pp lift"><q>Great pitch work gets reinvented every time.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Templates, training and pitch support on call.</p></div><div class="card pp lift"><q>Nobody can see the whole pipeline.</q><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>One live dashboard the whole team works from.</p></div></div></div>
     <div class="won" id="results">
       <h2 class="rv">What we’ve delivered <span class="hl">for marketing agencies.</span></h2>
       <div class="cases" id="cases">
-        <div class="card case on rv"><div class="who"><img src="assets/proof/easier-white.png" alt="Easier Agency" width="756" height="119" loading="lazy" style="filter:brightness(0);height:27px"></div><div class="bars" aria-hidden="true"><i style="--i:0;--h:8%"></i><i style="--i:1;--h:12%"></i><i style="--i:2;--h:18%"></i><i style="--i:3;--h:24%"></i><i style="--i:4;--h:33%"></i><i style="--i:5;--h:45%"></i><i style="--i:6;--h:58%"></i><i style="--i:7;--h:76%"></i><i style="--i:8;--h:100%"></i></div><div class="n"><span data-to="10">10</span>X</div><p><b>Pipeline value</b>, and six new clients in six months.</p></div>
+        <div class="card case rv"><div class="who"><img src="assets/proof/easier-white.png" alt="Easier Agency" width="756" height="119" loading="lazy" style="filter:brightness(0);height:27px"></div><div class="bars" aria-hidden="true"><i style="--i:0;--h:8%"></i><i style="--i:1;--h:12%"></i><i style="--i:2;--h:18%"></i><i style="--i:3;--h:24%"></i><i style="--i:4;--h:33%"></i><i style="--i:5;--h:45%"></i><i style="--i:6;--h:58%"></i><i style="--i:7;--h:76%"></i><i style="--i:8;--h:100%"></i></div><div class="n"><span data-to="10">10</span>X</div><p><b>Pipeline value</b>, and six new clients in six months.</p></div>
         <div class="card case rv d1"><div class="who"><img src="assets/proof/upbeat-black.png" alt="Upbeat Agency" width="700" height="158" loading="lazy" style="height:33px"></div><div class="ba" aria-hidden="true"><i><em>Before</em></i><i><em>After</em></i><svg viewBox="0 0 60 40"><path d="M6 34 C20 30 30 18 50 8" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round"/><path d="M40 6 L52 7 L48 18" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="n"><span data-to="300">300</span>%</div><p><b>More new business opportunities</b> in six months.</p></div>
         <div class="card case rv d2"><div class="who"><img src="assets/proof/salocin-group.png" alt="Salocin Group" width="1294" height="204" loading="lazy" style="filter:brightness(0);height:29px"></div><svg class="ln7" viewBox="0 0 240 90" preserveAspectRatio="none" aria-hidden="true"><path d="M4 86 C60 84 90 70 130 52 S200 18 236 6 L236 90 L4 90Z" fill="rgba(44,86,237,.12)"/><path d="M4 86 C60 84 90 70 130 52 S200 18 236 6" fill="none" stroke="#2c56ed" stroke-width="4" stroke-linecap="round"/></svg><div class="n">£<span data-to="2.5" data-dec="1">2.5</span>m</div><p><b>Added to their pipeline</b> in nine months.</p></div>
       </div>
@@ -572,7 +584,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
     <div class="rv">
       <h2>Let’s give them something <span class="hl">to remember.</span></h2>
       <ol class="steps"><li><b>1</b><span><strong>You send this</strong>Two minutes. Tell me what’s in the way.</span></li><li><b>2</b><span><strong>I reply within 48 hours</strong>Personally, with a couple of times that work.</span></li><li><b>3</b><span><strong>We talk for 30 to 60 minutes</strong>Nothing to prepare. Just bring the problem.</span></li></ol>
-      <p class="sub" style="font-size:15px">No hard sell. Or email <b>josh@scopeandlens.com</b></p>
+      <p class="sub" style="font-size:15px">Or email <b>josh@scopeandlens.com</b></p>
     </div>
     <div class="card form rv d1">
       <h3>Tell me more</h3>
@@ -636,18 +648,6 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
   const dots=$('#dots');dots.innerHTML=Array.from({length:100},()=>'<i></i>').join('');const D=[...dots.children];
   function shuffle(){D.forEach(d=>{d.classList.remove('was');if(d.classList.contains('on')){d.classList.remove('on');d.classList.add('was')}});const s=new Set();while(s.size<5)s.add(Math.floor(Math.random()*100));s.forEach(i=>D[i].classList.add('on'))}
   shuffle();if(!reduce)setInterval(shuffle,2200);
-
-  /* who are you? it moves through each role until you pick one */
-  const roles=$$('.role'),rbox=$('#roles'),panes=$$('.pane'),cases=$$('.case');let ri=0,held=false,rt;
-  function show(i){ri=i;roles.forEach((r,j)=>{r.setAttribute('aria-selected',j===i);const pg=r.querySelector('.pg');pg.style.animation='none';void pg.offsetWidth;pg.style.animation=''});panes.forEach((p,j)=>p.hidden=j!==i);cases.forEach((c,j)=>c.classList.toggle('on',j===i));place()}
-  const mq=matchMedia('(max-width:860px)'),pwr=$('#panes'),pwHome=pwr.nextSibling,pwPar=pwr.parentNode;
-  function place(){if(mq.matches)roles[ri].after(pwr);else if(pwr.parentNode!==pwPar)pwPar.insertBefore(pwr,pwHome)}
-  mq.addEventListener('change',()=>{place();if(!mq.matches)tick()});place();
-  function tick(){clearTimeout(rt);if(held||reduce||mq.matches)return;rt=setTimeout(()=>{show((ri+1)%roles.length);tick()},7000)}
-  roles.forEach((r,i)=>{r.addEventListener('click',()=>{held=true;rbox.classList.add('held');clearTimeout(rt);show(i)});
-    r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:roles.length-1))%roles.length;roles[n].focus();roles[n].click()}})});
-  const pw=$('#panes');pw.addEventListener('mouseenter',()=>{if(!held){rbox.classList.add('held');clearTimeout(rt)}});pw.addEventListener('mouseleave',()=>{if(!held){rbox.classList.remove('held');tick()}});
-  new IntersectionObserver(es=>{if(es[0].isIntersecting){show(ri);tick()}else clearTimeout(rt)}).observe(rbox);
 
   /* the four things behind predictable revenue light up in turn */
   const ff=$('#ff');if(ff){if(reduce)ff.classList.add('on');else setInterval(()=>ff.classList.toggle('on'),3200)}
