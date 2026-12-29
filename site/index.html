@@ -470,7 +470,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
 </section>
 
 <!-- 3. the 95-5 rule -->
-<section class="blue band" id="insight" aria-label="The insight" style="padding-bottom:0">
+<section class="blue band" id="what" aria-label="The insight" style="padding-bottom:0"><span id="approach" class="anc" aria-hidden="true"></span>
   <div class="wrap"><p class="tag rv">The insight</p></div>
   <div class="wrap ins">
     <div class="rv">
@@ -487,7 +487,7 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
 </section>
 
 <!-- 5. what we do -->
-<section class="blue band" id="what" aria-label="What we do" style="padding-top:clamp(56px,7vw,96px)"><span id="approach" class="anc" aria-hidden="true"></span>
+<section class="blue band" id="pillars" aria-label="What we do" style="padding-top:clamp(56px,7vw,96px)">
   <div class="wrap">
     <h2 class="rv">So we focus on the three things that win <span class="hl">hearts and minds.</span></h2>
     <p class="sub rv">One for each stage a brand goes through: not looking, starting to look, and choosing. Your team can learn all three.</p>
@@ -685,13 +685,26 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
   /* film */
   const film=$('#film'),fv=$('#fv');film.addEventListener('click',()=>{if(film.classList.contains('on'))return;film.classList.add('on');fv.controls=true;fv.play().catch(()=>{})});
 
+  /* every link to a section stops the same distance above the first thing in it */
+  function spot(id){const el=document.getElementById(id);if(!el)return null;let t=el;
+    if(el.classList.contains('anc'))t=el.nextElementSibling&&el.nextElementSibling.classList.contains('lh')?el.nextElementSibling:el.closest('section');
+    if(t.tagName==='SECTION'){const w=t.querySelector('.wrap');t=(w&&w.firstElementChild)||t}
+    let y=0;for(let n=t;n;n=n.offsetParent)y+=n.offsetTop;
+    return Math.max(0,Math.round(y-$('.nav').offsetHeight-(innerWidth<700?26:40)))}
+  function goTo(id,now){let y=spot(id);if(y===null)return false;const jump=now||reduce;scrollTo({top:y,behavior:jump?'instant':'smooth'});
+    /* pictures loading on the way can move the page, so check once it settles */
+    let last=-1,n=0;clearInterval(goTo.t);goTo.t=setInterval(()=>{const c=Math.round(scrollY);if(c===last||++n>30){clearInterval(goTo.t);const z=spot(id),max=document.documentElement.scrollHeight-innerHeight;if(Math.abs(Math.min(z,max)-c)>3)scrollTo({top:z,behavior:'instant'})}last=c},120);return true}
+  ['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>clearInterval(goTo.t),{passive:true}));
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||a.classList.contains('hp'))return;const id=a.getAttribute('href').slice(1);if(id&&goTo(id)){e.preventDefault();history.pushState(null,'','#'+id)}});
+  addEventListener('load',()=>{const id=location.hash.slice(1);if(id)setTimeout(()=>goTo(id,true),150)});
+
   /* menu, opened by Plato */
   const orb=$('#orb'),menu=$('#menu');function closeM(){menu.classList.remove('open');orb.setAttribute('aria-expanded',false);document.body.style.overflow=''}
   orb.addEventListener('click',()=>{const o=menu.classList.toggle('open');orb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
   $('#mx').addEventListener('click',closeM);menu.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 
   /* anything that says what you want fills in the form for you */
-  $$('[data-msg]').forEach(b=>b.addEventListener('click',e=>{const m=$('#eMsg');if(m&&!m.value)m.value=b.dataset.msg+' ';if(b.tagName==='BUTTON'){e.preventDefault();$('#talk').scrollIntoView({behavior:reduce?'auto':'smooth'})}setTimeout(()=>$('#eName').focus({preventScroll:true}),700)}));
+  $$('[data-msg]').forEach(b=>b.addEventListener('click',e=>{const m=$('#eMsg');if(m&&!m.value)m.value=b.dataset.msg+' ';if(b.tagName==='BUTTON'){e.preventDefault();goTo('talk')}setTimeout(()=>$('#eName').focus({preventScroll:true}),700)}));
 
   /* the phone bar shows once you're past the hero, and hides at the form */
   const mb=$('#mbar'),hero=$('.hero'),talk=$('#talk');addEventListener('scroll',()=>{const h=hero.getBoundingClientRect().bottom<0,t=talk.getBoundingClientRect();mb.classList.toggle('on',h&&!(t.top<innerHeight&&t.bottom>0))},{passive:true});
@@ -702,6 +715,5 @@ footer{background:var(--blue);color:var(--cream);padding:56px 0 calc(28px + env(
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;f.style.display='none';$('#eOk').style.display='block'}).catch(()=>{$('#eBad').style.display='block';b.disabled=false;b.textContent='Send it to Josh →'})});
 }
 </script>
-<script>addEventListener("load",function(){var h=location.hash.slice(1),t=h&&document.getElementById(h);if(t)setTimeout(function(){t.scrollIntoView({behavior:"instant",block:"start"})},150)})</script>
 </body>
 </html>
