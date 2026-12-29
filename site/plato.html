@@ -363,7 +363,7 @@ dialog .btn{margin-bottom:14px}
   <div><h3>What happens in the demo?</h3><p>We spend 20 minutes on the brands you want to win, inside Plato. Bring as many questions as you like.</p></div>
 </div></section>
 
-<section class="last on-blue" id="demo"><div class="wrap">
+<section class="last on-blue" id="demo"><span id="trial"></span><div class="wrap">
   <h2 id="lastH">Which brand would you love to win?</h2>
   <form class="ask" id="ask-end" action="https://formspree.io/f/mbdzjdaw" method="POST">
         <input type="hidden" name="_subject" value="Plato: free demo request">
@@ -436,6 +436,10 @@ top_.brand.addEventListener('input',()=>{end.brand.value=top_.brand.value});
 
 /* Every other button lands on the last form, ready to type. */
 $$('[data-go]').forEach(a=>a.addEventListener('click',()=>{const t=a.dataset.go==='trial';if(!$('.ok',end.f).hidden)return;end.mode(t);end.step(t?2:1);setTimeout(()=>(t?end.f.elements.name:end.brand).focus({preventScroll:true}),500)}));
+
+/* Links to /plato#trial, such as the homepage's, open the free week form. */
+const fromHash=()=>{if(location.hash==='#trial'&&$('.ok',end.f).hidden){end.mode(true);end.step(2);end.f.elements.name.focus({preventScroll:true})}};
+fromHash();addEventListener('hashchange',fromHash);
 
 /* Phone button: only when neither form is on screen. */
 const mc=$('#mcta'),seen=new Set();
