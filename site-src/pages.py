@@ -1,4 +1,5 @@
 import json, re, os
+import share
 from shell import *
 import html as _h
 from guides import BY, book, G, ld, crumbs
@@ -158,5 +159,8 @@ def write(w):
     w('permissionless.html', chat('permissionless', 'How can I be', 'permissionless?', 'Five quick questions. You’ll get the problem to lead with, one thing to send before anyone asks, and how it could become a proper campaign.', 'Free tool · about 2 minutes', 'Nothing is stored or sent anywhere. It all runs in your browser.'))
     w('who-to-target.html', chat('who-to-target', 'Who should I', 'be targeting?', 'Tell me about your agency and the work you want more of. You’ll get a short list of UK organisations that fit, who to approach at each one, and when.', 'Free tool · about 3 minutes', 'Nothing you type is stored or sent anywhere. The list is put together by Scope &amp; Lens from public information and refreshed every quarter. Sizes are approximate, so always check before you get in touch.'))
     w('privacy.html', privacy()); w('success.html', success()); w('links.html', links())
-    p = os.path.join(ROOT, 'free-audit.html'); w('free-audit.html', stamp_all(open(p, encoding='utf-8').read()))
-    w('index.html', home_library(open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()))
+    p = os.path.join(ROOT, 'free-audit.html'); w('free-audit.html', share.stamp(stamp_all(open(p, encoding='utf-8').read()), 'free-audit', f'{A}/free-audit.html'))
+    w('index.html', share.stamp(home_library(open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()), 'home', f'{A}/'))
+    # pages with their own layout: only the share tags are ours
+    for f, k, u, site in [('plato.html', 'plato', '/plato', 'Plato by Scope & Lens'), ('portal/index.html', 'portal', '/portal/', 'Plato by Scope & Lens'), ('tribe/index.html', 'private', '/tribe/', 'Scope & Lens')]:
+        w(f, share.stamp(open(os.path.join(ROOT, f), encoding='utf-8').read(), k, A + u, site=site))

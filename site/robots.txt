@@ -4,6 +4,19 @@ Disallow: /success.html
 Disallow: /portal/
 Disallow: /audit-links.html
 
+# Apps that draw a preview when a link is shared
+User-agent: LinkedInBot
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: TelegramBot
+User-agent: Discordbot
+Allow: /
+Disallow: /portal/app
+Disallow: /audit-links.html
+
 # AI assistants and answer engines are welcome on the public site
 User-agent: GPTBot
 User-agent: OAI-SearchBot

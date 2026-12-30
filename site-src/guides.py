@@ -75,14 +75,14 @@ def guide(g):
     src = ('<div class="src" id="sources"><b>Sources</b><ol>' + ''.join(f'<li><a href="{x[1]}" target="_blank" rel="noopener">{x[0]}</a></li>' for x in g['sources']) + '</ol></div>') if g['sources'] else ''
     t, d, b_, h = CTA[g['cta']]
     art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['name'], 'description': g['desc'], 'url': A + u, 'mainEntityOfPage': A + u,
-           'image': A + f'/guides/previews/{s}-share.jpg', 'datePublished': g.get('pub', TODAY), 'dateModified': TODAY, 'author': ME, 'publisher': ORG, 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'articleSection': g['topic'], 'wordCount': g['words']}
+           'image': A + share.picture(s), 'datePublished': g.get('pub', TODAY), 'dateModified': TODAY, 'author': ME, 'publisher': ORG, 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'articleSection': g['topic'], 'wordCount': g['words']}
     pdf = f'<p style="margin-top:28px">Prefer to print it? <a href="/guides/{g["pdf"][0]}">{g["pdf"][1]}</a>. No email needed.</p>' if g.get('pdf') else ''
     rel = [BY[ok(x)] for x in g['related']]
     if len(rel) < 3:
         for x in G:
             if x['topic'] == g['topic'] and x is not g and x not in rel: rel.append(x)
             if len(rel) == 3: break
-    return head(g['seo'], g['desc'], u, ld(art, crumbs(('Home', '/'), ('Guides', '/guides/'), (g['name'], u))), 'article', f'/guides/previews/{s}-share.jpg') + f'''<main id="main">
+    return head(g['seo'], g['desc'], u, ld(art, crumbs(('Home', '/'), ('Guides', '/guides/'), (g['name'], u))), 'article') + f'''<main id="main">
 <section class="hero blue in2">
   <div class="wrap gh">
     <div>
