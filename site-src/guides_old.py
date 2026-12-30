@@ -172,10 +172,12 @@ dict(slug='how-to-get-on-an-agency-roster', seo='How to Get On a Brand’s Agenc
   ], short='Start with one small project, have the paperwork ready, and be known before the list is next reviewed.',
   cta='AUDIT', sources=[WFA], related=['why-brands-choose-agencies','what-to-send-a-prospect']),
 
-dict(slug='what-wins-a-pitch', seo='How to Win a Pitch: What Clients Say Matters', art='cup', col='teal', name='What wins a pitch', card='What clients said made the difference, in their numbers.', topic='Pitching', title='What wins', hl='a pitch.',
-  desc='What clients say made the difference in pitches they awarded, and how to use it before, during and the night before your next one.',
+dict(slug='what-wins-a-pitch', seo='How to Win Pitches: What Clients Say Matters', art='cup', col='teal', name='What wins a pitch', card='What clients said made the difference, in their numbers.', topic='Pitching', title='How to win pitches,', hl='according to clients.',
+  desc='How to win pitches, using what clients said about the agencies they chose. What to do before, during and the night before your next one.',
   intro='I’ve delivered and supported over 100 pitches. It’s easy to come out of one talking about the idea, or the deck, or whether the screen worked. Clients tend to talk about something else.',
   blocks=[
+  ('h','The short answer'),
+  ('p','<b>To win more pitches, understand the client’s business better than anyone else in the running, say one thing clearly, and let them meet the people who’ll do the work. Then say no to the pitches you can’t win.</b> The rest of this page is where that comes from, and how to do it.'),
   ('h','What clients said about the winners'),
   ('p','The GO Network looked at client feedback on 132 final pitches. This is how often each of these came up as a positive for the agencies that won.<sup>1</sup>'),
   ('bars',[('Understood the business or brand',75),('Presentation style',67),('Personal and relevant to them',63),('Specific expertise',54),('Culture and personality',50)]),
@@ -194,7 +196,12 @@ dict(slug='what-wins-a-pitch', seo='How to Win a Pitch: What Clients Say Matters
   ('h','Should you be in it at all?'),
   ('p','Some pitches are lost before you start. 44% of agency new business people named clients pulling the budget as a challenge.<sup>2</sup> Before you say yes, check these.'),
   ('ul',['Do they already know us?','Is the budget real, and signed off?','Do we know who decides?','Can we say why we’d win?']),
-  ('p','If you’ve got two or more noes, ask some more questions, or wish them well and spend the time on somebody who’s a better fit.'),
+  ('p','If you’ve got two or more noes, ask some more questions, or wish them well and spend the time on somebody who’s a better fit. [[should-you-pitch|The longer version]] has ten questions and a score.'),
+  ('h','Quick answers'),
+  ('h3','How does a small agency win pitches against bigger ones?'),('p','Show them who they’ll be working with. A big agency often sends its best people to the pitch and somebody else to the Monday meeting. You can promise it’ll be the same faces, so bring those people and let them talk.'),
+  ('h3','What’s a good pitch win rate?'),('p','Compare yourself with your own last ten before you compare yourself with anyone else. An agency that only pitches where it’s already known will win more often than one that says yes to everything, so an average won’t tell you much.'),
+  ('h3','How do you win a pitch when you’re not the cheapest?'),('p','Talk about what the problem is costing them before you talk about your fee. If they can explain to their boss why you’re worth it, you’ve given them what they need.'),
+  ('h3','Should you get help with a pitch?'),('p','If it’s one that matters and you’re too close to it, yes. A [pitch consultant](/agency-pitch-consultant.html) will tell you where the story loses people while there’s still time to fix it.'),
   ], short='Understand them better than anyone else does, say one thing clearly, and let them meet the people they’ll work with.',
   cta='PITCH', sources=[GO,JFDI], related=['why-brands-choose-agencies','just-lost-a-pitch']),
 

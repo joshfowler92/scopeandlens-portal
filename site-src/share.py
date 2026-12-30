@@ -13,6 +13,7 @@ S = {
  'who-to-target': ('Who should your agency be targeting?', 'Answer eight questions. Get a short list of UK brands that fit, and who to approach at each one. Free.', 'Who should I be targeting? A target beside a ranked list.'),
  'permissionless': ('What could your agency send before anyone asks?', 'Five quick questions. Get the problem to lead with and one useful thing to send. Free.', 'How can I be permissionless? A gift for a prospect.'),
  'agency-new-business-consultant': ('New business help, so your agency isn’t waiting for referrals', 'Build a way of finding clients that your team can run every month, with Josh Fowler.', 'No more waiting for referrals. A line that comes and goes, and one that climbs.'),
+ 'agency-growth-consultant': ('Find out what’s stopping your agency growing', 'Then fix that first, with Josh Fowler. For marketing agencies only.', 'Know where the next client’s coming from. Three bars, each taller than the last.'),
  'agency-pitch-consultant': ('Help with the pitch your agency can’t afford to lose', 'The story, the flow, the design and the rehearsal. 100+ pitches delivered and supported.', 'For pitches you can’t afford to lose. A pitch story from their world to a better one.'),
  'fractional-new-business-director': ('A new business director for your agency, a few days a month', 'Someone senior to run the prospecting, coach the team and fix the pitches, without the senior hire.', 'A new business director, without the senior hire. A month with a few days marked.'),
  'links': ('Free help for agency new business, all in one place', 'A five-minute healthcheck, a free audit, a Plato demo and a library of short guides.', 'Help them choose you. The healthcheck, the audit, Plato and the library.'),
@@ -23,6 +24,9 @@ S = {
  # guides: the picture carries the guide's name, so the title says what's inside
  'winning-new-business-in-the-age-of-slop': ('Why good work isn’t enough to get your agency hired now', 'What clients want instead, and a three and a half hour week that gets you known before the brief.', ''),
  'permissionless-prospecting': ('Permissionless prospecting: be useful before you’re asked', 'The four steps I use with marketing agencies, with examples.', ''),
+ 'agency-new-business': ('Which part of your agency’s new business needs fixing?', 'The five parts, who should run them, and how to find the one to start with.', ''),
+ 'how-to-get-clients-for-a-marketing-agency': ('Nine ways your agency can get clients, compared', 'How soon each one pays off, and a plan for your first month.', ''),
+ 'lead-generation-for-marketing-agencies': ('Before your agency pays for leads, read this', 'Five options compared, eight questions to ask, and the sums to do first.', ''),
  'how-to-find-new-prospects': ('Seven places your agency can find new prospects', 'What to try in each one, and a one-hour plan to get your list started this week.', ''),
  'how-to-build-an-agency-target-list': ('Get your agency’s list from 400 names to the right thirty', 'Score each brand you’d love to win, and spot the right moment to get in touch.', ''),
  'what-to-send-a-prospect': ('Six useful things your agency can send a prospect', 'When to use each one, and what to write with it.', ''),

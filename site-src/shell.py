@@ -28,7 +28,7 @@ import html as _h
 esc = lambda t: _h.escape(_h.unescape(re.sub(r'<[^>]+>', '', t)), quote=True)
 
 def head(title, desc, path, ld='', kind='website', extra='', robots='index, follow, max-image-preview:large, max-snippet:-1'):
-    u = A + path; t = esc(title); d = esc(desc); v = 4
+    u = A + path; t = esc(title); d = esc(desc); v = 5
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
