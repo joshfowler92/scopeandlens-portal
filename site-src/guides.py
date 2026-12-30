@@ -8,7 +8,7 @@ G = [SLOP, PLAYBOOK, FIND, O['how-to-build-an-agency-target-list'], O['what-to-s
      REFER, O['new-business-when-youre-busy'], NINETY, O['how-to-get-on-an-agency-roster']]
 BY = {g['slug']: g for g in G}
 for g in G: g.setdefault('name', g['title'] + ' ' + g['hl'])
-for t, ss in {'Prospecting': [SLOP], 'Storytelling': [BUILD, STRUCT, STORY], 'Pitching': [O['why-brands-choose-agencies'], O['how-to-get-on-an-agency-roster']]}.items():
+for t, ss in {'Prospecting': [REFER], 'Storytelling': [BUILD, STRUCT, STORY], 'Pitching': [O['why-brands-choose-agencies'], O['how-to-get-on-an-agency-roster']]}.items():
     for g in ss: g['topic'] = t
 TODAY = '2026-12-30'
 
@@ -56,8 +56,8 @@ def block(b, toc):
 
 def book(g, d=1, p=True):
     s = g['slug']
-    return (f'<a class="card book rv d{d}" href="/guides/{s}.html"><div class="pages"><img src="/guides/previews/{s}-1.jpg" alt="" loading="lazy" width="520" height="735">'
-            f'<img src="/guides/previews/{s}-2.jpg" alt="" loading="lazy" width="520" height="735"></div><div><small>{g["topic"]} · {g["mins"]} min</small><h4>{g["name"]}</h4>'
+    return (f'<a class="card book rv d{d}" href="/guides/{s}.html"><div class="pages"><img src="/guides/previews/{s}-1.jpg?v=2" alt="" loading="lazy" width="520" height="735">'
+            f'<img src="/guides/previews/{s}-2.jpg?v=2" alt="" loading="lazy" width="520" height="735"></div><div><small>{g["topic"]} · {g["mins"]} min</small><h4>{g["name"]}</h4>'
             + (f'<p>{g["card"]}</p>' if p else '') + '<span class="gl">Read it <i>→</i></span></div></a>')
 
 def words(g):
@@ -91,7 +91,7 @@ def guide(g):
       <p class="lede">{g['intro']}</p>
       <div class="by"><img src="/assets/btn-josh-img.jpg?v=20261201" alt="" width="64" height="64"><span><b>Josh Fowler</b>{g['mins']} minute read · Updated 30 December 2026</span></div>
     </div>
-    <div class="pages" aria-hidden="true"><img src="/guides/previews/{s}-1.jpg" alt="" width="520" height="735"><img src="/guides/previews/{s}-2.jpg" alt="" width="520" height="735"></div>
+    <div class="pages" aria-hidden="true"><img src="/guides/previews/{s}-1.jpg?v=2" alt="" width="520" height="735"><img src="/guides/previews/{s}-2.jpg?v=2" alt="" width="520" height="735"></div>
   </div>
 </section>
 
