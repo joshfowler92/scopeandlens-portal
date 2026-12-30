@@ -1,0 +1,306 @@
+<div id="emailGate">
+  <div class="gate-modal">
+    <div class="gate-modal-eyebrow">Scored and ready</div>
+    <div class="gate-modal-title">Your results are ready.</div>
+    <div class="gate-modal-sub">Pop your email in to see your full score, pillar breakdown and what to fix first. No spam, no pitch, just your results.</div>
+    <div class="gate-error" id="gateError">Please enter a valid email address.</div>
+    <input type="email" id="gateEmailInput" class="gate-email-input" placeholder="your@email.com" />
+    <button class="gate-submit-btn" id="gateSubmitBtn" onclick="submitGate()">See my results →</button>
+
+  </div>
+</div>
+
+<!-- PROGRESS STRIP -->
+<div class="progress-strip">
+  <div class="ps-pillars">
+    <div class="ps-pillar active" id="pp1"><div class="ps-dot"></div><span>Prospecting</span></div>
+    <div class="ps-pillar" id="pp2"><div class="ps-dot"></div><span>Storytelling</span></div>
+    <div class="ps-pillar" id="pp3"><div class="ps-dot"></div><span>Visual Design</span></div>
+  </div>
+  <div class="ps-bar"><div class="ps-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="ps-count" id="progressCount">0 / 15</div>
+</div>
+
+<!-- ══════════════════════════════ -->
+<!-- ASSESSMENT BODY               -->
+<!-- ══════════════════════════════ -->
+<div class="assessment-body">
+
+  <!-- ── PILLAR 1: PROSPECTING ── -->
+  <div class="pillar-stage active" id="stage-p1">
+    <div class="section-header">
+      <div class="sh-num">01</div>
+      <div class="sh-label teal">Pillar One</div>
+      <h2 class="sh-title">Permissionless <em>Prospecting</em></h2>
+      <p class="sh-sub">How well does your agency generate interest before a brief exists? These questions assess your outreach strategy, relevance and persistence.</p>
+    </div>
+
+    <div class="q-card" id="q1">
+      <div class="q-num">Question 01 of 15</div>
+      <div class="q-text">When you reach out to a prospect cold, what does your first message typically lead with?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="1" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>What our agency does and our credentials</button>
+        <button class="q-option" data-q="1" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>A case study or recent work we're proud of</button>
+        <button class="q-option" data-q="1" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>An insight or observation relevant to their business</button>
+        <button class="q-option" data-q="1" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>A specific, researched point of view on their market. With no ask attached</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q2">
+      <div class="q-num">Question 02 of 15</div>
+      <div class="q-text">How many deliberate touchpoints do you typically have with a prospect before you ask for a meeting?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="2" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>One. I send one message and wait</button>
+        <button class="q-option" data-q="2" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>Two or three, a follow-up or two after the first</button>
+        <button class="q-option" data-q="2" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>Four to six. I have a structured follow-up sequence</button>
+        <button class="q-option" data-q="2" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>Seven or more. Each touch adds value before I ask for anything</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q3">
+      <div class="q-num">Question 03 of 15</div>
+      <div class="q-text">How targeted is your new business outreach? Do you have a defined list of dream clients?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="3" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>We go broad. The more the better</button>
+        <button class="q-option" data-q="3" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>We have some target sectors but nothing more specific</button>
+        <button class="q-option" data-q="3" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>We have a shortlist of companies we actively target</button>
+        <button class="q-option" data-q="3" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>We have a named list of 20-30 dream clients with individual dossiers on each</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q4">
+      <div class="q-num">Question 04 of 15</div>
+      <div class="q-text">How often does your outreach reference something specific and timely about the prospect's business?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="4" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>Rarely. We use a fairly standard template</button>
+        <button class="q-option" data-q="4" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>Sometimes. We personalise when we have time</button>
+        <button class="q-option" data-q="4" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>Usually. We try to reference something relevant each time</button>
+        <button class="q-option" data-q="4" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>Always. We never send anything without a specific, researched hook</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q5">
+      <div class="q-num">Question 05 of 15</div>
+      <div class="q-text">What best describes how you currently track and manage your prospect pipeline?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="5" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>We don't. It's mostly in people's heads</button>
+        <button class="q-option" data-q="5" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>A shared spreadsheet or basic CRM</button>
+        <button class="q-option" data-q="5" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>A CRM with touchpoint history and follow-up reminders</button>
+        <button class="q-option" data-q="5" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>A structured system with stages, trigger events and value-add scheduled at each step</button>
+      </div>
+    </div>
+
+    <div class="q-nav">
+      <div></div>
+      <button class="btn-next" id="next-p1" onclick="goToStage('p2')">
+        Next: Storytelling
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── PILLAR 2: STORYTELLING ── -->
+  <div class="pillar-stage" id="stage-p2">
+    <div class="section-header">
+      <div class="sh-num">02</div>
+      <div class="sh-label blue">Pillar Two</div>
+      <h2 class="sh-title">Strategic <em>Storytelling</em></h2>
+      <p class="sh-sub">How well does your pitch narrative land emotionally? These questions assess the structure, clarity and memorability of your agency's storytelling.</p>
+    </div>
+
+    <div class="q-card" id="q6">
+      <div class="q-num">Question 06 of 15</div>
+      <div class="q-text">How does your pitch typically open?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="6" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>With an "About Us" or credentials overview</button>
+        <button class="q-option" data-q="6" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>With the brief or a summary of what we understand the task to be</button>
+        <button class="q-option" data-q="6" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>With a market observation or trend relevant to the client</button>
+        <button class="q-option" data-q="6" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>With a specific, researched insight about the client that proves our understanding</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q7">
+      <div class="q-num">Question 07 of 15</div>
+      <div class="q-text">Does your pitch follow a deliberate narrative arc. Or is it more a logical presentation of information?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="7" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>It's mostly structured around what we did and how we work</button>
+        <button class="q-option" data-q="7" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>It has some narrative flow but no deliberate story structure</button>
+        <button class="q-option" data-q="7" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>We use a clear structure: situation, challenge, our approach, outcome</button>
+        <button class="q-option" data-q="7" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>Every pitch has a deliberate tension, a turning point and a vision of the future state</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q8">
+      <div class="q-num">Question 08 of 15</div>
+      <div class="q-text">When you present data or insight in a pitch, how do you handle it?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="8" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>We put the data on screen and talk through it</button>
+        <button class="q-option" data-q="8" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>We try to make it look clean and well-designed</button>
+        <button class="q-option" data-q="8" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>We frame the data with a "so what". What it means for them</button>
+        <button class="q-option" data-q="8" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>We use data to create an emotional moment. It's a prop in the story, not a report</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q9">
+      <div class="q-num">Question 09 of 15</div>
+      <div class="q-text">After a pitch, could the client describe your core narrative in one sentence?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="9" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>Probably not. We covered a lot of ground</button>
+        <button class="q-option" data-q="9" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>Maybe. We had a headline thought but it wasn't the spine of everything</button>
+        <button class="q-option" data-q="9" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>Yes. We have a clear point of view that runs through the whole pitch</button>
+        <button class="q-option" data-q="9" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>Definitely. Our narrative is so clear the room can repeat it back to us</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q10">
+      <div class="q-num">Question 10 of 15</div>
+      <div class="q-text">Do your pitches have a win theme, a single, strategic idea that runs through every section and gives the client a clear reason to choose you over everyone else?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="10" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>No. Our pitches are structured around the brief, not a central idea</button>
+        <button class="q-option" data-q="10" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>Sometimes. We have a headline or strapline but it doesn't connect everything</button>
+        <button class="q-option" data-q="10" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>Usually. We develop a strategic narrative before we build the deck</button>
+        <button class="q-option" data-q="10" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>Always. Our win theme is defined first and every slide, section and moment ladders back up to it</button>
+      </div>
+    </div>
+
+    <div class="q-nav">
+      <button class="btn-prev" onclick="goToStage('p1')">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back
+      </button>
+      <button class="btn-next" id="next-p2" onclick="goToStage('p3')">
+        Next: Visual Design
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── PILLAR 3: VISUAL DESIGN ── -->
+  <div class="pillar-stage" id="stage-p3">
+    <div class="section-header">
+      <div class="sh-num">03</div>
+      <div class="sh-label muted">Pillar Three</div>
+      <h2 class="sh-title">Visualised <em>Value</em></h2>
+      <p class="sh-sub">How hard are your slides working for you? Answer the questions below to see how your agency scores on visual design.</p>
+    </div>
+
+    <div class="q-card" id="q11">
+      <div class="q-num">Question 11 of 15</div>
+      <div class="q-text">How much text does a typical slide in your pitch deck contain?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="11" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>A lot. Bullet points, paragraphs, headers and sub-headers</button>
+        <button class="q-option" data-q="11" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>Moderate. Usually a heading plus a few bullets</button>
+        <button class="q-option" data-q="11" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>Minimal. One idea per slide, expressed simply</button>
+        <button class="q-option" data-q="11" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>Sparse. Most slides lead with a visual, number or single statement</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q12">
+      <div class="q-num">Question 12 of 15</div>
+      <div class="q-text">If someone looked at your slides for 3 seconds, could they tell what each one is trying to say?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="12" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>No. They'd need to read it to understand</button>
+        <button class="q-option" data-q="12" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>Probably not. The key message isn't always obvious at a glance</button>
+        <button class="q-option" data-q="12" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>Mostly yes. Our headlines do a lot of the work</button>
+        <button class="q-option" data-q="12" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>Yes. Every slide is designed to communicate instantly, without being read</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q13">
+      <div class="q-num">Question 13 of 15</div>
+      <div class="q-text">How deliberate is your use of visual hierarchy (size, colour, white space) in guiding the eye?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="13" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>We don't really think about it. Slides are built to contain information</button>
+        <button class="q-option" data-q="13" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>We use a template and try to keep things consistent</button>
+        <button class="q-option" data-q="13" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>We think about it. Key info is bigger, important things are highlighted</button>
+        <button class="q-option" data-q="13" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>Every slide is designed with deliberate hierarchy. We use space and scale as attention tools</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q14">
+      <div class="q-num">Question 14 of 15</div>
+      <div class="q-text">How does your pitch deck compare visually to the work you actually produce for clients?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="14" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>There's a significant gap. Our client work is much stronger</button>
+        <button class="q-option" data-q="14" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>Some gap. The deck is fine but not as polished as what we'd make for a client</button>
+        <button class="q-option" data-q="14" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>Broadly in line. Our deck reflects our visual standards</button>
+        <button class="q-option" data-q="14" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>Our pitch deck IS a piece of work. It's designed to the same standard as anything we'd produce</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="q15">
+      <div class="q-num">Question 15 of 15</div>
+      <div class="q-text">When was your core pitch deck template last significantly redesigned?</div>
+      <div class="q-options">
+        <button class="q-option" data-q="15" data-score="1" onclick="selectOption(this)"><div class="q-opt-dot"></div>More than 3 years ago. Or we're not sure</button>
+        <button class="q-option" data-q="15" data-score="2" onclick="selectOption(this)"><div class="q-opt-dot"></div>1-3 years ago</button>
+        <button class="q-option" data-q="15" data-score="3" onclick="selectOption(this)"><div class="q-opt-dot"></div>In the last 12 months</button>
+        <button class="q-option" data-q="15" data-score="4" onclick="selectOption(this)"><div class="q-opt-dot"></div>We review and refresh it after every major pitch. It's always evolving</button>
+      </div>
+    </div>
+
+    <div class="q-nav">
+      <button class="btn-prev" onclick="goToStage('p2')">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back
+      </button>
+      <button class="btn-next" id="next-p3" onclick="showResults()">
+        See My Score
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ RESULTS ══ -->
+  <div id="results">
+
+    <div class="results-hero" id="resultsHero">
+      <div class="rh-label">Your Permissionless Healthcheck</div>
+      <h2 class="rh-title" id="resultsTitle">Loading…</h2>
+      <p class="rh-sub" id="resultsSub"></p>
+      <div class="score-display">
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="score-ring-bg" cx="60" cy="60" r="54"/>
+            <circle class="score-ring-fill" id="ringFill" cx="60" cy="60" r="54"/>
+          </svg>
+          <div class="score-ring-text">
+            <span class="score-ring-num" id="ringNum">0</span>
+            <span class="score-ring-label">/ 100</span>
+          </div>
+        </div>
+        <div class="score-summary">
+          <div class="score-verdict" id="scoreVerdict"></div>
+          <div class="score-desc" id="scoreDesc"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-scores" id="pillarScores"></div>
+
+    <div class="rec-section">
+      <div class="rec-header">
+        <h3 class="rec-title">Your Recommendations</h3>
+      </div>
+      <div id="recCards"></div>
+    </div>
+
+    <div class="results-cta">
+      <h3 class="rc-title">Want me to walk you <em>through it?</em></h3>
+      <p class="rc-sub">Your score shows where the gaps are. The Permissionless Audit is where we dig into why, live on a call, and work out what to fix first. It's free, and there are a limited number of spots each month.</p>
+      <div class="rc-btns">
+        <a href="/free-audit.html" class="rc-btn-primary">Book my free audit <span class="a">→</span></a>
+        <button type="button" class="rc-btn-ghost" id="pdfBtn" onclick="downloadResultsPDF()">Download my results as a PDF ↓</button>
+        <a href="https://www.linkedin.com/in/jsf1806/" target="_blank" class="rc-btn-ghost">Connect with Josh</a>
+      </div>
+      <p class="rc-pdf-note" id="pdfNote">Yours to keep and share with your team. Nothing else required.</p>
+    </div>
+
+    <div class="retake-wrap">
+      <button class="btn-retake" onclick="retake()">Retake the assessment</button>
+    </div>
+
+  </div>
+
+</div><!-- /assessment-body -->
+
