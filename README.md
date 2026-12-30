@@ -13,6 +13,20 @@ This folder is the whole of scopeandlens.com (version 23, unchanged apart from t
 | `docs/PORTAL-V12.md` | What is new in version 12 (Plato and the crew, alerts and digest, pipeline tracker) | Not published |
 | `docs/PORTAL-V10.md`, `docs/PORTAL-V11.md` | Earlier release notes | Not published |
 
+## Changing the public website
+
+**Every guide and extra page must match the homepage from top to bottom, menu and footer included.** The homepage (`site/index.html`) is the one source for the design. `site-src/` builds everything else from it: guides, the library, service pages, free tools, links, privacy and thank you page.
+
+```
+python3 site-src/build.py      # rebuild every page from the homepage's menu, footer and styles
+python3 site-src/check.py      # must say 0 problems before publishing
+python3 site-src/previews.py   # redraw guide covers (serve site/ on port 8123 first)
+```
+
+- To add a guide: add it to `site-src/guides_new.py` and the list in `guides.py`, give it a drawing in `art.py`, then run all three. The library, sitemap, redirects and AI summaries update themselves.
+- Don't edit the built pages in `site/` by hand. The next build will overwrite them.
+- Guide copy is in Josh's voice: first person, plain words, UK English, no em dashes, no invented stories, and every outside figure has its source.
+
 ## How access works
 
 1. Someone clicks **Client login** on the website and chooses **Request access**. They give their name, agency, email and role.
