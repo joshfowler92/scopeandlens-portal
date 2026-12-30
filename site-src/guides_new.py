@@ -5,7 +5,7 @@ PITCHFILE = 'A slide'
 
 SLOP = dict(slug='winning-new-business-in-the-age-of-slop', topic='New business', title='Winning new business', hl='in the age of slop',
   seo='Winning New Business in the Age of Slop | Scope & Lens', art='slop', col='blue',
-  card='What’s changed for agencies, and what to do about it every week.',
+  card='Why good work isn’t enough to get hired now, and what clients want instead.',
   desc='AI means everyone can make the work now. What clients are buying instead, and a three and a half hour week that gets your agency known before the brief.',
   intro='Everyone can make the thing now. So what are clients actually paying for, and how do you become the agency they already know when the brief lands?',
   blocks=[
@@ -25,7 +25,7 @@ SLOP = dict(slug='winning-new-business-in-the-age-of-slop', topic='New business'
   ('p','It works because it shows them the one thing that’s hard to find now. You looked at their business and saw something nobody else had. And because there’s no pitch list yet, you’re the only agency they’re talking to.'),
   ('p','There’s a full guide to [[permissionless-prospecting|how permissionless prospecting works]] if you want the detail.'),
   ('h','Why it’s worth the effort'),
-  ('p','Most buyers aren’t buying yet. At any one time, around 95% of B2B buyers are out of the market.<sup>1</sup> If you only talk to people with a live brief, you’re up against every other agency for the other 5%.'),
+  ('p','Most buyers aren’t buying yet. If you only talk to people with a live brief, you’re fighting every other agency for a very small group.'),
   ('table',['The number','What it tells you'],[
     ['95%','of B2B buyers are out of the market at any one time.<sup>1</sup> Be useful to them now and you’re already known when that changes.'],
     ['17%','of agencies have a new business team and are running both outbound and inbound.<sup>2</sup> Many of the rest lean on the founder, so doing this at all sets you apart.'],
@@ -40,7 +40,7 @@ SLOP = dict(slug='winning-new-business-in-the-age-of-slop', topic='New business'
   ('h','Three and a half hours a week'),
   ('p','You don’t need a new business department to do this. Here’s a week that fits around client work.'),
   ('steps',[
-    ('Monday, 30 minutes','Look through your list for things that have changed. New people, funding, launches, results.'),
+    ('Monday, 30 minutes','Look through your list for things that have changed. No list yet? Here are [[how-to-find-new-prospects|seven places to look]].'),
     ('Tuesday, 60 minutes','Pick one company. Work out the business problem sitting behind the brand.'),
     ('Wednesday, 90 minutes','Make one page. One chart, one observation. It needs to be right, and it doesn’t need to be beautiful.'),
     ('Thursday, 15 minutes','Send it to one named person. Leave out your credentials and don’t ask for anything.'),
@@ -48,7 +48,7 @@ SLOP = dict(slug='winning-new-business-in-the-age-of-slop', topic='New business'
   ('p','One company a week is about fifty a year. Keep showing up for them and the pipeline takes care of itself.'),
   ('p','If three and a half hours sounds like a fantasy at the moment, there’s [[new-business-when-youre-busy|a version for busy weeks]] that takes less than two.'),
   ], short='Everyone can make the work now, so show clients what you can see. Be useful before the brief, and keep being useful until it arrives.',
-  cta='HEALTH', sources=[EB2, PROD, STICK], related=['permissionless-prospecting','how-to-find-new-prospects','how-to-build-a-pitch-deck'],
+  cta='HEALTH', sources=[EB2, PROD, STICK], related=['permissionless-prospecting','how-to-build-a-pitch-deck','why-brands-choose-agencies'],
   pdf=('winning-new-business-in-the-age-of-slop.pdf','Download the two page PDF'))
 
 PLAYBOOK = dict(slug='permissionless-prospecting', topic='Prospecting', title='What is permissionless prospecting,', hl='and how do you do it?',
@@ -247,41 +247,44 @@ STORY = dict(slug='how-to-tell-a-story-in-a-pitch', topic='Storytelling', title=
   ], short='Things were fine, something got in the way, you found a way through, and life’s better for it. Choose one story and finish it.',
   cta='PITCH', sources=[STICK], related=['how-to-build-a-pitch-deck','how-to-structure-a-pitch-deck','why-brands-choose-agencies'])
 
-FIND = dict(slug='how-to-find-new-prospects', topic='Prospecting', title='How to find new prospects', hl='in the age of slop.',
-  seo='How to Find New Prospects for Your Agency', art='lens', col='sun', name='How to find new prospects in the age of slop',
-  card='Seven places to look, and what to do when you spot something.',
-  desc='How marketing agencies can find new prospects when every inbox is full of AI messages: seven places to look, what to look for, and what to do next.',
-  intro='Anyone can build a list of 5,000 marketing directors before lunch now, and send them all a message by teatime. That’s why they’ve stopped reading. Here’s how to find a few people who’d be glad to hear from you.',
+FIND = dict(slug='how-to-find-new-prospects', topic='Prospecting', title='How to find new prospects:', hl='seven places to look.',
+  seo='How to Find New Prospects for Your Agency: 7 Places', art='lens', col='sun', name='How to find new prospects: seven places to look',
+  card='Where to look, what to try in each place, and an hour to get going.',
+  desc='Seven places marketing agencies can find new prospects, something to try in each one, and a one-hour plan to get your list started this week.',
+  intro='You want a handful of companies worth getting to know, and you’d like to find them without buying a list. These are the seven places I’d look, in the order I’d look in them.',
   blocks=[
-  ('h','Why the old way’s getting harder'),
-  ('p','RSW/US asked 150 senior agency people in the US and Canada about new business in 2026. Of those finding it harder, 75% said it’s because prospects are harder to break through to. The year before it was 35%.<sup>1</sup>'),
-  ('p','More messages won’t fix that. A better reason to write to someone might.'),
-  ('h','Look for a change, then a company'),
-  ('p','Most agencies start with a sector and work down. Try it the other way round. When something’s changed at a company, somebody there has a new problem, and you’ve got a reason to get in touch today.'),
-  ('h','Seven places to look'),
-  ('table',['Where','What you’re looking for'],[
-    ['Your old clients','Who’s moved jobs? Someone who already likes you, in a new seat, is the best prospect you’ll ever have.'],
-    ['Pitches you lost','A year or two on, is that relationship still going well? You already know the business.'],
-    ['LinkedIn','New heads of marketing and brand. The GO Network says they nearly always review their agencies in the first six to twelve months.<sup>2</sup>'],
-    ['Job ads','Three marketing roles at once usually means there’s work with nobody to do it yet.'],
-    ['Trading updates and trade press','Good results mean money to spend. Bad ones mean something has to change.'],
-    ['Shops, apps and inboxes','Be a customer. You’ll notice things their own team have stopped seeing.'],
-    ['Your clients’ suppliers and partners','They share the same world, and there’s somebody who can introduce you.']]),
-  ('h','Two questions before anyone goes on the list'),
-  ('ol',['Can I name one person there who’d care about this?','Do I know something useful that they might not?']),
-  ('p','If it’s yes to both, they’re a prospect. If it isn’t, they’re just a company you’ve heard of.'),
-  ('h','Use AI for the reading, and do the noticing yourself'),
-  ('p','AI is good at getting through a long annual report, or keeping an eye on thirty companies’ news. I’d happily hand that over. It’s less good at spotting that the checkout page is weirdly cold compared with the ads, and that’s the bit they’ll write back about.'),
-  ('p','I wouldn’t let it send messages for you, either. Everybody else is, and people can tell.'),
-  ('h','What to do when you spot something'),
+  ('h','Start with people who already know you'),
+  ('cards',[
+    ('1. Old clients','Go through everyone you’ve worked with in the last five years and see where they are now. Some will have moved, and they already know what you’re like.','Try this: look each one up on LinkedIn and follow them, so you see the next move.'),
+    ('2. Pitches you lost','You’ve done the homework and you’ve met the people. The agency they chose might not last.','Try this: put a note in the diary for a year after every pitch you lose.'),
+    ('3. Friends of your clients','Their suppliers, their sister brands, the companies they team up with. Somebody can introduce you.','Try this: ask a client “who else do you work with that’s good to deal with?”')]),
+  ('h','Read what companies say about themselves'),
+  ('cards',[
+    ('4. Job ads','An ad tells you what a company hasn’t got yet. Read past the title, because the list of duties shows you what they’re worried about.','Try this: set an alert for the job title of the person who’d normally hire you.'),
+    ('5. Trading updates','Listed companies keep their investors posted on what’s going well and what isn’t. Skip to the parts about customers and marketing.','Try this: search a company’s name with “results presentation”.'),
+    ('6. Event line-ups','Every speaker is a real person with a job title, telling you what’s on their mind this year.','Try this: read last year’s agenda for the event your ideal clients go to.')]),
+  ('h','Then go and be a customer'),
+  ('cards',[
+    ('7. Shops, sites and inboxes','Pick a category you know and spend twenty minutes buying from it. Look at three or four brands next to each other. One of them will be letting itself down, and it’s often one you’d never have thought of.','Try this: sign up to five newsletters in one sector, using a separate email address.')]),
+  ('h','How a clue turns into a name'),
+  ('p','Say you’re looking through job ads and you see this. I’ve made it up, but it’s the sort of thing you’ll find.'),
   ('steps',[
-    ('Same day','Write down what changed and who it affects.'),
-    ('That week','Make one useful page about it.'),
-    ('Then','Send it to that one person, and don’t ask for anything back.'),
-    ('A month later','Follow up with something new. “Just checking in” doesn’t count.')]),
-  ('p','Ten minutes with a coffee, two or three mornings a week, is enough to keep this going. Twenty to thirty names is plenty. Here’s [[how-to-build-an-agency-target-list|how to score them]], and [[what-to-send-a-prospect|what to send]].'),
-  ], short='Look for something that’s changed, find the person it matters to, and tell them something useful about it.',
-  cta='PLATO', sources=[RSW, GOSIG], related=['how-to-build-an-agency-target-list','what-to-send-a-prospect','permissionless-prospecting'])
+    ('The clue','A regional gym chain is hiring its first ecommerce manager.'),
+    ('What it tells you','They’re about to sell something online, and nobody there has done it before.'),
+    ('Who it matters to','Probably the marketing director, who’ll be managing that person.'),
+    ('What to check','Have you done this for anyone else? Does anybody on your team know them?'),
+    ('What to write down','The person’s name, the clue, and where you found it.')]),
+  ('p','Don’t skip that last one. After a couple of months you’ll be able to see which of the seven places works for you, and you can drop the others.'),
+  ('h','Where AI helps, and where it doesn’t'),
+  ('p','I’d happily give it the reading. It’ll get through a 90 page annual report while you make a coffee, and it can keep an eye on the news for thirty companies.'),
+  ('p','Number seven is still yours. It takes a person to notice that the checkout feels cold after such a friendly advert.'),
+  ('h','Your first hour'),
+  ('p','You don’t need to do all seven today. This is enough to get a list started.'),
+  ('bar',[('Old clients',20),('Pitches you lost',10),('Job ads',15),('Being a customer',15)]),
+  ('h','What to do with the names'),
+  ('p','Finding them is the easy half. Next, [[how-to-build-an-agency-target-list|give each one a score]], so you know who to start with. When you’re ready to get in touch, here’s [[what-to-send-a-prospect|what to send]].'),
+  ], short='Start with people who know you, read what companies say about themselves, then go and be a customer. Write down where every name came from.',
+  cta='PLATO', sources=[], related=['how-to-build-an-agency-target-list','what-to-send-a-prospect','how-to-stop-relying-on-referrals'])
 
 REFER = dict(slug='how-to-stop-relying-on-referrals', topic='New business', title='How to stop relying', hl='on referrals.',
   seo='How to Stop Relying on Referrals for New Business', art='chain', col='lilac', name='How to stop relying on referrals',
