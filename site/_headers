@@ -16,12 +16,12 @@
   Cache-Control: public, max-age=86400
 /media/*
   Cache-Control: public, max-age=86400
-/guides/*
+/guides/previews/*
   Cache-Control: public, max-age=86400
 
 /guides/winning-new-business-in-the-age-of-slop.pdf
   Link: <https://scopeandlens.com/guides/winning-new-business-in-the-age-of-slop.pdf>; rel="canonical"
 /guides/the-permissionless-prospecting-playbook.pdf
-  Link: <https://scopeandlens.com/guides/the-permissionless-prospecting-playbook.pdf>; rel="canonical"
+  Link: <https://scopeandlens.com/guides/permissionless-prospecting.html>; rel="canonical"
 /guides/why-your-credentials-deck-is-losing-you-pitches.pdf
-  Link: <https://scopeandlens.com/guides/why-your-credentials-deck-is-losing-you-pitches.pdf>; rel="canonical"
+  Link: <https://scopeandlens.com/guides/agency-credentials-deck.html>; rel="canonical"
