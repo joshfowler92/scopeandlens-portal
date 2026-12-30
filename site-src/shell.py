@@ -3,6 +3,7 @@ Everything here is read out of site/index.html, so every other page gets the sam
 menu, footer, colours, type, buttons, cards and enquiry form. Change the homepage,
 run `python3 site-src/build.py`, and every page follows."""
 import re, os
+import share
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 HOME = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
@@ -26,7 +27,7 @@ A = 'https://scopeandlens.com'
 import html as _h
 esc = lambda t: _h.escape(_h.unescape(re.sub(r'<[^>]+>', '', t)), quote=True)
 
-def head(title, desc, path, ld='', kind='website', image='/og-scopeandlens.png', extra='', robots='index, follow, max-image-preview:large, max-snippet:-1'):
+def head(title, desc, path, ld='', kind='website', extra='', robots='index, follow, max-image-preview:large, max-snippet:-1'):
     u = A + path; t = esc(title); d = esc(desc); v = 3
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -44,20 +45,7 @@ def head(title, desc, path, ld='', kind='website', image='/og-scopeandlens.png',
 <link rel="icon" type="image/png" sizes="128x128" href="/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="{kind}">
-<meta property="og:site_name" content="Scope &amp; Lens">
-<meta property="og:locale" content="en_GB">
-<meta property="og:url" content="{u}">
-<meta property="og:title" content="{t}">
-<meta property="og:description" content="{d}">
-<meta property="og:image" content="{A}{image}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{t}">
-<meta name="twitter:description" content="{d}">
-<meta name="twitter:image" content="{A}{image}">
-{ld}{FONT}
+{share.tags(share.key(path), u, kind)}{ld}{FONT}
 <link rel="stylesheet" href="/assets/site.css?v={v}">
 {extra}</head>
 <body>

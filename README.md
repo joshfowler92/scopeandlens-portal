@@ -21,9 +21,11 @@ This folder is the whole of scopeandlens.com (version 23, unchanged apart from t
 python3 site-src/build.py      # rebuild every page from the homepage's menu, footer and styles
 python3 site-src/check.py      # must say 0 problems before publishing
 python3 site-src/previews.py   # redraw guide covers (serve site/ on port 8123 first)
+python3 site-src/share_cards.py # redraw the pictures people see when a link is shared, then build again
 ```
 
 - To add a guide: add it to `site-src/guides_new.py` and the list in `guides.py`, give it a drawing in `art.py`, then run all three. The library, sitemap, redirects and AI summaries update themselves.
+- Share previews (the title, line and picture in a chat or post) are written in `site-src/share.py` and drawn by `share_cards.py`. A new page or guide needs an entry in both; `check.py` fails if one is missing.
 - Don't edit the built pages in `site/` by hand. The next build will overwrite them.
 - Guide copy is in Josh's voice: first person, plain words, UK English, no em dashes, no invented stories, and every outside figure has its source.
 
