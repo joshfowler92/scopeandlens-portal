@@ -1,11 +1,12 @@
 import re, json, os
 from shell import *
 from guides_new import SLOP, PLAYBOOK, BUILD, STRUCT, STORY, FIND, REFER, CHEM, QUAL, NINETY
+from guides_search import NEWBIZ, CLIENTS, LEADGEN
 from guides_old import OLD
 O = {g['slug']: g for g in OLD}
-G = [SLOP, PLAYBOOK, FIND, O['how-to-build-an-agency-target-list'], O['what-to-send-a-prospect'], O['how-to-get-a-prospects-attention'],
+G = [SLOP, PLAYBOOK, CLIENTS, FIND, O['how-to-build-an-agency-target-list'], O['what-to-send-a-prospect'], O['how-to-get-a-prospects-attention'], LEADGEN,
      BUILD, STRUCT, STORY, CHEM, QUAL, O['what-wins-a-pitch'], O['just-lost-a-pitch'], O['why-brands-choose-agencies'],
-     REFER, O['new-business-when-youre-busy'], NINETY, O['how-to-get-on-an-agency-roster']]
+     NEWBIZ, REFER, O['new-business-when-youre-busy'], NINETY, O['how-to-get-on-an-agency-roster']]
 BY = {g['slug']: g for g in G}
 for g in G: g.setdefault('name', g['title'] + ' ' + g['hl'])
 for t, ss in {'Prospecting': [REFER], 'Storytelling': [BUILD, STRUCT, STORY], 'Pitching': [O['why-brands-choose-agencies'], O['how-to-get-on-an-agency-roster']]}.items():

@@ -3,6 +3,10 @@
 /audit-links.html
   X-Robots-Tag: noindex
 
+# the list behind the targeting tool: the page needs it, search results don’t
+/data/*
+  X-Robots-Tag: noindex
+
 /portal/*
   X-Robots-Tag: noindex
   Cache-Control: no-store
