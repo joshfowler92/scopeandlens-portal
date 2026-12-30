@@ -37,7 +37,7 @@ dict(slug='what-to-send-a-prospect', seo='What to Send a Prospect: 6 Ideas for A
   blocks=[
   ('h','Four checks before you make anything'),
   ('ul',['Is it about them, or is it really about you?','Would they keep it if your logo fell off?','Could they use it on Monday without hiring you?','Can they take it in within two minutes?']),
-  ('p','If you get four yeses, make it. If you don’t, have another think. It’s much cheaper to change your mind at this point.'),
+  ('p','If you get four yeses, make it. If you don’t, have another think. It’s much cheaper to change your mind at this point. If nothing comes to mind, [answer five quick questions](/permissionless.html) and I’ll suggest one thing to send.'),
   ('h','Six things worth sending'),
   ('cards',[
     ('A side by side','Their ads, site or emails next to three competitors, with the one difference that matters pointed out.','“Your checkout has seven steps. The other three have four.”'),
@@ -104,7 +104,7 @@ dict(slug='how-to-build-an-agency-target-list', seo='How to Build a Target List 
     ['Timing','Has something changed for them lately?'],
     ['Want','Would the team be pleased if we won it?']]),
   ('h','Spot the moment'),
-  ('p','A good reason to get in touch is nearly always a change. These are the ones I’d act on. If your list’s a bit short, here are [[how-to-find-new-prospects|seven places to find more names]].'),
+  ('p','A good reason to get in touch is nearly always a change. These are the ones I’d act on. If your list’s a bit short, here are [[how-to-find-new-prospects|seven places to find more names]]. My [free targeting tool](/who-to-target.html) will also give you a short list of UK brands that fit your agency.'),
   ('table',['What’s changed','What you could send'],[
     ['A new marketing lead','What a first-time customer notices'],
     ['Funding or a merger','How rivals behaved after theirs'],

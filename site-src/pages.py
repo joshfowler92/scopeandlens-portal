@@ -31,9 +31,9 @@ def sec(c, h, hl, body, sub='', id=''):
 '''
 IC = {'aim': '<circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="7"/><path d="M20 20L34 6"/>', 'story': '<path d="M6 9h12a4 4 0 0 1 2 2 4 4 0 0 1 2-2h12v22H22a3 3 0 0 0-2 2 3 3 0 0 0-2-2H6zM20 11v22"/>', 'eye': '<path d="M4 20s6-11 16-11 16 11 16 11-6 11-16 11S4 20 4 20z"/><circle cx="20" cy="20" r="5"/>',
       'bolt': '<path d="M22 4L8 23h11l-2 13 15-20H21z"/>', 'loop': '<path d="M32 20a12 12 0 1 1-4-9"/><path d="M33 5v8h-8"/>', 'tick': '<path d="M6 22l9 9 19-21"/><path d="M6 12h12M6 6h20"/>', 'chart': '<rect x="5" y="8" width="30" height="20" rx="2"/><path d="M10 22l6-6 5 4 8-8M14 34h12"/>', 'mic': '<rect x="14" y="4" width="12" height="20" rx="6"/><path d="M8 19a12 12 0 0 0 24 0M20 31v5"/>', 'team': '<circle cx="14" cy="14" r="6"/><circle cx="28" cy="16" r="5"/><path d="M4 33c0-7 4-11 10-11s10 4 10 11M26 24c6 0 10 3 10 9"/>', 'page': '<path d="M9 4h22v32H9zM15 13h10M15 20h10M15 27h6"/>'}
-def tile(ic, h, p, small='', href='', go=''):
+def tile(ic, h, p, small='', href='', go='', lv=3):
     t = 'a' if href else 'div'
-    return f'<{t} class="card tile rv"{f" href={chr(34)}{href}{chr(34)}" if href else ""}><span class="oi"><svg viewBox="0 0 40 40" aria-hidden="true">{IC[ic]}</svg></span>{f"<small>{small}</small>" if small else ""}<h3>{h}</h3><p>{p}</p>{f"<span class={chr(34)}go2{chr(34)}>{go} →</span>" if go else ""}</{t}>'
+    return f'<{t} class="card tile rv"{f" href={chr(34)}{href}{chr(34)}" if href else ""}><span class="oi"><svg viewBox="0 0 40 40" aria-hidden="true">{IC[ic]}</svg></span>{f"<small>{small}</small>" if small else ""}<h{lv}>{h}</h{lv}><p>{p}</p>{f"<span class={chr(34)}go2{chr(34)}>{go} →</span>" if go else ""}</{t}>'
 def grid(c, *t): return f'<div class="{c}">' + ''.join(t) + '</div>'
 def nos(*x): return '<ul class="nos">' + ''.join(f'<li class="card rv">{i}</li>' for i in x) + '</ul>'
 def table(h, rows): return '<table class="tb rv"><thead><tr>' + ''.join(f'<th scope="col">{x or "<span class=hp>What to compare</span>"}</th>' for x in h) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td' + (f' data-l="{esc(h[i])}"' if i else '') + f'>{c}</td>' for i, c in enumerate(r)) + '</tr>' for r in rows) + '</tbody></table>'
@@ -124,13 +124,13 @@ def chat(f, h, hl, lede, small, note):
 
 def privacy():
     s = part('privacy.html')
-    return meta('privacy') + '<main id="main">\n' + hero('Privacy,', 'kept simple.', 'What happens to your details when you use this site, in plain English.', btns='<div class="facts">' + ''.join(f'<div class="card fact" style="display:block"><h3>{a}</h3><span>{b}</span></div>' for a, b in [('No tracking', 'No advertising or analytics cookies.'), ('Only what you send', 'Used to reply to you, and nothing else.'), ('Never sold', 'Your details are never sold or shared for marketing.')]) + '</div>') + f'<section class="cr band"><div class="wrap"><div class="plain">{s}</div></div></section>\n</main>\n' + foot(False)
+    return meta('privacy') + '<main id="main">\n' + hero('Privacy,', 'kept simple.', 'What happens to your details when you use this site, in plain English.', btns='<div class="facts">' + ''.join(f'<div class="card fact" style="display:block"><h2>{a}</h2><span>{b}</span></div>' for a, b in [('No tracking', 'No advertising or analytics cookies.'), ('Only what you send', 'Used to reply to you, and nothing else.'), ('Never sold', 'Your details are never sold or shared for marketing.')]) + '</div>') + f'<section class="cr band"><div class="wrap"><div class="plain">{s}</div></div></section>\n</main>\n' + foot(False)
 def success():
     return meta('success', robots='noindex') + '<main id="main">\n' + hero('Got it. I’ll', 'be in touch.', 'Your message has landed. I reply to everyone myself, usually within 48 hours.', btns=f'<div class="btns"><a class="btn pri" href="/permissionless-healthcheck.html">Take the free healthcheck {AR}</a><a class="btn pap" href="/guides/">Read a guide while you wait {AR}</a></div>') + guides_sec('cr', 'winning-new-business-in-the-age-of-slop', 'how-to-build-a-pitch-deck', 'just-lost-a-pitch') + '</main>\n' + foot(False)
 def links():
-    t = [tile('tick', 'Take the Permissionless Healthcheck', 'Fifteen questions, a score out of 100 and your three fastest fixes.', 'Free · 5 minutes', '/permissionless-healthcheck.html', 'Get your score'), tile('page', 'The Permissionless Audit', '45 minutes with me, live. You get a written 90-day plan and three fixes for this month.', 'Free · 45 minutes', '/free-audit.html?src=links', 'Request a slot'),
-         tile('chart', 'See Plato', 'Who to go after, what to send and when, all in one place. I’ll show you round.', 'Free demo · 30 minutes', '/plato.html?src=links', 'Take a look'), tile('story', 'The free library', f'{len(G)} short guides on prospecting, pitching and telling your story.', 'Free · no email needed', '/guides/', 'Have a read'),
-         tile('mic', 'Book a call with Josh', 'A quiet pipeline, a pitch you lost, a deck that isn’t landing. I reply within 48 hours.', '30 minutes', '/?src=links#enquire', 'Get in touch'), tile('team', 'Say hello on LinkedIn', 'New ideas for agency new business most weeks.', 'LinkedIn', 'https://www.linkedin.com/company/111906013', 'Follow along')]
+    t = [tile('tick', 'Take the Permissionless Healthcheck', 'Fifteen questions, a score out of 100 and your three fastest fixes.', 'Free · 5 minutes', '/permissionless-healthcheck.html', 'Get your score', 2), tile('page', 'The Permissionless Audit', '45 minutes with me, live. You get a written 90-day plan and three fixes for this month.', 'Free · 45 minutes', '/free-audit.html?src=links', 'Request a slot', 2),
+         tile('chart', 'See Plato', 'Who to go after, what to send and when, all in one place. I’ll show you round.', 'Free demo · 30 minutes', '/plato.html?src=links', 'Take a look', 2), tile('story', 'The free library', f'{len(G)} short guides on prospecting, pitching and telling your story.', 'Free · no email needed', '/guides/', 'Have a read', 2),
+         tile('mic', 'Book a call with Josh', 'A quiet pipeline, a pitch you lost, a deck that isn’t landing. I reply within 48 hours.', '30 minutes', '/?src=links#enquire', 'Get in touch', 2), tile('team', 'Say hello on LinkedIn', 'New ideas for agency new business most weeks.', 'LinkedIn', 'https://www.linkedin.com/company/111906013', 'Follow along', 2)]
     return meta('links') + '<main id="main">\n' + hero('Help them', 'choose you.', 'I help marketing agencies win more of the right work by being useful first. Everything here is free to start.', btns='') + '<section class="cr band" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap"><div class="three" style="margin-top:0">' + ''.join(t) + '</div></div></section>\n</main>\n' + foot(False)
 
 def stamp(s):
@@ -140,14 +140,14 @@ def stamp(s):
 
 def stamp_all(s):
     s = stamp(s)
-    s = re.sub(r'<link rel="stylesheet" href="/assets/site.css[^>]*>\n', '', s).replace('<style>', '<link rel="stylesheet" href="/assets/site.css?v=3">\n<style>', 1)
+    s = re.sub(r'<link rel="stylesheet" href="/assets/site.css[^>]*>\n', '', s).replace('<style>', '<link rel="stylesheet" href="/assets/site.css?v=4">\n<style>', 1)
     s = re.sub(r'<script src="/assets/(site|drift).js[^\n]*\n', '', s)
     return s.replace('</body>', '<script src="/assets/site.js?v=3"></script>\n<script src="/assets/drift.js?v=1" data-on=".hero,.band"></script>\n</body>')
 
 HOMEPICK = ['winning-new-business-in-the-age-of-slop', 'permissionless-prospecting', 'how-to-build-a-pitch-deck', 'just-lost-a-pitch', 'how-to-find-new-prospects', 'what-wins-a-pitch']
 def home_library(s):
     lib = f'''<!--site:library-->
-    <div class="books">{''.join(book(BY[x], k % 3 + 1, False) for k, x in enumerate(HOMEPICK))}</div>
+    <div class="books">{''.join(book(BY[x], k % 3 + 1, False, 4) for k, x in enumerate(HOMEPICK))}</div>
     <div class="btns"><a class="btn pap" href="/guides/">See all {len(G)} guides {AR}</a></div>
     <!--/site:library-->'''
     return re.sub(r'<!--site:library-->.*?<!--/site:library-->', lambda m: lib, s, flags=re.S)

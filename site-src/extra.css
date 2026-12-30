@@ -22,6 +22,7 @@
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .tile{padding:24px;display:flex;flex-direction:column;text-decoration:none}
 .tile .oi{display:block;width:44px;height:44px;margin-bottom:18px}.tile .oi svg{width:100%;height:100%;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--pop)}
+.tile h2,.fact h2{font-size:clamp(21px,1.9vw,26px);letter-spacing:-.03em;line-height:1.08}
 .tile:hover .oi svg{transform:rotate(-10deg) scale(1.12)}
 .tile small{font-size:14px;font-weight:700;color:var(--teal-i);margin-bottom:6px}
 .tile p{margin:10px 0 0;font-size:16.5px;line-height:1.42;color:var(--mute)}

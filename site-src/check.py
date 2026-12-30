@@ -29,7 +29,8 @@ for p in sorted(pages):
     if not noindex and (len(t) > 62 or not 70 <= len(d) <= 165): bad.append((f, 'title/description length', len(t), len(d)))
     if not noindex:
         c = re.search(r'canonical" href="(.*?)"', s)[1]
-        if f'<loc>{c}</loc>' not in sm: bad.append((f, 'not in sitemap', c))
+        # links.html is only for social profiles, so it stays out of the sitemap
+        if f != 'links.html' and f'<loc>{c}</loc>' not in sm: bad.append((f, 'not in sitemap', c))
     txt = html.unescape(re.sub(r'<[^>]+>', ' ', b))
     if '—' in txt: bad.append((f, 'em dash'))
     if f.startswith('guides/') and f != 'guides/index.html':

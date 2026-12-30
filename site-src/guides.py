@@ -54,10 +54,10 @@ def block(b, toc):
     if k == 'arc': return ARC
     raise ValueError(k)
 
-def book(g, d=1, p=True):
+def book(g, d=1, p=True, lv=3):
     s = g['slug']
     return (f'<a class="card book rv d{d}" href="/guides/{s}.html"><div class="pages"><img src="/guides/previews/{s}-1.jpg?v=2" alt="" loading="lazy" width="520" height="735">'
-            f'<img src="/guides/previews/{s}-2.jpg?v=2" alt="" loading="lazy" width="520" height="735"></div><div><small>{g["topic"]} · {g["mins"]} min</small><h4>{g["name"]}</h4>'
+            f'<img src="/guides/previews/{s}-2.jpg?v=2" alt="" loading="lazy" width="520" height="735"></div><div><small>{g["topic"]} · {g["mins"]} min</small><h{lv}>{g["name"]}</h{lv}>'
             + (f'<p>{g["card"]}</p>' if p else '') + '<span class="gl">Read it <i>→</i></span></div></a>')
 
 def words(g):
