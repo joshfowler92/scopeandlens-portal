@@ -80,7 +80,7 @@ PLAYBOOK = dict(slug='permissionless-prospecting', topic='Prospecting', title='W
     ('4. An open door','Something easy: a reply, a coffee or a call.',None)]),
   ('p','It might sound something like this. I’ve made this one up:'),
   ('key','“You’re the only one of the five still leading with product features. I’ve put the comparison on one page, in case it’s useful.”',None),
-  ('p','There are no credentials in it and it doesn’t ask for a meeting. If you’re stuck for ideas, here are [[what-to-send-a-prospect|six things worth sending]].'),
+  ('p','There are no credentials in it and it doesn’t ask for a meeting. If you’re stuck for ideas, here are [[what-to-send-a-prospect|six things worth sending]], or [answer five quick questions](/permissionless.html) and I’ll suggest one.'),
   ('h','Step 4. How: stay useful'),
   ('p','They probably won’t be ready yet, and that’s fine. Skip the three-email sequence and the “closing your file” message. Just keep turning up with something worth having.'),
   ('steps',[
@@ -279,7 +279,7 @@ FIND = dict(slug='how-to-find-new-prospects', topic='Prospecting', title='How to
   ('p','I’d happily give it the reading. It’ll get through a 90 page annual report while you make a coffee, and it can keep an eye on the news for thirty companies.'),
   ('p','Number seven is still yours. It takes a person to notice that the checkout feels cold after such a friendly advert.'),
   ('h','Your first hour'),
-  ('p','You don’t need to do all seven today. This is enough to get a list started.'),
+  ('p','You don’t need to do all seven today. This is enough to get a list started. If you’d like a few names to begin with, try my [free targeting tool](/who-to-target.html).'),
   ('bar',[('Old clients',20),('Pitches you lost',10),('Job ads',15),('Being a customer',15)]),
   ('h','What to do with the names'),
   ('p','Finding them is the easy half. Next, [[how-to-build-an-agency-target-list|give each one a score]], so you know who to start with. When you’re ready to get in touch, here’s [[what-to-send-a-prospect|what to send]].'),
