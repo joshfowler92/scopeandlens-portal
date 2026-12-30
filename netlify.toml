@@ -4,6 +4,10 @@
   functions = "netlify/functions"
   edge_functions = "netlify/edge-functions"
 
+# Keep links exactly as written, so they match the canonical address of each page.
+[build.processing.html]
+  pretty_urls = false
+
 [images]
   # brand cover pictures are resized through the image CDN (see /api/cover)
   remote_images = ["https://.*"]
