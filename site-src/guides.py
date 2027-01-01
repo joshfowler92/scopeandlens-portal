@@ -68,7 +68,7 @@ for g in G: g['words'] = words(g); g['mins'] = max(2, round(g['words'] / 220))
 def ld(*x): return ''.join(f'<script type="application/ld+json">{json.dumps(y, ensure_ascii=False)}</script>\n' for y in x)
 def crumbs(*c): return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': A + u} for i, (n, u) in enumerate(c)]}
 ME = {'@type': 'Person', '@id': A + '/#josh', 'name': 'Josh Fowler', 'url': A + '/#work', 'jobTitle': 'Founder, Scope & Lens', 'sameAs': ['https://www.linkedin.com/in/jsf1806/']}
-ORG = {'@type': 'Organization', '@id': A + '/#org', 'name': 'Scope & Lens', 'url': A + '/', 'logo': {'@type': 'ImageObject', 'url': A + '/plato-share.png'}}
+ORG = {'@type': 'Organization', '@id': A + '/#org', 'name': 'Scope & Lens', 'url': A + '/', 'logo': {'@type': 'ImageObject', 'url': A + '/logo-512.png'}}
 
 def guide(g):
     s = g['slug']; u = f'/guides/{s}.html'; toc = []

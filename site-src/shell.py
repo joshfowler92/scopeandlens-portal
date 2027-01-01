@@ -42,9 +42,10 @@ def head(title, desc, path, ld='', kind='website', extra='', robots='index, foll
 <link rel="canonical" href="{u}">
 <link rel="alternate" hreflang="en-GB" href="{u}">
 <link rel="alternate" hreflang="x-default" href="{u}">
-<link rel="icon" type="image/png" sizes="128x128" href="/favicon.png">
-<link rel="shortcut icon" href="/favicon.ico">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=20270101" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20270101">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=20270101">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20270101">
 {share.tags(share.key(path), u, kind)}{ld}{FONT}
 <link rel="stylesheet" href="/assets/site.css?v={v}">
 {extra}</head>
